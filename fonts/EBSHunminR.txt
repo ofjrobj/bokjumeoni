@@ -1,0 +1,5 @@
+EBS 훈민정음 Regular · 한국교육방송공사(EBS)
+https://about.ebs.co.kr/kor/organization/font/?tabVal=hunmin
+원본 배포처 https://cbox.ebs.co.kr/about/files/pr/ci/TTF.zip
+한국교육방송공사가 배포한 EBS훈민정음R.ttf 원본을 웹 수업의 화면과 인쇄에 사용합니다. 글꼴의 내용과 서체명은 변경하지 않았습니다.
+EBS의 사전 서면승인 없는 임의 개작, 개명을 통한 재배포, 재판매는 금지되며 음란물과 반사회적 제작물에는 사용할 수 없습니다. 자세한 이용 범위는 위 EBS 안내를 따릅니다.
