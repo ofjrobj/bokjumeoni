@@ -634,9 +634,7 @@ body{overflow-x:clip}
 #december a{color:#294e77;font-size:.86em;text-underline-offset:4px;display:inline-block;margin:6px 0}
 #december[open]>:not(summary){animation:unfold .38s both}
 #lessons strong{font-weight:inherit}
-#lessons small,#lessons strong svg{display:none}
-#welcome:not([hidden])+#lessons strong{display:inline-flex;align-items:center;gap:.27em}
-#welcome:not([hidden])+#lessons strong svg{display:block;width:.89em;height:.89em;stroke-width:2;color:#32629a}
+#lessons small{display:none}
 #storyBody:focus,#bagScenes:focus,#piece:focus{outline:none}
 #glass:focus-visible{outline:2px solid #275990;outline-offset:3px}
 #glass:active{cursor:grabbing}
@@ -1053,9 +1051,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </section>
 <nav id="lessons" aria-label="차시 선택">
  <button data-course="0" aria-label="처음으로" title="처음으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></svg></button>
- <button data-course="1"><span>1차시</span><strong>세화와 세의<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><small>새해 편지 만들기</small></button>
- <button data-course="2"><span>2차시</span><strong>동지책력<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><small>한글 책력 만들기</small></button>
- <button data-course="3"><span>3차시</span><strong>복주머니<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><small>덕담 담아 꾸미기</small></button>
+ <button data-course="1"><span>1차시</span><strong>세화와 세의</strong><small>새해 편지 만들기</small></button>
+ <button data-course="2"><span>2차시</span><strong>동지책력</strong><small>한글 책력 만들기</small></button>
+ <button data-course="3"><span>3차시</span><strong>복주머니</strong><small>덕담 담아 꾸미기</small></button>
 </nav>
 <div id="course" hidden>
 <section class="season first">
