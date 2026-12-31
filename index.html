@@ -1446,7 +1446,6 @@ body{overflow-x:clip}
 #welcome.opening #narration>*{animation:captionArrive .42s ease-out both}
 @keyframes captionArrive{from{opacity:.45;translate:0 7px}to{opacity:1;translate:0}}
 #welcome #openingTitle{color:white;font-size:clamp(31px,min(4vw,6dvh),79px);letter-spacing:-.052em;line-height:1.24;text-wrap:balance}
-#openingTitle span{display:block;font-weight:540;font-size:.52em;letter-spacing:-.022em;margin-bottom:.48em}
 #welcome.opening .eveControls{right:var(--edge);top:clamp(12px,3.5dvh,38px);gap:7px}
 .eveControls button{box-shadow:0 3px 15px #15365a12}
 #welcome:focus{outline:none}
@@ -1577,7 +1576,6 @@ body{overflow-x:clip}
  #welcome .hamlet.running .eveView{animation:firstSteps 8s ease-out both}
  @keyframes firstSteps{from{transform:translate3d(-1%,2%,61px)}to{transform:translate3d(2%,-2%,130px)}}
  #welcome #openingTitle{font-size:clamp(29px,6.9vw,51px)}
- #openingTitle span{font-size:clamp(15px,3.8vw,24px)}
  #welcome.opening #narration p{font-size:clamp(17px,min(4.65vw,2.55dvh),25px);line-height:1.52}
  #welcome.opening #narration{padding-inline:5vw}
  #welcome.opening .vista:after{background:linear-gradient(180deg,#0c18395c,transparent 15%,transparent 50%,#0717365c 64%,#041430ef 100%)}
@@ -1609,7 +1607,6 @@ body{overflow-x:clip}
 @media(max-width:370px){
  #storyWhen{font-size:13px}
  #welcome #openingTitle{font-size:26px}
- #openingTitle span{font-size:14px}
  #artifact .specimen img{max-height:min(32dvh,64vw)}
  #welcome.opening #narration p{font-size:16px}
  #artifact .trace p{font-size:15px}
@@ -2461,7 +2458,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <div class="snow"></div>
  </div>
  <div id="narration" aria-live="polite" aria-atomic="true">
-  <h1 id="openingTitle" data-place="hamlet" data-time=""><span>크리스마스에 가족이나 친구들이 모이듯,</span>조선 사람들도 연말을 함께 즐겼을까?</h1>
+  <h1 id="openingTitle" data-place="hamlet" data-time="">조선 시대 연말은 어떤 모습이었을까?</h1>
   <p data-time="동짓달|해 질 녘" data-place="daylight" hidden>조선의 어느 마을, 음력 11월이에요. 저녁밥을 짓기도 전에 해가 산 너머로 숨어요. <br>오늘은 한 해 중 낮이 가장 짧고 밤이 가장 긴 날, <b>동지</b>예요.</p>
   <p data-time="동짓달|동지" data-place="solstice" hidden>동지가 지나면 낮이 조금씩 길어져요. 새해를 맞는 것 같아 <b>작은설</b>이라고도 했지요. <br>부엌에서는 커다란 솥에 붉은 팥죽이 보글보글 끓고 있어요.</p>
   <p data-time="동짓날|저녁" data-place="supper" hidden>팥죽 위에 동동 뜬 하얀 알갱이가 보이나요? <br>찹쌀가루를 반죽해 새알처럼 동글동글 빚은 떡, <b>새알심</b>이에요.</p>
@@ -2529,7 +2526,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <button id="openNote" aria-haspopup="dialog">기록으로 읽는 조선의 연말</button>
  <dialog id="eveNote" aria-labelledby="noteTitle">
   <form method="dialog"><button aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
-    <h2 id="noteTitle">조선의 연말은 어떤 모습이었을까?</h2>
+    <h2 id="noteTitle">조선 시대 연말은 어떤 모습이었을까?</h2>
   <p>농촌의 한 해를 노래한 《농가월령가》와 서울의 풍습을 적은 《동국세시기》, 《열양세시기》에 나오는 이야기를 한 마을의 겨울로 그려 보았어요. 사는 곳과 집안 형편에 따라 설을 준비하는 모습은 조금씩 달랐어요.</p>
   <h3>동짓날 부엌에서</h3>
   <p>동지는 일 년 중 밤이 가장 긴 날이에요. 이때부터 다시 낮이 길어지니 한 해를 새로 맞는 것 같았겠지요. 그래서 ‘작은설’이라고도 했어요. <a href="https://encykorea.aks.ac.kr/Article/E0016784" target="_blank" rel="noopener">한국민족문화대백과사전 〈동지〉</a></p>
