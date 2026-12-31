@@ -1691,7 +1691,7 @@ body{overflow-x:clip}
 @keyframes kiteWind{from{transform:rotate(-3deg)}40%{transform:rotate(1deg)}68%{transform:rotate(-2deg)}to{transform:rotate(8deg)}}
 #welcome.opening .giving:after{background:linear-gradient(transparent 60%,#1a3356 100%)}
 /* Leave the artwork tappable while captions stay above the bottom edge. */
-#welcome:not(.opening) :is(#storyWhen,.readStep,#tapHint){display:none}
+#welcome:not(.opening) :is(#storyWhen,.readStep){display:none}
 #welcome.opening #narration{
  bottom:var(--captionY);padding:0 var(--edge);pointer-events:auto;color:white;
  text-shadow:0 2px 12px #071732bf;line-height:1.45
@@ -1708,17 +1708,8 @@ body{overflow-x:clip}
 #welcome.opening .eveControls{right:var(--edge);top:clamp(12px,3.5dvh,38px);gap:7px}
 .eveControls button{box-shadow:0 3px 15px #15365a12}
 #welcome:focus{outline:none}
-#tapHint{
- position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;pointer-events:none;
- padding:1.5em 3em;white-space:nowrap;font-size:clamp(16px,1.48vw,23px);letter-spacing:-.01em;
- font-weight:550;color:#fff;text-shadow:0 1px 6px #03152e,0 1px 15px #132446;
- background:radial-gradient(ellipse closest-side,#0a2148a8,transparent);
- animation:touchWhisper 2.85s ease both
-}
-@keyframes touchWhisper{0%,13%,100%{opacity:0}28%,73%{opacity:1}}
 .readStep{position:absolute;top:43%;left:50%;translate:-50% -50%;z-index:4;background:white}
 .readStep:not(:focus-visible){width:1px;height:1px;min-height:0;clip-path:inset(50%);padding:0;overflow:hidden;pointer-events:none}
-.readStep:focus-visible~#tapHint{display:none}
 #storyWhen{
  position:absolute;left:var(--edge);top:clamp(12px,3.5dvh,38px);z-index:3;
  padding:0;background:transparent;perspective:370px;min-width:5em;text-align:center;pointer-events:none;
@@ -2080,48 +2071,9 @@ body{overflow-x:clip}
  76%{transform:rotate(-4deg)}
 }
 
-.cakes{background:#784331}
-#welcome .cakes .eveView{width:min(125vw,178dvh);max-width:none;aspect-ratio:16/9;background:none;overflow:visible}
-.cakes .riceTable{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cakes .riceGrain{position:absolute;left:50%;top:50%;translate:-50% -50%;width:100vw;height:100dvh;opacity:.2;mix-blend-mode:soft-light;pointer-events:none}
-.cakes .riceTray{transform:translate(420px,414px) scale(.92)}
-.cakes .riceBoard{transform:translate(986px,350px)}
-.cakes .riceBowl{transform:translate(689px,236px) scale(.78)}
-.cakes .findObject{left:61.625%;top:44%;width:13%;height:33.333%}
-#welcome .cakes .findObject i{top:36.67%}
-.cakes .riceStamp{transform:translateY(-120px)}
-.cakes .riceDough{transform-origin:0 45px}
-.cakes .riceShade{opacity:.08}
-.cakes.running :is(.riceStamp,.riceDough,.riceShade,.ricePrint,.findObject i){
- animation:var(--rice-move) 4.6s ease-in-out infinite
-}
-.cakes .riceStamp{--rice-move:ricePress}
-.cakes .riceDough{--rice-move:riceSquish}
-.cakes .riceShade{--rice-move:riceDarken}
-.cakes .ricePrint{--rice-move:ricePattern}
-.cakes .findObject i{--rice-move:ricePin}
-@keyframes ricePress{
- 0%,10%,68%,100%{transform:translateY(-120px)}
- 31%,44%{transform:translateY(5px)}
-}
-@keyframes ricePin{0%,10%,68%,100%{top:36.67%}31%,44%{top:78.33%}}
-@keyframes riceSquish{0%,26%,51%,100%{transform:scale(1)}31%,44%{transform:scale(1.06,.91)}}
-@keyframes riceDarken{0%,10%,68%,100%{opacity:.08}31%,44%{opacity:.67}}
-@keyframes ricePattern{0%,26%,100%{opacity:0}31%,91%{opacity:1}}
-@media(max-aspect-ratio:11/10){
- #welcome .cakes .eveView{width:min(172vw,155dvh);top:46%}
- .cakes .riceTray{transform:translate(591px,328px) scale(.78)}
- .cakes .riceBoard{transform:translate(944px,458px) scale(.95)}
- .cakes .riceBowl{transform:translate(560px,572px) scale(.78)}
- .cakes .findObject{left:59%;top:55.75%;height:31.667%}
-}
-@media(min-aspect-ratio:21/10){
- #welcome .cakes .eveView{width:max(178dvh,49vw)}
-}
-
 /* Each winter plate contains two separately composed 2:1 scenes. Keep
    foreground effects in local picture coordinates at every screen size. */
-#welcome.opening:is([data-scene=supper],[data-scene=workbench],[data-scene=dumplings],[data-scene=treats],[data-scene=moon],[data-scene=prank]) .vista>.snow{opacity:0}
+#welcome.opening:is([data-scene=supper],[data-scene=dumplings],[data-scene=moon],[data-scene=prank]) .vista>.snow{opacity:0}
 .villageArt{--anchor:top;background:#323653}
 .villageArt.lowerHalf{--anchor:bottom}
 .villageArt .artFrame{
@@ -2149,37 +2101,21 @@ body{overflow-x:clip}
 @keyframes winterDust{0%{opacity:0;scale:.3}12%{opacity:.7}72%,100%{opacity:0;translate:60% -450%;scale:2}}
 .paperView svg{display:block}
 .paperView:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='162' height='162'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.59' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.98' d='M0 0h162v162H0z'/%3E%3C/svg%3E")}
-.daylight.running .fallingSun{animation:earlyDusk 6s ease-out both}
+.daylight.running .fallingSun{animation:earlyDusk 4.5s ease-out both}
 @keyframes earlyDusk{from{translate:37px -161px}to{translate:0 -67px}}
-.moon.running .moonShadow{animation:lunarCycle 6s ease-in-out both}
+.moon.running .moonShadow{animation:lunarCycle 4.4s ease-in-out both}
 @keyframes lunarCycle{0%,8%{translate:187px 0}56%{translate:83px 0}100%{translate:0 0}}
 .winStars{animation:starsDim 3s ease-in-out alternate infinite}
 @keyframes starsDim{to{opacity:.38}}
-.craftTable{background:
- radial-gradient(ellipse at 39% 14%,#ffdf9a57,transparent 59%),
- radial-gradient(ellipse at 50% 44%,transparent 40%,#18132d9e 93%),
- repeating-linear-gradient(1.5deg,#40201d4d 0 2px,#ffb66824 3px 6px,transparent 7px 17dvh),
- repeating-linear-gradient(1deg,#98543d 0%,#9f6342 1.7%,#ba7248 6%,#b77146 8.2%,#ad6846 11%)}
-.craftTable.supper{background-color:#723633;background-blend-mode:soft-light,multiply,normal,soft-light}
-.craftTable.treats{background:#57312a}
-.craftTable .benchPrint{position:absolute;width:min(96vw,99dvh);left:50%;top:41%;translate:-50% -50%;overflow:visible;filter:drop-shadow(0 14px 14px #27111a59)}
-.kiteDesk>svg{display:block;width:100%;overflow:visible}
-.craftTable.workbench .benchPrint{width:min(104vw,83dvh);top:38%}
-.feastTable{aspect-ratio:850/565}
-@media(max-height:470px) and (orientation:landscape){
- .craftTable .feastTable{width:min(96vw,99dvh,calc(137dvh - 213px))}
- #welcome[data-scene=treats] #narration p{max-width:40em}
- #welcome[data-scene=treats] #dishRecord{margin-top:3px;min-height:36px;padding-block:5px}
-}
-.feastTable svg{width:100%;height:100%;overflow:visible}
-#welcome .feastTable .pickDish{position:absolute;translate:-50% -50%;width:27%;aspect-ratio:1;border-radius:50%;background:transparent;box-shadow:none;transition:box-shadow .25s}
-.treats.running .pickDish{pointer-events:auto}
-@media(hover:hover){#welcome .feastTable .pickDish:hover{box-shadow:inset 0 0 0 3px #ffc361,0 0 12px #fff5c8}}
-#welcome .feastTable .pickDish[aria-pressed=true]{box-shadow:0 0 0 3px #fff2b1,0 0 15px 5px #ffb03f, inset 0 0 12px #ffdf97}
-.kiteSheet{filter:drop-shadow(0 1.2px 1.3px #3f151787)}
+
+.feastTable{position:relative;aspect-ratio:850/565;width:100%;max-width:min(600px,80dvh);margin:auto}
+.feastTable svg{width:100%;height:100%;display:block;overflow:visible}
+#relic-treats .pickDish{position:absolute;translate:-50% -50%;width:27%;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:transparent;box-shadow:none;transition:box-shadow .25s}
+#relic-treats .pickDish:is(:hover,:focus-visible,[aria-pressed=true]){box-shadow:0 0 0 2px #fff2b1,0 0 13px 4px #ffb03f}
+#relic-treats .oldSource summary{color:#bbdbeb;min-height:44px;padding-block:10px;cursor:pointer}
 .steamRise{filter:blur(8px);opacity:.64;animation:beanSteam 3.7s ease-out infinite}
 @keyframes beanSteam{0%{opacity:0}27%{opacity:.6}to{opacity:0;translate:17px -81px}}
-.treats.running .treatDish{animation:serveDish .46s var(--serve) ease-out both}
+#relic-treats:not([hidden]) .treatDish{animation:serveDish .46s var(--serve) ease-out both}
 @keyframes serveDish{from{opacity:0;translate:0 49px;rotate:-11deg}to{opacity:1;translate:0;rotate:0deg}}
 @media(min-aspect-ratio:167/100){
  .villageArt .artFrame{width:min(104vw,184dvh);top:46%}
@@ -2210,7 +2146,6 @@ body{overflow-x:clip}
  .villageArt.seesaw .artFrame{width:134vw}
  .prank .artFrame{left:56%}
  .villageArt:is(.pounding,.blessings,.seesaw) .artFrame{mask-image:linear-gradient(transparent,#000 2.7% 86%,transparent)}
- .craftTable.workbench .benchPrint{top:37%;width:min(108vw,85dvh)}
 }
 @media(max-aspect-ratio:3/5){
  #welcome.opening:has(.villageArt.running) #narration{bottom:max(10dvh,env(safe-area-inset-bottom))}
@@ -2220,7 +2155,6 @@ body{overflow-x:clip}
  }
 }
 @media(max-height:550px) and (orientation:landscape){
- .craftTable.workbench .benchPrint{width:72dvh;top:33%}
 }
 #welcome.frozen .villageArt * ,#welcome.frozen .paperView *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
@@ -2229,8 +2163,7 @@ body{overflow-x:clip}
 /* Keep the printed horizon still. Only the small elements inside each plate move. */
 .villageArt.pounding .artFrame{background-size:100% 100%;aspect-ratio:2}
 .villageArt:is(.daylight,.moon){--panel:url('pictures/winter-skies-jade.jpg')}
-.villageArt.supper,.craftTable.treats{--panel:url('pictures/winter-table.jpg')}
-.craftTable.treats:after{content:"";background:var(--panel) center bottom/100% 200.5% no-repeat;position:absolute;inset:auto;left:50%;top:41%;translate:-50% -50%;width:max(111vw,170dvh);aspect-ratio:2;z-index:-1}
+.villageArt.supper{--panel:url('pictures/winter-table.jpg')}
 .villageArt.moon:before{background:#162645}
 .villageArt.daylight:before{background:linear-gradient(#c8e6f6,#ffe1c5 35%,#374f65)}
 .villageArt:is(.dumplings,.supper):before{background:linear-gradient(#8e5138,#bf8154 48%,#30202c)}
@@ -2266,7 +2199,6 @@ body{overflow-x:clip}
 @media(max-aspect-ratio:9/10){
  #welcome .villageArt.pounding .artFrame{width:138vw;left:54%}
  #welcome .villageArt:is(.supper,.daylight,.moon) .artFrame{width:168vw;top:40%}
- .craftTable.treats:after{width:195vw;mask-image:linear-gradient(transparent,#000 12% 88%,transparent)}
 }
 .artFrame .duskLight{left:1%;top:72%;width:12%;aspect-ratio:1;background:radial-gradient(closest-side,#fffbc795,transparent);animation:warmWindow 7s ease-out both}
 .artFrame .duskLight.right{left:88%;animation-delay:1s}
@@ -2426,21 +2358,16 @@ body{overflow-x:clip}
 }
 @media(max-aspect-ratio:5/4){
  #welcome .eveShot.mat{
-  background:
-   linear-gradient(#160f21c7,#391b1f33 26%,#271a19b0 65%,#10172c 90%),
-   repeating-linear-gradient(#351f20 0 2px,#734134 3px,#532f2b 7dvh)
+  background:radial-gradient(ellipse 92% 32% at 82% 38%,#87503466,transparent),
+   linear-gradient(#181425,#502c27 33%,#63352e 48%,#19192e 72%,#08142d 96%)
  }
- #welcome .eveShot.mat:before{
-  content:"";position:absolute;inset:0 0 61%;background:
-   linear-gradient(#190f20d9,#42191d20 72%,#512f29),
-   repeating-linear-gradient(90deg,#4b2b24 0 2.7vw,#2e1a19 2.7vw 3vw,#9c674a 3vw 15vw);
- }
+ #welcome .eveShot.mat .eveView{mask-image:linear-gradient(transparent,#000 13% 86%,transparent)}
 }
 @media(max-aspect-ratio:1/1){
  #welcome .eveShot.mat .eveView{top:39%}
 }
 @media(max-aspect-ratio:7/10){
- #welcome .eveShot.mat .eveView{top:41%;width:110vw}
+ #welcome .eveShot.mat .eveView{top:42%;width:111vw}
  .mat #sticks{width:73%;left:13.5%;top:27%}
  .mat .findObject{top:68%;width:41%;height:36%}
  .mat .findObject i{left:50%;top:0;translate:-50% -78%}
@@ -2451,13 +2378,8 @@ body{overflow-x:clip}
 }
 
 /* The lesson opens in the same paused museum view as the board and its record. */
-.yuActions,.yuPhotoActions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
-#welcome .yuActions button{
- margin:0 0 10px;border:1px solid #fffe;padding:0 1.15em;
- font-weight:650;font-size:clamp(15px,1.24vw,22px);box-shadow:0 4px 20px #16294d33
-}
-#welcome .yuActions #learnYut{background:#11284ca1;color:white}
-#welcome .yuActions #learnYut:hover{background:#173766}
+.yuPhotoActions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+
 .yuPhotoActions{justify-content:flex-start;row-gap:0}
 #artifact #relic-yut{
  width:min(1040px,100%);max-width:none;display:grid;grid-template-columns:1fr 1fr;
@@ -2486,14 +2408,12 @@ body{overflow-x:clip}
  .yuPhotoActions .readScan{flex:1 0 auto}
 }
 @media(max-width:420px){
- #welcome .yuActions button{padding:0 .86em;font-size:14px}
  #relic-yut .yuDemo button{padding:0 .65em}
  .yuMeeting strong{font-size:15px}
  #artifact #relic-yut #yuRule{min-height:4.95em}
 }
-@media(max-height:550px) and (orientation:landscape){
- #welcome .yuActions button{margin-bottom:5px;min-height:36px;font-size:14px}
-}
+#relic-yut #castSticks{display:flex;align-items:center;justify-content:center;margin:14px auto;background:#fff6e2;color:#14385e}
+#yuSticks use{transform-box:fill-box;transform-origin:center}
 
 .yearpath{background:linear-gradient(#c4e5f3,#a6bcdc 35%,#753c30 64%,#071738 92%)}
 .winterBookView{
@@ -2627,13 +2547,15 @@ body{overflow-x:clip}
 .zoomWord[data-label]::after{content:attr(data-label);position:absolute;left:calc(100% + 6px);top:50%;translate:0 -50%;padding:.18em .55em;background:#8b3719;color:#fff;white-space:nowrap;border-radius:4px;font-weight:600}
 
 .neolYard>svg{display:block;width:100%;height:auto}
-.neolYard{position:absolute;width:min(133vw,176dvh);height:auto;left:50%;translate:-50% 0;top:0;mask-image:linear-gradient(black 85%,transparent)}
+/* Use the lower winter panorama beneath the springboard. */
+.villageArt.seesaw{--high:#8db9d3;--horizon:#c3e4f1;--snow:#dceaf8}
+.neolYard{background:url('pictures/winter-neighbours-jade.jpg') center bottom/100% 200.45% no-repeat;position:absolute;width:min(133vw,176dvh);height:auto;left:50%;translate:-50% 0;top:0;mask-image:linear-gradient(black 85%,transparent)}
 /* Fill panoramic displays with the yard. Keep the players, board and
    straw roll together around the fulcrum at 70% of the viewBox. */
 @media(min-aspect-ratio:176/100){
  .neolYard{width:100vw;top:70%;translate:-50% -70%}
- .neolYard>svg>:nth-last-child(-n+3){
-  transform-origin:50% 70%;scale:min(1,tan(atan2(192dvh,100vw)))
+ .neolYard .nyPlayers{
+  transform-origin:50% 70%;scale:min(1,tan(atan2(170dvh,100vw)))
  }
 }
 @media(max-aspect-ratio:9/10){.neolYard{top:42%;translate:-50% -50%;width:148vw;mask-image:linear-gradient(transparent,black 10% 86%,transparent)}}
@@ -2642,18 +2564,24 @@ body{overflow-x:clip}
 .seesaw.running .nyLever{animation:nyRocking 2s ease-in-out infinite}
 .seesaw.running .nyUpright{animation:nyStand 2s ease-in-out var(--nyDelay,0s) infinite}
 .seesaw.running .nyShoes{animation:nyRocking 2s ease-in-out var(--nyDelay,0s) infinite}
+.seesaw.running .nyFootprint{animation:nyContactShadow 2s ease-in-out var(--nyDelay,0s) infinite}
 .seesaw.running .nyLeap{animation:nyBallistic 2s linear var(--nyDelay,0s) infinite}
 .seesaw.running .nyBend{animation:nyCrouch 2s ease-in-out var(--nyDelay,0s) infinite}
-.seesaw.running :is(.nyReach,.nySwing,.nyBraid,.nyPendant){animation:nyArms 2s ease-in-out var(--nyDelay,0s) infinite}
+.seesaw.running :is(.nyReach,.nySwing,.nyPendant){animation:nyArms 2s ease-in-out var(--nyDelay,0s) infinite}
 .seesaw .nySwing{--lift:-34deg}
-.seesaw .nyBraid{--lift:27deg;transform-origin:-29px 20px}
+.seesaw.running .nyBraid{
+ transform-origin:-26px 14px;
+ animation:nyTrailingBraid 2s ease-in-out var(--nyDelay,0s) infinite
+}
 .seesaw .nyPendant{--lift:21deg}
 }
 @keyframes nyRocking{0%,62%,100%{transform:rotate(8deg)}12%,50%{transform:rotate(-8deg)}}
 @keyframes nyStand{0%,62%,100%{transform:rotate(-8deg)}12%,50%{transform:rotate(8deg)}}
-@keyframes nyBallistic{0%,57%,100%{transform:translateY(0)}57%{animation-timing-function:cubic-bezier(.33,.66,.67,1)}78.5%{transform:translateY(-90px);animation-timing-function:cubic-bezier(.33,0,.67,.34)}}
-@keyframes nyCrouch{0%,41%,62%,100%{transform:none}14%,50%{transform:translateY(18px) rotate(4deg)}}
+@keyframes nyBallistic{0%,59%,100%{transform:translateY(0)}59%{animation-timing-function:cubic-bezier(.33,.66,.67,1)}79.5%{transform:translateY(-72px);animation-timing-function:cubic-bezier(.33,0,.67,.34)}}
+@keyframes nyCrouch{0%,23%,56%,100%{transform:none}9%,45%{transform:translateY(13px) rotate(5deg)}}
 @keyframes nyArms{0%,45%,100%{transform:rotate(6deg)}16%{transform:rotate(-15deg)}65%,81%{transform:rotate(var(--lift,-22deg))}}
+@keyframes nyTrailingBraid{0%,100%{transform:rotate(9deg)}17%,52%{transform:rotate(-5deg)}69%{transform:rotate(-20deg)}88%{transform:rotate(-9deg)}}
+@keyframes nyContactShadow{0%,59%,100%{opacity:1}69%,90%{opacity:.16}}
 
 /* The calendar is only a dateline. Each object's pulse lives inside its painting. */
 #artifact::backdrop{background:#081a32ef;backdrop-filter:none}
@@ -2727,21 +2655,6 @@ body{overflow-x:clip}
 #artifact #relic-dumplings .specimen img{animation:none}
 #narration .filmLine:not([hidden]),.giftWords .filmLine:not([hidden]){display:block;animation:captionArrive .5s both;text-wrap:balance}
 #welcome.opening #narration p{max-width:33em;margin-inline:auto;text-wrap:balance}
-#welcome .findObject i{border:2px solid white;background:#fff7d2;box-shadow:0 0 0 3px #0c36579e,0 0 8px #133c5a90;width:22px;height:22px}
-#welcome .findObject i:before{inset:4px;background:#135673}
-#welcome .findObject i:after{inset:-4px;border:2px solid white}
-@media(prefers-reduced-motion:no-preference){
- #welcome .running .findObject i:after{animation:waveHello 2.3s ease-out infinite}
- #welcome .running .findObject i:before{animation:tapCentre 2.3s ease-in-out infinite}
- #welcome .running .pickDish:not([aria-pressed=true])::before{content:"";position:absolute;inset:0;border-radius:50%;animation:softCall 3.2s ease-in-out 3}
- #welcome .running .pickDish:nth-child(even)::before{animation-delay:.38s}
- #welcome[data-scene=mat] #castSticks:not([aria-disabled]),.opening :is(#dishRecord,#openCalendars){animation:softCall 2.7s .6s ease-in-out 3}
-}
-@keyframes waveHello{0%{scale:1;opacity:.98}78%,100%{scale:2.12;opacity:0}}
-@keyframes tapCentre{0%,80%,100%{scale:1}40%{scale:.68;background:#af510d}}
-@keyframes softCall{0%,90%,100%{box-shadow:0 0 0 0 #fff0}38%{box-shadow:0 0 0 3px #fff6c4,0 0 0 9px #ffca573b}}
-#welcome #dishRecord{display:block}
-#welcome :is(#dishRecord,#openCalendars){margin:.55em auto 0;padding:.54em 1.1em;line-height:1.32;font-size:clamp(15px,1.3vw,20px);font-weight:660;min-height:42px;background:#fff7df;color:#173556}
 @media(max-width:560px){#artifact[open]:not(.lunarView){padding:64px 5vw 20px}}
 @media(prefers-reduced-motion:reduce){
  #narration .filmLine,.giftWords .filmLine,#welcome .findObject i:after{animation:none!important}
@@ -2828,8 +2741,7 @@ body{overflow-x:clip}
 #welcome .running .storySpot span,#welcome .running .findObject i{
  opacity:0;pointer-events:none;transition:opacity .2s,scale .2s
 }
-#welcome .running .storySpot span:after,#welcome .running .findObject i:after,
-#welcome .running .pickDish:not([aria-pressed=true])::before{animation:none;content:none}
+#welcome .running .storySpot span:after,#welcome .running .findObject i:after{animation:none;content:none}
 #welcome .running .storySpot span:before,#welcome .running .findObject i:before{animation:none}
 #welcome .running .storySpot span,#welcome .running .findObject i{
  background:#fff6ce;border:none;box-shadow:none;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);
@@ -2848,30 +2760,65 @@ body{overflow-x:clip}
 }
 #welcome .eveShot.running .storySpot:focus-visible span,#welcome .eveShot.running .findObject:focus-visible i{animation:none;opacity:1}
 #artifact .specimen:focus-visible .leafLines,#artifact .specimen:focus-visible svg,#lunarPhoto:focus-visible .lmFocus{opacity:1}
-#welcome.thinking.opening #readAhead{
- position:absolute;top:auto;bottom:max(5px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;clip-path:none;
- width:max-content;white-space:nowrap;height:auto;padding:6px 18px;min-height:36px;pointer-events:auto;background:#153457d6;color:white;
- font-size:14px;font-weight:550;line-height:1.3;box-shadow:inset 0 0 0 1px #b4d7e378
-}
-#welcome.thinking.opening #readAhead:after{content:'  →'}
-#welcome.thinking.opening #narration{bottom:max(calc(52px + env(safe-area-inset-bottom)),var(--captionY))}
-#welcome.thinking[data-scene=question] #readAhead{bottom:18%;background:#0f4961;color:white;font-size:17px;min-height:46px}
-#welcome.thinking.opening #readAhead:is(:hover,:focus-visible){background:#24647b}
 #artifact .lookAt{display:flex;gap:7px;flex-wrap:wrap;margin:1.12em 0 .4em}
 #artifact .lookAt button{display:inline-flex;align-items:center;gap:.45em;background:#e3f1f5;color:#163a57;padding:8px 14px;line-height:1.3;min-height:42px;font-size:clamp(14px,1.15vw,18px)}
 #artifact .lookAt svg{width:1.15em;height:1.15em}
 #recordLeaf.shortGuide .paperSource{display:block;font-weight:400;line-height:1.55;margin-top:.95em;font-size:clamp(12px,1vw,15px);color:#adc1d0}
 #recordLeaf.shortGuide p.observe{color:#cde8ea;font-weight:450;font-size:clamp(15px,1.28vw,20px)}
 #eveNote .winterIndex{display:grid}
-#eveNote .winterIndex button{width:100%;display:grid;grid-template-columns:5em 1fr auto;align-items:center;text-align:left;line-height:1.46;font-size:clamp(15px,1.2vw,18px);padding:.9em .3em;background:none;border-radius:0;border-top:1px solid #d4e0e9;color:#243d56;font-weight:450;gap:.4em}
+#eveNote .winterIndex button{width:100%;display:grid;grid-template-columns:5em 1fr;align-items:center;text-align:left;line-height:1.46;font-size:clamp(15px,1.2vw,18px);padding:.9em .3em;background:none;border-radius:0;border-top:1px solid #d4e0e9;color:#243d56;font-weight:450;gap:.4em}
 #eveNote .winterIndex button:hover{background:#f1f7f8}
 #eveNote .winterIndex button b{color:#14666c}
-#eveNote .winterIndex button:after{content:'›';color:#317479}
 @media(max-height:500px){
- #welcome.thinking.opening #readAhead{min-height:30px;padding:5px 12px;font-size:13px;bottom:3px}
- #welcome.thinking.opening #narration{bottom:39px}
  #artifact .lookAt{margin:.5em 0 0}
  #artifact .lookAt button{font-size:13px;min-height:35px;padding:5px 9px}
+}
+#eveNote p{margin:1em 0}
+#eveNote h2{line-height:1.4;padding-block:6px;margin-right:46px;text-wrap:balance}
+#eveNote details{border-top:1px solid #d4e0e9;margin:0}
+#eveNote summary{padding:.72em .25em}
+#eveNote .winterIndex{padding-bottom:.5em}
+#eveNote .winterIndex button{padding:.65em .3em}
+#eveNote .winterIndex button b{font-weight:640}
+#welcome.opening .storyLinks{
+ display:flex;align-items:center;box-shadow:0 3px 15px #15365a12;
+ border-radius:28px;backdrop-filter:blur(10px);background:#ffffffe6
+}
+#welcome.opening .storyLinks button{
+ display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+ padding:0 13px;box-shadow:none;backdrop-filter:none;background:transparent;min-height:44px
+}
+#welcome.opening .storyLinks button[hidden]{display:none}
+#welcome.opening .storyLinks button:enabled:hover{color:#06646b}
+#welcome.opening #tellStory span{padding:0}
+#welcome.opening #storyMore:not([hidden])+#tellStory{
+ background:linear-gradient(#17345a42,#17345a42) left center/1px 1.1em no-repeat
+}
+@media(max-width:420px){
+ #welcome.opening .storyLinks button{padding:0 9px;font-size:13px}
+ #welcome.opening .eveControls{gap:5px}
+ #welcome.opening{--edge:10px}
+}
+@media(max-width:365px){
+ #welcome.opening .storyLinks button{padding:0 6px;font-size:12px}
+ #welcome.opening .eveControls>button{min-width:40px;min-height:44px}
+ #storyWhen{font-size:13px}
+}
+#welcome.opening #readAhead:focus-visible{
+ top:auto;bottom:max(4px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;clip-path:none;
+ display:inline-flex;align-items:center;width:max-content;white-space:nowrap;height:auto;padding:5px 12px;min-height:44px;
+ pointer-events:auto;color:#fff;background:transparent;font-size:15px;text-decoration:underline;
+ text-underline-offset:4px;font-weight:520;line-height:1.4
+}
+#welcome.opening:has(#readAhead:focus-visible) #narration{bottom:max(calc(52px + env(safe-area-inset-bottom)),var(--captionY))}
+@media(prefers-reduced-motion:reduce){
+#welcome.opening #readAhead{
+ top:auto;bottom:max(4px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;clip-path:none;
+ display:inline-flex;align-items:center;width:max-content;white-space:nowrap;height:auto;padding:5px 12px;min-height:44px;
+ pointer-events:auto;color:#fff;background:transparent;font-size:15px;text-decoration:underline;
+ text-underline-offset:4px;font-weight:520;line-height:1.4
+}
+#welcome.opening #narration,#welcome.opening:has(.villageArt.running) #narration{bottom:max(calc(52px + env(safe-area-inset-bottom)),var(--captionY))}
 }
 
 #giftPrelude,#beforeTask{border:none;color:#142d57;padding:0;overscroll-behavior:contain;word-break:keep-all;overflow-wrap:anywhere}
@@ -3540,62 +3487,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <path class="steamRise" d="M567 170q-28 -26 0 -62t-3 -79" stroke="#fff7eb" stroke-width="12" fill="none" stroke-linecap="round" style="animation-delay:-0s"/><path class="steamRise" d="M627 213q-28 -26 0 -62t-3 -79" stroke="#fff7eb" stroke-width="12" fill="none" stroke-linecap="round" style="animation-delay:-1.05s"/><path class="steamRise" d="M687 170q-28 -26 0 -62t-3 -79" stroke="#fff7eb" stroke-width="12" fill="none" stroke-linecap="round" style="animation-delay:-2.1s"/>
  </svg></div>
 </div>
-<div class="eveShot workbench craftTable paperView">
- <div class="benchPrint kiteDesk"><svg aria-hidden="true" viewBox="0 0 850 565">
-  <defs>
-   <linearGradient id="reedHue"><stop stop-color="#773918"/><stop offset=".4" stop-color="#efa550"/><stop offset="1" stop-color="#803722"/></linearGradient>
-   <pattern id="spunThread" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="4" fill="#f8dfad"/><path d="M0 3L6 4" stroke="#c49668"/></pattern>
-  </defs>
-  <g transform="translate(367 282) rotate(-12) scale(5.35)" class="kiteSheet"><use href="#bangpae"/></g>
-  <g transform="translate(654 316) rotate(19)" class="windReel">
-   <path d="M-6 -115H6V122H-6ZM-50 -84H52V-73H-50ZM-50 72H52V83H-50Z" fill="url(#reedHue)"/>
-   <path d="M-34 -95V91M34 -95V91" stroke="#e3ac62" stroke-width="9" stroke-linecap="round"/>
-   <path d="M-37 -68Q-48 0 -39 63Q0 69 39 63Q47 0 37 -68Z" fill="url(#spunThread)"/>
-  </g>
-  <path class="looseString" pathLength="1" d="M621 282C537 316 592 449 686 410S828 487 704 516S506 447 416 564" fill="none" stroke="#f6e1bc" stroke-width="3"/>
- </svg></div>
-</div>
-<div class="eveShot treats craftTable paperView">
- <div class="benchPrint feastTable" role="group" aria-label="그림에서 설 먹거리 고르기">
- <svg viewBox="0 0 850 565" aria-hidden="true">
-  <defs>
-   <linearGradient id="holidayTray" x2=".2" y2="1"><stop stop-color="#663325"/><stop offset="1" stop-color="#a1512a"/></linearGradient>
-   <radialGradient id="jujube" cx=".23" cy=".24" r=".81"><stop stop-color="#f58f5d"/><stop offset=".3" stop-color="#b63729"/><stop offset="1" stop-color="#620e1e"/></radialGradient>
-   <radialGradient id="chestnut" cx=".24" cy=".1" r=".86"><stop stop-color="#edaf6c"/><stop offset=".3" stop-color="#ad5030"/><stop offset="1" stop-color="#51212a"/></radialGradient>
-   <radialGradient id="driedGam"><stop stop-color="#b6411e"/><stop offset=".72" stop-color="#ed792c"/><stop offset="1" stop-color="#ba3e22"/></radialGradient>
-   <g id="dateSnack"><ellipse rx="23" ry="34" fill="url(#jujube)"/><path d="M-11 -23Q-25 -8 -14 7M-7 -26Q-14 -23 -12 -10M6 8Q12 16 7 26" fill="none" stroke="#ffc59b" opacity=".51" stroke-width="3" stroke-linecap="round"/></g>
-   <g id="nutSnack"><path d="M0 -36C-3 -24 -39 -14 -32 16C-23 40 23 40 32 16C40 -14 3 -24 0 -36" fill="url(#chestnut)"/><path d="M-31 17Q0 1 31 17C21 38 -21 38 -31 17" fill="#db9754"/></g>
-   <g id="gamSnack">
-    <ellipse rx="67" ry="58" fill="url(#driedGam)"/>
-    <path d="M-5 19Q-10 42 1 55" transform="rotate(0)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(22.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(45)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(67.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(90)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(112.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(135)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(157.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(180)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(202.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(225)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(247.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(270)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(292.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(315)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(337.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/>
-    <path d="M0 -14Q20 -47 25 -19L16 0Q59 19 11 15Q-9 54 -15 10Q-55 -8 -21 -14Z" fill="#8d5f27"/><ellipse cy="-6" rx="9" ry="12" fill="#49301e"/>
-   </g>
-   <g id="gangjeong0">
-    <rect x="-49" y="-29" rx="9" width="98" height="67" fill="#9f461c"/>
-    <rect x="-49" y="-35" rx="9" width="98" height="62" fill="#d28a37"/>
-    <ellipse transform="translate(-41.3 -29.0) rotate(0)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-31.0 -29.0) rotate(53)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-20.7 -29.0) rotate(106)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-14.3 -29.0) rotate(159)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-4.0 -29.0) rotate(32)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(6.3 -29.0) rotate(85)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(12.7 -29.0) rotate(138)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(23.0 -29.0) rotate(11)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(33.3 -29.0) rotate(64)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(39.7 -29.0) rotate(117)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-40.0 -22.8) rotate(170)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-29.7 -22.8) rotate(43)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-23.3 -22.8) rotate(96)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-13.0 -22.8) rotate(149)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-2.7 -22.8) rotate(22)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(3.7 -22.8) rotate(75)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(14.0 -22.8) rotate(128)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(24.3 -22.8) rotate(1)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(30.7 -22.8) rotate(54)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(41.0 -22.8) rotate(107)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-38.7 -16.6) rotate(160)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-32.3 -16.6) rotate(33)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-22.0 -16.6) rotate(86)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-11.7 -16.6) rotate(139)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-5.3 -16.6) rotate(12)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(5.0 -16.6) rotate(65)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(15.3 -16.6) rotate(118)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(21.7 -16.6) rotate(171)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(32.0 -16.6) rotate(44)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(42.3 -16.6) rotate(97)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-41.3 -10.4) rotate(150)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-31.0 -10.4) rotate(23)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-20.7 -10.4) rotate(76)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-14.3 -10.4) rotate(129)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-4.0 -10.4) rotate(2)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(6.3 -10.4) rotate(55)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(12.7 -10.4) rotate(108)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(23.0 -10.4) rotate(161)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(33.3 -10.4) rotate(34)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(39.7 -10.4) rotate(87)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-40.0 -4.2) rotate(140)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-29.7 -4.2) rotate(13)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-23.3 -4.2) rotate(66)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-13.0 -4.2) rotate(119)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-2.7 -4.2) rotate(172)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(3.7 -4.2) rotate(45)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(14.0 -4.2) rotate(98)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(24.3 -4.2) rotate(151)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(30.7 -4.2) rotate(24)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(41.0 -4.2) rotate(77)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-38.7 2.0) rotate(130)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-32.3 2.0) rotate(3)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-22.0 2.0) rotate(56)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-11.7 2.0) rotate(109)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-5.3 2.0) rotate(162)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(5.0 2.0) rotate(35)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(15.3 2.0) rotate(88)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(21.7 2.0) rotate(141)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(32.0 2.0) rotate(14)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(42.3 2.0) rotate(67)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-41.3 8.2) rotate(120)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-31.0 8.2) rotate(173)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-20.7 8.2) rotate(46)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-14.3 8.2) rotate(99)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-4.0 8.2) rotate(152)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(6.3 8.2) rotate(25)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(12.7 8.2) rotate(78)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(23.0 8.2) rotate(131)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(33.3 8.2) rotate(4)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(39.7 8.2) rotate(57)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-40.0 14.4) rotate(110)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-29.7 14.4) rotate(163)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-23.3 14.4) rotate(36)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-13.0 14.4) rotate(89)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-2.7 14.4) rotate(142)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(3.7 14.4) rotate(15)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(14.0 14.4) rotate(68)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(24.3 14.4) rotate(121)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(30.7 14.4) rotate(174)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(41.0 14.4) rotate(47)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-38.7 20.6) rotate(100)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-32.3 20.6) rotate(153)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-22.0 20.6) rotate(26)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-11.7 20.6) rotate(79)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-5.3 20.6) rotate(132)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(5.0 20.6) rotate(5)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(15.3 20.6) rotate(58)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(21.7 20.6) rotate(111)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(32.0 20.6) rotate(164)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(42.3 20.6) rotate(37)" fill="#ffdf9a" rx="5" ry="2.5"/>
-   </g><g id="gangjeong1">
-    <rect x="-49" y="-29" rx="9" width="98" height="67" fill="#9f461c"/>
-    <rect x="-49" y="-35" rx="9" width="98" height="62" fill="#d28a37"/>
-    <ellipse transform="translate(-39.3 -26.0) rotate(0)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(-25.0 -26.0) rotate(53)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(-10.7 -26.0) rotate(106)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(-0.3 -26.0) rotate(159)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(14.0 -26.0) rotate(32)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(28.3 -26.0) rotate(85)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(38.7 -26.0) rotate(138)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(-38.0 -12.0) rotate(11)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(-23.7 -12.0) rotate(64)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(-13.3 -12.0) rotate(117)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(1.0 -12.0) rotate(170)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(15.3 -12.0) rotate(43)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(25.7 -12.0) rotate(96)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(40.0 -12.0) rotate(149)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(-36.7 2.0) rotate(22)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(-26.3 2.0) rotate(75)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(-12.0 2.0) rotate(128)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(2.3 2.0) rotate(1)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(12.7 2.0) rotate(54)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(27.0 2.0) rotate(107)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(41.3 2.0) rotate(160)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(-39.3 16.0) rotate(33)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(-25.0 16.0) rotate(86)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(-10.7 16.0) rotate(139)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(-0.3 16.0) rotate(12)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(14.0 16.0) rotate(65)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(28.3 16.0) rotate(118)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(38.7 16.0) rotate(171)" fill="#ffb942" rx="7" ry="6"/>
-   </g>
-   <g id="treatPlate"><circle r="121" fill="#391b19"/><circle r="116" cy="-7" fill="#fff4dc" stroke="#e8d9b8" stroke-width="4"/><circle r="104" cy="-7" stroke="#3c7195" fill="#f5e5c6" stroke-width="3"/></g>
-  </defs>
-  <rect x="12" y="24" width="826" height="498" fill="url(#holidayTray)" rx="106" stroke="#481b1a" stroke-width="16"/>
-  <rect x="28" y="40" width="794" height="466" fill="none" rx="93" stroke="#df9954" stroke-width="3"/>
-  <g transform="translate(176 169)"><g class="treatDish" style="--serve:0.08s"><use href="#treatPlate"/><use href="#gangjeong0" transform="translate(-35 -38) rotate(-16) scale(0.94)"/><use href="#gangjeong0" transform="translate(32 23) rotate(-13) scale(0.94)"/><use href="#gangjeong0" transform="translate(28 -48) rotate(18) scale(0.94)"/><use href="#gangjeong0" transform="translate(-34 37) rotate(21) scale(0.94)"/></g></g>
-  <g transform="translate(417 169)"><g class="treatDish" style="--serve:.22s"><use href="#treatPlate"/><use href="#gangjeong1" transform="translate(-35 -38) rotate(-16) scale(0.94)"/><use href="#gangjeong1" transform="translate(32 23) rotate(-13) scale(0.94)"/><use href="#gangjeong1" transform="translate(28 -48) rotate(18) scale(0.94)"/><use href="#gangjeong1" transform="translate(-34 37) rotate(21) scale(0.94)"/></g></g>
-  <g transform="translate(663 169)"><g class="treatDish" style="--serve:.36s"><use href="#treatPlate"/><use href="#gamSnack" transform="translate(0 -45) rotate(-25) scale(0.82)"/><use href="#gamSnack" transform="translate(40 16) rotate(0) scale(0.82)"/><use href="#gamSnack" transform="translate(-40 16) rotate(16) scale(0.82)"/></g></g>
-  <g transform="translate(293 386)"><g class="treatDish" style="--serve:0.5s"><use href="#treatPlate"/><use href="#dateSnack" transform="translate(50 18) rotate(-32) scale(0.94)"/><use href="#dateSnack" transform="translate(-13 -66) rotate(-57) scale(0.94)"/><use href="#dateSnack" transform="translate(-57 -30) rotate(37) scale(0.94)"/><use href="#dateSnack" transform="translate(54 -46) rotate(17) scale(0.94)"/><use href="#dateSnack" transform="translate(-51 32) rotate(13) scale(0.94)"/><use href="#dateSnack" transform="translate(2 -17) rotate(-20) scale(0.94)"/><use href="#dateSnack" transform="translate(3 55) rotate(53) scale(0.94)"/></g></g>
-  <g transform="translate(546 386)"><g class="treatDish" style="--serve:0.64s"><use href="#treatPlate"/><use href="#nutSnack" transform="translate(50 18) rotate(-32) scale(0.94)"/><use href="#nutSnack" transform="translate(-13 -66) rotate(-57) scale(0.94)"/><use href="#nutSnack" transform="translate(-57 -30) rotate(37) scale(0.94)"/><use href="#nutSnack" transform="translate(54 -46) rotate(17) scale(0.94)"/><use href="#nutSnack" transform="translate(-51 32) rotate(13) scale(0.94)"/><use href="#nutSnack" transform="translate(2 -17) rotate(-20) scale(0.94)"/><use href="#nutSnack" transform="translate(3 55) rotate(53) scale(0.94)"/></g></g>
- </svg>
- <button class="pickDish" style="left:20.71%;top:29%" aria-label="깨강정" aria-pressed="false"></button>
- <button class="pickDish" style="left:49.06%;top:29%" aria-label="콩강정" aria-pressed="false"></button>
- <button class="pickDish" style="left:78.00%;top:29%" aria-label="곶감" aria-pressed="false"></button>
- <button class="pickDish" style="left:34.47%;top:67%" aria-label="대추" aria-pressed="false"></button>
- <button class="pickDish" style="left:64.24%;top:67%" aria-label="생밤" aria-pressed="false"></button>
- </div>
-</div>
 
   <div class="eveShot yearpath">
  <div class="winterBookView">
@@ -3695,67 +3586,39 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <div class="eveShot villageArt seesaw paperView" role="group" aria-label="눈 쌓인 마당에서 설빔을 입은 두 아이가 짚단 위의 널판을 번갈아 디디고 뛰어올라요.">
  <div class="neolYard"><svg viewBox="0 0 1254 627" width="1254" height="627" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
-   <linearGradient id="nySky" x2="0" y2="1"><stop stop-color="#8cb9e4"/><stop offset=".6" stop-color="#dfebf8"/><stop offset="1" stop-color="#fff0ce"/></linearGradient>
-   <linearGradient id="nyFloor" x2=".08" y2="1"><stop stop-color="#d8c2b5"/><stop offset=".45" stop-color="#f7dcbb"/><stop offset="1" stop-color="#c6a590"/></linearGradient>
-   <linearGradient id="nyRidge" x2="0" y2="1"><stop stop-color="#7b9dd3"/><stop offset="1" stop-color="#d9e2f7"/></linearGradient>
-   <linearGradient id="nySnow" x2=".1" y2="1"><stop stop-color="#fffefa"/><stop offset=".8" stop-color="#d6e3fb"/><stop offset="1" stop-color="#a7bbdf"/></linearGradient>
-   <linearGradient id="nyHay" x2=".11" y2="1"><stop stop-color="#ffdda9"/><stop offset=".6" stop-color="#e4a465"/><stop offset="1" stop-color="#925b46"/></linearGradient>
-   <linearGradient id="nyAmber"><stop stop-color="#d77332"/><stop offset=".45" stop-color="#f9af47"/><stop offset="1" stop-color="#ffcc77"/></linearGradient>
-   <linearGradient id="nyGreen"><stop stop-color="#376e73"/><stop offset=".62" stop-color="#6ba094"/><stop offset="1" stop-color="#add0ad"/></linearGradient>
-   <linearGradient id="nyScarlet" x2=".9" y2=".25"><stop stop-color="#96273a"/><stop offset=".43" stop-color="#d64238"/><stop offset=".83" stop-color="#ee7252"/><stop offset="1" stop-color="#b12c32"/></linearGradient>
-   <linearGradient id="nyIndigo" x2=".9" y2=".25"><stop stop-color="#152553"/><stop offset=".49" stop-color="#263e72"/><stop offset=".86" stop-color="#496296"/><stop offset="1" stop-color="#223360"/></linearGradient>
-   <linearGradient id="nyFace" x2=".35" y2="1"><stop stop-color="#ffe0af"/><stop offset="1" stop-color="#f4ad80"/></linearGradient>
-   <linearGradient id="nyHair" x2=".5" y2="1"><stop stop-color="#443743"/><stop offset="1" stop-color="#201d30"/></linearGradient>
-   <pattern id="nyPaperDoor" width="12" height="13" patternUnits="userSpaceOnUse"><rect width="12" height="13" fill="#ffdeb1" stroke="#855647" stroke-width="2.6"/></pattern>
-   <pattern id="nyRock" width="133" height="63" patternUnits="userSpaceOnUse">
-    <rect width="133" height="63" fill="#d3b7ac"/>
-    <path fill="#ab9da1" d="M5 17Q11 1 27 4T44 18T11 28Q0 27 5 17M76 44Q88 26 109 35T118 56T79 58Z"/>
-    <path fill="#b8a3a1" d="M51 10Q72 -3 83 5T84 24T50 27ZM11 41Q27 27 47 39T38 59H9Z"/>
-    <path fill="#958692" d="M97 11Q107 1 123 7T126 26H102Q93 22 97 11M55 43Q65 28 71 46T58 57Z"/>
-   </pattern>
-   <g id="nyTree" fill="none" stroke-linecap="round">
-    <path d="M0 0Q-15-88 3-130M-7-58Q12-89 56-92M-8-73Q-31-99-65-109" stroke="#57618a" stroke-width="10"/>
-    <path d="M-9-89L-25-142M-38-99L-50-134M21-83L32-121M7-121L24-149M45-92L65-113M-24-126L-36-139M30-111L49-129" stroke="#525c81" stroke-width="5"/>
-    <path d="M-73-113L-60-110M-53-134L-46-137M-34-144L-24-146M34-124L47-130M18-149L29-151M55-110L69-115M46-96L60-98" stroke="#f6f7ff" stroke-width="12"/>
-   </g>
-   <g id="nyCottage">
-    <path fill="#e1be9d" d="M-117-98H117V0H-117Z"/>
-    <path d="M-113 0V-96M-47 0V-96M42 0V-96M112 0V-96M-116-34H116" stroke="#855249" stroke-width="10"/>
-    <path fill="#553441" opacity=".35" d="M-117-90H117V-64L-117-39Z"/>
-    <path fill="url(#nyPaperDoor)" stroke="#693f36" stroke-width="8" d="M-36-61H31V0H-36Z"/>
-    <path fill="url(#nyHay)" d="M-153-78Q-128-164-34-171H31Q119-167 154-74Q127-80 110-73L61-77Q29-70-6-75L-74-72Z"/>
-    <path stroke="#8e543c" stroke-linecap="round" stroke-width="8" stroke-dasharray="1 8" fill="none" d="M-145-79Q0-69 146-78"/>
-    <path fill="url(#nySnow)" d="M-150-102Q-113-182-38-179H31Q116-179 145-103Q149-86 129-96Q112-114 96-98Q81-89 67-104Q50-97 36-100Q21-87 1-95Q-6-103-22-99Q-50-86-63-103Q-74-90-105-100Q-146-83-150-102"/>
-   </g>
-   <g id="nyPorch">
-    <path fill="#704335" d="M-99 161H136V415H-99Z"/>
-    <path fill="url(#nyPaperDoor)" stroke="#452c33" stroke-width="8" d="M-34 179H31V371H-34ZM33 179H103V371H33Z"/>
-    <path fill="#40283c" opacity=".38" d="M-54 166H139L-55 255Z"/>
-    <path fill="url(#nyHay)" d="M-154 32Q147 48 213 177Q130 185-156 180Z"/>
-    <path d="M-95 165L211 169" stroke="#995632" stroke-width="28" stroke-dasharray="2 6" opacity=".47"/>
-    <path fill="url(#nySnow)" d="M-160 26Q85 5 200 145Q184 139 179 151Q165 158 142 131Q119 146 103 133Q99 126 82 128Q73 136 55 125Q21 138 16 126H-143Z"/>
-    <path fill="#ad6843" d="M-100 383H168V401H-100Z"/><path fill="#573536" d="M132 183H147V425H132Z"/>
-    <path fill="#b1a5a5" d="M130 400H151L155 427H124Z"/>
-   </g>
-   <g id="nyFist"><path fill="url(#nyFace)" d="M0-9Q17-13 26-9L37-6Q40 1 21 3L15 3Q23 10 12 9L-1 5Z"/></g>
+   <linearGradient id="nyHay" x2=".11" y2="1"><stop stop-color="#ffe6ad"/><stop offset=".6" stop-color="#d59b60"/><stop offset="1" stop-color="#90543c"/></linearGradient>
+   <linearGradient id="nyAmber" x2=".75" y2=".7"><stop stop-color="#e77d48"/><stop offset=".69" stop-color="#ffa666"/><stop offset="1" stop-color="#ffb677"/></linearGradient>
+   <linearGradient id="nyGreen" x2=".8" y2=".6"><stop stop-color="#438780"/><stop offset=".72" stop-color="#68afa1"/><stop offset="1" stop-color="#8fc7af"/></linearGradient>
+   <linearGradient id="nyJade" x2="1" y2=".18"><stop stop-color="#0a474e"/><stop offset=".54" stop-color="#247e77"/><stop offset="1" stop-color="#5ca798"/></linearGradient>
+   <linearGradient id="nyIndigo" x2="1" y2=".32"><stop stop-color="#0d2946"/><stop offset=".54" stop-color="#163f65"/><stop offset="1" stop-color="#345975"/></linearGradient>
+   <linearGradient id="nyFace" x2=".45" y2="1"><stop stop-color="#ffc89e"/><stop offset=".73" stop-color="#ffdbb7"/><stop offset="1" stop-color="#f7c597"/></linearGradient>
+   <linearGradient id="nyHair" x2=".6" y2="1"><stop stop-color="#3c3640"/><stop offset=".55" stop-color="#242433"/><stop offset="1" stop-color="#181a25"/></linearGradient>
+   <radialGradient id="nyShade"><stop stop-color="#253855" stop-opacity=".48"/><stop offset="1" stop-color="#254674" stop-opacity="0"/></radialGradient>
+   <radialGradient id="nyContact"><stop stop-color="#452434" stop-opacity=".82"/><stop offset="1" stop-color="#42272a" stop-opacity="0"/></radialGradient>
+   <g id="nyFist"><path fill="url(#nyFace)" d="M0-8Q9-8 17-10Q22-11 24-8L19-6L36-5Q42-4 36-1L31 1Q23 6 15 6L0 4Z"/></g>
    <g id="nyHead">
-    <path fill="#db8e68" d="M-7 5H10V39H-7Z"/>
-    <path fill="url(#nyFace)" d="M-29-13Q-17-46 11-37Q33-30 34-5Q35 29 12 34Q-10 38-25 14Z"/>
-    <path fill="url(#nyHair)" d="M-16 28C-54 11-35-45 4-42Q23-41 30-24Q20-31 14-33Q13-10-11 7L-10 16Z"/>
-    <path fill="#655264" opacity=".32" d="M-34-6Q-30-40 6-37Q-19-32-34-6"/>
-    <ellipse fill="#ffc297" cx="-13" cy="11" rx="8" ry="10"/>
+    <path fill="#f6b98d" d="M-7 6H9L12 38H-8Z"/>
+    <g transform="translate(0 2) rotate(7) scale(.94)">
+     <path fill="url(#nyFace)" d="M-29-13Q-16-44 12-37Q34-30 34-6Q34 1 38 6Q39 9 34 9Q31 31 19 32Q2 32-14 22Q-28 13-29-13Z"/>
+     <path fill="url(#nyHair)" d="M-16 25C-55 9-35-42 3-41Q32-40 35-15L32-21Q16-7-9-3L-8 11Q-9 20-16 25Z"/>
+     <path fill="#655264" opacity=".32" d="M-34-6Q-30-40 6-37Q-19-32-34-6"/>
+     <ellipse fill="#ffd0a9" cx="-11" cy="1" rx="6" ry="8"/>
+     <g transform="translate(-29 -9)" fill="#f5ba60">
+      <circle cy="-5" r="3.5"/><circle cx="5" cy="-1" r="3.5"/><circle cx="3" cy="4" r="3.5"/><circle cx="-3" cy="4" r="3.5"/><circle cx="-5" cy="-1" r="3.5"/><circle r="2.6" fill="#ad5637"/>
+     </g>
+    </g>
    </g>
    <g id="nyArm">
-    <use href="#nyFist" transform="translate(73 17) rotate(2)"/>
-    <path d="M57-2L79 0L77 35L58 35Z" fill="#fff1db"/>
-    <path d="M-14-7Q-8-25 17-15Q39-6 66-3L63 37Q7 36-13 12Z" fill="var(--nyCoat)"/>
-    <path fill="#2e1833" opacity=".11" d="M-10 5Q28 28 63 25V37Q7 36-13 12Z"/>
+    <use href="#nyFist" transform="translate(74 17) rotate(3)"/>
+    <path d="M57-2L79 0Q81 20 76 35L58 35Z" fill="#fff1db"/>
+    <path d="M-14-7Q-8-25 17-15Q39-6 66-3Q67 16 61 37Q7 36-13 12Z" fill="var(--nyCoat)"/>
+    <path fill="#2e1833" opacity=".09" d="M-7 6Q28 30 63 25L61 37Q7 36-7 6Z"/>
    </g>
    <g id="nyFeet">
-    <path d="M-29-58H-5L-9-13Q18-10 12-2H-29Z" fill="#e1cabc"/>
-    <path d="M-30-7Q-12-4 11-8Q16-4 13 0H-29Z" fill="#613d38"/>
-    <path d="M1-58H23L20-15Q27-12 38-12Q48-11 42-5L1-3Z" fill="#fff5e2"/>
-    <path d="M1-6Q28-3 43-10Q46-7 44-2L34 0H1Z" fill="#8d5948"/>
+    <path d="M-29-58H-6L-9-15Q0-10 10-11Q16-9 10-4L-29-2Z" fill="#e1d6c7"/>
+    <path d="M-29-9Q-8-6 11-11Q16-6 9-3Q-8 1-27 0Z" fill="#432f34"/>
+    <path d="M0-58H21L18-16Q27-11 38-13Q44-12 41-6L-3-3Z" fill="#fff7e6"/>
+    <path d="M-2-8Q24-5 42-13Q48-10 40-5Q26 2-1 0Z" fill="#6c4541"/>
    </g>
    <g id="nyBell">
     <path d="M0 0V30" stroke="#d49339" stroke-width="2"/>
@@ -3763,75 +3626,63 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <circle fill="#fff4c5" cx="-2" cy="26" r="2"/>
    </g>
   </defs>
-  <rect width="1254" height="350" fill="url(#nySky)"/>
-  <path fill="#c8dbf1" d="M0 184L113 98Q178 48 249 111L317 155Q371 133 443 166L601 94Q681 50 743 104Q809 137 892 91Q1006 50 1109 150L1254 189V337H0Z"/>
-  <path fill="url(#nyRidge)" d="M0 154Q101 212 191 156T352 88Q457 134 558 168Q675 205 792 136Q880 81 966 105L1113 166L1254 86V360H0Z"/>
-  <path fill="#e9f0ff" d="M222 137Q329 76 352 88Q399 109 453 129L390 117L357 106L335 111L309 110Z M826 119Q876 78 966 105L1014 124L935 113L910 115L886 107Z"/>
-  <path fill="#597db3" d="M0 165Q118 106 250 173T501 194T767 195T996 176T1254 156V344H0Z"/>
-  <g opacity=".8"><use href="#nyTree" transform="translate(219 273) scale(.89)"/><use href="#nyTree" transform="translate(619 285) scale(.87)"/><use href="#nyTree" transform="translate(1067 314) scale(1.6)"/></g>
-  <use href="#nyCottage" transform="translate(771 305) scale(.79)"/>
-  <use href="#nyCottage" transform="translate(515 297) scale(.83)"/>
-  <use href="#nyCottage" transform="translate(202 299) scale(.6)"/>
-  <use href="#nyCottage" transform="translate(1066 303) scale(.63)"/>
-  <path fill="url(#nyRock)" d="M0 278H1254V429H0Z"/>
-  <path stroke="#605d79" stroke-width="19" d="M0 290H1254"/>
-  <path stroke="#77758b" stroke-dasharray="11 17" stroke-width="19" stroke-linecap="round" d="M0 295H1254"/>
-  <path stroke="#d2d5ec" stroke-dasharray="15 13" stroke-width="14" stroke-linecap="round" d="M0 287H1254"/>
-  <path fill="url(#nySnow)" d="M0 270Q345 256 671 268T1254 268V291Q980 284 635 288T0 288Z"/>
-  <rect y="410" width="1254" height="217" fill="url(#nyFloor)"/>
-  <path fill="url(#nySnow)" d="M0 397Q137 373 220 398Q262 383 306 397Q390 407 476 391Q531 382 587 400Q655 381 709 399Q811 370 960 393T1254 376V440Q919 414 766 417T0 449Z"/>
-  <use href="#nyPorch"/><use href="#nyPorch" transform="translate(1254 7) scale(-1 1)"/>
-  <path fill="url(#nySnow)" d="M0 422Q51 407 94 418Q141 415 181 438Q81 432 215 465Q78 447 0 485ZM1254 428Q1200 413 1122 426Q1072 437 900 439Q1066 442 1127 468Q1000 478 1254 512ZM0 525Q123 486 209 531Q261 548 396 566Q260 558 137 579T0 610Z"/>
-  <ellipse cx="626" cy="498" rx="373" ry="13" fill="#69536a" opacity=".28"/>
-  <g transform="translate(627 473)">
+  <g class="nyPlayers">
+  <ellipse cx="635" cy="516" rx="422" ry="21" fill="url(#nyShade)"/>
+  <ellipse cx="630" cy="521" rx="96" ry="13" fill="url(#nyShade)"/>
+  <g transform="translate(627 487)">
    <ellipse rx="59" ry="37" fill="#995334"/>
    <ellipse cy="6" rx="51" ry="31" fill="url(#nyHay)"/>
    <g stroke="#a36135" fill="none" stroke-width="3"><ellipse cy="6" rx="44" ry="27"/><ellipse cy="6" rx="35" ry="20"/><ellipse cy="6" rx="26" ry="13"/><ellipse cy="6" rx="16" ry="7"/></g>
    <path d="M-43-10L39 21M-43 20L40-9" stroke="#f3c387" stroke-width="4"/>
   </g>
-  <g transform="translate(627 432)">
+  <g transform="translate(627 446)">
    <g class="nyLever">
     <path fill="#643836" d="M-351-3H351V13H-351Z"/>
     <path fill="url(#nyHay)" d="M-340-10H340L351 1H-351Z"/>
     <path stroke="#ac7247" d="M-337-6H335M-345-2H347M-341 6H348" stroke-width="2"/>
     <g transform="translate(-247 -4) scale(1 1)" class="nyA">
+   <ellipse class="nyFootprint" rx="55" ry="6" cy="1" fill="url(#nyContact)"/>
    <g class="nyUpright"><g class="nyLeap">
     <g class="nyShoes"><use href="#nyFeet"/></g>
     <g class="nyBend" style="--nyCoat:url(#nyAmber)">
      <g transform="translate(26 -167)"><g class="nyReach"><use href="#nyArm" style="fill:url(#nyAmber)"/></g></g>
-     <path fill="url(#nyScarlet)" d="M-26-137Q-89-105-94-38Q-78-18-23-24Q20-17 73-36Q67-116 31-134Z"/>
-     <path fill="#351532" opacity=".17" d="M-19-135Q-64-81-63-26L-44-24Q-43-86-19-135M-10-22Q-16-70 11-135Q0-68 16-26M31-134Q47-66 39-27L52-31Q54-95 31-134"/>
-     <g transform="translate(0 -221)">
-      <g class="nyBraid"><path stroke="#292035" stroke-linecap="round" stroke-width="16" stroke-dasharray="6 10" d="M-28 20L-93 67"/><path fill="#bb3940" d="M-91 63Q-117 61-120 71L-100 71L-135 91L-121 101L-88 75L-85 91Q-74 85-91 63Z"/></g>
+     <path fill="url(#nyJade)" d="M-30-143Q-81-105-87-31Q-61-21-23-23Q20-18 69-28Q62-109 29-139Z"/>
+     <path fill="#041931" opacity=".25" d="M-23-136Q-69-91-63-25L-46-23Q-47-87-23-136M-10-22Q-15-79 10-134Q1-68 15-22M27-136Q47-70 39-24L54-26Q52-100 27-136"/>
+     <path fill="#cce0d0" opacity=".09" d="M-19-136Q-43-89-38-23L-28-23Q-35-87-19-136M19-133Q18-62 32-23L15-22Q6-91 19-133"/>
+     <g transform="translate(0 -229)">
+      <g class="nyBraid"><path stroke="#292035" stroke-linecap="round" stroke-width="16" stroke-dasharray="3 10" d="M-26 14Q-58 40-70 72"/><path fill="#bb3940" d="M-74 67L-89 92L-80 90L-79 101L-64 75Z"/></g>
       <use href="#nyHead"/>
      </g>
-     <path fill="url(#nyAmber)" d="M-34-176L-12-194L15-191Q45-175 38-128Q16-118-34-136Z"/>
-     <path fill="#fff5e6" d="M-14-193L12-168L19-188L26-185L14-152L-21-187Z"/>
+     <path fill="url(#nyAmber)" d="M-34-177L-12-200L14-197Q43-175 36-135Q6-129-36-138Z"/>
+     <path fill="#fff5e6" d="M-12-200L13-171L16-195L23-190L15-157L-19-193Z"/>
      <g transform="translate(-23 -170) scale(-1 1)"><g class="nySwing"><use href="#nyArm"/></g></g>
-     <path fill="#a42336" d="M18-155Q-16-170 1-144L13-147L-8-102L7-99L20-145Q46-139 35-158Z"/>
+     <path fill="#174957" d="M15-157Q-7-167-5-153Q-5-145 12-148L-4-93L8-90L19-145L25-105L36-108L22-149Q41-144 38-155Q35-164 15-157Z"/>
      <g transform="translate(23 -148)"><g class="nyPendant"><use href="#nyBell"/></g></g>
     </g>
    </g></g>
   </g><g transform="translate(247 -4) scale(-1 1)" class="nyB">
+   <ellipse class="nyFootprint" rx="55" ry="6" cy="1" fill="url(#nyContact)"/>
    <g class="nyUpright"><g class="nyLeap">
     <g class="nyShoes"><use href="#nyFeet"/></g>
     <g class="nyBend" style="--nyCoat:url(#nyGreen)">
      <g transform="translate(26 -167)"><g class="nyReach"><use href="#nyArm" style="fill:url(#nyGreen)"/></g></g>
-     <path fill="url(#nyIndigo)" d="M-26-137Q-89-105-94-38Q-78-18-23-24Q20-17 73-36Q67-116 31-134Z"/>
-     <path fill="#351532" opacity=".17" d="M-19-135Q-64-81-63-26L-44-24Q-43-86-19-135M-10-22Q-16-70 11-135Q0-68 16-26M31-134Q47-66 39-27L52-31Q54-95 31-134"/>
-     <g transform="translate(0 -221)">
-      <g class="nyBraid"><path stroke="#292035" stroke-linecap="round" stroke-width="16" stroke-dasharray="6 10" d="M-28 20L-93 67"/><path fill="#bb3940" d="M-91 63Q-117 61-120 71L-100 71L-135 91L-121 101L-88 75L-85 91Q-74 85-91 63Z"/></g>
+     <path fill="url(#nyIndigo)" d="M-30-143Q-81-105-87-31Q-61-21-23-23Q20-18 69-28Q62-109 29-139Z"/>
+     <path fill="#041931" opacity=".25" d="M-23-136Q-69-91-63-25L-46-23Q-47-87-23-136M-10-22Q-15-79 10-134Q1-68 15-22M27-136Q47-70 39-24L54-26Q52-100 27-136"/>
+     <path fill="#cce0d0" opacity=".09" d="M-19-136Q-43-89-38-23L-28-23Q-35-87-19-136M19-133Q18-62 32-23L15-22Q6-91 19-133"/>
+     <g transform="translate(0 -229)">
+      <g class="nyBraid"><path stroke="#292035" stroke-linecap="round" stroke-width="16" stroke-dasharray="3 10" d="M-26 14Q-58 40-70 72"/><path fill="#bb3940" d="M-74 67L-89 92L-80 90L-79 101L-64 75Z"/></g>
       <use href="#nyHead"/>
      </g>
-     <path fill="url(#nyGreen)" d="M-34-176L-12-194L15-191Q45-175 38-128Q16-118-34-136Z"/>
-     <path fill="#fff5e6" d="M-14-193L12-168L19-188L26-185L14-152L-21-187Z"/>
+     <path fill="url(#nyGreen)" d="M-34-177L-12-200L14-197Q43-175 36-135Q6-129-36-138Z"/>
+     <path fill="#fff5e6" d="M-12-200L13-171L16-195L23-190L15-157L-19-193Z"/>
      <g transform="translate(-23 -170) scale(-1 1)"><g class="nySwing"><use href="#nyArm"/></g></g>
-     <path fill="#f9dec0" d="M18-155Q-16-170 1-144L13-147L-8-102L7-99L20-145Q46-139 35-158Z"/>
+     <path fill="#8e3540" d="M15-157Q-7-167-5-153Q-5-145 12-148L-4-93L8-90L19-145L25-105L36-108L22-149Q41-144 38-155Q35-164 15-157Z"/>
      <g transform="translate(23 -148)"><g class="nyPendant"><use href="#nyBell"/></g></g>
     </g>
    </g></g>
   </g>
    </g>
+  </g>
   </g>
  </svg></div>
 </div>
@@ -3967,17 +3818,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <i class="lit"></i>
   <svg class="yutRoom" viewBox="0 0 1536 1024" aria-hidden="true">
    <defs>
-    <linearGradient id="yuHair" x1=".1" y1="1" x2=".7" y2="0"><stop stop-color="#171528"/><stop offset=".58" stop-color="#2b2531"/><stop offset=".96" stop-color="#403036"/><stop offset="1" stop-color="#785143"/></linearGradient>
-    <radialGradient id="yuFace" cx=".78" cy=".41" r=".81"><stop stop-color="#ffdaae"/><stop offset=".75" stop-color="#ffbc89"/><stop offset="1" stop-color="#dc815f"/></radialGradient>
-    <linearGradient id="yuBlue" x2="1" y2=".38"><stop stop-color="#12344c"/><stop offset=".45" stop-color="#205476"/><stop offset="1" stop-color="#477793"/></linearGradient>
-    <linearGradient id="yuPink" x2=".92" y2=".32"><stop stop-color="#bd653d"/><stop offset=".55" stop-color="#e88854"/><stop offset="1" stop-color="#ffc18f"/></linearGradient>
-    <linearGradient id="yuBlueArm" x2=".33" y2="1"><stop stop-color="#427b91"/><stop offset=".79" stop-color="#215777"/></linearGradient>
-    <linearGradient id="yuPinkArm" x2=".33" y2="1"><stop stop-color="#ffb391"/><stop offset=".79" stop-color="#e48a52"/></linearGradient>
-    <linearGradient id="yuBlueSleeve"><stop stop-color="#215777"/><stop offset=".37" stop-color="#215777"/><stop offset="1" stop-color="#396984"/></linearGradient>
-    <linearGradient id="yuPinkSleeve"><stop stop-color="#e48a52"/><stop offset=".37" stop-color="#e48a52"/><stop offset="1" stop-color="#ffb391"/></linearGradient>
-    <linearGradient id="yuSilk" x1=".33" y1=".94" x2=".6" y2="0"><stop stop-color="#d69d7c"/><stop offset=".58" stop-color="#ffe0b8"/><stop offset="1" stop-color="#ffefcf"/></linearGradient>
-    <linearGradient id="yuPants" x1=".14" y1=".89" x2=".85" y2=".17"><stop stop-color="#a27361"/><stop offset=".65" stop-color="#e4b48c"/><stop offset="1" stop-color="#ffe1b0"/></linearGradient>
-    <radialGradient id="yuRed" cx=".63" cy=".25" r=".79"><stop stop-color="#489d8b"/><stop offset=".65" stop-color="#157171"/><stop offset="1" stop-color="#124858"/></radialGradient>
+    <linearGradient id="yuHair" x1=".1" y1="1" x2=".7" y2="0"><stop stop-color="#202330"/><stop offset=".58" stop-color="#2a2932"/><stop offset=".96" stop-color="#39323a"/><stop offset="1" stop-color="#64483e"/></linearGradient>
+    <radialGradient id="yuFace" cx=".78" cy=".41" r=".81"><stop stop-color="#ffe4bf"/><stop offset=".75" stop-color="#ffd6aa"/><stop offset="1" stop-color="#f3b584"/></radialGradient>
+    <linearGradient id="yuMint" x2="1" y2=".38"><stop stop-color="#347074"/><stop offset=".45" stop-color="#579c97"/><stop offset="1" stop-color="#8ec5ac"/></linearGradient>
+    <linearGradient id="yuApricot" x2=".92" y2=".32"><stop stop-color="#c15d35"/><stop offset=".55" stop-color="#eb8443"/><stop offset="1" stop-color="#ffb177"/></linearGradient>
+    <linearGradient id="yuMintArm" x2=".33" y2="1"><stop stop-color="#88bdaa"/><stop offset=".79" stop-color="#539994"/></linearGradient>
+    <linearGradient id="yuApricotArm" x2=".33" y2="1"><stop stop-color="#ffab70"/><stop offset=".79" stop-color="#e67d40"/></linearGradient>
+    <linearGradient id="yuMintSleeve"><stop stop-color="#539994"/><stop offset=".37" stop-color="#539994"/><stop offset="1" stop-color="#7ab2a5"/></linearGradient>
+    <linearGradient id="yuApricotSleeve"><stop stop-color="#e67d40"/><stop offset=".37" stop-color="#e67d40"/><stop offset="1" stop-color="#ffab70"/></linearGradient>
+    <linearGradient id="yuSilk" x1=".33" y1=".94" x2=".6" y2="0"><stop stop-color="#e4c9aa"/><stop offset=".58" stop-color="#ffecd1"/><stop offset="1" stop-color="#fff9ed"/></linearGradient>
+    <linearGradient id="yuPants" x1=".14" y1=".89" x2=".85" y2=".17"><stop stop-color="#112c4b"/><stop offset=".65" stop-color="#214c71"/><stop offset="1" stop-color="#426583"/></linearGradient>
+    <radialGradient id="yuJade" cx=".63" cy=".25" r=".79"><stop stop-color="#609d83"/><stop offset=".65" stop-color="#297b70"/><stop offset="1" stop-color="#154c52"/></radialGradient>
     <radialGradient id="yuShadow"><stop stop-color="#230e17" stop-opacity=".89"/><stop offset=".58" stop-color="#472018" stop-opacity=".63"/><stop offset="1" stop-color="#36131d" stop-opacity="0"/></radialGradient>
     <linearGradient id="yuBoard" x2=".73" y2="1"><stop stop-color="#d49c65"/><stop offset=".52" stop-color="#ffdd9d"/><stop offset="1" stop-color="#edb374"/></linearGradient>
     <g id="yuStone">
@@ -3998,20 +3849,22 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      <path d="M136 99Q112 108 110 128Q90 131 88 148Q69 152 68 169Q50 174 48 190Q33 194 32 209Q23 214 14 241Q27 236 43 219Q62 216 64 201Q80 196 83 180Q101 174 103 159Q122 155 126 137Q142 132 145 115Z"/>
      <path fill="#100e23" opacity=".34" d="M109 128Q124 129 125 143Q121 132 109 128M88 148Q103 150 103 164Q100 154 88 148M68 169Q83 171 83 184Q80 174 68 169M49 190Q64 193 64 205Q60 195 49 190"/>
     </g>
-    <g id="yuProfile" transform="translate(159 136) scale(.795) translate(-159 -136)">
-     <path fill="url(#yuFace)" d="M134 109C107 80 134 26 184 24C220 22 245 58 246 91L250 101Q251 104 245 104C241 124 219 149 197 142Q185 147 181 182L145 133L146 117Z"/>
-     <path fill="#cd6a53" opacity=".23" d="M197 142Q182 137 173 120Q174 136 186 153Z"/>
-     <path fill="url(#yuHair)" d="M224 45Q207 79 180 102Q167 109 159 128C127 137 100 111 101 79C102 41 136 16 173 18Q206 20 224 45Z"/>
-     <path fill="none" stroke="#e5ad89" opacity=".13" stroke-width="1.5" d="M110 73Q117 28 165 24M163 101Q193 88 217 43"/>
-     <path fill="url(#yuFace)" d="M184 102C176 89 161 99 170 112Q175 119 183 116"/>
+    <g id="yuProfile" transform="translate(159 136) scale(.742) translate(-159 -136)">
+     <path fill="url(#yuFace)" d="M136 110C107 69 145 24 180 24C221 24 249 57 242 89L243 99Q244 103 238 104Q223 139 196 135C182 141 183 162 181 182L145 133L146 117Z"/>
+     <path fill="#cd6a53" opacity=".23" d="M196 135Q182 131 172 117Q174 135 186 151Z"/>
+     <path fill="url(#yuHair)" d="M235 54Q212 74 177 91Q161 100 157 127C129 128 104 112 102 81C99 42 137 14 178 18Q215 20 235 54Z"/>
+     <path fill="none" stroke="#e5ad89" opacity=".13" stroke-width="1.5" d="M110 73Q117 28 165 24M161 95Q200 74 221 50"/>
+     <path fill="url(#yuFace)" d="M183 92C180 78 164 83 166 98Q169 110 182 106"/>
     </g>
     <g id="yuHand">
-     <path fill="url(#yuFace)" d="M-7 1Q17 -2 27 6C36 12 44 24 39 29Q39 34 34 34Q33 39 28 38Q24 42 19 38Q11 31 -10 28Z"/>
-     <path fill="none" stroke="#b95c4f" opacity=".36" stroke-width="1.25" stroke-linecap="round" d="M39 29Q38 23 31 17M34 34Q34 27 25 21M28 38Q26 30 19 25"/>
+     <path fill="url(#yuFace)" d="M-7 2C4 2 17 5 27 11Q34 16 39 24Q40 27 36 26L28 21Q38 28 41 33C44 38 37 38 32 35Q26 35 18 31L-10 27Z"/>
     </g>
     <g id="yuPalm">
-     <path fill="url(#yuFace)" d="M-7 1Q3 3 13 1L26 -3Q31 -4 32 0Q33 4 23 9Q34 15 45 14C51 14 52 19 48 22Q49 27 43 28Q41 34 35 33Q27 38 15 34L-10 28Z"/>
-     <path fill="none" stroke="#c47750" opacity=".34" stroke-width="1.45" stroke-linecap="round" d="M48 22Q40 24 34 22M43 28Q36 29 30 27M35 33L26 31"/>
+     <path fill="url(#yuFace)" d="M-7 2Q6 3 15 1L31 2Q37 3 33 7L20 11Q31 16 54 15Q61 15 55 20Q36 32 20 31L-10 28Z"/>
+    </g>
+    <g id="yuBloom" fill="#f9c25c">
+     <path d="M-4 -4C-6 -14 6 -14 4 -4C14 -10 16 4 6 3C16 11 1 17 0 7C-4 17 -15 8 -6 3C-17 3 -12 -11 -4 -4Z"/>
+     <circle r="3.8" fill="#9b4a32"/>
     </g>
     <g id="yuTurn" fill="#643c24">
      <circle cy="-93" r="8"/><circle cx="28.7" cy="-88.4" r="5.6"/><circle cx="54.7" cy="-75.2" r="5.6"/><circle cx="75.2" cy="-54.7" r="5.6"/><circle cx="88.4" cy="-28.7" r="5.6"/>
@@ -4037,70 +3890,72 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <g transform="translate(153 302) scale(1.22)">
     <ellipse fill="url(#yuShadow)" cx="155" cy="361" rx="190" ry="55"/>
     <path fill="url(#yuPants)" d="M57 276C115 236 176 253 221 228C276 205 312 277 287 312Q275 333 244 336Q211 382 142 368C85 389 14 358 57 276Z"/>
-    <path fill="#885748" opacity=".29" d="M171 247Q104 264 95 334Q117 290 155 280Q149 299 133 322Q103 353 75 331Q95 362 143 345Q201 293 252 307Q255 275 224 264Z"/>
+    <path fill="#081e3d" opacity=".29" d="M171 247Q104 264 95 334Q117 290 155 280Q149 299 133 322Q103 353 75 331Q95 362 143 345Q201 293 252 307Q255 275 224 264Z"/>
     <path fill="url(#yuPants)" d="M109 353C153 351 172 286 217 284C262 283 279 313 255 346Q207 415 109 353Z"/>
-    <path fill="#774544" opacity=".48" d="M200 376Q219 368 235 336Q231 357 220 369Z"/>
+    <path fill="#09243d" opacity=".48" d="M200 376Q219 368 235 336Q231 357 220 369Z"/>
     <g class="yuChild yuLeft">
      <g class="yuFarArm">
-      <path fill="url(#yuBlue)" d="M169 172C177 128 215 138 216 184Q216 202 240 206Q252 211 258 223Q235 235 234 258Q188 253 175 215Z"/>
+      <path fill="url(#yuMint)" d="M169 172C177 128 215 138 216 184Q216 202 240 206Q252 211 258 223Q235 235 234 258Q188 253 175 215Z"/>
       <use href="#yuHand" transform="translate(243 227) rotate(12) scale(.88)"/>
       <path fill="url(#yuSilk)" d="M234 205Q252 210 260 222Q238 227 233 258L212 253Q215 217 234 205Z"/>
      </g>
-     <path fill="url(#yuBlue)" d="M13 307Q53 220 109 151Q126 127 156 120C200 109 224 164 210 205Q199 230 207 251Q158 239 98 312Q58 335 13 307Z"/>
-     <path fill="#122443" opacity=".54" d="M73 197Q126 235 209 201L208 216Q128 249 66 210Z"/>
-     <path fill="#152444" opacity=".38" d="M71 321Q84 262 115 227Q97 269 102 307Z"/>
+     <path fill="url(#yuMint)" d="M18 291Q62 208 106 153Q132 124 156 120C200 109 224 164 210 205Q199 230 207 251Q148 245 103 299Q68 308 18 291Z"/>
+     <path fill="#1f5359" d="M71 202Q125 228 209 202L208 216Q126 243 63 215Z"/>
+     <path fill="#1e5d64" opacity=".49" d="M69 298Q80 259 115 227Q97 269 102 299Z"/>
      <g class="yuHead">
       <g class="yuPlait"><use href="#yuBraid" transform="translate(5 2)"/></g>
       <use href="#yuProfile"/>
      </g>
      <path fill="url(#yuSilk)" d="M136 126L151 120Q175 139 183 176L196 144L202 147L179 193Q163 149 136 126Z"/>
-     <path fill="#1c3253" d="M125 129L136 124Q170 149 181 186L201 145L206 152L167 222Q169 161 125 129Z"/>
+     <path fill="#306868" d="M125 129L136 124Q170 149 181 186L201 145L206 152L167 222Q169 161 125 129Z"/>
+     <path fill="#813847" d="M174 183Q191 179 205 177L203 190L193 191L204 237L191 241L184 191L176 192Z"/>
      <g class="yuArm">
-      <path fill="url(#yuBlueArm)" d="M104 168C120 132 164 145 161 181Q158 214 159 245C160 291 84 294 91 239Q93 197 104 168Z"/>
+      <path fill="url(#yuMintArm)" d="M104 168C120 132 164 145 161 181Q158 214 159 245C160 291 84 294 91 239Q93 197 104 168Z"/>
       <g class="yuElbow">
        <g class="yuWrist"><use href="#yuHand" transform="translate(218 255)"/><use href="#yuPalm" transform="translate(218 255)"/></g>
-       <path fill="url(#yuBlueSleeve)" d="M91 245C94 217 120 209 154 222Q180 229 211 248Q209 265 197 288Q145 299 114 282Q89 272 91 245Z"/>
-       <path fill="url(#yuSilk)" d="M207 245Q220 249 231 255Q223 271 215 287L190 290Q204 266 207 245Z"/>
+       <path fill="url(#yuMintSleeve)" d="M91 245C94 217 120 209 154 222Q179 234 211 247L197 288Q141 288 114 282Q89 272 91 245Z"/>
+       <path fill="url(#yuSilk)" d="M203 244L230 253L216 288L190 288Z"/>
       </g>
      </g>
     </g>
    </g>
    <g transform="translate(1372 317) scale(-1.18 1.18)">
     <ellipse fill="url(#yuShadow)" cx="152" cy="360" rx="204" ry="55"/>
-    <path fill="url(#yuRed)" d="M89 187C18 209 -19 259 -8 310C1 367 73 373 152 374C195 384 252 376 266 343C325 327 313 253 241 231Q212 221 209 199Z"/>
-    <path fill="#103955" opacity=".42" d="M97 195Q-20 317 150 356Q25 311 120 203M146 204Q164 253 117 299Q156 289 189 261L169 207M202 202Q191 249 252 272Q301 308 263 344Q329 311 275 261Q220 238 215 217Z"/>
-    <path fill="#77d6bf" opacity=".17" d="M75 210Q-4 239 1 308Q21 251 75 210M208 221Q226 253 261 260Q227 242 208 221"/>
+    <path fill="url(#yuJade)" d="M89 187C30 215 -17 284 -15 342Q-5 357 39 362Q99 378 194 373Q264 370 298 351C312 327 291 270 235 237L204 197Z"/>
+    <path fill="#11454e" opacity=".44" d="M106 202Q30 287 39 362Q56 365 81 368Q64 300 125 208M151 207Q136 276 168 374L190 373Q154 282 166 207M197 212Q206 241 256 273Q287 305 298 351Q307 271 212 217Z"/>
+    <path fill="#8bbba0" opacity=".28" d="M81 208Q10 270 -15 342Q-9 349 2 352Q21 255 81 208M154 208Q120 256 130 318Q139 353 168 374Q139 283 154 208Z"/>
     <g class="yuChild yuRight">
      <g class="yuFarArm">
-      <path fill="url(#yuPink)" d="M167 160C178 132 214 139 218 182Q218 201 239 205Q257 212 261 226L231 258Q190 248 179 208Z"/>
+      <path fill="url(#yuApricot)" d="M167 160C178 132 214 139 218 182Q218 201 239 205Q257 212 261 226L231 258Q190 248 179 208Z"/>
       <use href="#yuHand" transform="translate(245 226) rotate(14) scale(.88)"/>
       <path fill="url(#yuSilk)" d="M234 204Q252 209 262 226Q241 230 231 258L214 252Q215 217 234 204Z"/>
      </g>
-     <path fill="url(#yuPink)" d="M78 192Q105 152 135 127C179 111 223 141 211 213Q134 238 78 192Z"/>
-     <path fill="#a33438" d="M83 185Q150 214 212 204L214 219Q133 233 77 195Z"/>
+     <path fill="url(#yuApricot)" d="M78 192Q105 152 135 127C179 111 223 141 211 213Q134 238 78 192Z"/>
+     <path fill="#185657" d="M83 185Q150 214 212 204L214 219Q133 233 77 195Z"/>
      <g class="yuHead">
       <g class="yuPlait">
        <use href="#yuBraid" transform="translate(5 2)"/>
        <path fill="#9e3040" d="M43 206Q19 219 2 252Q1 245 -5 243Q14 216 43 206Z"/>
-       <path fill="#de4c39" d="M42 206Q21 209 17 221Q28 219 35 227Q34 218 42 206Z"/>
-       <path fill="url(#yuRed)" d="M39 200L53 209L45 221L31 212Z"/>
+       <path fill="#d45341" d="M42 206Q21 209 17 221Q28 219 35 227Q34 218 42 206Z"/>
+       <path fill="url(#yuJade)" d="M39 200L53 209L45 221L31 212Z"/>
       </g>
       <use href="#yuProfile"/>
+      <use href="#yuBloom" transform="translate(123 104) rotate(8) scale(.91)"/>
      </g>
      <path fill="url(#yuSilk)" d="M135 126L149 120Q174 139 184 174L196 143L203 146L183 191Q165 149 135 126Z"/>
-     <path fill="#cb6458" d="M127 130L136 125Q170 147 181 183L202 145L204 152L177 203Z"/>
-     <path fill="#a93b3d" d="M165 187Q152 172 147 188Q164 200 172 195L155 232L168 227L175 197L182 230L192 220L179 194L199 183Q195 170 175 188Z"/>
+     <path fill="#c96637" d="M127 130L136 125Q170 147 181 183L202 145L204 152L177 203Z"/>
+     <path fill="#155059" d="M165 187Q152 172 147 188Q164 200 172 195L155 232L168 227L175 197L182 230L192 220L179 194L199 183Q195 170 175 188Z"/>
      <g class="yuArm">
-      <path fill="url(#yuPinkArm)" d="M105 169C118 136 156 143 159 181Q162 217 158 250C156 282 98 286 96 247Q92 204 105 169Z"/>
+      <path fill="url(#yuApricotArm)" d="M105 169C118 136 156 143 159 181Q162 217 158 250C156 282 98 286 96 247Q92 204 105 169Z"/>
       <g class="yuElbow">
        <g class="yuWrist"><use href="#yuHand" transform="translate(219 254) rotate(5)"/><use href="#yuPalm" transform="translate(219 254) rotate(5)"/></g>
-       <path fill="url(#yuPinkSleeve)" d="M96 240C100 221 120 214 150 226L211 246Q208 267 194 287Q147 295 115 278Q91 265 96 240Z"/>
-       <path fill="url(#yuSilk)" d="M206 244Q220 248 230 254L215 286L193 288Q204 267 206 244Z"/>
+       <path fill="url(#yuApricotSleeve)" d="M96 240C100 221 120 214 150 226L211 246L194 287Q145 287 115 278Q91 265 96 240Z"/>
+       <path fill="url(#yuSilk)" d="M203 243L230 253L216 288L190 287Z"/>
       </g>
      </g>
     </g>
    </g>
-   <path d="M0 0H1536V1024H0Z" fill="url(#yuPaper)" opacity=".085" style="mix-blend-mode:soft-light"/>
+   <path d="M0 0H1536V1024H0Z" fill="url(#yuPaper)" opacity=".13" style="mix-blend-mode:soft-light"/>
   </svg>
   <canvas id="sticks" width="1120" height="720" aria-hidden="true"></canvas>
   <button type="button" class="findObject" data-relic="mat" aria-label="윷판과 윷 유물 보기" aria-haspopup="dialog" hidden><i aria-hidden="true"></i></button>
@@ -4176,170 +4031,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <div class="eveView"><div class="snow"></div><button type="button" class="findObject" data-relic="sewing" aria-label="색동소매와 왕자의 까치두루마기 비교하기" aria-haspopup="dialog" hidden><i aria-hidden="true"></i></button></div>
   </div>
   <div class="eveShot market"><div class="eveView"></div></div>
-  <div class="eveShot cakes"><div class="eveView"><svg class="riceTable" viewBox="0 0 1600 900" aria-hidden="true">
- <defs>
-  <linearGradient id="riceSky" x2="0" y2="1"><stop stop-color="#597eca"/><stop offset=".68" stop-color="#a9c6f8"/><stop offset="1" stop-color="#ffdbc2"/></linearGradient>
-  <linearGradient id="riceTimber" x2=".26" y2="1"><stop stop-color="#713f2b"/><stop offset=".25" stop-color="#aa613b"/><stop offset=".56" stop-color="#b7794b"/><stop offset="1" stop-color="#713d2f"/></linearGradient>
-  <linearGradient id="riceWood" x2=".25" y2="1"><stop stop-color="#e9a85f"/><stop offset=".54" stop-color="#d38a4e"/><stop offset="1" stop-color="#edb275"/></linearGradient>
-  <linearGradient id="ricePlate" x2=".4" y2="1"><stop stop-color="#9c552f"/><stop offset=".3" stop-color="#763c27"/><stop offset="1" stop-color="#a65e35"/></linearGradient>
-  <linearGradient id="riceGlaze" x2=".12" y2="1"><stop stop-color="#fffcef"/><stop offset=".36" stop-color="#f1efdd"/><stop offset=".7" stop-color="#d4d9ca"/><stop offset="1" stop-color="#a4aca6"/></linearGradient>
-  <linearGradient id="riceWhite" x2=".3" y2="1"><stop stop-color="#fffee9"/><stop offset=".72" stop-color="#fff1d6"/><stop offset="1" stop-color="#d8ab88"/></linearGradient>
-  <linearGradient id="riceHerb" x2=".32" y2="1"><stop stop-color="#ceda8e"/><stop offset=".68" stop-color="#a1b665"/><stop offset="1" stop-color="#607846"/></linearGradient>
-  <radialGradient id="riceShadow"><stop stop-color="#341b19" stop-opacity=".68"/><stop offset=".7" stop-color="#4b211d" stop-opacity=".4"/><stop offset="1" stop-color="#6c3522" stop-opacity="0"/></radialGradient>
-  <radialGradient id="riceGlow"><stop stop-color="#ffcc86" stop-opacity=".86"/><stop offset="1" stop-color="#ffba64" stop-opacity="0"/></radialGradient>
-  <pattern id="riceWoodGrain" width="670" height="133" patternUnits="userSpaceOnUse">
-   <path fill="none" stroke="#451e1d" stroke-opacity=".21" stroke-width="2" d="M0 5H670M0 32Q94 38 271 34T670 32M78 104Q258 115 330 99T555 87M350 66Q448 53 610 64M44 62Q131 50 215 55M309 112Q410 94 537 96"/>
-   <path fill="none" stroke="#ffe3a7" stroke-opacity=".2" stroke-width="1.5" d="M0 8H670M344 33Q515 19 638 28M88 80Q213 67 449 75M16 115Q175 124 208 118"/>
-  </pattern>
-  <pattern id="riceLattice" width="123" height="156" patternUnits="userSpaceOnUse">
-   <rect width="123" height="156" fill="#ffe2ad"/>
-   <path d="M0 0H123V156H0Z" fill="none" stroke="#875030" stroke-width="14"/>
-   <path d="M43 0V156M82 0V156M0 28H123M0 127H123" stroke="#a86135" stroke-width="6"/>
-  </pattern>
-  <g id="ricePetals" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-   <path stroke-width="3.6" d="M0-8C-2-18-17-19-14-30Q-11-39 0-33Q11-39 14-30C17-19 2-18 0-8ZM0-18V-23"/>
-  </g>
-  <g id="riceFlower">
-   <use href="#ricePetals"/><use href="#ricePetals" transform="rotate(60)"/><use href="#ricePetals" transform="rotate(120)"/>
-   <use href="#ricePetals" transform="rotate(180)"/><use href="#ricePetals" transform="rotate(240)"/><use href="#ricePetals" transform="rotate(300)"/>
-   <circle r="7" fill="none" stroke="currentColor" stroke-width="3"/>
-   <circle r="40" stroke="currentColor" fill="none" stroke-width="2.4"/>
-  </g>
-  <g id="riceImprint" transform="scale(1.42 .85)">
-   <use href="#riceFlower" color="#fffbd0" y="3" opacity=".65"/>
-   <use href="#riceFlower" opacity=".67"/>
-  </g>
-  <g id="riceCake">
-   <ellipse fill="url(#riceShadow)" rx="96" ry="60" cx="10" cy="20"/>
-   <path d="M-73 2C-74-59 66-67 73-2L73 10C72 73-76 74-73 2" fill="currentColor"/>
-   <ellipse rx="73" ry="46" cy="-5"/>
-   <use href="#riceImprint" y="-6"/>
-  </g>
-  <g id="riceIvory" fill="url(#riceWhite)" color="#be8f69"><use href="#riceCake"/></g>
-  <g id="riceGreen" fill="url(#riceHerb)" color="#506a34"><use href="#riceCake"/></g>
-  <linearGradient id="riceClay">
-   <stop stop-color="#b0b5a7"/><stop offset=".19" stop-color="#fffff1"/><stop offset=".54" stop-color="#eaebdc"/><stop offset=".86" stop-color="#afb5ad"/><stop offset="1" stop-color="#818e89"/>
-  </linearGradient>
-  <linearGradient id="riceSkin" x2=".23" y2="1">
-   <stop stop-color="#ffe2b9"/><stop offset=".56" stop-color="#ffc995"/><stop offset="1" stop-color="#d88962"/>
-  </linearGradient>
-  <linearGradient id="riceSleeve" x2=".08" y2="1">
-   <stop stop-color="#84c3b5"/><stop offset=".45" stop-color="#439793"/><stop offset="1" stop-color="#195363"/>
-  </linearGradient>
-  <g id="riceHouse">
-   <path fill="#5b5880" d="M-90 0H90V68H-90Z"/>
-   <path fill="#ffdaa9" d="M-70 19H-28V64H-70ZM-20 19H18V64H-20ZM39 19H75V45H39Z"/>
-   <path fill="none" stroke="#9b6d6c" stroke-width="3" d="M-50 17V65M0 17V65M57 17V45M-74 31H77"/>
-   <path fill="#415582" d="M-140-12Q-117-5-90-33L-52-66H56Q105-9 140-12Q116 17 0 12Q-116 17-140-12Z"/>
-   <path fill="#f2f6ff" d="M-138-15Q-115-9-91-36L-56-70H59Q108-12 140-15Q83 3 29-6T-62-4T-138-15Z"/>
-   <path fill="none" stroke="#cad8ed" stroke-width="7" stroke-linecap="round" d="M-58-67H61"/>
-  </g>
-  <g id="riceBough">
-   <path d="M-20 0Q102 28 182-58L179-49L139-8Q186-16 243-46L248-42Q170-3 121 0Q46 42-16 28Z" fill="#513339"/>
-   <path d="M-6 0Q28-24 60-5Q69-21 109-18Q128-31 153-34Q123 4 65 10L0 12Z" fill="#f1f7ff"/>
-   <g fill="#b8362f"><circle cx="176" cy="-54" r="11"/><circle cx="194" cy="-60" r="8"/><circle cx="200" cy="-43" r="9"/><circle cx="229" cy="-39" r="7"/><circle cx="244" cy="-51" r="9"/></g>
-  </g>
- </defs>
- <!-- Snow beyond the open kitchen window -->
- <rect x="-1800" y="-1400" width="5200" height="1650" fill="#593328"/>
- <rect x="-1500" y="-880" width="3120" height="1100" fill="url(#riceSky)"/>
- <circle cx="732" cy="-95" r="53" fill="#fff4c7"/>
- <path fill="#93acdd" d="M-1200 200V-84Q-300-239 347-14L512-80L834 40Q1073-45 1246-6L1660-88V200Z"/>
- <path fill="#6181bc" d="M-1230 224V88Q145-18 304 35L509-15L739 70L918 48L1286-19L1645 45V224Z"/>
- <path fill="#f6f8ff" d="M294 38L509-19L680 47L518-6L482-1L459 12L411 14Z"/>
- <path fill="#d8e5ff" d="M-1200 218V142Q545 37 736 123T1666 44V218Z"/>
- <g opacity=".92">
-  <use href="#riceHouse" transform="translate(309 103) scale(.86)"/>
-  <use href="#riceHouse" transform="translate(506 137) scale(.76)"/>
-  <use href="#riceHouse" transform="translate(991 123) scale(.82)"/>
-  <path d="M68 174Q236 121 534 153Q623 156 755 140Q998 124 1245 167V185H68Z" fill="#eff4ff"/>
- </g>
- <g fill="#694031">
-  <rect x="68" y="-900" width="47" height="1110"/><rect x="393" y="-900" width="23" height="1108"/><rect x="997" y="-900" width="31" height="1108"/>
-  <rect x="1257" y="-950" width="1680" height="1160" fill="url(#riceLattice)"/><rect x="1225" y="-950" width="36" height="1160"/>
-  <rect x="-1490" y="-900" width="1500" height="1110" fill="url(#riceLattice)"/>
- </g>
- <use href="#riceBough" transform="translate(75 40) scale(1.24)"/><use href="#riceBough" transform="translate(1226 -88) scale(-1.55 1.55)"/>
- <rect x="-2000" y="175" width="5600" height="100" fill="#69372a"/><rect x="-2000" y="169" width="5600" height="19" fill="#a8623b"/>
- <rect x="-2000" y="222" width="5600" height="1920" fill="#75402b"/>
- <rect x="-2000" y="222" width="5600" height="670" fill="url(#riceTimber)"/>
- <rect x="-2000" y="222" width="5600" height="1620" fill="url(#riceWoodGrain)"/>
- <ellipse cx="909" cy="376" rx="910" ry="434" fill="url(#riceGlow)"/>
- <!-- A folded, striped cloth and a round wooden serving tray -->
- <g class="riceTray">
-  <g transform="translate(-160 -80) skewX(-29)">
-   <rect width="510" height="395" fill="#883d38"/>
-   <rect width="510" height="387" fill="#c5553d"/>
-   <path d="M22 0V386M36 0V386M460 0V386M474 0V386" stroke="#f6bb72" stroke-width="5"/>
-   <path d="M0 344H510M0 364H510" stroke="#ef9658" stroke-width="9"/>
-  </g>
-  <ellipse rx="347" ry="203" cy="55" fill="url(#riceShadow)"/>
-  <ellipse rx="300" ry="179" cy="20" fill="#643224"/>
-  <ellipse rx="305" ry="175" fill="url(#ricePlate)" stroke="#efad6b" stroke-width="6"/>
-  <ellipse rx="282" ry="157" fill="none" stroke="#d7884b" stroke-width="3"/>
-  <use href="#riceIvory" x="-84" y="-84"/><use href="#riceGreen" x="76" y="-84"/>
-  <use href="#riceGreen" x="-160"/><use href="#riceIvory"/><use href="#riceIvory" x="160"/>
-  <use href="#riceIvory" x="-84" y="84"/><use href="#riceGreen" x="76" y="84"/>
- </g>
- <g class="riceBowl">
-  <ellipse rx="180" ry="66" cy="75" fill="url(#riceShadow)"/>
-  <path d="M-127 0Q-116 86-49 95V106H49V95Q116 86 127 0Z" fill="url(#riceGlaze)"/>
-  <path d="M-113 37Q-16 92 113 37M-107 47Q-17 100 107 47" fill="none" stroke="#46699b" stroke-width="4"/>
-  <ellipse rx="127" ry="47" fill="#dad0ab" stroke="#fff4d3" stroke-width="8"/>
-  <path d="M-112 10Q-94-14-57-15Q-24-62 41-27Q89-24 112 9Q80 43 0 43Q-80 43-112 10Z" fill="url(#riceWhite)"/>
-  <path d="M43 5L163-114Q195-132 187-105L68 8Z" fill="url(#riceWood)"/>
- </g>
- <g class="riceBoard">
-  <ellipse rx="377" ry="137" cy="228" fill="url(#riceShadow)"/>
-  <g transform="translate(-263 57) skewX(-13)">
-   <rect y="24" width="664" height="260" rx="39" fill="#945024"/>
-   <rect width="664" height="254" rx="39" fill="url(#riceWood)" stroke="#f5c986" stroke-width="4"/>
-   <rect width="664" height="254" rx="39" fill="url(#riceWoodGrain)" opacity=".55"/>
-   <rect x="16" y="16" width="632" height="222" rx="26" stroke="#ac622e" stroke-width="3" fill="none"/>
-  </g>
-  <g fill="#fff3d3" opacity=".64">
-   <circle cx="-191" cy="166" r="4"/><circle cx="-188" cy="178" r="2"/><circle cx="-203" cy="164" r="2.6"/>
-   <circle cx="-107" cy="253" r="3"/><circle cx="-115" cy="250" r="2"/><circle cx="-92" cy="257" r="5"/>
-   <circle cx="123" cy="150" r="3"/><circle cx="135" cy="148" r="5"/><circle cx="117" cy="140" r="2"/>
-  </g>
-  <use href="#riceGreen" transform="translate(207 196) rotate(-5) scale(1.09)"/>
-  <g transform="translate(0 164) scale(1.21)" color="#bb8660">
-   <ellipse rx="104" ry="63" cy="18" fill="url(#riceShadow)"/>
-   <g class="riceDough">
-   <ellipse rx="80" ry="49" cy="7" fill="#c88c60"/>
-   <ellipse rx="80" ry="49" cy="-5" fill="url(#riceWhite)"/>
-   <g class="ricePrint"><use href="#riceImprint" y="-5"/></g>
-   </g>
-  </g>
-  <ellipse class="riceShade" rx="93" ry="52" cy="151" fill="url(#riceShadow)"/>
-  <!-- One flower face of the museum stamp, shown pressing down onto the soft dough. -->
-  <g transform="translate(0 158)">
-   <g class="riceStamp">
-    <path fill="url(#riceSkin)" d="M271-242L150-191C79-177 32-216-35-187Q-71-175-104-127C-129-89-108-38-85-43Q-62-45-54-108L14-48Q82-26 139-70L281-114Z"/>
-    <path fill="url(#riceGlaze)" d="M194-221Q191-122 252-69L340-93L275-253Z"/>
-    <path fill="url(#riceSleeve)" d="M235-249Q233-125 299-49Q624-77 1620-210V-512Z"/>
-    <path fill="#25536a" opacity=".26" d="M295-55Q441-115 1160-269L1362-201Z"/>
-    <path fill="none" stroke="#a7d9c4" stroke-width="4" d="M253-249Q251-145 314-70"/>
-    <path fill="url(#riceClay)" d="M-75 0Q-62-35-59-91Q-54-143 0-145Q54-143 59-91Q62-35 75 0A75 44 0 0 1-75 0Z"/>
-    <path fill="url(#riceClay)" d="M-76-13A76 44 0 0 0 76-13V0A76 44 0 0 1-76 0Z"/>
-    <path stroke="#fffbef" stroke-width="3" fill="none" opacity=".7" d="M-75-11A76 44 0 0 0 75-11"/>
-    <path fill="#fffefb" opacity=".76" d="M-57-10L-51-42Q-46-50-42-37L-45-2Q-55-2-57-10"/>
-    <path fill="url(#riceSkin)" d="M-29-189Q-86-174-109-123C-122-94-108-53-86-50Q-68-49-68-74Q-68-117-33-128L38-139Z"/>
-    <path fill="url(#riceSkin)" d="M6-199Q-31-200-71-158Q-93-135-92-105C-89-48-55-46-53-79Q-51-105-29-113L42-128Z"/>
-    <path fill="url(#riceSkin)" d="M171-170Q123-206 13-192C-21-187-69-145-69-105C-69-70-41-59-33-87L-24-106Q39-136 108-118Z"/>
-    <path fill="none" stroke="#de8f63" opacity=".55" stroke-width="2.8" stroke-linecap="round" d="M-88-75Q-102-120-66-158M-66-88Q-73-138-24-166"/>
-    <path fill="#8c543d" opacity=".22" d="M60-97Q28-91-12-97C-74-101-71-42-28-34Q30-20 63-49Z"/>
-    <path fill="url(#riceSkin)" d="M175-171C103-191 84-108 32-106L-24-104C-64-102-62-61-32-55C46-39 90-43 139-70Q192-90 207-87Q229-136 175-171Z"/>
-    <path fill="#ffe5c5" opacity=".83" d="M-39-88Q-33-99-12-94Q-6-85-12-71Q-46-68-39-88Z"/>
-   </g>
-  </g>
- </g>
-</svg>
-<svg class="riceGrain" width="100%" height="100%" aria-hidden="true">
- <filter id="ricePaper"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="2" stitchTiles="stitch"/></filter>
- <rect width="100%" height="100%" filter="url(#ricePaper)"/>
-</svg>
-<button type="button" class="findObject" data-relic="cakes" aria-label="떡살 유물 보기" aria-haspopup="dialog" hidden><i aria-hidden="true"></i></button></div></div>
   <div class="eveShot lane">
    <div class="eveView" style="--still:url('pictures/eve-lane.jpg')"><i class="lit"></i></div>
    <div class="footpath"><div class="stride"><img src="pictures/eve-walk.png" width="1254" height="1254" alt=""></div></div>
@@ -4401,40 +4092,97 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  </div>
  <div id="narration" aria-live="polite" aria-atomic="true">
   <h1 id="openingTitle" data-place="hamlet" data-time="">조선 시대 연말은 어떤 모습이었을까?</h1>
-  <p data-time="동지부터|대보름까지" data-place="yearpath" hidden><span class="filmLine">조선 사람들은 연말에 이웃과 무엇을 나눴을까요?</span><span class="filmLine" hidden>책상 위 <b>책력</b>을 눌러 옛 달력을 살펴볼까요?</span><span class="filmLine" hidden>동지부터 설을 지나 정월대보름까지, 마을을 함께 둘러봐요.</span></p>
-  <p data-time="동짓달|해 질 녘" data-place="daylight" hidden><span class="filmLine">음력 11월, 저녁밥을 짓기도 전에 해가 져요.</span><span class="filmLine" hidden>오늘은 일 년 중 밤이 가장 긴 날, <b>동지</b>예요.</span><span class="filmLine" hidden>동지가 있는 달이라서 <b>동짓달</b>이라고 불러요.</span></p>
-  <p data-time="동짓달|동지" data-place="solstice" hidden><span class="filmLine">동지가 지나면 낮이 조금씩 길어져요.</span><span class="filmLine" hidden>옛사람들은 동지를 <b>작은설</b>이라고도 불렀어요.</span></p>
-  <p data-time="동짓날|저녁" data-place="supper" hidden><span class="filmLine">보글보글, 팥죽 위에 하얀 알갱이가 떠 있어요.</span><span class="filmLine" hidden>새알처럼 동그랗게 빚은 찹쌀떡, <b>새알심</b>이에요.</span></p>
-  <p data-time="동짓날|이웃집" data-place="neighbour" hidden><span class="filmLine">팥죽 한 그릇을 들고 이웃에 왔어요.</span><span class="filmLine" hidden>여러분은 누구와 따뜻한 팥죽을 나누고 싶나요?</span></p>
-
-  <p data-time="음력 12월|섣달" data-place="workbench" hidden><span class="filmLine">한 해의 마지막 달, <b>섣달</b>이 왔어요.</span><span class="filmLine" hidden>방패연 한가운데에는 왜 둥근 구멍을 냈을까요?</span><span class="filmLine" hidden>구멍으로 바람이 빠져나가면 종이가 덜 찢어져요.</span></p>
-  <p data-time="섣달|바람 부는 날" data-place="flying" hidden><span class="filmLine">바람을 타고 방패연이 높이 떠올라요.</span><span class="filmLine" hidden>아이 손에 들린 건 연실을 감고 푸는 <b>얼레</b>예요.</span><span class="filmLine" hidden>정월대보름에는 연에 새해 소망을 적어 날리기도 했어요.</span></p>
-  <p data-time="섣달|설 준비" data-place="sewing" hidden><span class="filmLine">한 땀 한 땀, 색색의 천을 이어요.</span><span class="filmLine" hidden>설날에 입을 새 옷인 <b>설빔</b>을 짓고 있어요.</span></p>
-  <p data-time="섣달|장날" data-place="market" hidden><span class="filmLine">《만기요람》에는 송파장과 안성 읍내장 같은 큰 장터가 나와요.</span><span class="filmLine" hidden>《농가월령가》에는 설을 앞두고 뭘 사자고 했을까요?</span><span class="filmLine" hidden>“북어는 장에사세.” 말린 명태인 <b>북어</b>를 사자는 말이에요.</span></p>
-  <p data-time="섣달|저녁" data-place="dumplings" hidden><span class="filmLine">할머니 곁에서 메밀 반죽을 얇게 밀어요.</span><span class="filmLine" hidden>가운데에 소를 놓고 가장자리를 꾹꾹 눌러 <b>만두</b>를 빚어요.</span></p>
-  <p data-time="설을 앞두고|아침" data-place="pounding" hidden><span class="filmLine">쿵, 쿵! 담 너머에서 무슨 소리가 날까요?</span><span class="filmLine" hidden>찐 쌀가루를 나무판에 놓고 <b>떡메</b>로 치는 소리예요.</span></p>
-  <p data-time="설을 앞두고|한낮" data-place="cakes" hidden><span class="filmLine">말랑한 떡에 <b>떡살</b>을 꾹 눌러요.</span><span class="filmLine" hidden>꽃무늬가 또렷한 <b>절편</b>이 됐어요!</span></p>
-  <p data-time="설을 앞두고|오후" data-place="treats" hidden><span class="filmLine">설에 먹을 다섯 가지 먹거리가 한 상에 모였어요.</span><span class="filmLine" hidden>궁금한 접시를 하나 골라 보세요.</span></p>
-  <p data-time="섣달 끝|새벽" data-place="moon" hidden><span class="filmLine">둥글던 달이 점점 가늘어졌어요.</span><span class="filmLine" hidden>음력 한 해의 마지막 날, <b>섣달그믐</b>이 다가와요.</span></p>
-
-  <p data-time="섣달그믐|해 질 녘" data-place="lane" hidden><span class="filmLine">한 해의 마지막 날 저녁, 골목에 초롱불이 하나둘 켜져요.</span><span class="filmLine" hidden>다들 어디로 가는 걸까요?</span></p>
-  <p data-time="섣달그믐|저녁" data-place="room" hidden><span class="filmLine">불빛을 따라오니 친척 어른 댁이에요.</span><span class="filmLine" hidden>한 해가 저물기 전에 드리는 절을 <b>묵은세배</b>라고 해요.</span></p>
-  <p data-time="섣달그믐|밤" data-place="vigil" hidden><span class="filmLine">집에 돌아오니 방도 마루도 환해요.</span><span class="filmLine" hidden>잠들지 않고 새해를 기다리는 풍습을 <b>수세</b>라고 해요.</span></p>
-  <div data-time="섣달그믐|밤놀이" data-place="mat" hidden>
-   <div class="yuActions"><button id="castSticks">윷 던지기</button><button id="learnYut" aria-haspopup="dialog">윷놀이 알아보기</button></div>
-   <p id="castResult">윷을 던져 납작한 면이 몇 개인지 세어 볼까요?</p>
-  </div>
-  <p data-time="섣달그믐|한밤중" data-place="prank" hidden><span class="filmLine">“오늘 밤에 자면 눈썹이 하얗게 센대!”</span><span class="filmLine" hidden>잠든 친구 눈썹에 몰래 흰 가루를 묻혔네요.</span></p>
-  <p data-time="정월 초하루|아침" data-place="sunrise" hidden><span class="filmLine">음력 정월 초하루, <b>설날</b>이 밝았어요.</span><span class="filmLine" hidden>설빔을 입고 어른들께 새해 첫 절인 <b>세배</b>를 드려요.</span><button id="openCalendars" aria-haspopup="dialog">2026년 양력 설과 음력 설 비교하기</button></p>
-  <p data-time="정월 초하루|아침밥" data-place="meal" hidden><span class="filmLine">쿵쿵 치던 흰떡을 얇게 썰어 <b>떡국</b>을 끓여요.</span><span class="filmLine" hidden>“떡국 몇 그릇 먹었니?” 이렇게 나이를 묻기도 했대요.</span></p>
-  <p data-time="정월 초하루|새해 인사" data-place="blessings" hidden><span class="filmLine">새해에 좋은 일이 생기길 빌어 주는 말이 <b>덕담</b>이에요.</span><span class="filmLine" hidden>친구에게 어떤 덕담을 건네고 싶나요?</span></p>
-  <p data-time="정월 초하루|한낮" data-place="seesaw" hidden><span class="filmLine">마당에서 웃음소리가 터져요.</span><span class="filmLine" hidden>한쪽을 힘껏 디디면 맞은편 아이가 훌쩍 솟아요.</span><span class="filmLine" hidden><b>널뛰기</b>를 하는 두 아이는 어떻게 발을 맞출까요?</span></p>
-  <p data-time="음력 1월 15일|정월대보름" data-place="fullmoon" hidden><span class="filmLine">새해 첫 보름달이 뜨는 <b>정월대보름</b>이에요.</span><span class="filmLine" hidden>마을 사람들과 동산에 올라 <b>달맞이</b>를 해요.</span><span class="filmLine" hidden>둥근 달을 보며 어떤 소원을 빌고 싶나요?</span></p>
+  <p data-time="동지부터|대보름까지" data-place="yearpath" hidden>
+   <span class="filmLine">한 해가 저물 무렵, 새해에 쓸 <b>책력</b>을 나눴어요.</span>
+   <span class="filmLine" hidden>날짜와 절기를 적은 옛 달력이에요.</span>
+  </p>
+  <p data-time="음력 11월|동짓달" data-place="daylight" hidden>
+   <span class="filmLine">해가 벌써 산 너머로 지고 있어요.</span>
+   <span class="filmLine" hidden>일 년 중 밤이 가장 긴 날이 <b>동지</b>예요.</span>
+   <span class="filmLine" hidden>동지가 있는 달이라서 음력 11월을 <b>동짓달</b>이라고 불러요.</span>
+  </p>
+  <p data-time="동짓날|부엌" data-place="solstice" hidden>
+   <span class="filmLine">동짓날에는 붉은 <b>팥죽</b>을 쑤었어요.</span>
+   <span class="filmLine" hidden>옛사람들은 팥의 붉은빛이 나쁜 기운을 쫓는다고 믿었대요.</span>
+  </p>
+  <p data-time="동짓날|저녁" data-place="supper" hidden>
+   <span class="filmLine">팥죽 위에 하얀 떡이 동동 떠 있어요.</span>
+   <span class="filmLine" hidden>새알처럼 동그랗게 빚은 <b>새알심</b>이에요.</span>
+  </p>
+  <p data-time="동짓날|이웃집" data-place="neighbour" hidden>
+   <span class="filmLine">팥죽이 식기 전에 한 그릇씩 이웃과 나눴어요.</span>
+   <span class="filmLine" hidden>여러분은 누구와 따뜻한 팥죽을 나누고 싶나요?</span>
+  </p>
+  <p data-time="음력 12월|섣달" data-place="flying" hidden>
+   <span class="filmLine">한 해의 마지막 달, <b>섣달</b>이 왔어요.</span>
+   <span class="filmLine" hidden>아이들이 겨울바람을 타고 연을 높이 날려요.</span>
+  </p>
+  <p data-time="섣달|설 준비" data-place="sewing" hidden>
+   <span class="filmLine">집 안에서는 한 땀 한 땀 새 옷을 지어요.</span>
+   <span class="filmLine" hidden>설날에 입는 새 옷을 <b>설빔</b>이라고 해요.</span>
+  </p>
+  <p data-time="섣달|장날" data-place="market" hidden>
+   <span class="filmLine">설을 앞두고 장터에 사람들이 모여요.</span>
+   <span class="filmLine" hidden>옛 노래에도 북어를 장에서 사자는 대목이 있어요.</span>
+  </p>
+  <p data-time="섣달|저녁" data-place="dumplings" hidden>
+   <span class="filmLine">온 가족이 둘러앉아 설에 먹을 <b>만두</b>를 빚어요.</span>
+   <span class="filmLine" hidden>메밀가루로 만두를 빚기도 했대요.</span>
+  </p>
+  <p data-time="섣달|설 준비" data-place="pounding" hidden>
+   <span class="filmLine">쿵, 쿵! 옆집에서도 뒷집에서도 소리가 나요.</span>
+   <span class="filmLine" hidden>설에 먹을 떡을 <b>떡메</b>로 치는 소리예요.</span>
+  </p>
+  <p data-time="섣달 끝|새벽" data-place="moon" hidden>
+   <span class="filmLine">날이 갈수록 달이 가늘어져요.</span>
+   <span class="filmLine" hidden>한 해의 마지막 날, <b>섣달그믐</b>이 다가와요.</span>
+  </p>
+  <p data-time="섣달그믐|해 질 녘" data-place="lane" hidden>
+   <span class="filmLine">해가 지자 골목에 등불이 하나둘 켜져요.</span>
+   <span class="filmLine" hidden>다들 어디로 가는 걸까요?</span>
+  </p>
+  <p data-time="섣달그믐|저녁" data-place="room" hidden>
+   <span class="filmLine">한 해가 가기 전에 친척 어른께 인사를 드리러 왔어요.</span>
+   <span class="filmLine" hidden>이렇게 올리는 한 해의 마지막 절을 <b>묵은세배</b>라고 해요.</span>
+  </p>
+  <p data-time="섣달그믐|밤" data-place="vigil" hidden>
+   <span class="filmLine">집마다 방과 부엌에 등불을 밝혀요.</span>
+   <span class="filmLine" hidden>밤을 새워 새해를 기다리는 풍습을 <b>수세</b>라고 해요.</span>
+  </p>
+  <p data-time="섣달그믐|밤놀이" data-place="mat" hidden>
+   <span class="filmLine">새해를 기다리며 다 같이 <b>윷놀이</b>를 해요.</span>
+   <span class="filmLine" hidden>윷가락이 구를 때마다 웃음소리가 터져요.</span>
+  </p>
+  <p data-time="섣달그믐|한밤중" data-place="prank" hidden>
+   <span class="filmLine">“그믐밤에 자면 눈썹이 하얗게 센대!”</span>
+   <span class="filmLine" hidden>잠든 아이의 눈썹에 몰래 흰 가루를 묻히는 장난도 쳤대요.</span>
+  </p>
+  <p data-time="정월 초하루|아침" data-place="sunrise" hidden>
+   <span class="filmLine">음력 새해 첫날, <b>설날</b>이 밝았어요.</span>
+   <span class="filmLine" hidden>설빔을 입고 어른들께 새해 첫 절인 <b>세배</b>를 드려요.</span>
+  </p>
+  <p data-time="정월 초하루|아침밥" data-place="meal" hidden>
+   <span class="filmLine">설날 아침상에 따끈한 <b>떡국</b>이 올라왔어요.</span>
+   <span class="filmLine" hidden>“떡국 몇 그릇 먹었니?” 하고 나이를 묻기도 했대요.</span>
+  </p>
+  <p data-time="정월 초하루|새해 인사" data-place="blessings" hidden>
+   <span class="filmLine">“새해에도 온 집안이 건강하길 바라네.”</span>
+   <span class="filmLine" hidden>이렇게 좋은 일이 생기길 빌어 주는 말을 <b>덕담</b>이라고 해요.</span>
+   <span class="filmLine" hidden>친구에게 어떤 덕담을 건네고 싶나요?</span>
+  </p>
+  <p data-time="정월 초하루|한낮" data-place="seesaw" hidden>
+   <span class="filmLine">마당에서는 설빔을 입은 아이들이 <b>널뛰기</b>를 해요.</span>
+   <span class="filmLine" hidden>한쪽에서 힘껏 디디면 맞은편 친구가 훌쩍 솟아요.</span>
+  </p>
+  <p data-time="음력 1월 15일|정월대보름" data-place="fullmoon" hidden>
+   <span class="filmLine">설이 지나고 새해 첫 보름달이 떴어요.</span>
+   <span class="filmLine" hidden><b>정월대보름</b>에는 동산에 올라 달을 보며 소원을 빌었어요.</span>
+   <span class="filmLine" hidden>여러분은 어떤 소원을 빌고 싶나요?</span>
+  </p>
  </div>
  <div id="storyWhen" hidden></div>
- <span id="tapHint" aria-hidden="true" hidden>반짝이는 물건을 눌러 보세요</span>
  <button class="readStep" id="readBack" aria-keyshortcuts="ArrowLeft">이전 장면</button>
- <button class="readStep" id="readAhead" aria-keyshortcuts="ArrowRight">다음 장면</button>
+ <button class="readStep" id="readAhead" aria-keyshortcuts="ArrowRight">계속 보기</button>
  <div id="giftQuestion" hidden>
   <p>동지에는 팥죽을, 설날에는 덕담을 나눴어요.</p>
   <h1>연말에는 어떤 선물을 <br>주고받았을까?</h1>
@@ -4448,10 +4196,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m8-12v12"/></svg>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l11 7-11 7z"/></svg>
   </button>
+  <div class="storyLinks">
+  <button id="storyMore" aria-haspopup="dialog" aria-controls="artifact" hidden>더 알아보기</button>
   <button id="tellStory" aria-label="이야기 건너뛰기">
    <span>건너뛰기</span>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
   </button>
+  </div>
  </div>
 </section>
 <nav id="lessons" aria-label="만들고 싶은 선물 고르기">
@@ -4462,11 +4213,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <button data-course="3"><strong>복주머니</strong><small>덕담 담아 꾸미기</small></button>
 </nav>
 <div id="eveMore">
- <button id="openNote" aria-haspopup="dialog">겨울 이야기 다시 보기</button>
+ <button id="openNote" aria-haspopup="dialog">연말 풍습 더 알아보기</button>
  <dialog id="eveNote" aria-labelledby="noteTitle">
   <form method="dialog"><button aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
-  <h2 id="noteTitle">다시 보고 싶은 장면은?</h2>
-  <p>옛 기록에 나온 여러 집의 이야기를 한 마을에 모아 그렸어요.</p>
+  <h2 id="noteTitle">어떤 풍습이 궁금한가요?</h2>
+  <p>이야기는 옛 기록을 바탕으로 그렸어요. 궁금한 풍습을 골라 사진과 기록을 살펴보세요.</p>
   <div class="winterIndex"></div>
  </dialog>
 </div>
@@ -4526,10 +4277,60 @@ document.addEventListener('click',window.openingClick);
 
  <dialog id="artifact" aria-label="그림 속 물건과 옛 기록">
   <form method="dialog"><button aria-label="이야기로 돌아가기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+  <article hidden id="relic-treats" class="trace">
+ <div class="feastTable" role="group" aria-label="그림에서 설 먹거리 고르기">
+ <svg viewBox="0 0 850 565" aria-hidden="true">
+  <defs>
+   <linearGradient id="holidayTray" x2=".2" y2="1"><stop stop-color="#663325"/><stop offset="1" stop-color="#a1512a"/></linearGradient>
+   <radialGradient id="jujube" cx=".23" cy=".24" r=".81"><stop stop-color="#f58f5d"/><stop offset=".3" stop-color="#b63729"/><stop offset="1" stop-color="#620e1e"/></radialGradient>
+   <radialGradient id="chestnut" cx=".24" cy=".1" r=".86"><stop stop-color="#edaf6c"/><stop offset=".3" stop-color="#ad5030"/><stop offset="1" stop-color="#51212a"/></radialGradient>
+   <radialGradient id="driedGam"><stop stop-color="#b6411e"/><stop offset=".72" stop-color="#ed792c"/><stop offset="1" stop-color="#ba3e22"/></radialGradient>
+   <g id="dateSnack"><ellipse rx="23" ry="34" fill="url(#jujube)"/><path d="M-11 -23Q-25 -8 -14 7M-7 -26Q-14 -23 -12 -10M6 8Q12 16 7 26" fill="none" stroke="#ffc59b" opacity=".51" stroke-width="3" stroke-linecap="round"/></g>
+   <g id="nutSnack"><path d="M0 -36C-3 -24 -39 -14 -32 16C-23 40 23 40 32 16C40 -14 3 -24 0 -36" fill="url(#chestnut)"/><path d="M-31 17Q0 1 31 17C21 38 -21 38 -31 17" fill="#db9754"/></g>
+   <g id="gamSnack">
+    <ellipse rx="67" ry="58" fill="url(#driedGam)"/>
+    <path d="M-5 19Q-10 42 1 55" transform="rotate(0)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(22.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(45)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(67.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(90)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(112.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(135)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(157.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(180)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(202.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(225)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(247.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(270)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(292.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(315)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/><path d="M-5 19Q-10 42 1 55" transform="rotate(337.5)" stroke="#ffc075" opacity=".5" stroke-width="3" fill="none"/>
+    <path d="M0 -14Q20 -47 25 -19L16 0Q59 19 11 15Q-9 54 -15 10Q-55 -8 -21 -14Z" fill="#8d5f27"/><ellipse cy="-6" rx="9" ry="12" fill="#49301e"/>
+   </g>
+   <g id="gangjeong0">
+    <rect x="-49" y="-29" rx="9" width="98" height="67" fill="#9f461c"/>
+    <rect x="-49" y="-35" rx="9" width="98" height="62" fill="#d28a37"/>
+    <ellipse transform="translate(-41.3 -29.0) rotate(0)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-31.0 -29.0) rotate(53)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-20.7 -29.0) rotate(106)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-14.3 -29.0) rotate(159)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-4.0 -29.0) rotate(32)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(6.3 -29.0) rotate(85)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(12.7 -29.0) rotate(138)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(23.0 -29.0) rotate(11)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(33.3 -29.0) rotate(64)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(39.7 -29.0) rotate(117)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-40.0 -22.8) rotate(170)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-29.7 -22.8) rotate(43)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-23.3 -22.8) rotate(96)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-13.0 -22.8) rotate(149)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-2.7 -22.8) rotate(22)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(3.7 -22.8) rotate(75)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(14.0 -22.8) rotate(128)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(24.3 -22.8) rotate(1)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(30.7 -22.8) rotate(54)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(41.0 -22.8) rotate(107)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-38.7 -16.6) rotate(160)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-32.3 -16.6) rotate(33)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-22.0 -16.6) rotate(86)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-11.7 -16.6) rotate(139)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-5.3 -16.6) rotate(12)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(5.0 -16.6) rotate(65)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(15.3 -16.6) rotate(118)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(21.7 -16.6) rotate(171)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(32.0 -16.6) rotate(44)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(42.3 -16.6) rotate(97)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-41.3 -10.4) rotate(150)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-31.0 -10.4) rotate(23)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-20.7 -10.4) rotate(76)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-14.3 -10.4) rotate(129)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-4.0 -10.4) rotate(2)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(6.3 -10.4) rotate(55)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(12.7 -10.4) rotate(108)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(23.0 -10.4) rotate(161)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(33.3 -10.4) rotate(34)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(39.7 -10.4) rotate(87)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-40.0 -4.2) rotate(140)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-29.7 -4.2) rotate(13)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-23.3 -4.2) rotate(66)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-13.0 -4.2) rotate(119)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-2.7 -4.2) rotate(172)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(3.7 -4.2) rotate(45)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(14.0 -4.2) rotate(98)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(24.3 -4.2) rotate(151)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(30.7 -4.2) rotate(24)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(41.0 -4.2) rotate(77)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-38.7 2.0) rotate(130)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-32.3 2.0) rotate(3)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-22.0 2.0) rotate(56)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-11.7 2.0) rotate(109)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-5.3 2.0) rotate(162)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(5.0 2.0) rotate(35)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(15.3 2.0) rotate(88)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(21.7 2.0) rotate(141)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(32.0 2.0) rotate(14)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(42.3 2.0) rotate(67)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-41.3 8.2) rotate(120)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-31.0 8.2) rotate(173)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-20.7 8.2) rotate(46)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-14.3 8.2) rotate(99)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-4.0 8.2) rotate(152)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(6.3 8.2) rotate(25)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(12.7 8.2) rotate(78)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(23.0 8.2) rotate(131)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(33.3 8.2) rotate(4)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(39.7 8.2) rotate(57)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-40.0 14.4) rotate(110)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-29.7 14.4) rotate(163)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-23.3 14.4) rotate(36)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-13.0 14.4) rotate(89)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-2.7 14.4) rotate(142)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(3.7 14.4) rotate(15)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(14.0 14.4) rotate(68)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(24.3 14.4) rotate(121)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(30.7 14.4) rotate(174)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(41.0 14.4) rotate(47)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(-38.7 20.6) rotate(100)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(-32.3 20.6) rotate(153)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(-22.0 20.6) rotate(26)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(-11.7 20.6) rotate(79)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(-5.3 20.6) rotate(132)" fill="#ffdf9a" rx="5" ry="2.5"/><ellipse transform="translate(5.0 20.6) rotate(5)" fill="#ffda84" rx="5" ry="2.5"/><ellipse transform="translate(15.3 20.6) rotate(58)" fill="#f2b660" rx="5" ry="2.5"/><ellipse transform="translate(21.7 20.6) rotate(111)" fill="#ffb942" rx="5" ry="2.5"/><ellipse transform="translate(32.0 20.6) rotate(164)" fill="#f3d486" rx="5" ry="2.5"/><ellipse transform="translate(42.3 20.6) rotate(37)" fill="#ffdf9a" rx="5" ry="2.5"/>
+   </g><g id="gangjeong1">
+    <rect x="-49" y="-29" rx="9" width="98" height="67" fill="#9f461c"/>
+    <rect x="-49" y="-35" rx="9" width="98" height="62" fill="#d28a37"/>
+    <ellipse transform="translate(-39.3 -26.0) rotate(0)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(-25.0 -26.0) rotate(53)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(-10.7 -26.0) rotate(106)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(-0.3 -26.0) rotate(159)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(14.0 -26.0) rotate(32)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(28.3 -26.0) rotate(85)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(38.7 -26.0) rotate(138)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(-38.0 -12.0) rotate(11)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(-23.7 -12.0) rotate(64)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(-13.3 -12.0) rotate(117)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(1.0 -12.0) rotate(170)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(15.3 -12.0) rotate(43)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(25.7 -12.0) rotate(96)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(40.0 -12.0) rotate(149)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(-36.7 2.0) rotate(22)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(-26.3 2.0) rotate(75)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(-12.0 2.0) rotate(128)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(2.3 2.0) rotate(1)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(12.7 2.0) rotate(54)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(27.0 2.0) rotate(107)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(41.3 2.0) rotate(160)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(-39.3 16.0) rotate(33)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(-25.0 16.0) rotate(86)" fill="#ffb942" rx="7" ry="6"/><ellipse transform="translate(-10.7 16.0) rotate(139)" fill="#f3d486" rx="7" ry="6"/><ellipse transform="translate(-0.3 16.0) rotate(12)" fill="#ffdf9a" rx="7" ry="6"/><ellipse transform="translate(14.0 16.0) rotate(65)" fill="#ffda84" rx="7" ry="6"/><ellipse transform="translate(28.3 16.0) rotate(118)" fill="#f2b660" rx="7" ry="6"/><ellipse transform="translate(38.7 16.0) rotate(171)" fill="#ffb942" rx="7" ry="6"/>
+   </g>
+   <g id="treatPlate"><circle r="121" fill="#391b19"/><circle r="116" cy="-7" fill="#fff4dc" stroke="#e8d9b8" stroke-width="4"/><circle r="104" cy="-7" stroke="#3c7195" fill="#f5e5c6" stroke-width="3"/></g>
+  </defs>
+  <rect x="12" y="24" width="826" height="498" fill="url(#holidayTray)" rx="106" stroke="#481b1a" stroke-width="16"/>
+  <rect x="28" y="40" width="794" height="466" fill="none" rx="93" stroke="#df9954" stroke-width="3"/>
+  <g transform="translate(176 169)"><g class="treatDish" style="--serve:0.08s"><use href="#treatPlate"/><use href="#gangjeong0" transform="translate(-35 -38) rotate(-16) scale(0.94)"/><use href="#gangjeong0" transform="translate(32 23) rotate(-13) scale(0.94)"/><use href="#gangjeong0" transform="translate(28 -48) rotate(18) scale(0.94)"/><use href="#gangjeong0" transform="translate(-34 37) rotate(21) scale(0.94)"/></g></g>
+  <g transform="translate(417 169)"><g class="treatDish" style="--serve:.22s"><use href="#treatPlate"/><use href="#gangjeong1" transform="translate(-35 -38) rotate(-16) scale(0.94)"/><use href="#gangjeong1" transform="translate(32 23) rotate(-13) scale(0.94)"/><use href="#gangjeong1" transform="translate(28 -48) rotate(18) scale(0.94)"/><use href="#gangjeong1" transform="translate(-34 37) rotate(21) scale(0.94)"/></g></g>
+  <g transform="translate(663 169)"><g class="treatDish" style="--serve:.36s"><use href="#treatPlate"/><use href="#gamSnack" transform="translate(0 -45) rotate(-25) scale(0.82)"/><use href="#gamSnack" transform="translate(40 16) rotate(0) scale(0.82)"/><use href="#gamSnack" transform="translate(-40 16) rotate(16) scale(0.82)"/></g></g>
+  <g transform="translate(293 386)"><g class="treatDish" style="--serve:0.5s"><use href="#treatPlate"/><use href="#dateSnack" transform="translate(50 18) rotate(-32) scale(0.94)"/><use href="#dateSnack" transform="translate(-13 -66) rotate(-57) scale(0.94)"/><use href="#dateSnack" transform="translate(-57 -30) rotate(37) scale(0.94)"/><use href="#dateSnack" transform="translate(54 -46) rotate(17) scale(0.94)"/><use href="#dateSnack" transform="translate(-51 32) rotate(13) scale(0.94)"/><use href="#dateSnack" transform="translate(2 -17) rotate(-20) scale(0.94)"/><use href="#dateSnack" transform="translate(3 55) rotate(53) scale(0.94)"/></g></g>
+  <g transform="translate(546 386)"><g class="treatDish" style="--serve:0.64s"><use href="#treatPlate"/><use href="#nutSnack" transform="translate(50 18) rotate(-32) scale(0.94)"/><use href="#nutSnack" transform="translate(-13 -66) rotate(-57) scale(0.94)"/><use href="#nutSnack" transform="translate(-57 -30) rotate(37) scale(0.94)"/><use href="#nutSnack" transform="translate(54 -46) rotate(17) scale(0.94)"/><use href="#nutSnack" transform="translate(-51 32) rotate(13) scale(0.94)"/><use href="#nutSnack" transform="translate(2 -17) rotate(-20) scale(0.94)"/><use href="#nutSnack" transform="translate(3 55) rotate(53) scale(0.94)"/></g></g>
+ </svg>
+ <button class="pickDish" style="left:20.71%;top:29%" aria-label="깨강정" aria-pressed="false"></button>
+ <button class="pickDish" style="left:49.06%;top:29%" aria-label="콩강정" aria-pressed="false"></button>
+ <button class="pickDish" style="left:78.00%;top:29%" aria-label="곶감" aria-pressed="false"></button>
+ <button class="pickDish" style="left:34.47%;top:67%" aria-label="대추" aria-pressed="false"></button>
+ <button class="pickDish" style="left:64.24%;top:67%" aria-label="생밤" aria-pressed="false"></button>
+ </div>
+ <div>
+  <h2>설에 어떤 간식을 먹었을까요?</h2>
+  <p id="dishDescription" aria-live="polite">옛 노랫말에 나오는 다섯 가지 먹거리예요. 접시를 누르면 간식을 하나씩 살펴볼 수 있어요.</p>
+  <details class="oldSource"><summary>옛 노랫말 보기</summary>
+   <p>깨강정 콩강정에 곳감대추 생률이라</p>
+   <small>《농가월령가》 12월 노래 · 17쪽</small>
+  </details>
+ </div>
+</article>
+
   <figure hidden id="relic-flying" class="trace">
    <button class="specimen" aria-label="연과 얼레를 찾아볼까요? 확대" aria-haspopup="dialog"><img src="pictures/fest-courant.jpg" alt="얼레를 든 아이들과 바닥에 놓인 가운데가 뚫린 연"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg></button>
    <figcaption><h2>연과 얼레를 찾아볼까요?</h2><p>서 있는 아이가 연실을 감는 얼레를 들었어요. 발치에 놓인 연에도 동그란 구멍이 보이나요?</p>
-    <small><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Courant_-_Souvenir_de_S%C3%A9oul,_Cor%C3%A9e-22d.jpg">모리스 쿠랑 《Souvenir de Séoul, Corée》</a> · 1900년 간행<br>위키미디어 공용 · 퍼블릭 도메인</small><button class="readScan" data-leaf="flying">연에 담은 새해 소망</button>
+    <small><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Courant_-_Souvenir_de_S%C3%A9oul,_Cor%C3%A9e-22d.jpg">모리스 쿠랑 《Souvenir de Séoul, Corée》</a> · 1900년 간행<br>위키미디어 공용 · 퍼블릭 도메인</small><div class="yuPhotoActions"><button class="readScan" data-leaf="workbench">연 가운데 구멍을 낸 까닭</button><button class="readScan" data-leaf="flying">연에 담은 새해 소망</button></div>
    </figcaption>
   </figure>
   <figure hidden id="relic-sewing" class="trace">
@@ -4540,7 +4341,7 @@ document.addEventListener('click',window.openingClick);
   </figure>
   <figure hidden id="relic-cakes" class="trace">
    <button class="specimen" aria-label="백자 수복 꽃무늬 떡살 확대" aria-haspopup="dialog"><img src="pictures/fest-161535.jpg" alt="여러 방향으로 꽃 모양 무늬판이 뻗어 있는 흰 도자기 떡살"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg></button>
-   <figcaption><h2>백자 수복 꽃무늬 떡살</h2><p>떡살에 움푹 파인 꽃잎이 보이나요? 말랑한 떡을 꾹 누르면 그 자리가 볼록한 꽃잎으로 솟아요.</p>
+   <figcaption><h2>떡에 꽃을 어떻게 새겼을까요?</h2><p>떡살은 절편처럼 말랑한 떡에 무늬를 찍는 도구예요. 이 하얀 도자기 떡살에 파인 꽃잎이 떡 위에서는 볼록하게 솟아요.</p>
     <small><a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=161535&amp;schM=view&amp;searchId=search" target="_blank" rel="noopener">조선 · 국립중앙박물관 수정90</a> · 공공누리 제1유형</small>
    </figcaption>
   </figure>
@@ -4555,7 +4356,7 @@ document.addEventListener('click',window.openingClick);
    <button class="specimen" aria-label="윷판과 윷 확대" aria-haspopup="dialog"><img src="pictures/fest-board.jpg" alt="둥근 길을 새긴 네모난 나무판과 나무 윷 네 가락, 흰 돌과 검은 돌"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg></button>
    <figcaption><h2>윷판과 윷</h2><p>오른쪽의 긴 나무 네 개가 방금 본 윷가락이에요. 왼쪽 윷판에서 바깥 길과 가운데 지름길을 손으로 짚어 보세요.</p>
     <small><a href="https://commons.wikimedia.org/wiki/File:Yut_Game_Board_and_Yut_Sticks_(2).jpg" target="_blank" rel="noopener">조선 시대 윷판과 윷 · 사진 고려, 2020</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
-    <div class="yuPhotoActions"><button class="readScan" data-leaf="mat">옛날에도 말을 네 개씩 썼을까요?</button><button class="readScan" id="yuReplay">말 옮겨 보기</button></div>
+    <div class="yuPhotoActions"><button class="readScan" data-leaf="mat">옛날에도 말을 네 개씩 썼을까요?</button><button class="readScan" id="yuReplay">윷 던지고 말 옮기기</button></div>
    </figcaption>
   </figure>
   <article hidden id="relic-yut" class="trace">
@@ -4588,6 +4389,7 @@ document.addEventListener('click',window.openingClick);
       <g id="yuPlayer" fill="#007773"><use href="#yuStone"/></g>
      </g>
     </svg>
+    <button id="castSticks" type="button">윷 던지기</button>
     <p id="yuSteps" role="status"></p>
     <div class="yuMeeting" role="group" aria-label="두 말이 같은 칸에 멈춘 모습 보기">
      <strong>같은 칸에서 만나면?</strong><button>업기</button><button>잡기</button>
@@ -6350,7 +6152,7 @@ function boot(){
  if(window.pendingStory&&unit===1&&!storybook.open)find('.enter').click();
 }
 
-function makeYut(canvas,onResult){
+function makeYut(canvas){
  const ctx=canvas.getContext('2d'),pi=Math.PI,cos=Math.cos,sin=Math.sin;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const rand=(a,b)=>a+(b-a)*Math.random();
@@ -6518,7 +6320,7 @@ function makeYut(canvas,onResult){
  }
  function finish(){
   rest=flight.map(f=>f.to);flight=null;raf=0;paint(rest);
-  relax();onResult(rest.filter(p=>p.flat).length)
+  relax()
  }
  function step(now){
   if(!flight||paused)return;
@@ -6577,7 +6379,7 @@ function makeYutGuide(){
  const places=[[0,93],[28.7,88.4],[54.7,75.2],[75.2,54.7],[88.4,28.7],[93,0]];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let initial,distance,mode;
- function playDemo(){
+ function playDemo(delay=150){
   const faces=distance%5;
   const sides=initial.filter(Boolean).length===faces?initial:sticks.map((_,i)=>i<faces);
   moves.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===distance)));
@@ -6606,12 +6408,29 @@ function makeYutGuide(){
    hops.push(translate((a+c)/2,(b+d)/2-13),i===distance?end:translate(c,d))
   }
   const duration=distance*340;
-  piece.animate({transform:hops},{duration,delay:150,fill:'backwards'});
+  piece.animate({transform:hops},{duration,delay,fill:'backwards'});
   if(mode===1)other.animate([
    {transform:target,opacity:1},{transform:translate(x+15,y-18),opacity:1,offset:.23},
    {transform:translate(-28,93),opacity:0}
-  ],{duration:540,delay:duration+110,fill:'backwards'})
+  ],{duration:540,delay:duration+delay-40,fill:'backwards'})
  }
+ // Only the optional game lets the reader throw or change the roll.
+ id('castSticks').onclick=()=>{
+  initial=sticks.map(()=>Math.random()<.5);
+  distance=initial.filter(Boolean).length||5;mode=-1;
+  playDemo(640);
+  if(reduced.matches)return;
+  sticks.forEach((stick,i)=>{
+   stick.getAnimations().forEach(a=>a.cancel());
+   stick.animate([
+    {translate:'0 0',rotate:'0deg'},
+    {translate:(i-1.5)*6+'px -52px',rotate:(i%2?21:-21)+'deg',offset:.46},
+    {translate:'0 0',rotate:'0deg',offset:.83},
+    {translate:'0 -4px',rotate:'0deg',offset:.92},
+    {translate:'0 0',rotate:'0deg'}
+   ],{duration:540+36*i,easing:'ease-in-out'})
+  })
+ };
  moves.forEach((b,i)=>b.onclick=()=>{distance=i+1;playDemo()});
  encounters.forEach((b,i)=>b.onclick=()=>{mode=mode===i?-1:i;playDemo()});
  return sides=>{
@@ -6721,8 +6540,7 @@ function showLunarStory(page,title,source,url){
  visit(2);
 }
 
-// Each caption has a reading interval. A final beat either changes the scene
-// or gives the class as much time as it needs to discuss a prompt.
+// Leave a little extra reading time after a question, then continue the story.
 function captionReel(){
  let lines=[],i=0,timer,held=false,until=0,remaining=0,finish=null;
  function clear(){
@@ -6749,7 +6567,7 @@ function captionReel(){
   if(held===value)return;
   held=value;
   if(!held){schedule();return}
-  if(timer){clearTimeout(timer);timer=null;remaining=Math.max(1400,until-performance.now())}
+  if(timer){clearTimeout(timer);timer=null;remaining=Math.max(2200,until-performance.now())}
  }
  function start(cue,onEnd){
   clear();i=0;finish=onEnd;
@@ -6774,7 +6592,7 @@ function winterDetail(key){
  const moment={
   solstice:[1,50,58,1.55],supper:[2,50,0,1.53],
   neighbour:[2,48,0,1.4],dumplings:[2,49,0,1.1],
-  treats:[2,48,100,1],room:[1,46,60,1.17],
+  room:[1,46,60,1.17],
   vigil:[1,93,71,2.15],prank:[2,40,100,1.1],
   sunrise:[1,49,53,1.15],blessings:[2,50,0,1.2],
   fullmoon:[1,52,0,1],meal:[2,50,100,1.25],
@@ -6789,21 +6607,13 @@ function winterDetail(key){
  if(key==='moon')ink='<svg viewBox="0 0 600 300"><mask id="waning"><circle cx="300" cy="115" r="65" fill="white"/><ellipse class="shade" cx="313" cy="111" rx="63" ry="66"/></mask><circle cx="300" cy="115" r="65" mask="url(#waning)" fill="#fff3be"/></svg>';
  if(key==='workbench')ink='<svg viewBox="0 0 600 300"><g fill="none" stroke-linecap="round" stroke-width="5" stroke="#176471" class="draft"><path d="M5 75C186 63 219 201 305 151L339 135"/><path d="M44 108C138 108 232 210 312 168L355 135"/></g><g transform="translate(300 150) rotate(13) scale(2.7)"><use href="#bangpae"/></g><g fill="none" stroke-linecap="round" stroke-width="5" stroke="#13788b" class="draft"><path d="M305 151C379 75 471 175 562 88"/><path d="M312 168C384 95 478 194 574 114"/></g><path d="M544 90L567 83L558 105M557 115L580 109L572 130" stroke="#13788b" stroke-width="5" fill="none"/></svg>'
  if(key==='flying')ink='<svg viewBox="0 0 600 300"><g class="wishFlight"><use href="#bangpae" transform="scale(1.65)"/></g></svg>';
- if(key==='treats'){
-  const tray=find('.feastTable svg',villageHome).cloneNode(true);
-  find('defs',tray)?.remove();
-  tray.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-  const selected=plates.findIndex(b=>b.getAttribute('aria-pressed')==='true');
-  els('.treatDish',tray).forEach((item,i)=>item.setAttribute('opacity',selected<0||selected===i?1:.55));
-  ink=tray.outerHTML
- }
  if(key==='lane')ink='<i class="laneGuest"><img alt="" src="'+find(".stride img",villageHome).src+'"></i>';
  const url=key==='daylight'||key==='moon'||key==='workbench'?getComputedStyle(find('.eveShot.daylight',villageHome)).getPropertyValue('--panel'):
  key==='mat'?'url('+find('#relic-mat img').src+')':
  key==='fullmoon'?'url('+find('.moonHill img').src+')':
  key==='dumplings'?'url('+id('dumplingRoom').getAttribute('href')+')':
  key==='blessings'?'url('+id('blessingsStreet').getAttribute('href')+')':
- getComputedStyle(find('.eveShot.'+key+' :is(.eveView,.artFrame,.feastTable)',villageHome)).getPropertyValue(rows===2?(key==='meal'||key==='flying'?'--fest':'--panel'):'--still');
+ getComputedStyle(find('.eveShot.'+key+' :is(.eveView,.artFrame)',villageHome)).getPropertyValue(rows===2?(key==='meal'||key==='flying'?'--fest':'--panel'):'--still');
  const box=document.createElement('div');box.className='detailArt show-'+key;
  box.setAttribute('aria-hidden','true');
  box.style.backgroundImage=url;
@@ -6849,16 +6659,22 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
  const observe={
   market:'사진 속 장터는 1900년대 초 서울 창내장이에요. 오늘날의 시장과 닮은 곳을 찾아보세요.',
   pounding:'‘쿵, 쿵’ 소리를 떠올리며 두 손으로 책상을 가볍게 두드려 보세요.',
-  neighbour:'‘난화먹세’를 오늘 우리가 쓰는 말로 바꿔 읽어 볼까요?',
   solstice:'옛사람들은 팥의 붉은빛이 나쁜 기운을 쫓는다고 믿었어요.',
   workbench:'바람이 지나가는 길을 손가락으로 그려 보세요.'
  }[key];
  page.innerHTML='<div class="sourceReading">'+visual+'<div class="sourceCopy"><h2>'+title+'</h2>'+
   '<p>'+words+'</p>'+(observe?'<p class="observe">'+observe+'</p>':'')+note+'</div></div>';
- if(key==='dumplings'){
+ const next={
+  market:['treats','설 간식상 살펴보기'],
+  dumplings:['recipe','《음식디미방》 만두법 원문 사진 보기'],
+  pounding:['cakes','떡에 무늬를 찍는 떡살 보기'],
+  sunrise:['compare','2026년 양력 설과 음력 설 비교하기']
+ }[key];
+ if(next){
   const show=document.createElement('button');
-  show.className='readScan';show.textContent='《음식디미방》 만두법 원문 사진 보기';
-  show.onclick=()=>inspectScene('dumplings');
+  show.className='readScan';show.textContent=next[1];
+  if(key==='sunrise')show.id='openCalendars';
+  show.onclick=()=>inspectScene(next[0]);
   find('.sourceCopy',page).append(show)
  }
  if(photo)photoFocus(page,key);
@@ -6899,20 +6715,12 @@ function photoFocus(scope,key){
 const villageHome=id('welcome'),storyButton=id('tellStory'),pauseButton=id('pauseStory');
 const openingLines=els('#narration [data-place]',villageHome);
 const seenStory='bokjumeoni.winter.gathering4';
-const thoughtStops=new Set(['neighbour','treats','mat','blessings','fullmoon']);
+const storyMore=id('storyMore');
 const music=id('eveMusic'),musicSwitch=id('musicSwitch');
-const forwardScene=id('readAhead'),backScene=id('readBack'),castButton=id('castSticks');
-const hint=id('tapHint'),artifact=id('artifact'),when=id('storyWhen');
+const forwardScene=id('readAhead'),backScene=id('readBack');
+const artifact=id('artifact'),when=id('storyWhen');
 const objectButtons=els('.findObject',villageHome);
-let hintTimer,contact,dragged=false;
-function clearHint(){
- clearTimeout(hintTimer);hint.hidden=true
-}
-function startHint(){
- hint.textContent='반짝이는 물건을 눌러 보세요';
- hint.hidden=false;
- hintTimer=setTimeout(clearHint,2950)
-}
+let contact,dragged=false;
 // A turned leaf bends around the spine. Its ruled lines follow the same curved
 // surface, and the upper corner lags behind the hand at the near edge.
 const turnPaper=(()=>{
@@ -6945,8 +6753,8 @@ const turnPaper=(()=>{
  }
  return active=>{cancelAnimationFrame(frame);reading.style.opacity=0;last=start=0;if(active&&motion())frame=requestAnimationFrame(tick)}
 })();
-const plates=els('.pickDish',villageHome),platterText=find('#narration [data-place="treats"]');
-const feastIntro=platterText.innerHTML;
+const plates=els('.pickDish',artifact),platterText=id('dishDescription');
+const feastIntro=platterText.textContent;
 const flavours=[
  '작은 깨알들이 촘촘하게 모였어요. 옆에 있는 콩강정과 알갱이 모양을 비교해 보세요.',
  '깨보다 큰 콩알이 하나하나 보여요. 고소한 콩을 깨물면 어떤 소리가 날까요?',
@@ -6955,22 +6763,10 @@ const flavours=[
  '옛 노래에 나오는 ‘생률’은 날밤이에요. 반짝이는 갈색 껍질 속에는 어떤 빛깔의 알맹이가 있을까요?'
 ];
 function chooseDish(index){
- if(index>=0)villageHome.classList.add('thinking');
- if(index>=0)villageReel.clear();
  plates.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
- platterText.innerHTML=index<0?feastIntro:'<b>'+plates[index].getAttribute('aria-label')+'</b><br> '+flavours[index];
- if(index<0&&villageHome.classList.contains('thinking')){
-  const lines=els('.filmLine',platterText);
-  lines.forEach((line,i)=>line.hidden=i!==lines.length-1)
- }
- if(index>=0){
-  const link=document.createElement('button');
-  link.id='dishRecord';link.textContent='옛 노랫말 보기';link.setAttribute('aria-haspopup','dialog');
-  link.onclick=()=>inspectScene();platterText.append(link)
- }
+ platterText.textContent=index<0?feastIntro:plates[index].getAttribute('aria-label')+' · '+flavours[index]
 }
 plates.forEach((button,i)=>button.onclick=()=>chooseDish(button.getAttribute('aria-pressed')==='true'?-1:i));
-const initialCast=id('castResult').innerHTML;
 let storySeen=false,storyStep=0,paused=false,playMusic=false,game;
 try{storySeen=localStorage.getItem(seenStory)==='seen'}catch{}
 function storyControl(button,label){
@@ -7010,7 +6806,7 @@ artifact.addEventListener('click',e=>{if(e.target===artifact)artifact.close()});
 const winterPages={
  yearpath:{title:"섣달이 지나면 무슨 달이 올까요?",source:"한국민족문화대백과사전 〈겨울〉",url:"https://encykorea.aks.ac.kr/Article/E0002124"},
  fullmoon:{title:"보름달을 보며 무엇을 빌었을까요?",words:"정월대보름에 농부는 곡식이 잘 자라기를, 서당에 다니는 아이는 공부가 늘기를 빌었대요. 여러분이라면 어떤 소원을 빌고 싶나요?",source:"한국민족문화대백과사전 〈달맞이〉",url:"https://encykorea.aks.ac.kr/Article/E0013726"},
- daylight:{title:"음력 11월을 왜 동짓달이라고 할까요?",words:"동지는 일 년 중 밤이 가장 긴 날이에요. 음력 11월에 동지가 들어서 ‘동짓달’이라는 이름이 붙었어요.",source:"한국민족문화대백과사전 〈동지〉",url:"https://encykorea.aks.ac.kr/Article/E0016784"},
+ daylight:{title:"음력 11월을 왜 동짓달이라고 할까요?",words:"동지는 일 년 중 밤이 가장 긴 날이에요. 옛 달력에서는 동지가 있는 달을 음력 11월로 정했어요. 그래서 이 달을 ‘동짓달’이라고도 불러요.",source:"한국민족문화대백과사전 〈동지〉",url:"https://encykorea.aks.ac.kr/Article/E0016784"},
  solstice:{title:"동지를 작은설이라고 부른 까닭은?",words:"동지가 지나면 낮이 다시 길어져요. 옛사람들은 새해를 맞는 것처럼 여겨 ‘작은설’이라고도 불렀어요."},
  supper:{title:"왜 새알심이라고 불렀을까요?",words:"팥죽 속 하얀 떡이 작은 새의 알과 닮아서 붙은 이름이에요. 찹쌀가루를 반죽해 손바닥으로 동글동글 굴려 만들어요."},
  neighbour:{title:"팥죽을 누구와 나눴을까요?",words:"이웃과 친척에게 나눠 주었어요. 《농가월령가》에는 팥죽을 함께 먹자는 대목이 있어요.",source:"《농가월령가》 11월 노래 · 16쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=16",quote:"난화먹세",gloss:"‘나눠 먹자’라는 말이에요."},
@@ -7050,56 +6846,54 @@ const winterLeaves={
  meal:[65,[71.8,74.1,91.1]],
  blessings:[66,[34,27.0,54.9]]
 };
-function readRecord(page,cue){
- const key=cue.dataset.place;
- const record=winterPages[key];
- if(key==='yearpath')showLunarStory(page,record.title,record.source,record.url);
- else drawWinterGuide(page,key,record);
-}
-function inspectScene(object,key=object,origin){
- const calendar=origin==='compare';
- if(object&&id('relic-'+object)&&!find('.lookAt',id('relic-'+object)))photoFocus(id('relic-'+object),object);
- 
+// A detail can be reached from its painted object, the player or the topic index.
+function inspectScene(key,fromPhoto){
+ const page=id('recordLeaf'),calendar=key==='compare';
+ const photo=key==='recipe'?'dumplings':key;
+ const target=(!fromPhoto&&key!=='dumplings')?id('relic-'+photo):null;
  const refocus=artifact.open;
- els('.trace',artifact).forEach(fig=>fig.hidden=fig.id!=='relic-'+object);
- if(object){
-  const source=find('#relic-'+object+' img',artifact);
-  if(source?.complete&&!source.naturalWidth)source.src=source.src
- }
- const page=id('recordLeaf');
- artifact.classList.toggle('lunarView',!object&&(calendar||openingLines[storyStep].dataset.place==='yearpath'));
- page.classList.toggle('shortGuide',!object&&!artifact.classList.contains('lunarView'));
- page.hidden=!!object;
- if(calendar){
-  readRecord(page,openingLines.find(line=>line.dataset.place==='yearpath'));
-  id('lunarCompare').click()
- }else if(!object&&!origin)readRecord(page,openingLines[storyStep]);
- if(!object&&key&&origin){
-  readRecord(page,openingLines.find(line=>line.dataset.place===key));
-  const back=document.createElement('button');
-  back.className='readScan';back.textContent='사진으로 돌아가기';
-  back.onclick=()=>inspectScene(origin);find('.sourceCopy',page).append(back)
+ els('.trace',artifact).forEach(fig=>fig.hidden=fig!==target);
+ const lunar=calendar||key==='yearpath';
+ artifact.classList.toggle('lunarView',lunar);
+ page.classList.toggle('shortGuide',!target&&!lunar);
+ page.hidden=!!target;
+ if(target){
+  if(!find('.lookAt',target))photoFocus(target,photo);
+  if(photo==='treats'){
+   chooseDish(-1);
+   find('details',target).open=false
+  }
+ }else if(lunar){
+  const record=winterPages.yearpath;
+  showLunarStory(page,record.title,record.source,record.url);
+  if(calendar)id('lunarCompare').click()
+ }else{
+  drawWinterGuide(page,key,winterPages[key]);
+  if(fromPhoto){
+   const back=document.createElement('button');
+   back.className='readScan';back.textContent='사진으로 돌아가기';
+   back.onclick=()=>inspectScene(fromPhoto);find('.sourceCopy',page).append(back)
+  }
  }
  if(!refocus)artifact.showModal();
  else{
-  const title=find('h2',object?id('relic-'+object):page);
+  const title=find('h2',target||page);
   title.tabIndex=-1;title.focus({preventScroll:true})
  }
- artifact.scrollTop=0;syncStory()
+ artifact.scrollTop=0;
+ if(telling())syncStory()
 }
-bind('[data-leaf]',b=>inspectScene(undefined,b.dataset.leaf,b.dataset.leaf),artifact);
-objectButtons.forEach(b=>b.onclick=()=>inspectScene(b.dataset.relic==='vigil'?undefined:b.dataset.relic));
-id('openCalendars').onclick=()=>inspectScene(undefined,undefined,'compare');
-id('backToDumpling').onclick=()=>inspectScene();
+bind('[data-leaf]',b=>inspectScene(b.dataset.leaf,b.closest('.trace').id.slice(6)),artifact);
+objectButtons.forEach(b=>b.onclick=()=>inspectScene(b.dataset.relic));
+storyMore.onclick=()=>inspectScene(villageHome.dataset.scene);
+id('backToDumpling').onclick=()=>inspectScene('dumplings');
 // Coordinates use each picture's own frame, including the separate portrait paintings.
-// Keep the indicator hollow so the child can see the thing being touched.
 const storyTargets={
  yearpath:['책력에서 달 이름 찾기',56,63,21,13],
  daylight:['해가 지고 긴 밤이 오는 모습 보기',50.15,43.7,12,21],
  solstice:['팥죽과 작은설',48,53,14,11,46,60],
  supper:['새알심과 동짓날 팥죽',50.6,30,41,27],
  neighbour:['이웃과 나눈 팥죽',47,55,10,12],
- workbench:['방패연의 둥근 구멍으로 바람이 빠지는 모습 보기',43.2,50,32,54],
  market:['북어가 나오는 옛 노랫말과 장터 사진',48.4,45,10,27,56,48],
  dumplings:['메밀만두 이야기',41.7,52.5,13,14],
  pounding:['떡을 치는 옛 사진',49.4,70.6,18,14],
@@ -7115,13 +6909,13 @@ const storyTargets={
 };
 for(const [place,[name,x,y,w,h,px=x,py=y]] of Object.entries(storyTargets)){
  const shot=find('.eveShot.'+place,villageHome);
- const frame=find(place==='lane'?'.footpath':'.artFrame,.eveView,.winterBookView,.moonHill,.neolYard,.kiteDesk',shot);
+ const frame=find(place==='lane'?'.footpath':'.artFrame,.eveView,.winterBookView,.moonHill,.neolYard',shot);
  const spot=document.createElement('button');
  spot.type='button';spot.className='storySpot';spot.hidden=true;
  spot.setAttribute('aria-label',name);spot.setAttribute('aria-haspopup','dialog');
  spot.style.cssText='--sx:'+x+'%;--sy:'+y+'%;--sw:'+w+'%;--sh:'+h+'%;--px:'+px+'%;--py:'+py+'%';
  spot.innerHTML='<span aria-hidden="true"></span>';
- spot.onclick=()=>inspectScene();
+ spot.onclick=()=>inspectScene(place);
  frame.append(spot)
 }
 const storySpots=els('.storySpot',villageHome);
@@ -7137,31 +6931,17 @@ function setTime(label){
 }
 
 const showYutGuide=makeYutGuide();
-id('learnYut').onclick=()=>showYutGuide(game.sides);
 id('yuObject').onclick=()=>inspectScene('mat');
-id('yuReplay').onclick=()=>showYutGuide(game.sides);
-function showRoll(flat){
- const name=['모','도','개','걸','윷'][flat],steps=['다섯','한','두','세','네'][flat];
- const faces=['모두 둥근 면','납작한 면 한 개','납작한 면 두 개','납작한 면 세 개','모두 납작한 면'][flat];
- const particle=flat===3||flat===4?'이':'가';
- id('castResult').innerHTML=faces+', <b>'+name+'</b>'+particle+' 나왔어요! <br>말을 '+steps+' 칸 옮겨요.'+([0,4].includes(flat)?' 한 번 더 던질 수 있어요.':'');
- castButton.textContent='다시 던지기';castButton.removeAttribute('aria-disabled')
-}
-castButton.onclick=()=>{
- if(castButton.hasAttribute('aria-disabled'))return;
- paused=false;syncStory();
- castButton.setAttribute('aria-disabled','true');
- game.toss()
-};
+id('yuReplay').onclick=()=>showYutGuide(game?.sides||[true,false,true,false]);
 function finishVillage(remember=true){
  const redirect=villageHome.contains(document.activeElement);
- clearHint();villageReel.clear();music.pause();game?.stop();mallet.sync(false,true);
+ storyMore.hidden=true;villageReel.clear();music.pause();game?.stop();mallet.sync(false,true);
  if(artifact.open)artifact.close();
  objectButtons.concat(storySpots).forEach(b=>b.hidden=true);
  if(id('eveNote').open)id('eveNote').close();
  if(id('lens').open)id('lens').close();
  els('.eveShot.running',villageHome).forEach(e=>e.classList.remove('running'));
- villageHome.classList.remove('opening','frozen','paused','thinking');
+ villageHome.classList.remove('opening','frozen','paused');
  villageHome.dataset.scene='gifts';
  id('narration').hidden=true;
  id('giftQuestion').hidden=false;
@@ -7174,40 +6954,34 @@ function finishVillage(remember=true){
 }
 function showMoment(index){
  if(!telling()||index<0)return;
- if(index>openingLines.length){finishVillage();return}
- clearHint();storyStep=index;
- const cue=openingLines[index],place=cue?.dataset.place||'question';
+ if(index>=openingLines.length){finishVillage();return}
+ storyStep=index;
+ const cue=openingLines[index],scene=cue.dataset.place;
+ storyMore.hidden=!index;
  const previous=villageHome.dataset.scene;
- const scene=place;
  if(!index||scene!==previous){
   els('.eveShot',villageHome).forEach(e=>e.classList.toggle('running',e.classList.contains(scene)));
   villageHome.dataset.scene=scene;turnPaper(scene==='yearpath');
  }
  const hadObjectFocus=objectButtons.includes(document.activeElement)||storySpots.includes(document.activeElement);
- objectButtons.forEach(b=>b.hidden=b.dataset.relic!==place);
+ objectButtons.forEach(b=>b.hidden=b.dataset.relic!==scene);
  storySpots.forEach(b=>b.hidden=!b.closest('.running'));
- plates.forEach(b=>b.hidden=place!=='treats');
- if(place==='treats')chooseDish(-1);
- const moveFocus=plates.includes(document.activeElement)||id('narration').contains(document.activeElement)||(!index&&document.activeElement===backScene);
+ const focused=document.activeElement;
+ const moveFocus=focused===forwardScene||(focused===backScene&&!index)||(focused===storyMore&&storyMore.hidden);
  openingLines.forEach(line=>line.hidden=line!==cue);
- id('narration').hidden=!cue;
- id('giftQuestion').hidden=!!cue;
- villageHome.setAttribute('aria-labelledby',cue?'narration':'giftQuestion');
- setTime(cue?.dataset.time||'');
+ id('narration').hidden=false;
+ id('giftQuestion').hidden=true;
+ villageHome.setAttribute('aria-labelledby','narration');
+ setTime(cue.dataset.time);
  backScene.hidden=index===0;
- forwardScene.textContent=cue?(motion()?'다음 장면':'계속 보기'):'수업 고르기';
+ forwardScene.textContent=motion()?'다음 장면':'계속 보기';
  if(moveFocus||hadObjectFocus)villageHome.focus({preventScroll:true});
- if(place==='mat'){
-  if(!game)game=makeYut(id('sticks'),showRoll);else game.reset();
-  id('castResult').innerHTML=initialCast;castButton.textContent='윷 던지기';castButton.removeAttribute('aria-disabled')
+ if(scene==='mat'){
+  if(!game)game=makeYut(id('sticks'));else game.reset();
+  if(motion())game.toss()
  }else game?.stop();
- villageHome.classList.remove('thinking');
- const stop=thoughtStops.has(place);
- const waitForClass=()=>villageHome.classList.add('thinking');
- if(!cue||!motion())waitForClass();
  villageReel.start(cue,()=>{
-  if(!telling()||storyStep!==index)return;
-  if(stop)waitForClass();else showMoment(index+1)
+  if(telling()&&storyStep===index)showMoment(index+1)
  });
  paused=false;syncStory()
 }
@@ -7216,7 +6990,7 @@ function openVillage(replay=false){
  if(replay){up();music.currentTime=0}
  storyControl(storyButton,'이야기 건너뛰기');
  villageHome.classList.add('opening');
- showMoment(0);startHint();
+ showMoment(0);
  if(replay)villageHome.focus({preventScroll:true})
 }
 backScene.onclick=()=>showMoment(storyStep-1);
@@ -7247,28 +7021,53 @@ document.addEventListener('keydown',e=>{
  const delta=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'||(!button&&['Enter',' '].includes(e.key))?1:0;
  if(delta){e.preventDefault();if(!e.key.startsWith('Arrow')&&villageReel.step())return;showMoment(storyStep+delta)}
 });
+// This index opens the same records without starting a new playback.
 id('openNote').onclick=()=>{
  const menu=find('.winterIndex');
- menu.replaceChildren();
- for(const [scene,name,question] of [
-  ['yearpath','책력','섣달 다음은 무슨 달일까요?'],
-  ['supper','팥죽','하얀 떡을 왜 새알심이라고 할까요?'],
-  ['workbench','방패연','바람이 어디로 빠져나갈까요?'],
-  ['market','설 준비','장터에서 무엇을 샀을까요?'],
-  ['pounding','떡메질','옛 노랫말에 어떤 소리가 날까요?'],
-  ['room','묵은세배','설 전날에도 절을 했을까요?'],
-  ['mat','윷놀이','윷이 나오면 몇 칸 갈까요?'],
-  ['sunrise','설날','2026년 양력과 음력 설은 언제일까요?'],
-  ['fullmoon','대보름','어떤 소원을 빌었을까요?']
- ]){
-  const b=document.createElement('button');
-  b.innerHTML='<b>'+name+'</b><span>'+question+'</span>';
-  b.onclick=()=>{
-   id('eveNote').close();
-   openVillage(true);
-   showMoment(openingLines.findIndex(c=>c.dataset.place===scene))
-  };
-  menu.append(b)
+ if(!menu.children.length){
+  const groups=[
+   ['동짓달',[
+    ['yearpath','책력','섣달 다음은 무슨 달일까요?'],
+    ['daylight','동지','왜 동짓달이라고 할까요?'],
+    ['solstice','작은설','동지를 작은설이라고 한 까닭은?'],
+    ['supper','새알심','무엇으로 빚었을까요?'],
+    ['neighbour','팥죽','누구와 나눠 먹었을까요?']]],
+   ['섣달의 설 준비',[
+    ['flying','연날리기','사진 속 연과 얼레를 찾아볼까요?'],
+    ['workbench','방패연','왜 가운데에 구멍이 있을까요?'],
+    ['sewing','설빔','색동소매에 몇 가지 색이 보이나요?'],
+    ['market','장보기','장에서 무엇을 샀을까요?'],
+    ['dumplings','만두','메밀로 무엇을 만들었을까요?'],
+    ['pounding','떡메질','쿵쿵 소리는 어디서 났을까요?'],
+    ['cakes','떡살','떡에 꽃을 어떻게 새겼을까요?'],
+    ['treats','간식상','노랫말에 나오는 간식은?']]],
+   ['한 해의 마지막 날',[
+    ['moon','그믐달','그믐이 다가오면 달은 어떻게 바뀔까요?'],
+    ['lane','등불','어두운 골목을 왜 오갔을까요?'],
+    ['room','묵은세배','설 전날에도 절을 했을까요?'],
+    ['vigil','수세','그믐밤에 왜 불을 밝혔을까요?'],
+    ['mat','윷놀이','윷을 던지고 말을 옮겨 볼까요?'],
+    ['prank','눈썹 장난','눈썹이 하얘진 까닭은?']]],
+   ['설부터 대보름까지',[
+    ['sunrise','세배','첫인사는 누구에게 드렸을까요?'],
+    ['compare','설날','2026년 양력과 음력 설은 언제일까요?'],
+    ['meal','떡국','떡국과 나이는 어떤 사이일까요?'],
+    ['blessings','덕담','어떤 말을 건네면 좋을까요?'],
+    ['seesaw','널뛰기','어떻게 번갈아 뛰었을까요?'],
+    ['fullmoon','달맞이','어떤 소원을 빌었을까요?']]]
+  ];
+  for(const [season,topics] of groups){
+   const section=document.createElement('details');
+   section.innerHTML='<summary>'+season+'</summary>';
+   for(const [key,name,question] of topics){
+    const b=document.createElement('button');
+    b.innerHTML='<b>'+name+'</b><span>'+question+'</span>';
+    b.setAttribute('aria-haspopup','dialog');
+    b.dataset.topic=key;b.onclick=()=>inspectScene(key);
+    section.append(b)
+   }
+   menu.append(section)
+  }
  }
  id('eveNote').showModal();id('eveNote').scrollTop=0
 };
