@@ -905,11 +905,21 @@ body{overflow-x:clip}
 }
 @media(max-aspect-ratio:6/5){
  #welcome:not(.opening){height:max(410px,calc(100svh - var(--lessonSpace)))}
+}
+@media(max-aspect-ratio:21/20){
  .giving :is(img,video){top:auto;bottom:0;object-position:80% 57%;height:min(83vw,76%);mask-image:linear-gradient(transparent,#000 20%)}
  .giving:after{background:linear-gradient(0deg,#fff,transparent 9%)}
  #giftQuestion{top:10%;left:0;width:100%;transform:none;text-align:center}
  #giftQuestion h1{font-size:clamp(29px,min(6vw,5.1svh),60px)}
  #giftQuestion p{margin-bottom:.25em}
+}
+@media(aspect-ratio > 21/20) and (max-aspect-ratio:6/5){
+ .giving img{object-position:69% 55%}
+ #giftQuestion{left:5%;top:48%;text-align:left;width:40%;transform:translateY(-50%)}
+ #giftQuestion p{font-size:clamp(13px,1.85vw,26px)}
+ #giftQuestion h1{font-size:3.8vw}
+}
+@media(max-aspect-ratio:6/5){
  #narration{bottom:8%;padding-inline:5vw}
  #openingTitle{font-size:clamp(30px,6vw,56px)}
  #openingTitle br{display:block}
@@ -1182,7 +1192,14 @@ body{overflow-x:clip}
 #course .think textarea,#course .yearDesk textarea,#course .yearDesk input[type=text]{font-size:16px;resize:vertical;min-width:0}
 #course .think label{display:block;margin-top:12px;font-size:clamp(16px,1.28vw,19px);line-height:1.55;font-weight:650;word-break:keep-all}
 #course .yearDesk .stepfoot,#course .think .stepfoot{margin-top:18px}
+#course .monthPick{display:block;margin:0}
+#course .monthPick summary{cursor:pointer;min-height:44px;line-height:44px;color:#155b61;font-weight:650}
+#course .monthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:8px}
 #course .monthPick button.hasWriting:not([aria-pressed=true]){background:#def2f4;color:#084a62}
+@media(max-width:390px){
+ #course .monthGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #course .monthGrid button:first-child{grid-row:span 4}
+}
 #course .yearDesk .operation{text-align:center}
 #course .yearDesk .sheet .paperNote{max-width:29em}
 #course .phase3 .paper{cursor:pointer;touch-action:pan-y}
@@ -3470,7 +3487,7 @@ body{overflow-x:clip}
 #welcome .vigil .findObject{left:57%;top:68%;width:10%;height:17%}
 #welcome .eveShot[data-film] .storySpot{animation:none}
 #welcome .eveShot[data-film]~.snow{display:none}
-#welcome .giving .paintedFilm{z-index:1;pointer-events:none}
+#periodIntro figure:has(.paintedFilm) img{display:none}
 #giftPrelude .giftStage:not(.note,.basket) .giftPlate{animation:none;aspect-ratio:718/356}
 #giftPrelude .giftPlate:has(.paintedFilm)>:not(.paintedFilm){display:none}
 #giftPrelude .giftPlate:has(.paintedFilm){background:none}
@@ -3743,7 +3760,8 @@ body{overflow-x:clip}
  display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5.5%;
  font-size:clamp(16px,min(1.55vw,2.68dvh),26px);letter-spacing:-.02em
 }
-.periodLayout img{display:block;width:100%;height:auto;border-radius:8px}
+.periodLayout :is(img,video){display:block;width:100%;height:auto;border-radius:8px}
+.periodLayout video{aspect-ratio:1920/866;object-fit:contain}
 .periodLayout figure{margin:0}
 .periodLayout figcaption{font-size:.86em;margin-top:.5em;color:#bed4e4;text-align:center}
 #periodIntro:not([data-period=daylight]) figcaption{display:none}
@@ -3758,7 +3776,7 @@ body{overflow-x:clip}
 @media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){
  #periodIntro{background:linear-gradient(#1b3c58,#0a1e38 70%)}
  .periodLayout{width:min(86%,32em);grid-template-columns:1fr;gap:3dvh;font-size:clamp(15px,2.1dvh,21px)}
- .periodLayout img{width:auto;max-width:100%;margin-inline:auto;max-height:28dvh;object-fit:contain}
+ .periodLayout :is(img,video){width:auto;max-width:100%;margin-inline:auto;max-height:28dvh;object-fit:contain}
  .periodLayout h2{font-size:2.05em}
  .periodLayout p{font-size:1em}
  .periodLayout ul{margin:.8em 0 1.1em;padding-top:.7em}
@@ -3768,17 +3786,17 @@ body{overflow-x:clip}
  .periodLayout h2{font-size:1.9em;margin:.12em 0 .24em}
  .periodLayout p{font-size:1em;line-height:1.5}
  .periodLayout ul{margin:.65em 0 .85em;padding-top:.6em}
- .periodLayout img{max-height:23dvh;object-fit:contain}
+ .periodLayout :is(img,video){max-height:23dvh;object-fit:contain}
 }
 @media(orientation:portrait) and (max-height:510px){
  .periodLayout{gap:10px}
- .periodLayout img{max-height:20dvh}
+ .periodLayout :is(img,video){max-height:20dvh}
 }
 @media(orientation:landscape) and (max-height:490px){
  .periodLayout{grid-template-columns:38% 1fr;gap:4%;width:93%;font-size:14px;padding:64px 0 10px}
  .periodLayout small{display:inline-block}
  .periodLayout h2{display:inline-block;margin:0 0 .2em .45em;font-size:1.65em}
- .periodLayout img{max-height:52dvh}
+ .periodLayout :is(img,video){max-height:52dvh}
  .periodLayout ul{margin:.5em 0 .7em;padding-top:.5em}
  .periodLayout li+li{margin-top:.1em}
 }
@@ -3971,7 +3989,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <div data-chapter="daylight" hidden>
      <small>양력 12월 22일 무렵</small>
      <h2>동지</h2>
-     <p>일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요. 동지가 드는 음력 11월을 <b>동짓달</b>이라고 불러요.</p>
+     <p>일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요. 동지가 들어 있는 음력 11월을 <b>동짓달</b>이라고 해요.</p>
      <ul>
       <li>새해 달력인 책력을 주고받았어요.</li>
       <li>팥죽을 쑤어 이웃과 나눠 먹었어요.</li>
@@ -3980,19 +3998,19 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <div data-chapter="flying" hidden>
      <small>음력 12월</small>
      <h2>섣달</h2>
-     <p>한 해의 마지막 달이에요. 집집마다 설을 맞을 준비로 바빴어요.</p>
+     <p>설을 준비하는 한 해의 마지막 달이에요.</p>
      <ul>
       <li>아이들은 겨울바람에 연을 날렸어요.</li>
-      <li>설날에 입을 새 옷인 설빔을 마련했어요.</li>
+      <li>설날에 입을 새 옷인 <b>설빔</b>을 마련했어요.</li>
       <li>장을 보고 만두를 빚고 떡을 만들었어요.</li>
      </ul>
     </div>
     <div data-chapter="moon" hidden>
      <small>음력 12월 마지막 날</small>
      <h2>섣달그믐</h2>
-     <p>음력으로 한 달의 마지막 날을 <b>그믐</b>이라고 해요. 섣달그믐 밤을 보내면 새해가 와요.</p>
+     <p><b>그믐</b>은 한 달의 마지막 날이에요. 섣달그믐이 지나면 설날이에요.</p>
      <ul>
-      <li>어른들께 한 해의 마지막 절을 드렸어요.</li>
+      <li>어른들께 한 해의 마지막 절인 <b>묵은세배</b>를 드렸어요.</li>
       <li>등불을 밝히고 밤새 새해를 기다렸어요.</li>
       <li>온 가족이 모여 윷놀이도 했어요.</li>
      </ul>
@@ -4000,7 +4018,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <div data-chapter="sunrise" hidden>
      <small>음력 1월</small>
      <h2>정월</h2>
-     <p>새해의 첫 달이에요. 첫날은 <b>설날</b>, 새해 첫 보름달이 뜨는 열닷샛날은 <b>정월대보름</b>이에요.</p>
+     <p>새해 첫 달이에요. 첫날은 <b>설날</b>, 열닷샛날은 <b>정월대보름</b>이에요.</p>
      <ul>
       <li>설날에는 세배를 하고 떡국을 먹었어요.</li>
       <li>덕담을 나누고 널뛰기도 했어요.</li>
@@ -4012,10 +4030,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      <p>이웃과 한 해를 마무리하고 서로의 새해 복을 비는 시간이었어요.</p>
      <ul>
       <li><b>동지</b>에는 팥죽을 이웃과 나눴어요.</li>
-      <li><b>섣달</b>에는 설 음식을 마련하고, <b>그믐</b>에는 어른들께 감사의 절을 드렸어요.</li>
+      <li><b>섣달</b>에는 설 음식을 만들고 <b>그믐</b>에는 묵은세배를 드렸어요.</li>
       <li><b>정월</b>에는 덕담을 주고받고 첫 보름달에 소원을 빌었어요.</li>
      </ul>
-     <p>다온이처럼 새해를 맞는다면, 누구에게 어떤 선물을 건네고 싶나요?</p>
+     <p>누구에게 어떤 선물을 건네고 싶나요?</p>
     </div>
     <button id="enterPeriod" type="button"></button>
    </div>
@@ -4029,7 +4047,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <button class="readStep" id="readBack" aria-keyshortcuts="ArrowLeft">이전 장면</button>
  <button class="readStep" id="readAhead" aria-keyshortcuts="ArrowRight">계속 보기</button>
  <div id="giftQuestion" hidden>
-  <p>이번엔 내가 새해 선물을 건넬 차례야.</p>
+  <p>동지에는 팥죽을, 설날에는 덕담을 나눴어요.</p>
   <h1>연말에는 어떤 선물을 <br>주고받았을까?</h1>
  </div>
  <audio id="eveMusic" class="seasonSong" loop preload="none" src="winter-1.mp3"></audio>
@@ -6632,15 +6650,13 @@ function showFilm(key){
  frame.classList.add('filmFrame');
  playingScene=insertFilm(frame,key)
 }
-function syncFilm(held){holdFilm(playingScene,held)}
+function syncFilm(held){
+ if(playingScene?.dataset.key==='greeting')held=document.hidden||periodIntro.hidden;
+ holdFilm(playingScene,held)
+}
 document.addEventListener('visibilitychange',()=>{
  if(!telling())holdFilm(playingScene,document.hidden)
 });
-function greet(){
- if(!motion())return;
- playingScene=insertFilm(find('.giving',villageHome),'greeting');
- holdFilm(playingScene,document.hidden)
-}
 
 // Tapping or swiping can advance the film ahead of the timer.
 const villageHome=id('welcome'),storyButton=id('tellStory'),pauseButton=id('pauseStory');
@@ -6964,7 +6980,12 @@ function introducePeriod(index,page){
  find('img',periodIntro).src=winterFilms[closing?'greeting':scene][1];
  enterPeriod.textContent=closing?'새해 선물 고르기':(scene==='sunrise'?'정월':periods[periodIndex(index)].name)+' 이야기 보기';
  periodIntro.hidden=false;periodIntro.scrollTop=0;
- periodIntro.focus({preventScroll:true});syncStory()
+ periodIntro.focus({preventScroll:true});syncStory();
+ // The exchange plays once on the recap. Keep the original gift menu picture intact.
+ if(closing&&motion()){
+  playingScene=insertFilm(find('figure',periodIntro),'greeting');
+  holdFilm(playingScene,document.hidden)
+ }
 }
 enterPeriod.onclick=()=>{if(!periodIntro.hidden)playNext()};
 const replayScene=id('replayScene'),startStory=id('startStory'),boundary=id('storyBoundary');
@@ -7020,7 +7041,6 @@ function finishVillage(remember=true){
  els('.eveShot.running',villageHome).forEach(e=>e.classList.remove('running'));
  villageHome.classList.remove('opening','frozen','paused');
  villageHome.dataset.scene='gifts';
- if(unit===0&&remember)greet();
  id('narration').hidden=true;
  id('giftQuestion').hidden=false;
  villageHome.setAttribute('aria-labelledby','giftQuestion');
@@ -7931,7 +7951,8 @@ function monthPicker(){
   const edited=p&&(p.msg.trim()||p.greeting?.trim()||p.els.length||p.paper!=='#fbf3df'||Object.keys(p.notes||{}).length||(!i&&S.coverTone));
   return `<button data-month="${i}" class="${edited?'hasWriting':''}" aria-pressed="${i===S.month}">${label}</button>`
  });
- return '<div class="monthPick" role="group" aria-label="편집할 쪽">'+pages.join('')+'</div>'
+ return '<details class="monthPick"><summary>쪽 고르기 · '+pageLabel(S.month)+'</summary>'+
+  '<div class="monthGrid" role="group" aria-label="편집할 쪽">'+pages.join('')+'</div></details>'
 }
 function printAll(canvas){
  id('printSet')?.remove();
@@ -8230,6 +8251,11 @@ function bindCoverColors(draw){
 }
 function bindYear(c,p,m,draw){
  yearFiles().then(()=>{if(c.isConnected)draw()});
+ // A page change redraws the editor with its chooser closed.
+ const choices=find('.yearDesk .monthGrid',root);
+ if(choices)choices.onclick=e=>{
+  if(e.target.closest('[data-month]'))find('.yearDesk .monthPick summary',root)?.focus({preventScroll:true})
+ };
  if(m===0&&(S.step===2||S.step===3))bindCoverColors(draw);
  if(S.step===1){
   bindYearReading(draw);
