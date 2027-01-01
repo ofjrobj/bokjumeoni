@@ -868,17 +868,16 @@ body{overflow-x:clip}
 .eveControls{position:absolute;z-index:3;top:max(env(safe-area-inset-top),clamp(14px,3vw,36px));right:clamp(14px,3.2vw,60px);display:flex;align-items:center;gap:10px}
 .eveControls button{background:#ffffffe0;color:#14345e;min-width:44px;min-height:44px;padding:0;font-size:14px;box-shadow:0 4px 16px #0b325216;backdrop-filter:blur(10px)}
 .eveControls button:enabled:hover{background:#fff}
-#tellStory span{padding:0 16px}
-#welcome.opening #tellStory svg,#welcome:not(.opening) #tellStory span,#welcome:not(.opening) #pauseStory,
+#welcome.opening #tellStory svg:last-child,#welcome:not(.opening) #tellStory svg:first-child,#welcome:not(.opening) #pauseStory,
 #welcome.paused #pauseStory svg:first-child,#welcome:not(.paused) #pauseStory svg:last-child{display:none}
 #welcome.frozen *,#welcome.frozen *:after{animation-play-state:paused!important}
-#welcome.opening:not([hidden])+#lessons,#eveMore{display:none}
+#welcome.opening:not([hidden])+#lessons{display:none}
 #giftQuestion{position:absolute;z-index:2;left:6%;top:48%;transform:translateY(-50%);color:#133564;transition:top .9s,left .9s,translate .9s}
 #giftQuestion p{font-size:clamp(17px,1.72vw,36px);font-weight:600;letter-spacing:-.04em;margin-bottom:.5em;color:#28548b}
 #giftQuestion h1{font-size:clamp(28px,3.85vw,82px);line-height:1.26;letter-spacing:-.063em;margin:0;animation:none}
 #welcome[data-scene=question] #giftQuestion{left:50%;translate:-50% 0;text-align:center;width:100%;animation:eveningText .85s .35s both;transform:none;top:35%}
 #welcome[data-scene=question] .vista{background:linear-gradient(145deg,#cce4ff,#f4fbff)}
-#welcome:not(.opening){height:max(330px,calc(100svh - var(--lessonSpace) - 60px));background:#d8edf6}
+#welcome:not(.opening){height:max(330px,calc(100svh - var(--lessonSpace)));background:#d8edf6}
 :root{--lessonSpace:clamp(108px,17svh,205px)}
 .giving{background:linear-gradient(150deg,#d7eef5,#e2f2ff 80%)}
 .giving :is(img,video){display:block;position:absolute;right:0;top:0;width:100%;height:100%;object-fit:cover;object-position:78% 55%}
@@ -900,20 +899,12 @@ body{overflow-x:clip}
 #welcome:not([hidden])+#lessons span{font-size:max(.62em,13px);letter-spacing:.02em;color:#3364a3;font-weight:650}
 #welcome:not([hidden])+#lessons small{display:block;font-weight:400;font-size:.7em;letter-spacing:-.025em;color:#496687}
 #welcome:not([hidden])+#lessons button:is(:hover,:focus-visible){color:#006592;translate:0 -3px}
-#welcome:not([hidden]):not(.opening)~#eveMore{display:block;text-align:center;padding-bottom:16px}
-#openNote{color:#365d88;font-size:14px;text-underline-offset:5px;text-decoration:underline;text-decoration-color:#365d8855}
-#eveNote[open]{display:block;overscroll-behavior:contain;width:min(92%,590px);text-align:left;padding:clamp(20px,4vw,42px);line-height:1.72;color:#253f68;animation:eveningText .35s ease-out}
-#eveNote h2{color:#112f5e;line-height:44px;font-size:clamp(19px,4.8vw,25px)}
-#eveNote form{float:right;position:sticky;top:0;z-index:1;background:#fffffff5;border-radius:50%}
-#eveNote button{width:44px;padding:0}
-#eveNote p{margin-top:1.1em}
-#eveNote a{color:#205590;font-size:.87em;display:inline-block;padding-top:.24em;text-underline-offset:4px}
 @media(min-aspect-ratio:19/10){
  .giving :is(img,video){width:auto;object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 36%)}
  #giftQuestion h1{font-size:min(4vw,8dvh)}
 }
 @media(max-aspect-ratio:6/5){
- #welcome:not(.opening){height:max(410px,calc(100svh - var(--lessonSpace) - 60px))}
+ #welcome:not(.opening){height:max(410px,calc(100svh - var(--lessonSpace)))}
  .giving :is(img,video){top:auto;bottom:0;object-position:80% 57%;height:min(83vw,76%);mask-image:linear-gradient(transparent,#000 20%)}
  .giving:after{background:linear-gradient(0deg,#fff,transparent 9%)}
  #giftQuestion{top:10%;left:0;width:100%;transform:none;text-align:center}
@@ -949,10 +940,9 @@ body{overflow-x:clip}
  #narration{bottom:3.5%}
  #narration p{font-size:clamp(13px,3.7dvh,17px);line-height:1.4}
  #openingTitle{font-size:7dvh}
- #welcome:not(.opening){height:max(226px,calc(100svh - 125px))}
+ #welcome:not(.opening){height:max(226px,calc(100svh - 85px))}
  #welcome:not([hidden]):not(.opening)+#lessons{min-height:85px}
  .eveControls{top:10px;right:14px}
- #welcome:not([hidden]):not(.opening)~#eveMore{padding-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){
  .eveControls{display:none}
@@ -987,11 +977,6 @@ body{overflow-x:clip}
 @keyframes morningLight{from{opacity:.05;scale:.4}50%{opacity:.8;scale:1.5}to{opacity:.37}}
 .sunrise.eveShot:after{background:linear-gradient(0deg,#f2f9ff 0%,#eff9ffbf 12%,transparent 28%)}
 #welcome:not(.opening) #musicSwitch,#musicSwitch[aria-pressed=false] .playing,#musicSwitch[aria-pressed=true] .quiet{display:none}
-#eveNote h3{color:#0d3666;font-size:1.1em;margin:1.3em 0 .25em;letter-spacing:-.045em}
-#eveNote h3+p{margin-top:0}
-#eveNote details{margin-top:1.05em}
-#eveNote summary{cursor:pointer;color:#174378;font-weight:650}
-#eveNote details[open]>:not(summary){animation:unfold .38s both}
 @media(min-aspect-ratio:16/9){
  .room .eveView{top:39%;translate:-50% -39%;mask-image:none}
  .solstice .eveView{top:25%;translate:-50% -25%}
@@ -2047,7 +2032,6 @@ body{overflow-x:clip}
 @media(max-width:510px){
  #storyWhen{font-size:15px}
  .eveControls button{font-size:13px}
- #tellStory span{padding-inline:12px}
  #welcome.opening{--captionY:max(env(safe-area-inset-bottom),6.4dvh)}
  #welcome.opening .eveControls{top:15px;gap:5px}
  #storyWhen{top:15px}
@@ -2661,11 +2645,11 @@ body{overflow-x:clip}
 .laneGuest{display:block;position:absolute;left:36%;top:30%;height:66%;aspect-ratio:.72;overflow:hidden}
 .laneGuest img{position:absolute;left:0;top:0;width:400%;max-width:none;transform:translate(-50%,-8.4%)}
 #recordLeaf .oldSource{margin-top:1.2em}
-#recordLeaf .oldSource summary,#recordLeaf.shortGuide a,#recordLeaf #lunarStory a,#artifact .trace small,#eveNote a,#giftPrelude .giftWords a,#course figcaption,#course figcaption a,#third figcaption,#third figcaption a,#course .primarySource a,.threadDesignCredit,.threadSource{
+#recordLeaf .oldSource summary,#recordLeaf.shortGuide a,#recordLeaf #lunarStory a,#artifact .trace small,#giftPrelude .giftWords a,#course figcaption,#course figcaption a,#third figcaption,#third figcaption a,#course .primarySource a,.threadDesignCredit,.threadSource{
  font-size:clamp(13px,1.04vw,15px);font-weight:400;line-height:1.5;text-underline-offset:.24em;text-decoration-thickness:1px;text-decoration-color:transparent
 }
 #recordLeaf .oldSource summary,#recordLeaf.shortGuide a,#artifact .trace small,#giftPrelude .giftWords a{color:#afc0d1}
-#recordLeaf #lunarStory a,#eveNote a,#course figcaption,#course figcaption a,#third figcaption,#third figcaption a,#course .primarySource a,.threadDesignCredit{color:#617382}
+#recordLeaf #lunarStory a,#course figcaption,#course figcaption a,#third figcaption,#third figcaption a,#course .primarySource a,.threadDesignCredit{color:#617382}
 #artifact a:is(:focus-visible,:hover),#course a:is(:focus-visible,:hover),#third a:is(:focus-visible,:hover),#giftPrelude a:is(:focus-visible,:hover){text-decoration:underline}
 #recordLeaf.shortGuide .oldSource blockquote{font:500 clamp(16px,1.2vw,20px)/1.65 sans-serif;color:#eff7ff;letter-spacing:0;word-break:keep-all}
 #recordLeaf .oldSource figure{margin-top:.8em}
@@ -2696,9 +2680,6 @@ body{overflow-x:clip}
 @keyframes visitKin{from{left:10%}to{left:49%}}
 @keyframes showDetail{from{transform:translateY(9px);opacity:0}}
 
-#eveNote>details{padding:.54em 0;border-top:1px solid #dce5ed;margin-top:0}
-#eveNote>p{margin:1em 0}
-#eveNote summary{padding:5px 0;line-height:1.5}
 #recordLeaf details.oldSource>summary{cursor:pointer;padding:.65em 0}
 #third .thread details a,#third .record a,#third .relic figcaption,#third .relic figcaption a,#course .paintingSources a,#course .paintingIntro figcaption,#course .scene details a{color:#607281;font-size:clamp(13px,1.04vw,15px);line-height:1.55;font-weight:400;text-underline-offset:.2em;text-decoration-color:#c1cdda}
 #recordLeaf.shortGuide details.oldSource[open] p{font-size:clamp(15px,1.2vw,18px);margin-top:.24em}
@@ -2727,42 +2708,15 @@ body{overflow-x:clip}
 #artifact .lookAt svg{width:1.15em;height:1.15em}
 #recordLeaf.shortGuide .paperSource{display:block;font-weight:400;line-height:1.55;margin-top:.95em;font-size:clamp(12px,1vw,15px);color:#adc1d0}
 #recordLeaf.shortGuide p.observe{color:#cde8ea;font-weight:450;font-size:clamp(15px,1.28vw,20px)}
-#eveNote .winterIndex{display:grid}
-#eveNote .winterIndex button{width:100%;display:grid;grid-template-columns:5em 1fr;align-items:center;text-align:left;line-height:1.46;font-size:clamp(15px,1.2vw,18px);padding:.9em .3em;background:none;border-radius:0;border-top:1px solid #d4e0e9;color:#243d56;font-weight:450;gap:.4em}
-#eveNote .winterIndex button:hover{background:#f1f7f8}
-#eveNote .winterIndex button b{color:#14666c}
 @media(max-height:500px){
  #artifact .lookAt{margin:.5em 0 0}
  #artifact .lookAt button{font-size:13px;min-height:35px;padding:5px 9px}
 }
-#eveNote p{margin:1em 0}
-#eveNote h2{line-height:1.4;padding-block:6px;margin-right:46px;text-wrap:balance}
-#eveNote details{border-top:1px solid #d4e0e9;margin:0}
-#eveNote summary{padding:.72em .25em}
-#eveNote .winterIndex{padding-bottom:.5em}
-#eveNote .winterIndex button{padding:.65em .3em}
-#eveNote .winterIndex button b{font-weight:640}
-#welcome.opening .storyLinks{
- display:flex;align-items:center;box-shadow:0 3px 15px #15365a12;
- border-radius:28px;backdrop-filter:blur(10px);background:#ffffffe6
-}
-#welcome.opening .storyLinks button{
- display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
- padding:0 13px;box-shadow:none;backdrop-filter:none;background:transparent;min-height:44px
-}
-#welcome.opening .storyLinks button[hidden]{display:none}
-#welcome.opening .storyLinks button:enabled:hover{color:#06646b}
-#welcome.opening #tellStory span{padding:0}
-#welcome.opening #storyMore:not([hidden])+#tellStory{
- background:linear-gradient(#17345a42,#17345a42) left center/1px 1.1em no-repeat
-}
 @media(max-width:420px){
- #welcome.opening .storyLinks button{padding:0 9px;font-size:13px}
  #welcome.opening .eveControls{gap:5px}
  #welcome.opening{--edge:10px}
 }
 @media(max-width:365px){
- #welcome.opening .storyLinks button{padding:0 6px;font-size:12px}
  #welcome.opening .eveControls>button{min-width:40px;min-height:44px}
  #storyWhen{font-size:13px}
 }
@@ -3627,10 +3581,22 @@ body{overflow-x:clip}
 }
 #welcome[data-scene=hamlet] #startStory:focus-visible{outline-offset:-6px}
 @media(prefers-reduced-motion:no-preference){
- #welcome.choosing[data-scene=hamlet] #startStory span{
-  animation:welcomePulse 1.25s .15s ease-in-out 2;animation-play-state:running!important
+ /* Only the hint fades. The full stage and the pictured object stay clickable. */
+ #welcome.choosing[data-scene=hamlet] #startStory:not(:focus-visible) span,
+ #welcome.opening:not(:has(.running :is(.storySpot,.findObject):focus-visible)) > .pictureHint,
+ #giftPrelude .openLetter:not(:focus-visible) .pictureHint{
+  animation:storyInvitation 3.8s ease-in-out forwards;animation-play-state:running!important
  }
- @keyframes welcomePulse{0%,100%{opacity:1}50%{opacity:.68}}
+ @keyframes storyInvitation{
+  0%,34%,67%,81%{opacity:1}
+  17%,51%{opacity:.48}
+  0%,99%{pointer-events:auto}
+  100%{opacity:0;pointer-events:none}
+ }
+}
+@media(hover:hover){
+ /* Do not take the label away while the reader is aiming at it. */
+ .pictureHint:hover{opacity:1!important;pointer-events:auto!important}
 }
 #welcome.choosing[data-scene=hamlet] #narration{bottom:max(9dvh,32px)}
 #welcome #openingTitle small{font-size:clamp(15px,.46em,30px);text-wrap:balance}
@@ -3642,16 +3608,40 @@ body{overflow-x:clip}
  #welcome #openingTitle small{margin-top:.24em}
 }
 
+/* One toolbar for playback. The next chapter remains a separate action. */
+#welcome .eveControls,#giftPrelude .giftControls{
+ display:flex;align-items:center;gap:0;z-index:6;
+ border-radius:24px;color:#193852;background:rgba(249,252,255,.83);
+ -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+ box-shadow:0 2px 10px #09204312
+}
+#giftPrelude .giftControls{position:absolute;top:max(12px,3dvh,env(safe-area-inset-top));right:max(3vw,10px,env(safe-area-inset-right))}
+#welcome.opening .eveControls{gap:0;right:max(var(--edge),env(safe-area-inset-right))}
+#welcome .eveControls button,#giftPrelude .giftControls :is(#pauseGift,#leaveGift,#giftAgain),#welcome #storyBoundary #replayScene{
+ position:static;min-width:44px;width:44px;height:44px;min-height:44px;
+ padding:0;border-radius:50%;box-shadow:none;
+ background:transparent;color:inherit;text-decoration:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#welcome #storyBoundary #replayScene{color:#f9fcff;background:#162f4a88}
+#welcome .eveControls button:enabled:hover,#giftPrelude .giftControls button:is(#pauseGift,#leaveGift,#giftAgain):hover{background:#fff}
+#welcome #storyBoundary #replayScene:hover{background:#162f4acc}
+#welcome :is(.eveControls,#replayScene) svg,#giftPrelude .giftControls svg{
+ display:block;width:20px;height:20px;margin:auto;pointer-events:none;
+ stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9;fill:none
+}
+#welcome :is(.eveControls button,#replayScene):focus-visible,#giftPrelude .giftControls button:focus-visible{outline:2px solid #0f5978;outline-offset:-3px}
+#welcome #storyBoundary #replayScene:focus-visible{outline-color:#fff}
+
 /* Small screens keep native zoom and the browser's own safe margins. */
 @media screen and (max-width:960px),screen and (pointer:coarse){
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  body :is(input:not([type=range],[type=checkbox],[type=radio]),textarea,select):focus{font-size:max(16px,1em)}
  #welcome[hidden]+#lessons [data-course="0"]{height:44px}
  #welcome.opening #storyBoundary{max-width:100%}
- #welcome:not(.opening){height:calc(100dvh - var(--lessonSpace) - 60px)}
+ #welcome:not(.opening){height:calc(100dvh - var(--lessonSpace))}
  #welcome[data-scene=gifts] #giftQuestion{transition:none}
  #giftPrelude #leaveGift,#giftPrelude #pauseGift,#giftPrelude #giftAgain{min-width:44px;min-height:44px}
- #giftPrelude #pauseGift{padding:11px;right:calc(3vw + 6.4em)}
 }
 @media(max-width:600px) and (orientation:portrait){
  #welcome[data-scene=gifts] #giftQuestion{top:max(57px,12%);padding-inline:12px}
@@ -3669,14 +3659,12 @@ body{overflow-x:clip}
  #welcome.opening #narration p{font-size:clamp(16px,4.65vw,21px)}
  #welcome #storyBoundary button{min-height:44px}
  #welcome #storyBoundary:not([hidden]) #startStory{max-width:100vw}
- #welcome #storyBoundary #replayScene{padding-inline:clamp(5px,2vw,12px)}
  #lessons #lessonTitle{font-size:clamp(16px,4.6vw,18px)}
 }
 @media(orientation:landscape) and (max-height:510px){
- #welcome:not(.opening){height:calc(100dvh - 128px)}
+ #welcome:not(.opening){height:calc(100dvh - 80px)}
  #welcome:not([hidden]):not(.opening)+#lessons{min-height:80px;padding:4px 0}
  #welcome:not([hidden])+#lessons [data-course]:not([data-course="0"]){font-size:clamp(16px,4.7dvh,21px);justify-content:center}
- #welcome:not([hidden]):not(.opening)~#eveMore{padding-bottom:0}
  #welcome[data-scene=gifts] #giftQuestion{width:40%;left:4.5%;top:50%}
  #welcome[data-scene=gifts] #giftQuestion h1{font-size:clamp(20px,6.5dvh,32px)}
  #welcome[data-scene=gifts] #giftQuestion p{font-size:clamp(13px,3.75dvh,17px)}
@@ -3740,6 +3728,69 @@ body{overflow-x:clip}
 @media(max-width:600px) and (max-height:640px) and (orientation:portrait){
  #welcome.choosing:not([data-scene=hamlet]) #storyBoundary{bottom:max(4dvh,env(safe-area-inset-bottom))}
  #welcome.opening:not([data-scene=hamlet]):has(.running[data-film]) #narration{bottom:clamp(78px,16.5dvh,110px)}
+}
+
+/* A still page to read before the next movement. Preserve the complete painting. */
+#welcome[data-scene=period] .vista{visibility:hidden}
+#periodIntro{
+ position:absolute;inset:0;z-index:2;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+ color:#f8fcff;text-align:left;outline:none;word-break:keep-all;line-height:1.6;
+ background:radial-gradient(ellipse at 15% 47%,#214968,transparent 68%),#0a1e38
+}
+#periodIntro:not([hidden]){display:flex}
+.periodLayout{
+ width:min(90%,1580px);margin:auto;padding:clamp(82px,10dvh,112px) 0 max(5dvh,env(safe-area-inset-bottom));
+ display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5.5%;
+ font-size:clamp(16px,min(1.55vw,2.68dvh),26px);letter-spacing:-.02em
+}
+.periodLayout img{display:block;width:100%;height:auto;border-radius:8px}
+.periodLayout figure{margin:0}
+.periodLayout figcaption{font-size:.86em;margin-top:.5em;color:#bed4e4;text-align:center}
+#periodIntro:not([data-period=daylight]) figcaption{display:none}
+.periodLayout small{display:block;font-size:.95em;font-weight:600;color:#addce3}
+.periodLayout h2{font-size:2.65em;letter-spacing:-.045em;line-height:1.25;margin:.1em 0 .35em}
+.periodLayout p{font-size:1.08em;color:inherit;line-height:1.6;max-width:23em;text-wrap:pretty}
+.periodLayout ul{padding:.85em 0 0 1.1em;margin:1em 0 1.45em;border-top:1px solid #b8d8e94a;color:#daedf7}
+.periodLayout li+li{margin-top:.25em}
+.periodLayout li::marker{color:#97cdd5;font-size:.82em}
+#enterPeriod{background:#f9f6eb;color:#0b354b;font-size:1em;padding:.58em 1.45em;border-radius:3em}
+#enterPeriod:hover{background:white}
+@media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){
+ #periodIntro{background:linear-gradient(#1b3c58,#0a1e38 70%)}
+ .periodLayout{width:min(86%,32em);grid-template-columns:1fr;gap:3dvh;font-size:clamp(15px,2.1dvh,21px)}
+ .periodLayout img{width:auto;max-width:100%;margin-inline:auto;max-height:28dvh;object-fit:contain}
+ .periodLayout h2{font-size:2.05em}
+ .periodLayout p{font-size:1em}
+ .periodLayout ul{margin:.8em 0 1.1em;padding-top:.7em}
+}
+@media(max-height:680px){
+ .periodLayout{padding:70px 0 max(18px,env(safe-area-inset-bottom));line-height:1.45;font-size:15px;gap:15px}
+ .periodLayout h2{font-size:1.9em;margin:.12em 0 .24em}
+ .periodLayout p{font-size:1em;line-height:1.5}
+ .periodLayout ul{margin:.65em 0 .85em;padding-top:.6em}
+ .periodLayout img{max-height:23dvh;object-fit:contain}
+}
+@media(orientation:portrait) and (max-height:510px){
+ .periodLayout{gap:10px}
+ .periodLayout img{max-height:20dvh}
+}
+@media(orientation:landscape) and (max-height:490px){
+ .periodLayout{grid-template-columns:38% 1fr;gap:4%;width:93%;font-size:14px;padding:64px 0 10px}
+ .periodLayout small{display:inline-block}
+ .periodLayout h2{display:inline-block;margin:0 0 .2em .45em;font-size:1.65em}
+ .periodLayout img{max-height:52dvh}
+ .periodLayout ul{margin:.5em 0 .7em;padding-top:.5em}
+ .periodLayout li+li{margin-top:.1em}
+}
+
+#periodIntro[data-period=summary] .periodLayout h2{font-size:clamp(23px,1.95em,48px);margin:0 0 .45em}
+#periodIntro[data-period=summary] ul{margin:.7em 0;padding-bottom:.7em;border-bottom:1px solid #b8d8e94a}
+#periodIntro[data-period=summary] li b{color:#bce4ea;font-weight:650}
+#periodIntro[data-period=summary] #enterPeriod{margin-top:1em}
+@media(max-width:520px),(max-height:490px){
+ #periodIntro[data-period=summary] .periodLayout{padding-top:60px;font-size:14px;line-height:1.45}
+ #periodIntro[data-period=summary] .periodLayout h2{font-size:1.5em}
+ #periodIntro[data-period=summary] .periodLayout p{line-height:1.5}
 }
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -3813,9 +3864,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <div id="narration" aria-live="polite" aria-atomic="true">
   <h1 id="openingTitle" data-place="hamlet" data-time="">조선 시대 연말은 어떤 모습이었을까?<small>“다온”과 함께 연말을 즐기러 가 볼까요?</small></h1>
   <p data-time="음력 11월|동짓달" data-place="daylight" hidden>
-   <span class="filmLine">오늘은 일 년 중 밤이 가장 길고 낮이 가장 짧은 <b>동지</b>다.</span>
-   <span class="filmLine" hidden>오늘날 달력으로는 12월 22일 무렵이다.</span>
-   <span class="filmLine" hidden>음력 11월에 동지가 들어서 이달을 <b>동짓달</b>이라고 부른다.</span>
+   <span class="filmLine">오늘은 <b>동지</b>. 벌써 해가 산 너머로 숨는다.</span>
+   <span class="filmLine" hidden>이렇게 긴 밤엔 무얼 하면 좋을까?</span>
   </p>
   <p data-time="동지 무렵|책력" data-place="yearpath" hidden>
    <span class="filmLine">낮에 받은 선물이 생각난다.</span>
@@ -3838,9 +3888,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" hidden>한 그릇 더 남았는데, 누구와 나눠 먹을까?</span>
   </p>
   <p data-time="음력 12월|섣달" data-place="flying" hidden>
-   <span class="filmLine">동짓달이 지나고 음력 12월, <b>섣달</b>이 왔다.</span>
-   <span class="filmLine" hidden>한 해의 마지막 달이라 온 마을이 설맞이로 바쁘다.</span>
-   <span class="filmLine" hidden>섣달 스무날, 친구들과 <b>연</b>을 높이 날렸다.</span>
+   <span class="filmLine">섣달 스무날, 연날리기 좋은 바람이 분다.</span>
+   <span class="filmLine" hidden>친구들과 함께 <b>연</b>을 높이 날렸다.</span>
    <span class="filmLine" hidden>“설이 지나도 대보름까지 같이 날리자!”</span>
   </p>
   <p data-time="섣달|설 준비" data-place="sewing" hidden>
@@ -3862,8 +3911,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" hidden>설에 먹을 떡을 <b>떡메</b>로 치는 소리구나!</span>
   </p>
   <p data-time="섣달 끝|새벽" data-place="moon" hidden>
-   <span class="filmLine">새벽달이 가늘어졌다. 곧 <b>그믐</b>, 음력 한 달의 마지막 날이다.</span>
-   <span class="filmLine" hidden>섣달의 마지막 날인 <b>섣달그믐</b>이 지나면 새해다!</span>
+   <span class="filmLine">새벽마다 바라본 달이 눈썹처럼 가늘어졌다.</span>
+   <span class="filmLine" hidden>곧 <b>섣달그믐</b>이구나. 설날이 기다려진다!</span>
   </p>
   <p data-time="섣달그믐|해 질 녘" data-place="lane" hidden>
    <span class="filmLine">드디어 그믐날. 해가 지니 골목에 등불이 켜진다.</span>
@@ -3890,7 +3939,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" hidden>흰 가루를 눈썹에 살짝 묻히는 장난이었구나!</span>
   </p>
   <p data-time="음력 1월 1일|설날" data-place="sunrise" hidden>
-   <span class="filmLine" data-duration="4000">음력 1월 1일, 새해 첫날인 <b>설날</b>이 밝았다!</span>
+   <span class="filmLine" data-duration="4000">드디어 <b>설날</b> 아침! 이웃 어른들께 인사를 드렸다.</span>
    <span class="filmLine" data-start="4" hidden>설빔을 입고 할머니께 새해 첫 절, <b>세배</b>를 드렸다.</span>
    <span class="filmLine" hidden>“할머니, 새해 복 많이 받으세요!”</span>
   </p>
@@ -3910,13 +3959,70 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" hidden>친구들과 차례를 바꿔 가며 <b>널뛰기</b>를 했다.</span>
   </p>
   <p data-time="음력 1월 15일|정월대보름" data-place="fullmoon" hidden>
-   <span class="filmLine" data-duration="4000">새해 첫 달인 <b>정월</b>, 가느다란 달이 밤마다 차올랐다.</span>
+   <span class="filmLine" data-duration="4000">설날이 지나고 가느다란 달이 밤마다 차올랐다.</span>
    <span class="filmLine" data-start="4" hidden>정월 열닷새, 새해 첫 보름달이 뜨는 <b>정월대보름</b>이다.</span>
    <span class="filmLine" hidden>이웃들과 언덕에 올랐다. 달을 보며 어떤 소원을 빌어 볼까?</span>
   </p>
  </div>
+ <section id="periodIntro" tabindex="-1" hidden>
+  <div class="periodLayout">
+   <figure><img alt=""><figcaption>다온은 이 이야기를 위해 만든 인물이에요.</figcaption></figure>
+   <div>
+    <div data-chapter="daylight" hidden>
+     <small>양력 12월 22일 무렵</small>
+     <h2>동지</h2>
+     <p>일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요. 동지가 드는 음력 11월을 <b>동짓달</b>이라고 불러요.</p>
+     <ul>
+      <li>새해 달력인 책력을 주고받았어요.</li>
+      <li>팥죽을 쑤어 이웃과 나눠 먹었어요.</li>
+     </ul>
+    </div>
+    <div data-chapter="flying" hidden>
+     <small>음력 12월</small>
+     <h2>섣달</h2>
+     <p>한 해의 마지막 달이에요. 집집마다 설을 맞을 준비로 바빴어요.</p>
+     <ul>
+      <li>아이들은 겨울바람에 연을 날렸어요.</li>
+      <li>설날에 입을 새 옷인 설빔을 마련했어요.</li>
+      <li>장을 보고 만두를 빚고 떡을 만들었어요.</li>
+     </ul>
+    </div>
+    <div data-chapter="moon" hidden>
+     <small>음력 12월 마지막 날</small>
+     <h2>섣달그믐</h2>
+     <p>음력으로 한 달의 마지막 날을 <b>그믐</b>이라고 해요. 섣달그믐 밤을 보내면 새해가 와요.</p>
+     <ul>
+      <li>어른들께 한 해의 마지막 절을 드렸어요.</li>
+      <li>등불을 밝히고 밤새 새해를 기다렸어요.</li>
+      <li>온 가족이 모여 윷놀이도 했어요.</li>
+     </ul>
+    </div>
+    <div data-chapter="sunrise" hidden>
+     <small>음력 1월</small>
+     <h2>정월</h2>
+     <p>새해의 첫 달이에요. 첫날은 <b>설날</b>, 새해 첫 보름달이 뜨는 열닷샛날은 <b>정월대보름</b>이에요.</p>
+     <ul>
+      <li>설날에는 세배를 하고 떡국을 먹었어요.</li>
+      <li>덕담을 나누고 널뛰기도 했어요.</li>
+      <li>대보름에는 달을 보며 소원을 빌었어요.</li>
+     </ul>
+    </div>
+    <div data-chapter="summary" hidden>
+     <h2>조선 시대의 연말은</h2>
+     <p>이웃과 한 해를 마무리하고 서로의 새해 복을 비는 시간이었어요.</p>
+     <ul>
+      <li><b>동지</b>에는 팥죽을 이웃과 나눴어요.</li>
+      <li><b>섣달</b>에는 설 음식을 마련하고, <b>그믐</b>에는 어른들께 감사의 절을 드렸어요.</li>
+      <li><b>정월</b>에는 덕담을 주고받고 첫 보름달에 소원을 빌었어요.</li>
+     </ul>
+     <p>다온이처럼 새해를 맞는다면, 누구에게 어떤 선물을 건네고 싶나요?</p>
+    </div>
+    <button id="enterPeriod" type="button"></button>
+   </div>
+  </div>
+ </section>
  <div id="storyBoundary" hidden>
-  <button type="button" id="replayScene" hidden>다시 보기</button>
+  <button type="button" id="replayScene" hidden aria-label="다시 보기" title="다시 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
   <button type="button" id="startStory"></button>
  </div>
  <div id="storyWhen" hidden></div>
@@ -3931,7 +4037,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <audio class="seasonSong" loop preload="none" src="winter-3.mp3"></audio>
  <audio class="seasonSong" loop preload="none" src="winter-4.mp3"></audio>
  <audio class="seasonSong" loop preload="none" src="winter-5.mp3"></audio>
- <div class="eveControls">
+ <div class="eveControls" role="group" aria-label="이야기 재생">
   <button id="musicSwitch" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/><path class="playing" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>
   </button>
@@ -3939,13 +4045,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m8-12v12"/></svg>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l11 7-11 7z"/></svg>
   </button>
-  <div class="storyLinks">
-  <button id="storyMore" aria-haspopup="dialog" aria-controls="artifact" hidden>더 알아보기</button>
-  <button id="tellStory" aria-label="이야기 건너뛰기">
-   <span>건너뛰기</span>
+  <button id="tellStory" aria-label="이야기 건너뛰기" title="이야기 건너뛰기">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7L5 19Z M19 5v14"/></svg>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
   </button>
-  </div>
  </div>
 </section>
 <nav id="lessons" aria-label="만들고 싶은 선물 고르기">
@@ -3955,15 +4058,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <button data-course="2"><strong>동지책력</strong><small>한글 책력 만들기</small></button>
  <button data-course="3"><strong>복주머니</strong><small>덕담 담아 꾸미기</small></button>
 </nav>
-<div id="eveMore">
- <button id="openNote" aria-haspopup="dialog">연말 풍습 더 알아보기</button>
- <dialog id="eveNote" aria-labelledby="noteTitle">
-  <form method="dialog"><button aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
-  <h2 id="noteTitle">어떤 풍습이 궁금한가요?</h2>
-  <p>다온이는 조선 후기 풍습을 소개하려고 지어낸 인물이에요. 옛 기록과 사진에는 어떤 모습이 담겨 있을까요?</p>
-  <div class="winterIndex"></div>
- </dialog>
-</div>
 <div id="course" hidden>
 <section class="season first">
 <img class="coverpic" width="1315" height="596" loading="lazy" src="pictures/sehwa-bojagi.jpg" alt="까치와 호랑이 그림 옆에 푸른 보자기로 싼 설 선물">
@@ -4096,9 +4190,9 @@ document.addEventListener('click',window.openingClick);
   </figure>
   <figure hidden id="relic-dumplings" class="trace">
    <button class="specimen" aria-label="만두법 원문 확대" aria-haspopup="dialog"><img src="pictures/mandu-book.jpg" alt="오른쪽에서 일곱째 줄에 만두법이라고 쓰인 한글 조리서"><span class="leafLines" aria-hidden="true"><i style="left:53.5%;width:6%;top:10%;height:11%"></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg></button>
-   <figcaption><h2>손글씨로 쓴 ‘만두법’</h2><p>장계향이 한글로 적은 만두 만드는 법이에요. 메밀가루를 반죽해 얇은 만두피를 만들고, 그 안에 삶은 무와 다진 꿩고기를 넣었어요.</p>
+   <figcaption><h2>장계향이 쓴 ‘만두법’</h2><p>오른쪽에서 일곱째 줄 위에 ‘만두법’이 보여요. 사진을 눌러 손글씨를 크게 보세요. 메밀가루를 곱게 치고 반죽하는 이야기로 시작해요.</p>
     <small><a href="https://commons.wikimedia.org/wiki/File:DapBuilder6681965358975377797-음식디미방.pdf?page=3" target="_blank" rel="noopener">장계향 《음식디미방》 · 1670년경</a><br>위키미디어 공용 공개본 3면 · 퍼블릭 도메인</small>
-    <button class="readScan" id="backToDumpling">설을 앞두고 빚은 만두</button>
+    <button class="readScan" id="backToDumpling">만두 이야기로 돌아가기</button>
    </figcaption>
   </figure>
   <figure hidden id="relic-mat" class="trace">
@@ -5745,6 +5839,7 @@ function change(n,link=false){
  if(storybook.open)leaveGift(false);
  if(beforeTask.open)beforeTask.close();
  if(n===unit){
+  if(!n&&link&&location.hash==='#story')openVillage(true);
   if(!link&&location.hash==='#seui')window.history.replaceState(null,'','#lesson1');
   up();return
  }
@@ -5766,7 +5861,12 @@ function change(n,link=false){
   if(location.hash!==hash)window.history.pushState(null,'',hash)
  }catch{}
  up();
- if(!n){if(fromLesson)finishVillage(false);else openVillage();return}
+ if(!n){
+  if(link&&location.hash==='#story')openVillage(true);
+  else if(fromLesson)finishVillage(false);
+  else openVillage();
+  return
+ }
  finishVillage(false);
  if(n===3){
   if(!fold3)find('#intro .winter').click();
@@ -6200,7 +6300,6 @@ const villageReel=captionReel(), giftReel=captionReel();
 const fieldPhotos={
  solstice:['pictures/winter-patjuk.jpg','붉은 팥죽에 동그란 새알심이 떠 있는 그릇','오늘날의 팥죽 · 2019 · 한국농수산식품유통공사','https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=11850',['https://www.kogl.or.kr/info/license.do','공공누리 제1유형']],
  supper:['pictures/winter-saealsim.jpg','가루 위에 놓인 동글동글한 흰 새알심','오늘날의 새알심 · 2009 · 경빈마마','https://commons.wikimedia.org/wiki/File:Saeal-sim.jpg',['https://creativecommons.org/licenses/by/2.0/kr/','CC BY 2.0 KR']],
- dumplings:['pictures/winter-mandu.jpg','가장자리를 꼭꼭 눌러 빚은 만두들','오늘날의 만두 · 2015 · Mar del Este','https://commons.wikimedia.org/wiki/File:Korean_cuisine-Mandu_before_steaming01.jpeg',['https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0']],
  meal:['pictures/winter-tteokguk.jpg','흰 떡 위에 노란 달걀 고명을 올린 떡국','오늘날의 떡국 · 2015 · soscs','https://commons.wikimedia.org/wiki/File:Tteokguk.jpg',['https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0']],
  market:['pictures/archive-market.jpg','장터에 모인 사람들과 바닥에 놓인 바구니','서울 창내장 · 1900년대 초 · 카를로 로세티','https://commons.wikimedia.org/wiki/File:Old_korea_market.jpg'],
  pounding:['pictures/archive-pounding.jpg','나무판에 놓인 떡을 떡메로 치는 두 사람','떡메질 사진엽서 · 1904년경 · 코넬대학교 도서관','https://digital.library.cornell.edu/catalog/ss%3A319684'],
@@ -6320,10 +6419,9 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
    specimen(leafPhotos[scan[0]],topic,name+' · 1911년판 · '+scan[0]+'면','https://commons.wikimedia.org/wiki/File:CNTS-00047987514_東國歲時記.pdf?page='+scan[0],null,codes)+'</details>'
  }else if(quote)note+='<details class="oldSource"><summary>옛 노랫말 보기</summary><blockquote>'+quote+'</blockquote>'+(gloss?'<p>'+gloss+'</p>':'')+link(url,source)+'</details>';
  else note+='<div class="detailSource">'+link(url,source)+'</div>';
- const visual=photo?specimen(...photo):winterDetail(key);
+ const visual=key==='dumplings'?'':photo?specimen(...photo):winterDetail(key);
  const observe={
   supper:'사진에서 가장 둥근 새알심을 찾아보세요. 손으로 빚은 모양이 조금씩 달라요.',
-  dumplings:'사진에서 속이 나오지 않게 꼭꼭 누른 만두피의 주름을 찾아보세요.',
   meal:'노란 달걀 고명 밑에 하얀 떡이 보여요. 어떤 모양으로 썰었나요?',
   market:'사진 속 장터는 1900년대 초 서울 창내장이에요. 오늘날의 시장과 닮은 곳을 찾아보세요.',
   pounding:'아래에서 떡을 받치는 두꺼운 나무판을 안반이라고 해요. 사진에서 떡메와 안반을 찾아보세요.',
@@ -6332,6 +6430,15 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
  }[key];
  page.innerHTML='<div class="sourceReading">'+visual+'<div class="sourceCopy"><h2>'+title+'</h2>'+
   '<p>'+words+'</p>'+(observe?'<p class="observe">'+observe+'</p>':'')+note+'</div></div>';
+ let actions=find('.sourceCopy',page);
+ if(key==='dumplings'){
+  const recipe=document.createElement('div');
+  recipe.className='sourceCopy';
+  recipe.innerHTML='<h2>만두 안에는 무엇을 넣었을까요?</h2><p>장계향이 한글로 쓴 요리책 《음식디미방》에는 푹 삶아 으깬 무와 다진 꿩고기를 넣는 방법이 나와요.</p>';
+  const pair=find('.sourceReading',page);
+  pair.style.alignItems='flex-start';
+  pair.append(recipe);actions=recipe
+ }
  const next={
   market:['treats','설 간식상 살펴보기'],
   dumplings:['recipe','《음식디미방》 만두법 원문 사진 보기'],
@@ -6343,7 +6450,7 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
   show.className='readScan';show.textContent=next[1];
   if(key==='sunrise')show.id='openCalendars';
   show.onclick=()=>inspectScene(next[0]);
-  find('.sourceCopy',page).append(show)
+  actions.append(show)
  }
  if(photo)photoFocus(page,key);
  bind('.specimen',b=>{
@@ -6360,7 +6467,6 @@ function photoFocus(scope,key){
  const parts={
   solstice:[['팥죽 속 새알심',.25,.545,.38,.18,2.35]],
   supper:[['새알심 모양',.51,.33,.205,.26,2.4]],
-  dumplings:[['만두피의 주름',.55,.36,.235,.2,2.65]],
   meal:[['떡국떡',.25,.46,.15,.18,2.6],['달걀 고명',.40,.32,.25,.20,2.5]],
   flying:[['아이 손의 얼레',.62,.33,.145,.14,3.45],['발치의 연',.35,.78,.15,.18,3.6]],
   sewing:[['색동소매',.13,.105,.22,.25,2.8],['옷고름',.34,.25,.33,.14,2.6]],
@@ -6439,7 +6545,7 @@ const winterFilms={
 };
 // Make sure a returning class gets the current edition of all films and posters.
 for(const key of Object.keys(winterFilms)){
- winterFilms[key]=winterFilms[key].map(path=>path.startsWith('pictures/')?path+'?cut=4':path)
+ winterFilms[key]=winterFilms[key].map(path=>path.startsWith('pictures/')?path+'?cut=5':path)
 }
 // The observations follow moving objects, never the other way around.
 // Each tuple contains a frame number and two percentages on the full drawing.
@@ -6448,7 +6554,7 @@ const cueMarks={
  room:[[0,33,65],[49,43,72],[81,36,67],[97,33,65]],
  fullmoon:[[0,67,29],[18,66,29],[32,64,29],[51,62,29],[64,61,29],[96,60.2,17.4]],
  daylight:[[0,50,22],[26,50,31],[44,50,35],[61,50,37],[78,50,39],[96,50,40]],
- neighbour:[[0,42,57],[30,46,53],[41,48,58],[60,51,55],[73,54,55],[89,59,55]],
+ neighbour:[[0,40,55],[30,45,55],[41,51,55],[60,58,55],[73,58.5,54],[89,58.6,53.5]],
  flying:[[0,39,23],[33,46,15],[48,52,10],[62,61,13],[74,63,15],[94,67,17]],
  sewing:[[0,56,64],[28,56,56],[41,56,46],[65,43,53],[76,35,58],[92,35,54]],
  lane:[[0,36,72],[32,40,72],[47,44,72],[60,49,72],[74,53,72],[91,55,72]],
@@ -6540,7 +6646,6 @@ function greet(){
 const villageHome=id('welcome'),storyButton=id('tellStory'),pauseButton=id('pauseStory');
 const openingLines=els('#narration [data-place]',villageHome);
 const seenStory='bokjumeoni.winter.2027.seasons';
-const storyMore=id('storyMore');
 const songs=els('.seasonSong',villageHome),musicSwitch=id('musicSwitch');
 const forwardScene=id('readAhead'),backScene=id('readBack');
 const artifact=id('artifact'),when=id('storyWhen');
@@ -6638,11 +6743,11 @@ const winterPages={
  daylight:{title:"음력 11월을 왜 동짓달이라고 할까요?",words:"동지는 일 년 중 밤이 가장 긴 날이에요. 옛 달력에서는 동지가 드는 달을 음력 11월로 정했어요. 그래서 이달을 ‘동짓달’이라고도 불러요.",source:"한국민족문화대백과사전 〈동지〉",url:"https://encykorea.aks.ac.kr/Article/E0016784"},
  solstice:{title:"동지를 작은설이라고 부른 까닭은?",words:"동지가 지나면 낮이 다시 길어져요. 옛사람들은 새해를 맞는 것처럼 여겨 ‘작은설’이라고도 불렀어요."},
  supper:{title:"왜 새알심이라고 불렀을까요?",words:"팥죽 속 하얀 떡이 작은 새의 알과 닮아서 붙은 이름이에요. 찹쌀가루를 반죽해 손바닥으로 동글동글 굴려 만들어요."},
- neighbour:{title:"팥죽을 누구와 나눴을까요?",words:"이웃과 친척에게 나눠 주었어요. 《농가월령가》에는 팥죽을 함께 먹자는 대목이 있어요.",source:"《농가월령가》 11월 노래 · 16쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=16",quote:"난화먹세",gloss:"‘나눠 먹자’라는 말이에요."},
+ neighbour:{title:"팥죽을 누구와 나눴을까요?",words:"이웃과 친척이에요. 농촌의 한 해를 노래한 《농가월령가》에는 동짓날 팥죽을 쑤어 함께 나눠 먹자는 대목이 있어요.",source:"《농가월령가》 11월 노래 · 16쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=16",quote:"동지는 명일이라 일양이 생하도다<br>시식으로 팥죽수어 인리친척 난화먹세",gloss:"‘명일’은 명절, ‘인리’는 이웃 동네예요. 동지부터 낮이 다시 길어지니, 이때 먹는 팥죽을 이웃과 친척이 나눠 먹자는 뜻이에요."},
  workbench:{title:"방패연 한가운데에 왜 구멍이 있을까요?",words:"가운데 구멍으로 바람이 빠져나가요. 그래서 바람이 세게 불어도 종이가 쉽게 찢어지지 않아요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
  flying:{title:"연에 어떤 소망을 담았을까요?",words:"정월대보름에는 연에 ‘송액영복’이라고 적기도 했어요. 나쁜 일은 멀리 날려 보내고 복을 맞이하고 싶다는 뜻이에요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
- market:{title:"장에서는 무엇을 샀을까요?",words:"《농가월령가》에는 “북어는 장에사세”라고 나와요. 북어는 장에서 사고, 두부는 집에서 만들자는 말이에요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"북어는 장에사세"},
- dumplings:{title:"메밀로 만두의 어느 부분을 만들었을까요?",words:"만두를 감싸는 얇은 만두피를 만들었어요. 설을 준비하는 옛 노래에도 메밀만두를 빚는 이야기가 나와요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"콩가라 두부하고 모밀쌀 메밀만두빚소"},
+ market:{title:"설을 앞두고 장에서 무엇을 샀을까요?",words:"명태를 말린 북어예요. 《농가월령가》 섣달 노래에는 콩을 갈아 두부를 만들고 북어는 장에 가서 사자는 말이 나와요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"콩가라 두부하고 모밀쌀 메밀만두빗소<br>세육은 계를믿고 북어는 장에사세",gloss:"‘세육’은 설에 쓸 고기예요. 고기는 이웃끼리 힘을 모으는 모임인 ‘계’에서 마련하고, 북어는 장에서 사자는 뜻이에요."},
+ dumplings:{title:"설을 앞두고 어떤 만두를 빚었을까요?",words:"《농가월령가》 섣달 노래에는 메밀만두를 빚자고 나와요. 메밀가루로 반죽해 속을 감싸는 얇은 만두피를 만들었어요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"콩가라 두부하고 모밀쌀 메밀만두빗소",gloss:"콩을 갈아 두부를 만들고 메밀로 만두를 빚자는 말이에요."},
  pounding:{title:"담 너머에서 무슨 소리가 날까요?",words:"떡메로 찐 쌀가루를 치는 소리예요. 설을 앞두고 이 집 저 집에서 떡을 만들었어요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"앞뒷집 타병성은 에도나고 제도나네",gloss:"한자는 한글로 읽었어요. ‘타병성’은 떡을 치는 소리예요."},
  treats:{title:"어떤 먹거리가 노래에 나올까요?",words:"깨강정, 콩강정, 곶감, 대추, 밤이 나와요. ‘생률’은 익히지 않은 밤이에요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"깨강정 콩강정에 곳감대추 생률이라"},
  moon:{title:"그믐이 다가오면 달은 어떻게 변할까요?",words:"보름달이 왼쪽만 밝은 반달로, 다시 가느다란 그믐달로 바뀌어요. 음력 한 달의 마지막 날을 그믐이라고 해요.",source:"한국천문연구원 〈달의 위상〉",url:"https://www.kasi.re.kr/kor/publication/post/photoGallery/4378"},
@@ -6675,7 +6780,7 @@ const winterLeaves={
  meal:[65,[71.8,74.1,91.1]],
  blessings:[66,[34,27.0,54.9]]
 };
-// A detail can be reached from its painted object, the player or the topic index.
+// A detail can be reached from its painted object or a related record.
 function inspectScene(key,fromPhoto){
  const page=id('recordLeaf'),calendar=key==='compare';
  const photo=key==='recipe'?'dumplings':key;
@@ -6713,7 +6818,6 @@ function inspectScene(key,fromPhoto){
 }
 bind('[data-leaf]',b=>inspectScene(b.dataset.leaf,b.closest('.trace').id.slice(6)),artifact);
 objectButtons.forEach(b=>b.onclick=()=>inspectScene(b.dataset.relic));
-storyMore.onclick=()=>inspectScene(villageHome.dataset.scene);
 id('backToDumpling').onclick=()=>inspectScene('dumplings');
 // Percentages refer to the whole artwork. The same frames are used in portrait.
 const storyTargets={
@@ -6721,7 +6825,7 @@ const storyTargets={
  daylight:['동지와 동짓달의 뜻 알아보기',50,39,10,15],
  solstice:['팥죽과 작은설',51,56,19,12],
  supper:['새알심과 동짓날 팥죽',50,57,26,15],
- neighbour:['이웃과 나눈 팥죽',59,55,10,13],
+ neighbour:['이웃과 나눈 팥죽',58.6,53.5,11,15],
  market:['북어가 나오는 옛 노랫말과 장터 사진',48,42,13,25],
  dumplings:['메밀만두 이야기',51,71,22,16],
  pounding:['떡을 치는 옛 사진',52,76,16,13],
@@ -6768,6 +6872,22 @@ function watchPicture(button,change){
  button.addEventListener('blur',update)
 }
 const storyHint=pictureHint('label'),pictureButtons=[...objectButtons,...storySpots];
+// No querying the scene on every mouse move while a film plays.
+let idleInvitation=null;
+document.addEventListener('animationend',e=>{
+ if(e.animationName==='storyInvitation')idleInvitation=e.target
+});
+function wakeInvitation(e){
+ if(!idleInvitation||e.type==='pointermove'&&e.pointerType==='touch')return;
+ const hint=idleInvitation;
+ if(!hint.isConnected){idleInvitation=null;return}
+ if(!hint.closest('#welcome,#giftPrelude')?.contains(e.target))return;
+ idleInvitation=null;
+ const pulse=hint.getAnimations().find(a=>a.animationName==='storyInvitation');
+ if(pulse?.playState==='finished')pulse.play()
+}
+document.addEventListener('pointermove',wakeInvitation,{passive:true});
+document.addEventListener('pointerdown',wakeInvitation,{passive:true});
 let lookingAtObject=false;
 for(const [index,button] of pictureButtons.entries()){
  if(!button.id)button.id='winterPicture'+index;
@@ -6820,6 +6940,33 @@ const periods=[
  ['daylight','동지'],['flying','섣달'],['moon','섣달그믐'],['sunrise','설날'],['fullmoon','정월대보름']
 ].map(([key,name])=>({name,start:openingLines.findIndex(c=>c.dataset.place===key)}));
 const periodIndex=i=>periods.reduce((current,p,n)=>p.start<=i?n:current,0);
+const periodIntro=id('periodIntro'),enterPeriod=id('enterPeriod');
+const chapterPages=els('[data-chapter]',periodIntro);
+// Four reading pages precede the five musical movements. Both January stories
+// share an introduction, with a separate pause before the first full moon.
+function introducePeriod(index,page){
+ villageReel.clear();stopFilm();storyHint.remove();
+ els('.eveShot.running',villageHome).forEach(el=>el.classList.remove('running'));
+ pictureButtons.forEach(button=>button.hidden=true);
+ storyStep=index;paused=false;
+ const scene=page.dataset.chapter;
+ villageHome.dataset.scene='period';
+ setBoundary(true);boundary.hidden=true;
+ id('narration').hidden=id('giftQuestion').hidden=true;
+ backScene.hidden=false;setTime('');
+ chapterPages.forEach(part=>part.hidden=part!==page);
+ const title=find('h2',page);
+ title.id='chapter-'+scene;
+ villageHome.setAttribute('aria-labelledby',title.id);
+ periodIntro.setAttribute('aria-labelledby',title.id);
+ periodIntro.dataset.period=scene;
+ const closing=scene==='summary';
+ find('img',periodIntro).src=winterFilms[closing?'greeting':scene][1];
+ enterPeriod.textContent=closing?'새해 선물 고르기':(scene==='sunrise'?'정월':periods[periodIndex(index)].name)+' 이야기 보기';
+ periodIntro.hidden=false;periodIntro.scrollTop=0;
+ periodIntro.focus({preventScroll:true});syncStory()
+}
+enterPeriod.onclick=()=>{if(!periodIntro.hidden)playNext()};
 const replayScene=id('replayScene'),startStory=id('startStory'),boundary=id('storyBoundary');
 let waitingForChoice=false;
 function setBoundary(wait){
@@ -6836,13 +6983,18 @@ function setBoundary(wait){
    prompt.textContent=matchMedia('(pointer:coarse)').matches?'화면을 누르면 이야기가 시작돼요':'화면을 클릭하면 이야기가 시작돼요';
    startStory.replaceChildren(prompt)
   }else{
-   startStory.textContent=next?next.name+' 이야기':'선물 고르기';
+   startStory.textContent=next?(next.name==='설날'?'정월':next.name)+' 이야기':'이야기 돌아보기';
    storyControl(replayScene,periods[periodIndex(storyStep)].name+' 다시 보기')
   }
   if(document.activeElement===pauseButton||document.activeElement===forwardScene)startStory.focus({preventScroll:true})
  }
 }
 function playNext(){
+ if(!periodIntro.hidden){
+  if(periodIntro.dataset.period==='summary')finishVillage();
+  else showMoment(storyStep,true);
+  return
+ }
  if(waitingForChoice)showMoment(storyStep+1)
 }
 startStory.onclick=playNext;
@@ -6858,12 +7010,12 @@ function completeScene(){
  setBoundary(true);syncStory()
 }
 function finishVillage(remember=true){
+ periodIntro.hidden=true;
  setBoundary(false);
  const redirect=villageHome.contains(document.activeElement);
- storyMore.hidden=true;villageReel.clear();stopMusic();stopFilm();
+ villageReel.clear();stopMusic();stopFilm();
  if(artifact.open)artifact.close();
  objectButtons.concat(storySpots).forEach(b=>b.hidden=true);
- if(id('eveNote').open)id('eveNote').close();
  if(id('lens').open)id('lens').close();
  els('.eveShot.running',villageHome).forEach(e=>e.classList.remove('running'));
  villageHome.classList.remove('opening','frozen','paused');
@@ -6878,12 +7030,18 @@ function finishVillage(remember=true){
  storySeen=true;
  try{localStorage.setItem(seenStory,'seen')}catch{}
 }
-function showMoment(index){
+function showMoment(index,begin=false){
  if(!telling()||index<0)return;
- if(index>=openingLines.length){finishVillage();return}
- const fromChoice=waitingForChoice;setBoundary(false);storyStep=index;
+ if(index>=openingLines.length){
+  introducePeriod(openingLines.length,find('[data-chapter="summary"]',periodIntro));return
+ }
  const cue=openingLines[index],scene=cue.dataset.place;
- storyMore.hidden=!index;
+ const chapter=chapterPages.find(p=>p.dataset.chapter===scene);
+ if(chapter&&!begin&&(index>=storyStep||waitingForChoice&&periodIntro.hidden)){
+  introducePeriod(index,chapter);return
+ }
+ periodIntro.hidden=true;
+ const fromChoice=waitingForChoice;setBoundary(false);storyStep=index;
  const previous=villageHome.dataset.scene;
  if(!index||scene!==previous){
   els('.eveShot',villageHome).forEach(e=>e.classList.toggle('running',e.classList.contains(scene)));
@@ -6893,7 +7051,7 @@ function showMoment(index){
  objectButtons.forEach(b=>b.hidden=b.dataset.relic!==scene);
  storySpots.forEach(b=>b.hidden=!b.closest('.running'));
  const focused=document.activeElement;
- const moveFocus=focused===forwardScene||(focused===backScene&&!index)||(focused===storyMore&&storyMore.hidden);
+ const moveFocus=focused===forwardScene||(focused===backScene&&!index);
  openingLines.forEach(line=>line.hidden=line!==cue);
  id('narration').hidden=false;
  id('giftQuestion').hidden=true;
@@ -6917,13 +7075,20 @@ function openVillage(replay=false){
  showMoment(0);
  if(replay)villageHome.focus({preventScroll:true})
 }
-backScene.onclick=()=>showMoment(storyStep-1);
+function stepMoment(delta){
+ if(delta>0&&waitingForChoice){playNext();return}
+ if(delta<0&&periodIntro.hidden&&chapterPages.some(p=>p.dataset.chapter===villageHome.dataset.scene)){
+  showMoment(storyStep);return
+ }
+ showMoment(storyStep+delta)
+}
+backScene.onclick=()=>stepMoment(-1);
 forwardScene.onclick=()=>{if(!villageReel.step())completeScene()};
 storyButton.onclick=()=>{if(telling())finishVillage();else openVillage(true)};
 // Keep a swipe from also being interpreted as a tap.
 villageHome.addEventListener('pointerdown',e=>{
  dragged=false;
- contact=telling()&&!waitingForChoice&&e.isPrimary&&e.button===0&&!e.target.closest('button,a,.pictureHint')?
+ contact=telling()&&(!waitingForChoice||storyStep>0)&&e.isPrimary&&e.button===0&&!e.target.closest('button,a,.pictureHint')?
   {id:e.pointerId,x:e.clientX,y:e.clientY}:null
 });
 villageHome.addEventListener('pointercancel',()=>contact=null);
@@ -6932,7 +7097,7 @@ villageHome.addEventListener('pointerup',e=>{
  const dx=e.clientX-contact.x,dy=e.clientY-contact.y;contact=null;
  if(Math.abs(dx)<48||Math.abs(dx)<1.6*Math.abs(dy)||!window.getSelection().isCollapsed)return;
  dragged=true;
- showMoment(storyStep+(dx>0?-1:1))
+ stepMoment(dx>0?-1:1)
 });
 villageHome.addEventListener('click',e=>{
  if(!telling()||waitingForChoice||artifact.open||dragged||e.target.closest('a,button,.pictureHint')||!window.getSelection().isCollapsed)return;
@@ -6948,59 +7113,8 @@ document.addEventListener('keydown',e=>{
   else if(paused){paused=false;syncStory()}
   else if(!villageReel.step())completeScene();
   return
- }showMoment(storyStep+delta)}
+ }stepMoment(delta)}
 });
-// This index opens the same records without starting a new playback.
-id('openNote').onclick=()=>{
- const menu=find('.winterIndex');
- if(!menu.children.length){
-  const groups=[
-   ['동짓달',[
-    ['daylight','동지','왜 동짓달이라고 할까요?'],
-    ['yearpath','책력','왜 새해 달력을 선물했을까요?'],
-    ['solstice','작은설','동지를 작은설이라고 한 까닭은?'],
-    ['supper','새알심','무엇으로 빚었을까요?'],
-    ['neighbour','팥죽','누구와 나눠 먹었을까요?']]],
-   ['섣달의 설 준비',[
-    ['flying','연날리기','사진 속 연과 얼레를 찾아볼까요?'],
-    ['workbench','방패연','왜 가운데에 구멍이 있을까요?'],
-    ['sewing','설빔','설날에는 어떤 옷을 입었을까요?'],
-    ['market','장보기','장에서 무엇을 샀을까요?'],
-    ['dumplings','만두','메밀로 무엇을 만들었을까요?'],
-    ['pounding','떡메질','쿵쿵 소리는 어디서 났을까요?'],
-    ['cakes','떡살','떡에 꽃을 어떻게 새겼을까요?'],
-    ['treats','간식상','노랫말에 나오는 간식은?']]],
-   ['한 해의 마지막 날',[
-    ['moon','그믐달','그믐이 다가오면 달은 어떻게 바뀔까요?'],
-    ['lane','등불','어두운 골목을 왜 오갔을까요?'],
-    ['room','묵은세배','설 전날에도 절을 했을까요?'],
-    ['vigil','수세','그믐밤에 왜 불을 밝혔을까요?'],
-    ['mat','윷놀이','윷을 던지고 말을 옮겨 볼까요?'],
-    ['prank','눈썹 장난','눈썹이 하얘진 까닭은?']]],
-   ['설날',[
-    ['sunrise','세배','첫인사는 누구에게 드렸을까요?'],
-    ['compare','설날','2027년 양력과 음력 설은 언제일까요?'],
-    ['meal','떡국','떡국과 나이는 어떤 사이일까요?'],
-    ['blessings','덕담','어떤 말을 건네면 좋을까요?'],
-    ['seesaw','널뛰기','어떻게 번갈아 뛰었을까요?']]],
-   ['정월대보름',[
-    ['fullmoon','달맞이','어떤 소원을 빌었을까요?']]]
-  ];
-  for(const [season,topics] of groups){
-   const section=document.createElement('details');
-   section.innerHTML='<summary>'+season+'</summary>';
-   for(const [key,name,question] of topics){
-    const b=document.createElement('button');
-    b.innerHTML='<b>'+name+'</b><span>'+question+'</span>';
-    b.setAttribute('aria-haspopup','dialog');
-    b.dataset.topic=key;b.onclick=()=>inspectScene(key);
-    section.append(b)
-   }
-   menu.append(section)
-  }
- }
- id('eveNote').showModal();id('eveNote').scrollTop=0
-};
 
 // Repeat the selected museum design, using the same silhouette as the stamp tool.
 function threadScene(k,name,stamp){
@@ -9973,6 +10087,7 @@ function giftSequence(n){
   ['purse lower','정월 어느 날','아이가 먹을 걱정 없이 넉넉하게 살길 바랐어요. 그래서 곡식을 넣은 복주머니를 아이의 옷고름에 달아 주었지요.','내가 주머니를 선물한다면 어떤 소원을 담을까요?',pouch,'복주머니에 담긴 소원 읽기',snow(70,0,16,37)+'<i class="knotGleam"></i>']
  ]
 }
+const giftControls='<div class="giftControls" role="group" aria-label="이야기 재생"><button id="pauseGift"></button><button id="leaveGift" title="이야기를 건너뛰고 학습으로" aria-label="이야기를 건너뛰고 학습으로">'+find('svg',storyButton).outerHTML+'</button></div>';
 const storybook=document.createElement('dialog');
 storybook.id='giftPrelude';storybook.setAttribute('aria-labelledby','storyTag');
 document.body.append(storybook);
@@ -9986,8 +10101,8 @@ function holdGift(stop){
  const toggle=id('pauseGift');
  if(toggle){
   toggle.hidden=atGiftBreak||!motion();
-  toggle.setAttribute('aria-label',stop?'이어서 보기':'잠시 멈추기');
-  toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+(stop?'M6 3L21 12L6 21Z':'M6 4H10V20H6ZM14 4H18V20H14Z')+'"/></svg>'
+  storyControl(toggle,stop?'이어서 보기':'잠시 멈추기');
+  toggle.replaceChildren(pauseButton.children[stop?1:0].cloneNode(true))
  }
  holdFilm(find('video',storybook),frozen)
 }
@@ -10008,7 +10123,7 @@ function poster(){
  const cover=unit===3?find('#intro .winter'):find('.season',root);
  const image=find('img',cover),question=find('h1',cover);
  storybook.innerHTML='<div class="giftPoster poster'+unit+'"><div class="posterScene"><img alt="" decoding="sync"></div><div class="snow" aria-hidden="true"></div><h1 id="storyTag"></h1></div>'+
-  '<button id="pauseGift"></button><button id="leaveGift">학습으로</button><button class="readStep" id="nextGift">이야기 시작</button>';
+  giftControls+'<button class="readStep" id="nextGift">이야기 시작</button>';
  const pic=find('img',storybook);
  pic.alt=image.alt;pic.src=image.src;
  id('storyTag').innerHTML=question.innerHTML.replace(/<br\s*\/?>/g,' <br>');
@@ -10024,9 +10139,10 @@ function giftBreak(label){
  next.textContent=label;next.classList.remove('readStep');
  if(storyIndex>=0){
   const replay=document.createElement('button');
-  replay.id='giftAgain';replay.textContent='다시 보기';
+  replay.id='giftAgain';storyControl(replay,'이야기 다시 보기');
+  replay.append(replayScene.firstElementChild.cloneNode(true));
   replay.onclick=()=>pageOfGift(unit===1&&storyIndex>=2?2:0);
-  storybook.append(replay)
+  find('.giftControls',storybook).append(replay)
  }
  storybook.classList.add('giftBreak');holdGift(false)
 }
@@ -10046,7 +10162,7 @@ function pageOfGift(step){
  storyIndex=step;storybook.classList.remove('giftBreak');
  const [scene,date,body,question,url,label,inside]=chapters[step];
  storybook.innerHTML='<div class="giftStage '+scene+'"><div class="giftPlate">'+inside+'</div></div>'+
- '<p id="storyTag">'+date+'</p><button id="pauseGift"></button><button id="leaveGift">학습으로</button>'+
+ '<p id="storyTag">'+date+'</p>'+giftControls+
  '<div class="giftWords" aria-live="polite"><p>'+[body,question].flatMap(s=>s.split(/(?<=[.!?]) +/)).map((s,i)=>'<span class="filmLine"'+(i?' hidden':'')+'>'+safe(s)+'</span>').join('')+'</p>'+
  '<small class="storyCredit">'+(unit===1?step<2?'이문건 《묵재일기》 · 기록을 바탕으로 그린 그림':'《정조어필한글편지첩》 · 국립한글박물관':unit===2?'김진명의 답장 · 1865년 · 한국국학진흥원':'국립민속박물관 〈복주머니〉 · 풍습을 그린 그림')+'</small></div>'+
  '<button class="readStep" id="nextGift">계속 보기</button>';
