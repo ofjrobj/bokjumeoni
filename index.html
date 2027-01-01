@@ -2128,7 +2128,7 @@ body{overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){
  .eveControls{display:flex}
- #pauseStory,.paperDoor,.nearBranch,.steam{display:none}
+ .paperDoor,.nearBranch,.steam{display:none}
 }
 @media(max-width:370px),(max-height:500px){#storyWhen span{padding:.4em .55em}}
 
@@ -3961,7 +3961,7 @@ body{overflow-x:clip}
 /* One illustration per date. The paper turns independently of the reading column. */
 #periodIntro[data-period=summary] :is(.paperTurn,.seasonDates){display:none}
 #periodIntro:not([data-period=summary]) figure{
- position:relative;isolation:isolate;width:100%;padding:.56em .56em 0;
+ position:relative;isolation:isolate;width:100%;padding:.56em;
  background:#f8f3e7;box-shadow:0 3px #c8c0af,0 5px #ece7d9,0 7px #bfb9ad;
  perspective:1300px;color:#183854
 }
@@ -3978,12 +3978,10 @@ body{overflow-x:clip}
 }
 #periodIntro:not([data-period=summary]) #enterPeriod:hover{text-decoration:underline;text-underline-offset:.3em}
 #enterPeriod::after{flex:none}
-#periodIntro .seasonDates{font-size:.9em;text-align:center;color:#405367}
 #periodIntro .seasonDates video{
  display:block;aspect-ratio:768/416;width:100%;height:auto;max-height:none;
  object-fit:cover;pointer-events:none;border-radius:0
 }
-#periodIntro .seasonDates span{display:block;padding-block:.62em .68em;line-height:1.4}
 #periodIntro[data-revealing] #enterPeriod{pointer-events:none}
 #periodIntro[data-revealing]{cursor:pointer}
 #periodIntro:not([data-period=summary]) figure::before{
@@ -3997,10 +3995,6 @@ body{overflow-x:clip}
 #periodIntro .paperTurn::before{
  position:absolute;content:'';inset:7%;border-block:2px solid #a2885c;
  background:repeating-linear-gradient(90deg,#96795240 0 1px,transparent 1px 7.69%)
-}
-#periodIntro .paperTurn::after{
- content:'새 달력';position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.45em .15em;
- font:2em/1.4 HyeanGungseo,serif;writing-mode:vertical-rl;background:#fcf8ee;border:1px solid #84704b
 }
 #welcome.opening #seasonRecap:not([hidden]){
  position:absolute;z-index:2;left:var(--inset);bottom:0;
@@ -4047,15 +4041,13 @@ body{overflow-x:clip}
  #periodIntro:not([data-period=summary]) h2{font-size:1.5em;display:inline-block;margin-left:.4em}
  #periodIntro:not([data-period=summary]) small{display:inline-block}
  #periodIntro:not([data-period=summary]) .periodLayout ul{margin:.45em 0 .3em;padding-top:.4em}
- #periodIntro .seasonDates span{padding-block:.25em}
 }
 @media(max-height:680px) and (orientation:landscape){
  #periodIntro:not([data-period=summary]) figure{width:min(100%,95dvh);margin-inline:auto;font-size:clamp(12px,2.5dvh,15px)}
  #periodIntro:not([data-period=summary]) .periodLayout{font-size:14px}
 }
 @media(max-height:510px) and (orientation:landscape){
- #periodIntro:not([data-period=summary]) figure{padding:.38em .38em 0}
- #periodIntro .seasonDates{font-size:12px}
+ #periodIntro:not([data-period=summary]) figure{padding:.38em}
  #periodIntro:not([data-period=summary]) .periodLayout{
   width:94%;grid-template-columns:38% 1fr;gap:4%;padding:48px 0 4px;font-size:13px
  }
@@ -4190,15 +4182,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <div class="snow"></div>
  </div>
  <div id="narration" aria-live="polite" aria-atomic="true">
-  <h1 id="openingTitle" data-place="hamlet" data-time="">조선 사람들은 어떻게 한 해를 보내고 새해를 맞았을까?<small>동지부터 정월대보름까지 겨울 마을을 둘러봐요.</small></h1>
+  <h1 id="openingTitle" data-place="hamlet" data-time="">조선 사람들은 어떻게 한 해를 보내고 새해를 맞았을까?<small>동지부터 정월대보름까지, 사람들은 어떤 선물을 주고받았을까요?</small></h1>
   <p data-time="음력 11월|동짓달" data-place="daylight" hidden>
    <span class="filmLine">해가 벌써 산 너머로 지네요. 오늘은 <b>동지</b>예요.</span>
-   <span class="filmLine" hidden>한 해가 저물어 가요. 다음 설날은 언제일까요?</span>
+   <span class="filmLine" hidden>한 해가 저물어 가요. 새해 첫날인 설날은 언제일까요?</span>
   </p>
   <p data-time="동짓날|새 달력" data-place="yearpath" hidden>
    <span class="filmLine" data-duration="3833">설날을 찾으려면 새해 달력이 필요하겠지요?</span>
    <span class="filmLine" data-start="3.8333" data-duration="3584" hidden>책처럼 엮은 옛 달력을 <b>책력</b>이라고 해요.</span>
-   <span class="filmLine" data-start="7.4167" hidden>새해 첫 달인 <b>정월</b>의 첫날이 설날이에요.</span>
+   <span class="filmLine" data-start="7.4167" hidden>동지 무렵에 새해 책력을 선물하는 풍습을 <b>동지책력</b>이라고 해요.</span>
   </p>
   <p data-time="동짓날|해 질 녘" data-place="solstice" hidden>
    <span class="filmLine" data-duration="4250">동짓날 부엌에서는 구수한 냄새가 나요.</span>
@@ -4216,7 +4208,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" data-start="5.7500" hidden>이렇게 동짓날에는 이웃과 팥죽을 나눴어요.</span>
   </p>
   <p data-time="음력 12월|섣달" data-place="flying" hidden>
-   <span class="filmLine">한 해의 마지막 달, <b>섣달</b>이 왔어요.</span>
+   <span class="filmLine">동지가 지나고 한 해의 마지막 달, <b>섣달</b>이 왔어요.</span>
    <span class="filmLine" data-start="3.0000" hidden>아이들이 연줄을 풀자 <b>연</b>이 높이 솟아요.</span>
    <span class="filmLine" data-start="6.7500" hidden>섣달부터 새해 첫 보름 무렵까지 연을 날렸어요.</span>
   </p>
@@ -4228,6 +4220,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <p data-time="섣달|장날" data-place="market" hidden>
    <span class="filmLine">설 음식을 준비하려고 장에 나온 사람들이 보여요.</span>
    <span class="filmLine" data-start="4" hidden>줄에 매달린 생선은 명태를 말린 <b>북어</b>예요.</span>
+   <span class="filmLine" hidden>설 준비에 쓰라고 친척에게 쌀이나 생선을 보내기도 했어요.</span>
+   <span class="filmLine" hidden>세밑에 주고받은 이런 선물을 <b>세의</b>라고 해요.</span>
   </p>
   <p data-time="섣달|저녁" data-place="dumplings" hidden>
    <span class="filmLine">온 가족이 둘러앉아 <b>만두</b>를 빚어요.</span>
@@ -4248,7 +4242,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" data-start="2.9583" hidden>한 해의 마지막 인사를 드리러 친척 어른들을 찾아가요.</span>
   </p>
   <p data-time="섣달그믐|저녁" data-place="room" hidden>
-   <span class="filmLine">두 손을 모으고 어른께 큰절을 올려요.</span>
+   <span class="filmLine">어른께 인사를 드리려고 두 손을 모아요.</span>
    <span class="filmLine" data-start="4.75" hidden>한 해가 가기 전에 드리는 이 절을 <b>묵은세배</b>라고 해요.</span>
    <span class="filmLine" data-start="9.0833" hidden>“올 한 해도 고맙습니다.”</span>
   </p>
@@ -4268,7 +4262,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" data-start="7.5417" hidden>그래서 잠든 아이의 눈썹에 흰 가루를 묻히며 장난을 쳤어요.</span>
   </p>
   <p data-time="음력 1월 1일|설날" data-place="sunrise" hidden>
-   <span class="filmLine" data-duration="4000">새 달력에서 찾았던 정월 첫날, <b>설날</b>이에요.</span>
+   <span class="filmLine" data-duration="4000">새 달력의 첫날, 음력 1월 1일이 <b>설날</b>이에요.</span>
    <span class="filmLine" data-start="4" hidden>설빔을 입고 어른께 새해 첫 절인 <b>세배</b>를 드려요.</span>
    <span class="filmLine" data-start="9.125" hidden>“새해 복 많이 받으세요!”</span>
   </p>
@@ -4299,7 +4293,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <img class="summaryScene" alt="">
     <div class="seasonDates" aria-hidden="true">
      <video muted playsinline disablepictureinpicture preload="none"></video>
-     <span></span>
     </div>
     <div class="paperTurn" aria-hidden="true"></div>
    </figure>
@@ -4308,7 +4301,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      <small>음력 11월 · 양력 12월 22일 무렵</small>
      <h2>동지</h2>
      <p>일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요.</p>
-     <p>“설날은 언제일까?” 새해 날짜가 궁금해지지요.</p>
+     <p>해가 바뀌면 쓸 달력은 언제 준비했을까요?</p>
      <ul>
       <li>동지 무렵에는 새해 달력을 선물했어요.</li>
       <li>동짓날에는 따뜻한 팥죽을 이웃과 나눴어요.</li>
@@ -4317,41 +4310,41 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <div data-chapter="flying" hidden>
      <small>음력 12월</small>
      <h2>섣달</h2>
-     <p>한 해의 마지막 달이에요.</p>
-     <p>설 준비로 마을이 바빠졌어요.</p>
+     <p>음력으로 한 해의 마지막 달이에요.</p>
+     <p>이달이 끝나 갈 무렵을 <b>세밑</b>이라고 해요.</p>
      <ul>
-      <li>아이들은 겨울바람에 연을 날렸어요.</li>
-      <li>설날에 입을 새 옷인 <b>설빔</b>을 마련했어요.</li>
-      <li>만두를 빚고 떡을 쳤어요.</li>
+      <li>동지 뒤에 오는 <b>납일</b>에는 나라에서 한 해 농사에 감사하는 제사를 지냈어요.</li>
+      <li>집에서는 설에 입을 <b>설빔</b>을 마련하고 떡을 만들었어요.</li>
+      <li>설을 쇠는 데 보태라고 쌀이나 솜도 보냈어요.</li>
      </ul>
     </div>
     <div data-chapter="moon" hidden>
      <small>음력 12월 마지막 날</small>
      <h2>섣달그믐</h2>
-     <p>한 달의 마지막 날을 <b>그믐</b>이라고 해요.</p>
+     <p>한 해의 마지막 날이에요. 이날 밤을 <b>제석</b>이라고도 해요.</p>
      <ul>
-      <li>한 해의 마지막 날에는 어른께 <b>묵은세배</b>를 드렸어요.</li>
-      <li>밤새 등불을 켜고 새해를 기다렸어요.</li>
+      <li>집에서는 어른께 <b>묵은세배</b>를 드렸어요.</li>
+      <li>궁궐에서는 탈을 쓰고 나쁜 기운을 쫓는 <b>나례</b>를 열기도 했어요.</li>
      </ul>
     </div>
     <div data-chapter="sunrise" hidden>
      <small>음력 1월</small>
      <h2>정월</h2>
-     <p>새해의 첫 달이에요.</p>
+     <p>새해 첫 달을 <b>정월</b>, 그 첫 며칠을 <b>정초</b>라고 해요.</p>
      <ul>
       <li>첫날인 <b>설날</b>에는 세배를 하고 떡국을 먹었어요.</li>
-      <li>서로 덕담을 나누고 널뛰기도 했어요.</li>
+      <li>정초에는 복을 빌며 <b>복주머니</b>를 선물했어요.</li>
       <li>열닷새인 <b>정월대보름</b>에는 달을 보며 소원을 빌었어요.</li>
      </ul>
     </div>
     <div data-chapter="summary" hidden>
      <h2>새해에 무엇을 주고받았을까요?</h2>
-     <p>조선 사람들이 선물에 담은 마음을 떠올려 봐요.</p>
+     <p>지금도 새 달력이나 연하장을 건넬 때가 있지요. 옛사람들은 어떤 마음을 담았을까요?</p>
      <ul>
-      <li>동지에 새해 달력을 선물하는 풍습을 <b>동지책력</b>이라고 해요.</li>
-      <li>설을 앞두고 복을 비는 그림인 <b>세화</b>를 그렸어요.</li>
-      <li>설에 쓸 쌀이나 솜 같은 선물을 <b>세의</b>라고 했어요.</li>
-      <li>정월에는 아이에게 복을 빌며 <b>복주머니</b>를 달아 줬어요.</li>
+      <li><b>동지</b>에 새해를 준비하라고 책력을 선물했어요. 이 풍습이 <b>동지책력</b>이에요.</li>
+      <li><b>세밑</b>에는 설 준비에 보탬이 되는 쌀이나 솜을 보냈어요. 이런 선물이 <b>세의</b>예요.</li>
+      <li><b>설 무렵</b>에는 새해의 복을 비는 그림인 <b>세화</b>를 주고받았어요.</li>
+      <li><b>정초</b>에는 아이가 건강하기를 바라며 <b>복주머니</b>를 달아 주었어요.</li>
      </ul>
     </div>
     <button id="enterPeriod" type="button"></button>
@@ -4373,11 +4366,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <audio class="seasonSong" loop preload="none" src="winter-3.mp3"></audio>
  <audio class="seasonSong" loop preload="none" src="winter-4.mp3"></audio>
  <audio class="seasonSong" loop preload="none" src="winter-5.mp3"></audio>
+ <audio class="seasonSong" loop preload="none" src="hearth.mp3"></audio>
+ <audio class="seasonSong" loop preload="none" src="market.mp3"></audio>
+ <audio class="seasonSong" loop preload="none" src="brush.mp3"></audio>
+ <audio class="seasonSong" loop preload="none" src="greeting.mp3"></audio>
  <div class="eveControls" role="group" aria-label="이야기 재생">
   <button id="musicSwitch" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/><path class="playing" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>
   </button>
-  <button id="pauseStory" aria-label="잠시 멈추기">
+  <button id="pauseStory" aria-label="자동 재생">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m8-12v12"/></svg>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l11 7-11 7z"/></svg>
   </button>
@@ -4390,9 +4387,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <nav id="lessons" aria-label="만들고 싶은 선물 고르기">
  <strong id="lessonTitle" hidden></strong>
  <button data-course="0" aria-label="처음으로" title="처음으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></svg></button>
- <button data-course="2"><span>동지 무렵</span><strong>동지책력</strong><small>한글 책력 만들기</small></button>
- <button data-course="1"><span>섣달부터 설까지</span><strong>세화와 세의</strong><small>새해 카드 만들기</small></button>
- <button data-course="3"><span>정월 초</span><strong>복주머니</strong><small>덕담 담아 꾸미기</small></button>
+ <button data-course="2"><span>1차시 · 동지</span><strong>동지책력</strong><small>한글 책력 만들기</small></button>
+ <button data-course="1"><span>2차시 · 세밑과 설</span><strong>세화와 세의</strong><small>새해 카드 만들기</small></button>
+ <button data-course="3"><span>3차시 · 정초</span><strong>복주머니</strong><small>덕담 담아 꾸미기</small></button>
 </nav>
 <div id="course" hidden>
 <section class="season first">
@@ -6747,10 +6744,15 @@ function showLunarStory(page,title,source,url,dates=false){
  view(dates?3:1)
 }
 
-// Leave a little extra reading time after a question, then continue the story.
+// Both story players wait for a tap until the reader enables automatic advance.
 function captionReel(){
  let lines=[],i=0,timer,held=false,until=0,remaining=0,finish=null;
- let buffering=false,disconnect,film;
+ let buffering=false,disconnect,film,automatic=false;
+ function auto(on){
+  if(automatic===on)return;
+  automatic=on;
+  if(on)schedule();else suspend()
+ }
  // Suspend the caption clock independently, so a buffering film can still play.
  function follow(video){
   if(!video||video.poster||video.error||!motion())return;
@@ -6759,6 +6761,13 @@ function captionReel(){
   const track=(event,listener)=>video.addEventListener(event,listener,{signal:controller.signal});
   const wait=()=>{if(!video.poster&&!video.ended){buffering=true;suspend()}};
   const ready=()=>{if(buffering){buffering=false;schedule()}};
+  // Hold a complete drawing before the next cut, never halfway through a dissolve.
+  const waitForLine=()=>{
+   if(!video.paused&&!video.poster&&video.currentTime>=video.lineEnd){
+    holdFilm(video,true)
+   }
+  };
+  track('timeupdate',waitForLine);
   track('waiting',wait);
   for(const type of ['canplay','playing','ended','error','framestill'])track(type,ready);
   if(video.readyState<3)wait();
@@ -6769,7 +6778,7 @@ function captionReel(){
   clearTimeout(timer);timer=null;held=false;lines=[];remaining=0;finish=null
  }
  function schedule(){
-  if(timer||held||buffering||!remaining||!motion())return;
+  if(timer||held||buffering||!remaining||!automatic)return;
   until=performance.now()+remaining;
   timer=setTimeout(()=>{timer=null;if(!step(false)){remaining=0;finish?.()}},remaining)
  }
@@ -6777,17 +6786,23 @@ function captionReel(){
   clearTimeout(timer);timer=null;
   lines.forEach((s,index)=>s.hidden=index!==i);
   if(!lines.length)return;
+  if(film){
+   const next=Number(lines[i+1]?.dataset.start);
+   film.lineEnd=next?next-.95:Infinity;
+   if(i&&!held)holdFilm(film,false)
+  }
   const line=lines[i].textContent.trim();
   remaining=Number(lines[i].dataset.duration)||Math.max(3550,1150+Array.from(line).length*119)+(line.endsWith('?')?1450:0);
   schedule()
  }
  function step(manual=true){
-  if(held||buffering)return true;
+  if(held||(!manual&&buffering))return true;
   if(i+1>=lines.length)return false;
-  // Seek only for an explicit jump. Normal playback keeps every drawing.
-  // A child who reads ahead should see that shot too.
+  // A reader skipping ahead still sees the lead-in to the next shot.
   const cue=Number(lines[i+1]?.dataset.start);
-  if(manual&&cue&&film&&!film.poster&&film.readyState>=1&&film.currentTime<cue-.1)film.currentTime=cue;
+  if(cue&&film&&!film.poster&&film.readyState>=1&&film.currentTime<cue-1){
+   film.currentTime=cue-.8
+  }
   i++;show();return true
  }
  function suspend(){
@@ -6808,14 +6823,14 @@ function captionReel(){
    show()
   }
  }
- return {start,step,hold,clear}
+ return {start,step,hold,clear,auto}
 }
 const villageReel=captionReel(), giftReel=captionReel();
 // Source material appears only after a child selects the subject of a scene.
 // Keep the dates of the later comparison photos beside the images.
 const fieldPhotos={
  solstice:['pictures/winter-patjuk.jpg','붉은 팥죽에 동그란 새알심이 떠 있는 그릇','오늘날의 팥죽 · 2019 · 한국농수산식품유통공사','https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=11850',['https://www.kogl.or.kr/info/license.do','공공누리 제1유형']],
- supper:['pictures/winter-saealsim.jpg','가루 위에 놓인 동글동글한 흰 새알심','오늘날의 새알심 · 2009 · 경빈마마','https://commons.wikimedia.org/wiki/File:Saeal-sim.jpg',['https://creativecommons.org/licenses/by/2.0/kr/','CC BY 2.0 KR']],
+ supper:['pictures/dongji-making.jpg','할머니와 아이가 찹쌀 반죽으로 새알심을 빚는 모습','《동국세시기》 기록을 바탕으로 새로 그린 그림'],
  meal:['pictures/winter-tteokguk.jpg','흰 떡 위에 노란 달걀 고명을 올린 떡국','오늘날의 떡국 · 2015 · soscs','https://commons.wikimedia.org/wiki/File:Tteokguk.jpg',['https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0']],
  market:['pictures/archive-market.jpg','장터에 모인 사람들과 바닥에 놓인 바구니','서울 창내장 · 1900년대 초 · 카를로 로세티','https://commons.wikimedia.org/wiki/File:Old_korea_market.jpg'],
  pounding:['pictures/archive-pounding.jpg','나무판에 놓인 떡을 떡메로 치는 두 사람','떡메질 사진엽서 · 1904년경 · 코넬대학교 도서관','https://digital.library.cornell.edu/catalog/ss%3A319684'],
@@ -6937,7 +6952,6 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
  else note+='<div class="detailSource">'+link(url,source)+'</div>';
  const visual=key==='dumplings'?'':photo?specimen(...photo):winterDetail(key);
  const observe={
-  supper:'사진에서 가장 둥근 새알심을 찾아보세요. 손으로 빚은 모양이 조금씩 달라요.',
   meal:'노란 달걀 고명 밑에 하얀 떡이 보여요. 어떤 모양으로 썰었나요?',
   market:'사진 속 장터는 1900년대 초 서울 창내장이에요. 오늘날의 시장과 닮은 곳을 찾아보세요.',
   pounding:'아래에서 떡을 받치는 두꺼운 나무판을 안반이라고 해요. 사진에서 떡메와 안반을 찾아보세요.',
@@ -6982,7 +6996,6 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
 function photoFocus(scope,key){
  const parts={
   solstice:[['팥죽 속 새알심',.25,.545,.38,.18,2.35]],
-  supper:[['새알심 모양',.51,.33,.205,.26,2.4]],
   meal:[['떡국떡',.25,.46,.15,.18,2.6],['달걀 고명',.40,.32,.25,.20,2.5]],
   flying:[['아이 손의 얼레',.62,.33,.145,.14,3.45],['발치의 연',.35,.78,.15,.18,3.6]],
   sewing:[['색동소매',.13,.105,.22,.25,2.8],['옷고름',.34,.25,.33,.14,2.6]],
@@ -7060,7 +7073,7 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
-const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=13':path;
+const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=16':path;
 for(const key of Object.keys(winterFilms))winterFilms[key]=winterFilms[key].map(filmAsset);
 
 // Align the object lookup with the displayed frame. Never mask or redraw the film.
@@ -7086,25 +7099,25 @@ function trackFilm(video){
 // The observations follow moving objects, never the other way around.
 // Each tuple contains a frame number and two percentages on the full drawing.
 const cueMarks={
- sunrise:[[0,62,56],[96,43,50],[131,32,62],[151,35,65],[165,39,69],[177,43,72],[219,38,66],[232,35,65],[242,32,62]],
- room:[[0,33,65],[43,36,67],[62,39,69],[78,43,72],[114,43,72],[171,43,72],[188,38,66],[205,36,67],[218,33,65]],
- fullmoon:[[0,67,29],[18,66,29],[32,64,29],[51,62,29],[64,61,29],[96,74,28],[159,60.2,17.4]],
+ sunrise:[[0,62,56],[96,32,68],[121,34,72],[132,41,75],[179,34,72],[190,32,68]],
+ room:[[0,32,68],[66,34,72],[77,41,75],[187,34,72],[198,32,68]],
+ fullmoon:[[0,67,29],[18,66,29],[32,64,29],[51,62,29],[64,61,29],[158,61.5,28],[159,60.2,17.4]],
  daylight:[[0,45.21,30.44],[12,45.21,32.02],[18,45.21,33.82],[24,45.21,35.74],[30,45.21,37.43],[36,45.21,39.23],[42,45.21,41.04],[48,45.21,42.84],[54,45.21,44.64],[60,45.21,46.56],[66,45.21,48.48],[72,45.21,50.39],[78,45.21,52.31],[84,45.21,54.23],[90,45.21,56.03],[96,45.21,57.72],[102,45.21,57.72],[108,45.21,57.72],[114,45.21,57.72],[120,45.21,57.72]],
- neighbour:[[0,45.44,65.01],[8,45.51,65.12],[16,45.69,65.41],[24,45.92,65.8],[32,46.16,66.22],[40,46.37,66.59],[48,46.5,66.83],[53,46.53,66.88],[54,48.13,60.32],[56,48.14,60.33],[64,48.18,60.37],[72,48.27,60.47],[80,48.4,60.58],[88,48.56,60.68],[96,48.72,60.71],[104,48.89,60.67],[112,49.04,60.57],[120,49.17,60.45],[128,49.25,60.36],[136,49.29,60.32],[137,49.29,60.32],[138,52.95,67.61],[144,53.17,67.16],[152,53.87,65.77],[160,54.53,64.57],[164,54.64,64.38],[165,56.36,62.4],[168,56.35,62.41],[176,56.28,62.52],[184,56.18,62.67],[192,56.11,62.79],[200,56.1,62.8],[208,56.12,62.77],[216,56.15,62.72],[220,56.16,62.71]],
+ neighbour:[[0,45.44,65.01],[8,45.51,65.12],[16,45.69,65.41],[24,45.92,65.8],[32,46.16,66.22],[40,46.37,66.59],[48,46.5,66.83],[53,46.53,66.88],[54,48.43,66.99],[56,48.44,66.99],[64,48.47,67.03],[72,48.55,67.11],[80,48.66,67.21],[88,48.79,67.29],[96,48.93,67.32],[104,49.07,67.28],[112,49.19,67.2],[120,49.3,67.1],[128,49.37,67.02],[136,49.41,66.99],[137,49.41,66.99],[138,52.95,67.61],[144,53.17,67.16],[152,53.87,65.77],[160,54.53,64.57],[164,54.64,64.38],[165,56.36,62.4],[168,56.35,62.41],[176,56.28,62.52],[184,56.18,62.67],[192,56.11,62.79],[200,56.1,62.8],[208,56.12,62.77],[216,56.15,62.72],[220,56.16,62.71]],
  flying:[[0,43.8,33.48],[17,44.93,31.23],[26,46.28,28.64],[35,48.25,26.04],[45,50.17,23.56],[55,51.52,21.65],[63,53.1,19.73],[72,54.62,18.15],[83,55.81,16.91],[95,56.76,16.35],[109,56.99,17.14],[123,56.48,18.38],[136,55.58,19.28],[150,54.51,19.62],[163,53.27,18.94],[178,52.2,17.47],[192,51.47,16.01],[208,51.13,15.22]],
- sewing:[[0,56,64],[28,56,56],[41,56,46],[86,57,53],[152,56,46],[173,43,53],[188,35,55]],
+ sewing:[[0,56,60],[72,56,53],[86,55,46]],
  lane:[[0,44.6,72.6],[5,42.7,72],[10,41.3,72.2],[15,40.5,72.8],[20,40.1,72.1],[25,39.3,71.8],[30,38,72.3],[35,36.1,72.1],[40,34.4,71.9],[45,33.4,72.7],[50,32.9,72.7],[55,32.3,72],[60,31.3,72.4],[65,29.9,72.5],[70,29.4,72.5],[71,35.2,71.8],[75,36,72.1],[80,37.2,72.4],[85,38.5,71.8],[90,39.7,71.8],[95,40.6,72.5],[100,41.2,72.2],[105,41.8,71.7],[110,42.8,72.2],[115,44.1,72.3],[120,45.4,71.8],[125,46.5,72.1],[130,47.3,72.6],[135,47.9,72.1],[140,48.6,71.7],[145,49.7,72.2],[150,51,72.1],[155,52.3,71.7],[160,53.3,72.3],[165,53.9,72.7],[170,54.2,72.2],[175,54.6,72.4],[180,54.8,72.5],[185,54.8,72.5],[190,54.8,72.4]],
- market:[[0,59.4,80.9],[26,57.8,77.3],[51,47.5,56.3],[79,47.9,44.3],[106,48.6,42.1],[138,47.2,42.1]],
- yearpath:[[0,49,54],[38,55,65],[178,58,50]],
- supper:[[0,50,57],[90,48,57],[154,50,57]],
+ market:[[0,50.08,65.91],[26,48.92,63.28],[51,47.5,56.3],[79,47.9,44.3],[106,48.6,42.1],[138,47.2,42.1]],
+ yearpath:[[0,58,65]],
+ supper:[[0,50,57],[84,57,75]],
  dumplings:[[0,51,71],[96,74,67],[160,51,71]],
  vigil:[[0,57,68],[84,23,39],[148,57,68]],
  mat:[[0,70,54],[44,70,54],[54,60,58],[64,54,46],[77,48.5,78],[92,48.5,78],[93,50,55],[163,48.5,78]],
- meal:[[0,43.5,60],[69,48,47],[123,43.5,60]],
- blessings:[[0,51,43],[102,49,49],[181,51,43]],
+ meal:[[0,42,71],[64,48,47],[106,42,71]],
+ blessings:[[0,51,43],[261,51,43]],
  solstice:[[0,51,56],[102,49,59],[185,51,56]],
  pounding:[[0,52,76],[73,50,78],[118,52,76],[150,52,57]],
- prank:[[0,36,45],[104,40,48],[181,36,45]]
+ prank:[[0,36,45],[249,36,45]],
 };
 let playingScene=null;
 function insertFilm(holder,key){
@@ -7119,7 +7132,7 @@ function insertFilm(holder,key){
   let lastPoint;
   const locate=at=>{
    const still=video.poster||video.error||!motion();
-   const tick=still?({"room":78,"sunrise":177,"pounding":0}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
+   const tick=still?({"room":78,"sunrise":166,"pounding":0,"supper":0,"sewing":95,"meal":0}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
    const point=points.reduce((last,p)=>p[0]<=tick?p:last,points[0]);
    const moving=!still&&['daylight','flying','lane','mat','neighbour'].includes(key);
    if(point===lastPoint&&!moving)return;
@@ -7165,7 +7178,7 @@ function insertFilm(holder,key){
 }
 function holdFilm(video,held){
  if(!video)return;
- if(held||video.poster||!motion()){
+ if(held||video.currentTime>=video.lineEnd||video.poster||!motion()){
   video.playAttempt=null;
   video.pause();
   return
@@ -7194,29 +7207,34 @@ function stopFilm(){
 }
 function dissolve(previous,video){
  const shot=previous.closest('.eveShot');
- const events=new AbortController();
- let fade;
  shot.classList.add('outgoing');
- const clear=clearDissolve=()=>{
-  events.abort();fade?.cancel();
+ clearDissolve=fadePrevious(shot,video,()=>{
   shot.classList.remove('outgoing');
   removeFilm(previous);
   clearDissolve=null
+ })
+}
+function fadePrevious(shot,video,dispose){
+ const events=new AbortController();
+ let fade;
+ const clear=()=>{
+  events.abort();fade?.cancel();dispose()
  };
  const reveal=()=>{
   if(fade||events.signal.aborted)return;
-  fade=shot.animate([{opacity:1},{opacity:0}],{duration:620,easing:'ease-in-out',fill:'forwards'});
+  fade=shot.animate([{opacity:1},{opacity:0}],{duration:800,easing:'ease-in-out',fill:'forwards'});
   fade.onfinish=clear
  };
  function ready(){
+  if(!video){requestAnimationFrame(reveal);return}
   if(video.poster){
    const img=new Image();
    img.onload=img.onerror=reveal;
    img.src=video.poster
   }else if(video.readyState>=2)requestAnimationFrame(reveal)
  }
- for(const name of ['loadeddata','playing','framestill'])video.addEventListener(name,ready,{once:true,signal:events.signal});
- ready()
+ if(video)for(const name of ['loadeddata','playing','framestill'])video.addEventListener(name,ready,{once:true,signal:events.signal});
+ ready();return clear
 }
 function showFilm(key){
  clearDissolve?.();
@@ -7267,6 +7285,7 @@ plates.forEach((button,i)=>button.onclick=()=>chooseDish(button.getAttribute('ar
 const outdoorSnow=find('.vista>.snow',villageHome);
 outdoorSnow.setAttribute('aria-hidden','true');
 if(!outdoorSnow.childElementCount)flakes(outdoorSnow);
+let storyAuto=false,choiceTimer,musicChosen=false;
 let storySeen=false,storyStep=0,paused=false,playMusic=false;
 try{storySeen=localStorage.getItem(seenStory)==='seen'}catch{}
 function storyControl(button,label){
@@ -7279,16 +7298,25 @@ function stopMusic(){
  requestId++;cancelAnimationFrame(fadeId);activeSong=null;
  for(const song of songs)song.pause()
 }
+// Keep the same track across related scenes. The calendar selects each opening theme.
+const sceneMusic={
+ solstice:5,supper:5,neighbour:5,
+ market:6,dumplings:6,pounding:6,
+ vigil:7,mat:7,prank:7,
+ blessings:8,seesaw:8
+};
 function playSeason(){
- const next=songs[periodIndex(storyStep)];
+ const index=sceneMusic[villageHome.dataset.scene]??periodIndex(storyStep);
+ const next=songs[index];
+ const level=[.62,.62,.83,.62,.82,.84,.86,1,.78][index];
  if(next===activeSong&&!next.paused)return;
  const ticket=++requestId;
  cancelAnimationFrame(fadeId);
- const previous=songs.find(a=>a!==next&&!a.paused&&a.volume>0);
+ const previous=songs.filter(a=>a!==next&&!a.paused&&a.volume>0).sort((a,b)=>b.volume-a.volume)[0];
  for(const song of songs)if(song!==next&&song!==previous)song.pause();
  const startVolume=previous?.volume;
  activeSong=next;
- next.volume=previous?0:.68;
+ next.volume=previous?0:level;
  // Some mobile devices leave volume entirely under the listener's control.
  const canFade=previous&&next.volume===0;
  if(previous&&!canFade)previous.pause();
@@ -7297,16 +7325,16 @@ function playSeason(){
   const began=performance.now();
   const fade=now=>{
    if(ticket!==requestId)return;
-   const t=Math.min(1,Math.max(0,(now-began)/1050));
+   const t=Math.min(1,Math.max(0,(now-began)/1600));
    previous.volume=startVolume*Math.cos(t*Math.PI/2);
-   next.volume=.68*Math.sin(t*Math.PI/2);
+   next.volume=level*Math.sin(t*Math.PI/2);
    if(t<1)fadeId=requestAnimationFrame(fade);
    else previous.pause()
   };
   fadeId=requestAnimationFrame(fade)
  }).catch(()=>{
   if(ticket!==requestId)return;
-  if(previous&&!previous.paused){activeSong=previous;previous.volume=.68}
+  if(previous&&!previous.paused){activeSong=previous;previous.volume=startVolume}
   else{stopMusic();musicLabel(false)}
  })
 }
@@ -7316,21 +7344,32 @@ function musicLabel(on){
 }
 function telling(){return unit===0&&villageHome.classList.contains('opening')}
 function syncStory(){
- const frozen=paused||document.hidden||waitingForChoice||lookingAtObject||artifact.open||id('lens').open;
+ const frozen=paused||document.hidden||waitingForChoice||(!storyAuto&&lookingAtObject)||artifact.open||id('lens').open;
  const touchStill=matchMedia('(pointer:coarse)').matches&&!!playingScene?.poster;
  showStoryHint(lookingAtObject||paused||touchStill);
  villageHome.classList.toggle('frozen',frozen);
- villageHome.classList.toggle('paused',paused);
- storyControl(pauseButton,paused?'움직임과 음악 이어 보기':'움직임과 음악 멈추기');
+ villageHome.classList.toggle('paused',!storyAuto);
+ storyControl(pauseButton,storyAuto?'자동 재생 멈추기':'자동 재생');
+ pauseButton.setAttribute('aria-pressed',String(storyAuto));
+ villageReel.auto(storyAuto);
+ scheduleChoice();
  syncFilm(frozen||!telling());
  syncCalendar();
  villageReel.hold(frozen||!telling());
  // Music follows the listener. Only the picture pauses for a question or a chapter boundary.
- if(!playMusic||paused||document.hidden||!telling()){stopMusic();return}
+ if(!playMusic||document.hidden||!telling()){stopMusic();return}
  playSeason()
 }
-musicSwitch.onclick=()=>{musicLabel(!playMusic);syncStory()};
-pauseButton.onclick=()=>{paused=!paused;syncStory()};
+function beginMusic(){
+ if(!musicChosen){musicChosen=true;musicLabel(true)}
+}
+musicSwitch.onclick=()=>{musicChosen=true;musicLabel(!playMusic);syncStory()};
+pauseButton.onclick=()=>{
+ storyAuto=!storyAuto;
+ paused=!storyAuto&&!waitingForChoice;
+ if(storyAuto&&waitingForChoice&&!storyStep)playNext();
+ else syncStory()
+};
 document.addEventListener('visibilitychange',()=>{if(telling())syncStory()});
 id('lens').addEventListener('close',()=>{if(telling())syncStory()});
 bind('.specimen',button=>{
@@ -7346,7 +7385,7 @@ const winterPages={
  fullmoon:{title:"보름달을 보며 무엇을 빌었을까요?",words:"정월대보름에 농부는 곡식이 잘 자라기를, 서당에 다니는 아이는 공부가 늘기를 빌었대요. 여러분이라면 어떤 소원을 빌고 싶나요?",source:"한국민족문화대백과사전 〈달맞이〉",url:"https://encykorea.aks.ac.kr/Article/E0013726"},
  daylight:{title:"음력 11월을 왜 동짓달이라고 할까요?",words:"동지가 들어 있는 달이라서 ‘동짓달’이라고 불러요. 옛 달력에서는 동지가 드는 달을 음력 11월로 정했어요.",source:"한국민족문화대백과사전 〈동지〉",url:"https://encykorea.aks.ac.kr/Article/E0016784"},
  solstice:{title:"동지를 작은설이라고 부른 까닭은?",words:"동지를 새해가 시작되는 날처럼 여겼기 때문이에요. 가장 긴 밤이 지나면 낮이 조금씩 길어지거든요."},
- supper:{title:"왜 새알심이라고 불렀을까요?",words:"팥죽 속 하얀 떡이 작은 새의 알과 닮아서 붙은 이름이에요. 찹쌀가루를 반죽해 손바닥으로 동글동글 굴려 만들어요."},
+ supper:{title:"동짓날에는 새알심을 어떻게 빚었을까요?",words:"찹쌀가루를 반죽해 조금씩 떼어 내고 손바닥으로 둥글게 굴렸어요. 작은 새알을 닮은 이 떡을 팥죽에 넣고 끓였어요."},
  neighbour:{title:"팥죽을 누구와 나눴을까요?",words:"이웃과 친척에게도 팥죽을 나눠 주었어요. 농촌의 한 해를 노래한 《농가월령가》에는 동짓날 팥죽을 쑤어 함께 나눠 먹자는 대목이 있어요.",source:"《농가월령가》 11월 노래 · 16쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=16",quote:"동지는 명일이라 일양이 생하도다<br>시식으로 팥죽수어 인리친척 난화먹세",gloss:"‘명일’은 명절, ‘인리’는 이웃 동네예요. 동지부터 낮이 다시 길어지니, 이때 먹는 팥죽을 이웃과 친척이 나눠 먹자는 뜻이에요."},
  workbench:{title:"방패연 한가운데에 왜 구멍이 있을까요?",words:"센 바람에 연이 쉽게 찢어지지 않도록 구멍을 냈어요. 바람이 이 구멍으로 빠져나가거든요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
  flying:{title:"연에 어떤 소망을 담았을까요?",words:"나쁜 일은 멀리 날아가고 복이 찾아오길 바랐어요. 정월대보름에는 이런 뜻을 담아 연에 ‘송액영복’이라고 적기도 했어요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
@@ -7549,18 +7588,18 @@ const periodIntro=id('periodIntro'),enterPeriod=id('enterPeriod');
 const chapterPages=els('[data-chapter]',periodIntro);
 const seasonRecap=id('seasonRecap');
 const seasonNotes={
- neighbour:'동지에는 새해 달력을 주고받고 이웃과 팥죽을 나눴어요.',
- pounding:'섣달에는 설빔을 마련하고 만두와 떡을 만들며 설을 준비했어요.',
+ neighbour:'동지에는 새해 달력을 선물하고 이웃과 따뜻한 팥죽을 나눴어요.',
+ pounding:'설을 앞두고 음식과 옷을 마련했어요. 새해에 복이 깃들기를 바라며 세화라는 그림도 그렸어요.',
  prank:'섣달그믐에는 묵은세배를 드리고 등불을 밝힌 채 새해를 기다렸어요.',
  seesaw:'정월 첫날에는 세배를 드리고 떡국을 먹으며 덕담을 나눴어요.',
  fullmoon:'정월에는 설날에 서로 복을 빌고, 대보름에는 달을 보며 소원을 빌었어요.'
 };
 const calendarFilm=find('.seasonDates video',periodIntro);
 const leaves=[
- ['daylight','pictures/leaf-daylight.mp4','해가 지는 겨울 마을'],
- ['flying','pictures/leaf-flying.mp4','겨울바람에 연을 날리는 아이들'],
- ['lane','pictures/leaf-lane.mp4','등불을 들고 나선 그믐 저녁'],
- ['sunrise','pictures/leaf-sunrise.mp4','세배를 드리는 설날 아침']
+ ['daylight','pictures/leaf-daylight.mp4'],
+ ['flying','pictures/leaf-flying.mp4'],
+ ['lane','pictures/leaf-lane.mp4'],
+ ['sunrise','pictures/leaf-sunrise.mp4']
 ];
 const calendarQuestions={
  daylight:'먼저 조선 사람들의 동짓날을 살펴볼까요?',
@@ -7578,7 +7617,8 @@ function syncCalendar(){
 function finishReading(){
  for(const animation of readingLines)animation.cancel();
  readingLines=[];
- delete periodIntro.dataset.revealing
+ delete periodIntro.dataset.revealing;
+ scheduleChoice()
 }
 function revealReading(page){
  if(!motion()||!page.animate)return;
@@ -7596,7 +7636,9 @@ function revealReading(page){
  last.onfinish=()=>{if(readingLines.at(-1)===last)finishReading()}
 }
 periodIntro.onclick=e=>{
- if(!dragged&&!e.target.closest('button')&&getSelection().isCollapsed)finishReading()
+ // A page tap can open the film. Keep that tap off its first line.
+ e.stopPropagation();
+ if(!dragged&&!e.target.closest('button')&&window.getSelection().isCollapsed)playNext()
 };
 enterPeriod.onfocus=finishReading;
 function resetCalendar(){
@@ -7604,10 +7646,9 @@ function resetCalendar(){
  calendarFilm.pause()
 }
 function unfoldCalendar(cover,month){
- const [key,src,caption]=leaves[month];
+ const [key,src]=leaves[month];
  calendarFilm.poster=winterFilms[key][1];
  calendarFilm.dataset.filmKey=key;
- find('.seasonDates span',cover).textContent=caption;
  if(motion()){
   calendarFilm.preload='auto';
   calendarFilm.src=filmAsset(src)
@@ -7627,7 +7668,7 @@ function unfoldCalendar(cover,month){
   if(leafTurn===turn){leafTurn=null;syncCalendar()}
  }
 }
-// Four reading pages precede the five musical movements. Both January stories
+// Four reading pages precede the five periods. Both January stories
 // share an introduction, with a separate pause before the first full moon.
 function introducePeriod(index,page){
  villageReel.clear();stopFilm();storyHint.remove();
@@ -7662,13 +7703,19 @@ function introducePeriod(index,page){
 enterPeriod.onclick=()=>{if(!periodIntro.hidden)playNext()};
 const startStory=id('startStory'),boundary=id('storyBoundary');
 const chapterInvitations=[
- '섣달의 설 준비 보러 가기',
+ '이제 섣달에는 무엇을 준비할까요?',
  '섣달그믐 밤 풍경 보러 가기',
  '설날 맞이하러 가기',
  '정월대보름 달맞이하러 가기',
  '새해 선물 알아보기'
 ];
 let waitingForChoice=false;
+function scheduleChoice(){
+ clearTimeout(choiceTimer);
+ if(!storyAuto||!waitingForChoice||!telling()||document.hidden||readingLines.length||artifact.open||id('lens').open)return;
+ const delay=!periodIntro.hidden&&periodIntro.dataset.period==='summary'?7500:4600;
+ choiceTimer=setTimeout(playNext,delay)
+}
 function setBoundary(wait){
  waitingForChoice=wait;lookingAtObject=false;
  seasonRecap.hidden=true;
@@ -7677,7 +7724,7 @@ function setBoundary(wait){
  villageHome.classList.toggle('choosing',wait);
  const reading=villageHome.dataset.scene==='period';
  boundary.hidden=!wait||reading;
- pauseButton.hidden=wait;forwardScene.hidden=wait;
+ pauseButton.hidden=false;forwardScene.hidden=wait;
  if(boundary.hidden)return;
  const prompt=document.createElement('span');
  if(!storyStep){
@@ -7715,6 +7762,7 @@ function completeScene(){
  setBoundary(true);syncStory()
 }
 function finishVillage(remember=true){
+ storyAuto=paused=false;clearTimeout(choiceTimer);villageReel.auto(false);
  resetCalendar();periodIntro.hidden=true;
  setBoundary(false);
  const redirect=villageHome.contains(document.activeElement);
@@ -7736,6 +7784,7 @@ function finishVillage(remember=true){
 }
 function showMoment(index,begin=false){
  if(!telling()||index<0)return;
+ if(index>0)beginMusic();
  if(index>=openingLines.length){
   introducePeriod(openingLines.length,find('[data-chapter="summary"]',periodIntro));return
  }
@@ -7765,6 +7814,14 @@ function showMoment(index,begin=false){
  forwardScene.textContent=motion()?'다음 장면':'계속 보기';
  if(moveFocus||hadObjectFocus||fromChoice)villageHome.focus({preventScroll:true});
  showFilm(scene);
+ if(previous==='period'&&motion()&&playingScene){
+  const incoming=playingScene;
+  const fadeIn=()=>{
+   if(playingScene===incoming)incoming.animate([{opacity:0},{opacity:1}],{duration:680,easing:'ease-out'})
+  };
+  if(incoming.readyState>=2||incoming.poster)fadeIn();
+  else incoming.addEventListener('loadeddata',fadeIn,{once:true})
+ }
  playingScene?.addEventListener('framestill',()=>{
   if(telling()&&playingScene?.dataset.key===scene&&matchMedia('(pointer:coarse)').matches)showStoryHint(true)
  },{once:true});
@@ -7790,7 +7847,11 @@ function stepMoment(delta){
  showMoment(storyStep+delta)
 }
 backScene.onclick=()=>stepMoment(-1);
-forwardScene.onclick=()=>{if(!villageReel.step())completeScene()};
+function advanceLine(){
+ if(paused){paused=false;syncStory()}
+ if(!villageReel.step())completeScene()
+}
+forwardScene.onclick=advanceLine;
 storyButton.onclick=()=>{if(telling())finishVillage();else openVillage(true)};
 // Keep a swipe from also being interpreted as a tap.
 villageHome.addEventListener('pointerdown',e=>{
@@ -7808,8 +7869,7 @@ villageHome.addEventListener('pointerup',e=>{
 });
 villageHome.addEventListener('click',e=>{
  if(!telling()||waitingForChoice||artifact.open||dragged||e.target.closest('a,button,.pictureHint')||!window.getSelection().isCollapsed)return;
- if(paused){paused=false;syncStory();return}
- if(!villageReel.step())completeScene()
+ advanceLine()
 });
 document.addEventListener('keydown',e=>{
  if(!telling()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.repeat||artifact.open||id('lens').open)return;
@@ -7817,8 +7877,7 @@ document.addEventListener('keydown',e=>{
  const delta=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'||(!button&&['Enter',' '].includes(e.key))?1:0;
  if(delta){e.preventDefault();if(!e.key.startsWith('Arrow')){
   if(waitingForChoice)playNext();
-  else if(paused){paused=false;syncStory()}
-  else if(!villageReel.step())completeScene();
+  else advanceLine();
   return
  }stepMoment(delta)}
 });
@@ -10954,32 +11013,33 @@ function giftSequence(n){
  const diary='자료에서 《묵재일기》 대목 읽기';
  const pouch='https://folkency.nfm.go.kr/topic/detail/4023';
  if(n===1)return [
-  ['paint','설을 앞두고 · 세화','새해에 복을 빌며 주고받던 그림을 세화라고 해요. 나쁜 기운을 막아 달라는 뜻으로 호랑이를 그리기도 했어요.','옛날 아이들도 세화를 그렸을까요?',diaryPage(20),diary,
+  ['paint','설 무렵 · 세화','오늘날에는 새해 인사를 카드에 적어 보내기도 하지요. 조선에서는 설 무렵 복을 빌며 주고받던 그림을 세화라고 해요. 나쁜 기운을 막아 달라는 뜻으로 호랑이를 그리기도 했어요.','옛날 아이들도 세화를 그렸을까요?',diaryPage(20),diary,
    snow(74.5,0,17,50)+glow(88,66)],
   ['paint lower','1561년 섣달 · 이문건의 일기','섣달 열하루, 열 살 숙길이가 세화를 따라 그렸어요. 닷새 뒤엔 할아버지 이문건이 숙길이에게 줄 세화를 그렸지요.','세화를 선물로 받으면 어디에 걸고 싶나요?',diaryPage(23),diary,
    snow(10,1,78,21)+'<i class="paperGleam"></i>'],
-  ['note','설을 앞두고 · 세의','한 해가 저물 무렵에 주고받던 선물을 세의라고 해요. 설 준비에 쓸 음식이나 살림에 필요한 물건을 보냈지요.','정조 임금은 큰외숙모께 어떤 세의를 보냈을까요?',royalReading,'정조의 한글 편지 풀이 읽기','<button type="button" class="openLetter" aria-label="정조의 편지에서 선물 목록 확대" aria-haspopup="dialog"><img alt="정조가 큰외숙모께 보낸 한글 편지와 선물 목록" src="'+photos[1]+'"><i></i></button>'],
+  ['note','세밑 · 세의','한 해가 저물어 가는 때를 세밑이라고 해요. 이때 설을 앞두고 주고받은 선물을 세의라고 해요. 설 준비에 쓸 음식이나 살림에 필요한 물건을 보냈지요.','정조 임금은 큰외숙모께 어떤 세의를 보냈을까요?',royalReading,'정조의 한글 편지 풀이 읽기','<button type="button" class="openLetter" aria-label="정조의 편지에서 선물 목록 확대" aria-haspopup="dialog"><img alt="정조가 큰외숙모께 보낸 한글 편지와 선물 목록" src="'+photos[1]+'"><i></i></button>'],
   ['basket','1793년 섣달 스무날 · 정조의 편지','정조가 보낸 편지에는 선물 목록이 붙어 있어요. 쌀 한 섬, 솜 다섯 근, 돈 백 냥도 보이네요.','설을 앞두고 솜을 받으면 무엇을 만들 수 있을까요?',story[1][6],'정조의 선물 목록 읽기','<div class="presents">'+[9,12,13].map(i=>'<figure>'+giftIcon(i)+'<figcaption>'+letterGifts[i].name+'</figcaption></figure>').join('')+'</div>']
  ];
  if(n===2)return [
-  ['book','동지 무렵 · 동지책력','책처럼 엮은 옛 달력을 책력이라고 해요. 동지에 새해 책력을 선물하는 풍습을 동지책력이라고 해요.','왜 새해 달력이 반가운 선물이었을까요?','https://www.nfm.go.kr/kids/elecontents/view.do?topic=106','어린이박물관에서 동지책력 알아보기',snow(9,0,24,49)+glow(90,65)],
+  ['book','동지 무렵 · 동지책력','새해에 농사를 언제 시작하면 좋을까요? 조선 사람들은 책처럼 엮은 달력인 책력을 펼쳐 봤어요. 동지 무렵 새해 책력을 선물하는 풍습을 동지책력이라고 해요.','왜 새해 달력이 반가운 선물이었을까요?','https://www.nfm.go.kr/kids/elecontents/view.do?topic=106','어린이박물관에서 동지책력 알아보기',snow(9,0,24,49)+glow(90,65)],
   ['book lower','1865년 · 김진명의 답장','책력에는 계절이 바뀌는 때를 알려 주는 절기가 적혀 있었어요. 농사짓는 사람들은 절기를 보고 씨 뿌릴 때를 가늠했지요. 김진명은 새 책력을 보내 준 사돈 남흥수에게 고맙다고 답장을 썼어요.','새 달력을 받으면 어떤 날부터 찾아보고 싶나요?',kimLetter,'김진명의 편지 읽기',snow(8,0,24,44)+glow(73,47)]
  ];
  return [
-  ['purse','정월 초','새해에 복을 빌며 선물하던 작은 주머니가 복주머니예요.','이 작은 주머니 안에는 무엇을 넣었을까요?',pouch,'국립민속박물관에서 복주머니 읽기',
+  ['purse','정초 · 복주머니','새해 첫 며칠을 정초라고 해요. 이때 복을 빌며 선물하던 작은 주머니가 복주머니예요.','이 작은 주머니 안에는 무엇을 넣었을까요?',pouch,'국립민속박물관에서 복주머니 읽기',
    glow(8,61)],
-  ['purse lower','정월 어느 날','쌀이나 조, 팥 같은 곡식을 조금씩 담기도 했어요. 어른들은 아이의 옷고름이나 허리에 주머니를 달아 주었지요.','누구에게 어떤 복을 빌어 주고 싶나요?',pouch,'복주머니에 담긴 소원 읽기',snow(70,0,16,37)+'<i class="knotGleam"></i>']
+  ['purse lower','정초 · 음력 1월 초','쌀이나 조, 팥 같은 곡식을 조금씩 담기도 했어요. 어른들은 아이의 옷고름이나 허리에 주머니를 달아 주었지요.','누구에게 어떤 복을 빌어 주고 싶나요?',pouch,'복주머니에 담긴 소원 읽기',snow(70,0,16,37)+'<i class="knotGleam"></i>']
  ]
 }
 const giftControls='<div class="giftControls" role="group" aria-label="이야기 재생"><button id="pauseGift"></button><button id="leaveGift" title="이야기를 건너뛰고 학습으로" aria-label="이야기를 건너뛰고 학습으로">'+find('svg',storyButton).outerHTML+'</button></div>';
 const storybook=document.createElement('dialog');
 storybook.id='giftPrelude';storybook.setAttribute('aria-labelledby','storyTag');
 document.body.append(storybook);
-let lookingAtLetter=false,returnToLesson=null,storyIndex=0,giftTouch,atGiftBreak=false,bookHeld=false;
+let giftAuto=false,lookingAtLetter=false,returnToLesson=null,storyIndex=0,giftTouch,atGiftBreak=false,bookHeld=false;
 // Keep one quiet track through each lesson. Replacing a
 // picture must never replace the playback clock. Start on the reader's tap.
 const brushMusic=new Audio();
-brushMusic.loop=true;brushMusic.preload='none';brushMusic.src='brush.mp3';
+const giftTracks={2:'almanac.mp3',1:'seol-gifts.mp3',3:'silk-pouch.mp3'};
+brushMusic.loop=true;brushMusic.preload='none';
 let listenToBrush=true;
 function giftSoundLabel(){
  const control=id('giftSound');
@@ -10987,32 +11047,33 @@ function giftSoundLabel(){
  control.setAttribute('aria-pressed',String(listenToBrush));
  storyControl(control,listenToBrush?'배경음악 끄기':'배경음악 켜기')
 }
-function syncGiftMusic(frozen){
+function syncGiftMusic(){
  const listening=storybook.open&&storyIndex>=0&&listenToBrush;
- if(frozen||!listening){brushMusic.pause();return}
+ if(document.hidden||!listening){brushMusic.pause();return}
  if(brushMusic.paused)brushMusic.play().catch(error=>{
   if(error.name!=='AbortError'&&brushMusic.paused){listenToBrush=false;giftSoundLabel()}
  })
 }
 function holdGift(stop){
- const frozen=stop||document.hidden||atGiftBreak||lookingAtLetter;
- bookHeld=stop;giftReel.hold(frozen);
+ const frozen=stop||document.hidden||atGiftBreak||(!giftAuto&&lookingAtLetter);
+ bookHeld=stop;giftReel.auto(giftAuto);giftReel.hold(frozen);
  storybook.classList.toggle('bookHeld',frozen);
- const hint=find('.openLetter .pictureHint',storybook);
+ const hint=find('.giftStage:not(.leavingPage) .openLetter .pictureHint',storybook);
  if(hint)hint.hidden=!frozen;
  const toggle=id('pauseGift');
  if(toggle){
-  toggle.hidden=atGiftBreak||!motion();
-  storyControl(toggle,stop?'이어서 보기':'잠시 멈추기');
-  toggle.replaceChildren(pauseButton.children[stop?1:0].cloneNode(true))
+  toggle.hidden=atGiftBreak;
+  storyControl(toggle,giftAuto?'자동 재생 멈추기':'자동 재생');
+  toggle.setAttribute('aria-pressed',String(giftAuto));
+  toggle.replaceChildren(pauseButton.children[giftAuto?0:1].cloneNode(true))
  }
- syncGiftMusic(frozen);
- holdFilm(find('video',storybook),frozen)
+ syncGiftMusic();
+ holdFilm(find('.giftStage:not(.leavingPage) video',storybook),frozen)
 }
 document.addEventListener('visibilitychange',()=>{if(storybook.open)holdGift(bookHeld)});
 function clearGift(){
  giftReel.clear();lookingAtLetter=false;
- holdFilm(find('video',storybook),true);atGiftBreak=false
+ holdFilm(find('.giftStage:not(.leavingPage) video',storybook),true);atGiftBreak=false
 }
 function presentGift(){
  if(!storybook.open)storybook.showModal();
@@ -11026,11 +11087,11 @@ function presentGift(){
  }
  id('leaveGift').onclick=()=>leaveGift(true);
  id('nextGift').onclick=advanceGift;
- id('pauseGift').onclick=event=>{event.stopPropagation();holdGift(!bookHeld)};
+ id('pauseGift').onclick=event=>{event.stopPropagation();giftAuto=!giftAuto;holdGift(!giftAuto)};
  holdGift(false);storybook.scrollTop=0;focusReading(id('storyTag'))
 }
 function poster(){
- clearGift();storyIndex=-1;storybook.classList.remove('giftBreak');
+ giftAuto=false;clearGift();storyIndex=-1;storybook.classList.remove('giftBreak');
  const cover=unit===3?find('#intro .winter'):find('.season',root);
  const image=find('img',cover),question=find('h1',cover);
  storybook.innerHTML='<div class="giftPoster poster'+unit+'"><div class="posterScene"><img alt="" decoding="sync"></div><div class="snow" aria-hidden="true"></div><div class="posterText"><h1 id="storyTag"></h1><button class="readStep" id="nextGift">이야기 시작</button></div></div>'+giftControls;
@@ -11069,6 +11130,7 @@ function pageOfGift(step){
  clearGift();
  const chapters=giftSequence(unit);
  if(step>=chapters.length){leaveGift(true);return}
+ const prior=find('.giftStage,.giftPoster',storybook);
  storyIndex=step;storybook.classList.remove('giftBreak');
  const [scene,date,body,question,url,label,inside]=chapters[step];
  storybook.innerHTML='<div class="giftStage '+scene+'"><div class="giftPlate">'+inside+'</div></div>'+
@@ -11077,7 +11139,7 @@ function pageOfGift(step){
  '<small class="storyCredit">'+(unit===1?step<2?'이문건 《묵재일기》 · 그림의 소재는 상상했어요':'《정조어필한글편지첩》 · 국립한글박물관':unit===2?step===0?'국립민속박물관 어린이박물관 〈동지책력, 새해 달력〉':'음력 11월 27일에 쓴 편지 · 한국국학진흥원':'국립민속박물관 〈복주머니〉 · 풍습을 그린 삽화')+'</small></div>'+
  '<button class="readStep" id="nextGift">계속 보기</button>';
  const [kind,lower]=scene.split(' '),key=kind+(lower?'2':'1');
- if(winterFilms[key])insertFilm(find('.giftPlate',storybook),key);
+ const incoming=winterFilms[key]&&insertFilm(find('.giftPlate',storybook),key);
  const pane=find('.paneSnow',storybook);if(pane)flakes(pane);
  const letter=find('.openLetter',storybook);
  if(letter){
@@ -11090,26 +11152,36 @@ function pageOfGift(step){
   zoom(photos[1],'정조의 한글 편지 · 붉은 도장을 찍은 설 선물 목록',{boxes:[[.1215,.1066,.4994,.1748]],scale:1.95,quiet:true});
   id('lens').addEventListener('close',()=>{if(storybook.open&&resume&&letter.isConnected)holdGift(false)},{once:true})
  };
- giftReel.start(storybook,()=>{if(storybook.open&&storyIndex===step)endGiftPage()},find('video',storybook));
- presentGift()
+ giftReel.start(storybook,()=>{if(storybook.open&&storyIndex===step)endGiftPage()},find('.giftStage:not(.leavingPage) video',storybook));
+ presentGift();
+ if(prior&&motion()){
+  // Only the old picture stays on screen while the incoming frame loads.
+  const image=find('.posterScene,.giftPlate',prior);
+  prior.replaceChildren(image);
+  prior.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  prior.inert=true;prior.setAttribute('aria-hidden','true');
+  prior.style.pointerEvents='none';prior.style.zIndex='-1';prior.classList.add('leavingPage');
+  storybook.append(prior);
+  fadePrevious(prior,incoming,()=>prior.remove())
+ }
 }
 function endGiftPage(){
- if(unit===1&&storyIndex===1){giftBreak('세의 이야기 보기');return}
- if(find('.openLetter',storybook)){giftBreak('계속 보기');return}
+ if(!giftAuto&&unit===1&&storyIndex===1){giftBreak('세의 이야기 보기');return}
+ if(!giftAuto&&find('.giftStage:not(.leavingPage) .openLetter',storybook)){giftBreak('계속 보기');return}
  if(storyIndex+1===giftSequence(unit).length){giftBreak('학습으로');return}
  pageOfGift(storyIndex+1)
 }
 function leaveGift(proceed){
- brushMusic.pause();brushMusic.currentTime=0;
+ giftAuto=false;brushMusic.pause();brushMusic.currentTime=0;
  clearGift();const done=returnToLesson;returnToLesson=null;storybook.close();storybook.replaceChildren();
  if(proceed)done?.()
 }
-function startGift(done){if(storybook.open)return;returnToLesson=done;poster()}
+function startGift(done){if(storybook.open)return;returnToLesson=done;brushMusic.src=giftTracks[unit];poster()}
 function advanceGift(){
- if(bookHeld){holdGift(false);return}
+ if(bookHeld)holdGift(false);
  if(atGiftBreak)pageOfGift(storyIndex+1);else if(!giftReel.step())endGiftPage()
 }
-storybook.onclick=e=>{if(!atGiftBreak&&!e.target.closest('a,button')&&getSelection().isCollapsed)advanceGift()};
+storybook.onclick=e=>{if(storyIndex>=0&&(!atGiftBreak||storyIndex+1<giftSequence(unit).length)&&!e.target.closest('a,button')&&getSelection().isCollapsed)advanceGift()};
 storybook.onkeydown=e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='ArrowLeft'){e.preventDefault();pageOfGift(storyIndex-1)}
