@@ -1853,6 +1853,24 @@ body{overflow-x:clip}
 .yearDesk #extraLayouts canvas{width:min(85%,72px)}
 #course .yearDesk .moreArt .seasonsArt{grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}
 
+/* Keep a single tray open alongside the three motifs from the first painting. */
+#course .letterDesk .cardPalette{margin:4px 0 10px}
+#course .letterDesk .cardPalette summary{min-height:44px;padding:8px 0;margin:0}
+.cardPalette .artGroups,.cardPalette #extraLayouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.cardPalette .artGroups{padding:3px;background:#eef3f5;border-radius:13px}
+.cardPalette .artGroups button{min-width:0;padding:5px 2px;min-height:44px;font-size:14px;border-radius:10px;background:none;color:#1f4551}
+.cardPalette .artGroups button[aria-pressed=true]{background:#166369;color:#fff}
+#course .cardPalette .gallery button,.cardPalette #extraLayouts button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:64px;padding:5px 2px;gap:3px;font-size:14px;line-height:1.3;word-break:keep-all}
+#course .cardPalette .gallery canvas{width:min(46px,11vw)}
+#course .cardPalette #palette-nature .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cardPalette #extraLayouts canvas{width:min(90%,78px);height:auto;pointer-events:none}
+#course .letterDesk .artFirst button[aria-pressed=true],.cardPalette #extraLayouts button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #166369}
+#course .cardPalette .hint{margin:8px 0;font-size:13px}
+#kitArea .seasonSample canvas{width:100%;height:auto}
+@media(max-width:370px){
+ #course .cardPalette .gallery button,.cardPalette #extraLayouts button,.cardPalette .artGroups button{font-size:13px}
+}
+
 /* Shared camera stage. The painting, near branches, falling snow and actors
    have different distances and speeds. Captions stay fixed to the viewport. */
 #welcome.opening{
@@ -2754,7 +2772,7 @@ body{overflow-x:clip}
 #welcome.opening #narration,#welcome.opening:has(.villageArt.running) #narration{bottom:max(calc(52px + env(safe-area-inset-bottom)),var(--captionY))}
 }
 
-/* A quiet pause between customs. The last sentence stays visible. */
+/* Keep the picture still while waiting for the next chapter. */
 #welcome.choosing{cursor:default}
 #welcome.choosing #narration,#welcome.choosing:has(.villageArt.running) #narration{
  bottom:max(74px,calc(9dvh + 36px + env(safe-area-inset-bottom)))
@@ -2991,11 +3009,7 @@ body{overflow-x:clip}
 @media(hover:hover){#giftPrelude .openLetter:hover i{opacity:1}}
 
 #giftPrelude.giftBreak :is(.giftWords,.filmLine,.giftPlate){animation:none}
-#giftPrelude .openLetter .pictureHint{left:42%;bottom:calc(100% + 4px)}
-@media(min-aspect-ratio:6/5) and (min-width:580px){
- #giftPrelude .openLetter .pictureHint{left:auto;right:calc(100% + 4px);bottom:auto;top:13%;translate:none}
- #giftPrelude .openLetter .pictureHint:after{inset:-6px}
-}
+#giftPrelude .openLetter .pictureHint{left:40%;bottom:calc(100% + 5px)}
 
 /* Materials, finishing and the student's own introduction */
 #course .stockPicks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 0}
@@ -3053,10 +3067,10 @@ body{overflow-x:clip}
 #course .showcase .stepfoot .go,#course .phase3 .stepfoot .go{padding:10px 16px;font-size:15px}
 #course .showcase .stepfoot #following,#course .phase3 .stepfoot #following{margin:0}
 #course .dispatch{isolation:isolate;position:relative;width:min(100%,62svh);aspect-ratio:1.12;container-type:inline-size}
-#course #envelope{display:block;position:absolute;inset:0;border:none;background:none;transform:none;border-radius:12px;padding:0;width:100%;height:100%;line-height:1}
+#course #envelope{display:block;position:absolute;inset:0;border:none;background:none;transform:none;border-radius:12px;padding:0;width:100%;height:100%;line-height:1;isolation:isolate}
 #envelope :is(span,canvas,img){display:block;position:absolute;pointer-events:none}
-.parcelStage{inset:0;overflow:clip;perspective:1300px;transition:opacity .36s .3s}
-.softSilk,.silkCorner{inset:3% 6%;background:linear-gradient(145deg,#286668,#124751 36%,#2c7879 53%,#10545b 70%,#043b49);clip-path:polygon(48% 0,99% 51%,51% 100%,0 50%)}
+.parcelStage{inset:0;overflow:clip}
+.softSilk{inset:3% 6%;background:linear-gradient(145deg,#286668,#124751 36%,#2c7879 53%,#10545b 70%,#043b49);clip-path:polygon(48% 0,99% 51%,51% 100%,0 50%)}
 .softSilk:after{position:absolute;content:"";inset:6% 9%;border:1px solid #efd99c85;transform:rotate(42deg) scale(.785);background:repeating-linear-gradient(40deg,#fff1 0px,transparent 1px 3px)}
 .paintedCard{width:36%;top:18%;left:19%;rotate:-11deg;box-shadow:0 7px 24px #07293155}
 .landscape .paintedCard{width:50%;left:10%;top:24%}
@@ -3065,20 +3079,10 @@ body{overflow-x:clip}
 .giftToken b{display:grid;place-items:center;height:100%;font:8cqw/1 HyeanGungseo,serif;color:#8e3824}
 .myNote{width:49%;top:54%;left:39%;rotate:7deg;aspect-ratio:1.75;box-shadow:0 6px 16px #19322d38}
 .myNote canvas{width:100%;inset:0}
-.parcelStage :is(.paintedCard,.giftToken,.myNote){transition:transform .68s .48s,opacity .38s .46s}
-.silkCorner{visibility:hidden;opacity:0;transition:transform .65s .25s,opacity .5s .22s,visibility 0s .87s}
-.foldA{clip-path:polygon(0 39%,37% 18%,43% 86%,0 62%);transform:rotateY(-165deg);transform-origin:35% center}
-.foldB{clip-path:polygon(94% 31%,63% 19%,54% 83%,100% 65%);background:linear-gradient(65deg,#094451,#278689,#043949);transform:rotateY(165deg);transform-origin:64% center}
-.foldC{clip-path:polygon(13% 48%,85% 34%,72% 82%,48% 97%);background:linear-gradient(145deg,#1f6b72 40%,#083847);transform:rotateX(170deg);transform-origin:center 69%}
-.wrapped{width:98%;height:90%;object-fit:contain;left:1%;top:4%;opacity:0;filter:drop-shadow(0 18px 15px #112f3727);transition:opacity .42s}
-.tied .parcelStage{opacity:0;transition-delay:3.5s}
-.tied .paintedCard{transform:translate(30%,9%) rotate(11deg) scale(.74);transition-delay:.55s}
-.tied .giftToken{transform:translate(-57%,41%) rotate(-9deg) scale(.81);transition-delay:1.1s}
-.tied .myNote{transform:translate(-30%,-38%) rotate(-7deg) scale(.79);transition-delay:1.72s}
-.tied .silkCorner{visibility:visible;opacity:1;transform:none;transition-duration:.76s,.36s,0s;transition-delay:2.24s}
-.tied .foldB{transition-delay:2.49s}
-.tied .foldC{transition-delay:2.79s}
-.tied .wrapped{opacity:1;transition-delay:3.42s}
+.wrapped{width:98%;height:90%;object-fit:contain;left:1%;top:4%;opacity:0;filter:drop-shadow(0 18px 15px #112f3727);mix-blend-mode:plus-lighter}
+#envelope :is(.parcelStage,.wrapped){transition:opacity .32s ease-in-out}
+.tied .parcelStage{opacity:0}
+.tied .wrapped{opacity:1}
 #course .letterTools{margin:5px auto 0;position:relative}
 #course .showcase #foldLetter,#course .showcase #largeLetter{border:1px solid #becdbe;background:#fffdf4;color:#174f51}
 #course .showcase #foldLetter{padding-inline:21px}
@@ -3409,8 +3413,8 @@ body{overflow-x:clip}
 }
 
 
-/* Fit the complete drawing between two stable rails. The object's hit area
-   belongs to the drawing, so it scales in exactly the same coordinates. */
+/* The film aperture stays fixed. Lettering and museum photos are outside it.
+   Video, plate, cel and target always share the original drawing coordinates. */
 #welcome.opening,#giftPrelude{
  --film-bg:#0a1e38;
  --toolbar:calc(clamp(56px,8dvh,88px) + env(safe-area-inset-top));
@@ -3421,6 +3425,7 @@ body{overflow-x:clip}
  --foot:calc(var(--captions) + env(safe-area-inset-bottom));
  --film-height:calc(100dvh - var(--toolbar) - var(--foot));
  --ratio:calc(1920 / 952);
+ --aperture:1.85;
  background:var(--film-bg)
 }
 #giftPrelude{--captions:clamp(132px,17dvh,198px)}
@@ -3447,7 +3452,23 @@ body{overflow-x:clip}
  min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:var(--ratio);
  mask:none;animation:none;transform:none;scale:none;filter:none
 }
-#welcome.opening .eveShot[data-film] .filmFrame{background:none}
+#welcome.opening .eveShot[data-film]{
+ position:absolute;inset:0;margin:auto;overflow:hidden;
+ width:min(100%,calc(var(--film-height) * var(--aperture)));
+ height:min(100%,calc(100vw / var(--aperture)));
+ border-radius:var(--corner)
+}
+#welcome.opening .eveShot[data-film] .filmFrame{
+ background:none;inset:50% auto auto 50%;translate:-50% -50%;margin:0;
+ width:max(100%,calc(100% * var(--ratio) / var(--aperture)))
+}
+#welcome.opening .eveShot[data-film].outgoing{
+ z-index:2;visibility:visible;opacity:1;pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){
+ #periodIntro:not([hidden]) .periodLayout{animation:chapterArrives .32s ease-out}
+ @keyframes chapterArrives{from{opacity:0}to{opacity:1}}
+}
 #welcome .eveShot[data-film] .paintedFilm{object-fit:contain;transform:none;animation:none}
 #welcome .eveShot[data-film] :is(.findObject,.storySpot){animation:none;min-width:44px;min-height:44px}
 #welcome .vista>.snow,#welcome .hamlet :is(.nearBranch,.lit){display:none}
@@ -3475,76 +3496,133 @@ body{overflow-x:clip}
 #periodIntro figure:has(.paintedFilm,.filmStack) img{display:none}
 #giftPrelude .giftControls,#welcome.opening .eveControls,#welcome.opening #storyWhen,
 #giftPrelude[open] p#storyTag{top:var(--controls)}
+/* A shared 1.85:1 picture window. Size the picture first, then align the
+   date, controls, subtitles and action to its edges. The poster and the
+   exhibition pages keep their own layout. */
+#welcome.opening:has(.running[data-film]),#giftPrelude[open]:has(.giftStage){
+ --rail:clamp(64px,10dvh,94px);
+ --captions:clamp(92px,14dvh,144px);
+ --gutter:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right),12px);
+ --available:calc(100dvh - var(--rail) - var(--captions) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ --window-w:min(1800px,100vw - 2 * var(--gutter),var(--available) * var(--aperture));
+ --film-height:calc(var(--window-w) / var(--aperture));
+ --inset:calc((100vw - var(--window-w)) / 2);
+ --air:calc((var(--available) - var(--film-height)) / 2);
+ --toolbar:calc(var(--air) + var(--rail) + env(safe-area-inset-top));
+ --controls:calc(var(--toolbar) - var(--rail) / 2 - 22px);
+ --foot:calc(var(--air) + var(--captions) + env(safe-area-inset-bottom));
+ --corner:clamp(9px,1vw,16px)
+}
+#giftPrelude.giftBreak .presents figure{animation:none}
+#giftPrelude p#storyTag[tabindex="-1"]:focus{outline:none}
+#giftPrelude[open] .giftStage{
+ inset-inline:var(--inset);border-radius:var(--corner)
+}
+#giftPrelude[open] .giftStage:not(.note,.basket) .giftPlate{
+ inset:50% auto auto 50%;translate:-50% -50%;margin:0;
+ width:calc(var(--film-height) * var(--ratio))
+}
+#giftPrelude[open] .giftStage.note .openLetter{
+ width:min(94%,calc((var(--film-height) - 54px) * 815 / 469));margin-top:30px
+}
+#giftPrelude[open] .giftStage.basket .presents{width:90%;justify-content:center;gap:4%}
+#giftPrelude[open] .giftStage.basket .presents figure{max-width:30%}
+#welcome.opening:has(.running[data-film]) #storyWhen,
+#giftPrelude[open] p#storyTag{left:var(--inset);margin:0;text-align:left;min-width:0}
 #welcome.opening #storyWhen span,#giftPrelude[open] p#storyTag{
- display:flex;align-items:center;justify-content:center;gap:.55em;
- height:44px;padding:0 .85em;background:#ecf3fa;border-radius:8px;
- box-shadow:none;backdrop-filter:none
+ display:flex;align-items:center;gap:.55em;height:44px;
+ color:#f1f7ff;background:transparent;border-radius:0;padding:0;
+ font-weight:620;font-size:clamp(15px,1.3vw,21px);letter-spacing:-.025em;
+ box-shadow:none;backdrop-filter:none;animation:none
 }
 #welcome.opening #storyWhen span::after{content:none}
+#welcome.opening #storyWhen small{font-size:.94em;color:#c3d6ea}
+#welcome.opening #storyWhen strong{font-weight:660}
+#welcome.opening #storyWhen span::before,#giftPrelude[open] p#storyTag::before{
+ content:'';width:1.19em;height:1.19em;flex:none;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23abcce3' stroke-width='1.75' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7.5 3v4m9-4v4M3 10.5h18M8 15h2m4 0h2'/%3E%3C/svg%3E")
+}
+#giftPrelude[open]:has(.giftStage) .giftControls,#welcome.opening:has(.running[data-film]) .eveControls{
+ right:var(--inset);color:#e6f2ff;background:#ffffff10;box-shadow:inset 0 0 0 1px #d9efff24
+}
+#giftPrelude[open]:has(.giftStage) .giftControls button:enabled:hover,
+#welcome.opening:has(.running[data-film]) .eveControls button:enabled:hover{background:#e6f3ff20;color:white}
+#giftPrelude[open]:has(.giftStage) .giftControls button:focus-visible,
+#welcome.opening:has(.running[data-film]) .eveControls button:focus-visible{outline-color:#efc77d}
 #welcome.opening #narration,#giftPrelude[open] .giftWords{
- position:absolute;top:calc(100% - var(--foot));bottom:auto;left:0;width:100%;margin:0;
+ position:absolute;top:calc(100% - var(--foot));bottom:auto;
+ left:var(--inset,0);width:var(--window-w,100%);margin:0;
  display:flex;flex-direction:column;align-items:center;justify-content:center;
- height:var(--captions);padding:0 4vw;text-shadow:none
+ height:var(--captions);padding:0;text-shadow:none
 }
-#giftPrelude[open] .giftWords > *{flex:none}
 #welcome.opening #narration[hidden]{display:none}
-#welcome.opening:has(.running[data-film]):is(.choosing,:has(#readAhead:focus-visible)) #narration,
-#giftPrelude[open]:is(.giftBreak,:has(#nextGift:focus-visible)) .giftWords{
- height:calc(var(--captions) - var(--actions))
+#welcome.opening #narration p,#giftPrelude[open] .giftWords p{margin:0}
+#giftPrelude[open] .giftWords{
+ align-items:flex-start;text-align:left;gap:clamp(4px,.7dvh,10px);
+ padding-right:clamp(180px,16vw,260px)
 }
-#welcome.opening:has(.running[data-film]) #storyBoundary,
+#giftPrelude[open] .giftWords p{
+ min-height:0;max-width:none;line-height:1.43;font-size:clamp(17px,min(1.85vw,3.1dvh),32px);
+ text-wrap:pretty;word-break:keep-all
+}
+#giftPrelude[open] .giftWords .filmLine{text-wrap:pretty}
+#giftPrelude[open] .storyCredit{margin:0;color:#b6cbe0;letter-spacing:-.012em;font-size:clamp(12px,1.06vw,17px)}
+#giftPrelude[open]:has(.giftStage) #nextGift{
+ top:calc(100% - var(--foot) + var(--captions) / 2);left:auto;right:var(--inset);
+ bottom:auto;translate:0 -50%;z-index:3;border-radius:99px
+}
 #giftPrelude[open]:has(.giftStage).giftBreak #nextGift,
 #giftPrelude[open]:has(.giftStage) #nextGift:focus-visible{
- top:auto;bottom:calc(env(safe-area-inset-bottom) + var(--action-gap))
+ display:inline-flex;align-items:center;gap:.75em;justify-content:center;
+ min-height:44px;height:auto;width:max-content;padding:.72em 1.3em;
+ background:#fcf7e9;color:#112f4c;line-height:1.36;font-weight:650;
+ font-size:clamp(15px,1.22vw,20px);white-space:nowrap
 }
-#giftPrelude[open]:has(.giftStage) #nextGift:focus-visible{translate:-50% 0;min-height:44px}
-#welcome.opening #narration p,#giftPrelude[open] .giftWords p{margin:0}
+#giftPrelude[open]:has(.giftStage) #nextGift::after{
+ content:'';width:.42em;height:.42em;rotate:45deg;border:solid currentColor;border-width:1.8px 1.8px 0 0
+}
+#giftPrelude[open]:has(.giftStage) #nextGift:hover{background:white}
+#welcome.opening:has(.running[data-film]):has(#readAhead:focus-visible) #narration{
+ height:calc(var(--captions) - var(--actions))
+}
 @media(prefers-reduced-motion:reduce){
  #welcome .eveShot{transition:none}
- #welcome.opening:has(.running[data-film]) #narration,
- #giftPrelude[open] .giftWords{height:calc(var(--captions) - var(--actions))}
+ #welcome.opening:has(.running[data-film]) #narration{height:calc(var(--captions) - var(--actions))}
 }
 @media(max-aspect-ratio:1/1){
- /* Group the controls and caption with the picture on tall displays. */
- #welcome.opening:has(.running[data-film]),#giftPrelude:has(.giftStage){
-  --toolbar:clamp(calc(60px + env(safe-area-inset-top)),calc(50dvh - 32vw - 36px),30dvh);
-  --controls:max(env(safe-area-inset-top),calc(var(--toolbar) - clamp(56px,8dvh,78px)));
-  --captions:calc(var(--toolbar) + 88px);
-  --actions:clamp(60px,12dvh,106px);
-  --action-gap:max(10px,calc(var(--toolbar) - 106px))
- }
- #welcome.opening:has(.running[data-film]) #narration,#giftPrelude[open] .giftWords{
-  justify-content:flex-start;padding-top:clamp(12px,3.5dvh,48px)
- }
- #giftPrelude[open] .giftWords p{font-size:clamp(16px,4.5vw,24px)}
  #welcome.opening #openingTitle{font-size:clamp(20px,5.35vw,36px)}
+}
+@media(max-width:720px) and (min-height:511px), (max-aspect-ratio:1/1){
+ #welcome.opening:has(.running[data-film]){--captions:140px;--actions:54px}
+ #giftPrelude[open]:has(.giftStage){--captions:172px}
+ #welcome.opening:has(.running[data-film]) #narration,
+ #giftPrelude[open] .giftWords{
+  justify-content:flex-start;padding:clamp(16px,2.7dvh,26px) 4px 0;align-items:center;text-align:center
+ }
+ #giftPrelude[open] .giftWords p{font-size:clamp(16px,4.4vw,21px)}
+ #giftPrelude[open] .giftWords .filmLine{text-wrap:balance}
+ #giftPrelude[open] .storyCredit{font-size:clamp(11px,3.1vw,14px)}
+ #giftPrelude[open]:has(.giftStage) #nextGift{
+  left:50%;right:auto;translate:-50% 0;top:calc(100% - var(--foot) + 111px)
+ }
+ #welcome.opening:has(.running[data-film]) #readAhead{bottom:calc(var(--foot) - 132px)}
+}
+@media(max-width:380px){
+ #welcome.opening #storyWhen span,#giftPrelude[open] p#storyTag{font-size:13px;gap:.42em}
+ #welcome.opening #storyWhen span::before{display:none}
 }
 @media(max-height:510px) and (orientation:landscape){
  #welcome.opening,#giftPrelude{--toolbar:calc(52px + env(safe-area-inset-top));--captions:84px;--actions:50px}
  #welcome.opening[data-scene=hamlet]{--captions:78px}
  #welcome.opening #openingTitle{font-size:clamp(18px,5.75dvh,27px)}
+ #welcome.opening:has(.running[data-film]),#giftPrelude[open]:has(.giftStage){--rail:54px;--captions:76px}
  #giftPrelude[open] .storyCredit{display:none}
+ #giftPrelude[open] .giftWords{padding:0 140px 0 0;text-align:left;justify-content:center;align-items:flex-start}
+ #giftPrelude[open] .giftWords p{font-size:clamp(14px,3.9dvh,18px)}
+ #giftPrelude[open]:has(.giftStage).giftBreak #nextGift,
+ #giftPrelude[open]:has(.giftStage) #nextGift:focus-visible{font-size:13px;padding-inline:.95em;gap:.5em}
 }
-/* Keep the replay action separate from the one that takes a child forward. */
-#storyBoundary #replayScene{
- color:#e6f0fa;background:transparent;padding-inline:.6em;text-decoration:none
-}
-#storyBoundary #replayScene:hover,#giftPrelude #giftAgain:hover{
- color:#fff;text-decoration:underline;text-underline-offset:5px
-}
-#giftPrelude #giftAgain{
- z-index:3;position:absolute;right:3vw;top:max(14px,3dvh);font-size:clamp(14px,1.3vw,20px);
- border-radius:24px;padding:.52em .9em;color:#163358;background:#fffdf4ee;line-height:1.5;min-height:40px
-}
-#giftPrelude #giftAgain:hover{color:#143654}
-@media(max-width:360px){
- #welcome #storyBoundary{gap:4px}
- #welcome #storyBoundary #replayScene{padding-inline:7px}
- #welcome #storyBoundary #startStory{padding-inline:10px}
-}
-@media(max-height:490px),(max-width:470px){
- #giftPrelude #giftAgain{font-size:13px;top:9px;min-height:36px}
-}
+
 
 /* The two canvases and original movie share a viewport, including letterboxing. */
 .filmStack,.filmStack>canvas{
@@ -3590,27 +3668,28 @@ body{overflow-x:clip}
 }
 
 /* Opening the story is a single gesture. The controls remain separate from the stage. */
-#welcome[data-scene=hamlet] #storyBoundary{
+#welcome.opening #storyBoundary{
  position:absolute;inset:0;translate:none;z-index:3;display:block
 }
 #welcome[data-scene=hamlet] .eveControls{z-index:4}
-#welcome[data-scene=hamlet] #startStory{
+#welcome.opening #startStory{
  width:100%;height:100%;border-radius:0;transform:none;padding:0;background:transparent;
  color:white;letter-spacing:-.025em;font-size:clamp(15px,1.43vw,24px);font-weight:600;
  -webkit-tap-highlight-color:transparent;touch-action:manipulation
 }
-#welcome[data-scene=hamlet] #startStory span{
- position:absolute;left:50%;top:34%;translate:-50% -50%;width:max-content;max-width:90%;line-height:1.6;text-shadow:0 1px 3px #021632,0 2px 12px #091e39;
- isolation:isolate
+#welcome.opening #startStory span{
+ position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:90%;line-height:1.6;text-shadow:0 1px 3px #021632,0 2px 12px #091e39;
+ isolation:isolate;white-space:normal;word-break:keep-all;text-wrap:balance
 }
-#welcome[data-scene=hamlet] #startStory span::before{
+#welcome.opening[data-scene=hamlet] #startStory span{top:34%}
+#welcome.opening #startStory span::before{
  content:'';position:absolute;inset:-.5em -1.2em;z-index:-1;border-radius:2em;
  background:#09264ddf
 }
-#welcome[data-scene=hamlet] #startStory:focus-visible{outline-offset:-6px}
+#welcome.opening #startStory:focus-visible{outline-offset:-6px}
 @media(prefers-reduced-motion:no-preference){
  /* Only the hint fades. The full stage and the pictured object stay clickable. */
- #welcome.choosing[data-scene=hamlet] #startStory:not(:focus-visible) span,
+ #welcome.choosing #startStory:not(:focus-visible) span,
  #welcome.opening:not(:has(.running :is(.storySpot,.findObject):focus-visible)) > .pictureHint,
  #giftPrelude .openLetter:not(:focus-visible) .pictureHint{
   animation:storyInvitation 3.8s ease-in-out forwards;animation-play-state:running!important
@@ -3642,21 +3721,18 @@ body{overflow-x:clip}
 }
 #giftPrelude .giftControls{position:absolute;right:max(3vw,10px,env(safe-area-inset-right))}
 #welcome.opening .eveControls{gap:0;right:max(var(--edge),env(safe-area-inset-right))}
-#welcome .eveControls button,#giftPrelude .giftControls :is(#pauseGift,#leaveGift,#giftAgain),#welcome #storyBoundary #replayScene{
+#welcome .eveControls button,#giftPrelude .giftControls :is(#pauseGift,#leaveGift,#giftAgain){
  position:static;min-width:44px;width:44px;height:44px;min-height:44px;
  padding:0;border-radius:50%;box-shadow:none;
  background:transparent;color:inherit;text-decoration:none;
  -webkit-backdrop-filter:none;backdrop-filter:none
 }
-#welcome #storyBoundary #replayScene{color:#f9fcff;background:#162f4a88}
 #welcome .eveControls button:enabled:hover,#giftPrelude .giftControls button:is(#pauseGift,#leaveGift,#giftAgain):hover{background:#fff}
-#welcome #storyBoundary #replayScene:hover{background:#162f4acc}
-#welcome :is(.eveControls,#replayScene) svg,#giftPrelude .giftControls svg{
+#welcome .eveControls svg,#giftPrelude .giftControls svg{
  display:block;width:20px;height:20px;margin:auto;pointer-events:none;
  stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9;fill:none
 }
-#welcome :is(.eveControls button,#replayScene):focus-visible,#giftPrelude .giftControls button:focus-visible{outline:2px solid #0f5978;outline-offset:-3px}
-#welcome #storyBoundary #replayScene:focus-visible{outline-color:#fff}
+#welcome .eveControls button:focus-visible,#giftPrelude .giftControls button:focus-visible{outline:2px solid #0f5978;outline-offset:-3px}
 
 /* Small screens keep native zoom and the browser's own safe margins. */
 @media screen and (max-width:960px),screen and (pointer:coarse){
@@ -3858,12 +3934,12 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <p data-time="동지 무렵|책력" data-place="yearpath" hidden>
    <span class="filmLine">낮에 우리 집에 온 선물이 생각난다.</span>
    <span class="filmLine" data-start="3.8333" hidden>새해 날짜와 절기가 담긴 달력, <b>책력</b>이다.</span>
-   <span class="filmLine" data-start="6.5000" hidden>나는 설날부터 찾아봐야지!</span>
+   <span class="filmLine" data-start="8.3333" hidden>나는 설날부터 찾아봐야지!</span>
   </p>
   <p data-time="동짓날|해 질 녘" data-place="solstice" hidden>
    <span class="filmLine">해가 저물자 부엌에서 구수한 냄새가 난다.</span>
-   <span class="filmLine" hidden>할머니가 쑤신 동지 <b>팥죽</b>이다!</span>
-   <span class="filmLine" hidden>할머니는 팥의 붉은빛이 나쁜 기운을 쫓는다고 믿으신다.</span>
+   <span class="filmLine" data-start="4.25" hidden>할머니가 쑤신 동지 <b>팥죽</b>이다!</span>
+   <span class="filmLine" data-start="7.7083" hidden>할머니는 팥의 붉은빛이 나쁜 기운을 쫓는다고 믿으신다.</span>
   </p>
   <p data-time="동짓날|저녁" data-place="supper" hidden>
    <span class="filmLine">저녁상에 오른 팥죽에 하얀 떡이 동동!</span>
@@ -3873,7 +3949,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <p data-time="동짓날|저녁" data-place="neighbour" hidden>
    <span class="filmLine">팥죽이 식기 전에 옆집으로 달려갔다.</span>
    <span class="filmLine" data-start="3.5833" hidden>“할머니, 동지팥죽 드세요!”</span>
-   <span class="filmLine" data-start="5.7500" hidden>한 그릇 더 남았는데, 누구와 나눠 먹을까?</span>
+   <span class="filmLine" data-start="5.7500" hidden>이웃과 팥죽을 나누니 내 마음도 따뜻해진다.</span>
   </p>
   <p data-time="음력 12월|섣달" data-place="flying" hidden>
    <span class="filmLine">섣달 스무날 무렵, 연날리기 좋은 바람이 분다.</span>
@@ -3882,12 +3958,12 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="섣달|설 준비" data-place="sewing" hidden>
    <span class="filmLine">집에 돌아오니 어머니가 새 저고리를 꺼내신다.</span>
-   <span class="filmLine" data-start="4.2083" hidden>설날에 입는 새 옷을 <b>설빔</b>이라고 한다.</span>
-   <span class="filmLine" data-start="6.9167" hidden>알록달록한 소매에 팔을 쏙 넣어 보고 싶다.</span>
+   <span class="filmLine" data-start="3.5833" hidden>설날에 입는 새 옷을 <b>설빔</b>이라고 한다.</span>
+   <span class="filmLine" data-start="7.2083" hidden>알록달록한 소매에 팔을 쏙 넣어 보고 싶다.</span>
   </p>
   <p data-time="섣달|장날" data-place="market" hidden>
    <span class="filmLine">며칠 뒤 장이 섰다. 설에 쓸 <b>북어</b>를 사러 왔다.</span>
-   <span class="filmLine" data-start="4.2500" hidden>찾았다! 저기 마른 명태 두 마리가 보인다.</span>
+   <span class="filmLine" data-start="4" hidden>찾았다! 저기 마른 명태 두 마리가 보인다.</span>
   </p>
   <p data-time="섣달|저녁" data-place="dumplings" hidden>
    <span class="filmLine">장을 본 날 저녁, 할머니와 <b>만두</b>를 빚는다.</span>
@@ -3896,7 +3972,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="섣달|이튿날" data-place="pounding" hidden>
    <span class="filmLine">이튿날, 담 너머에서 쿵, 쿵!</span>
-   <span class="filmLine" hidden>설에 먹을 떡을 <b>떡메</b>로 치는 소리구나!</span>
+   <span class="filmLine" data-start="3.0417" hidden>설에 먹을 떡을 <b>떡메</b>로 치는 소리구나!</span>
   </p>
   <p data-time="섣달 끝|새벽" data-place="moon" hidden>
    <span class="filmLine">새벽마다 바라본 달이 눈썹처럼 가늘어졌다.</span>
@@ -3904,36 +3980,36 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="섣달그믐|해 질 녘" data-place="lane" hidden>
    <span class="filmLine">드디어 그믐날. 해가 지니 골목에 등불이 켜진다.</span>
-   <span class="filmLine" hidden>나도 어른들께 인사를 드리러 길을 나섰다.</span>
+   <span class="filmLine" data-start="2.9583" hidden>나도 어른들께 인사를 드리러 길을 나섰다.</span>
   </p>
   <p data-time="섣달그믐|저녁" data-place="room" hidden>
    <span class="filmLine">할머니 댁에 도착해 두 손을 모으고 절을 올렸다.</span>
-   <span class="filmLine" hidden>한 해가 가기 전에 드리는 마지막 절, <b>묵은세배</b>다.</span>
-   <span class="filmLine" hidden>“할머니, 올 한 해도 고맙습니다.”</span>
+   <span class="filmLine" data-start="4.75" hidden>한 해가 가기 전에 드리는 마지막 절, <b>묵은세배</b>다.</span>
+   <span class="filmLine" data-start="9.0833" hidden>“할머니, 올 한 해도 고맙습니다.”</span>
   </p>
   <p data-time="섣달그믐|밤" data-place="vigil" hidden>
    <span class="filmLine">밤이 깊어도 집집마다 등불이 환하다.</span>
-   <span class="filmLine" data-start="3.6250" hidden>밤을 새워 새해를 기다리는 풍습을 <b>수세</b>라고 한단다.</span>
-   <span class="filmLine" data-start="5.9167" hidden>아, 졸려. 어떻게 잠을 쫓지?</span>
+   <span class="filmLine" data-start="3.5" hidden>밤을 새워 새해를 기다리는 풍습을 <b>수세</b>라고 한단다.</span>
+   <span class="filmLine" data-start="6.1667" hidden>아, 졸려. 어떻게 잠을 쫓지?</span>
   </p>
   <p data-time="섣달그믐|밤놀이" data-place="mat" hidden>
    <span class="filmLine">“할머니, 우리 <b>윷놀이</b> 해요!”</span>
-   <span class="filmLine" data-start="3.6250" hidden>윷가락 네 개가 데굴데굴 굴렀다.</span>
-   <span class="filmLine" data-start="6.1667" hidden>우리 편 말은 몇 칸이나 갈까?</span>
+   <span class="filmLine" data-start="3.875" hidden>윷가락 네 개가 데굴데굴 굴렀다.</span>
+   <span class="filmLine" data-start="6.7917" hidden>우리 편 말은 몇 칸이나 갈까?</span>
   </p>
   <p data-time="섣달그믐|한밤중" data-place="prank" hidden>
    <span class="filmLine">한밤중이 되자 동생이 잠들었다.</span>
-   <span class="filmLine" hidden>그믐밤에 자면 눈썹이 하얗게 센다더니……</span>
-   <span class="filmLine" hidden>흰 가루를 눈썹에 살짝 묻히는 장난이었구나!</span>
+   <span class="filmLine" data-start="4.3333" hidden>그믐밤에 자면 눈썹이 하얗게 센다더니……</span>
+   <span class="filmLine" data-start="7.5417" hidden>흰 가루를 눈썹에 살짝 묻히는 장난이었구나!</span>
   </p>
   <p data-time="음력 1월 1일|설날" data-place="sunrise" hidden>
    <span class="filmLine" data-duration="4000">드디어 <b>설날</b> 아침! 길에서 이웃 어른을 만났다.</span>
    <span class="filmLine" data-start="4" hidden>설빔을 입고 할머니께 새해 첫 절, <b>세배</b>를 드렸다.</span>
-   <span class="filmLine" hidden>“할머니, 새해 복 많이 받으세요!”</span>
+   <span class="filmLine" data-start="9.125" hidden>“할머니, 새해 복 많이 받으세요!”</span>
   </p>
   <p data-time="정월 초하루|아침밥" data-place="meal" hidden>
    <span class="filmLine">세배를 마친 뒤, 뜨끈한 <b>떡국</b>을 한 숟갈 떴다.</span>
-   <span class="filmLine" data-start="4.3750" hidden>“다온아, 떡국 몇 그릇 먹었니?”</span>
+   <span class="filmLine" data-start="5.125" hidden>“다온아, 떡국 몇 그릇 먹었니?”</span>
    <span class="filmLine" hidden>아하, 내가 몇 살인지 물으시는 거구나!</span>
   </p>
   <p data-time="정월 초하루|새해 인사" data-place="blessings" hidden>
@@ -3949,7 +4025,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <p data-time="음력 1월 15일|정월대보름" data-place="fullmoon" hidden>
    <span class="filmLine" data-duration="4000">설날이 지나고 가느다란 달이 밤마다 차올랐다.</span>
    <span class="filmLine" data-start="4" hidden>정월 열닷새, 새해 첫 보름을 맞는 <b>정월대보름</b>이다.</span>
-   <span class="filmLine" hidden>이웃들과 언덕에 올랐다. 달을 보며 어떤 소원을 빌어 볼까?</span>
+   <span class="filmLine" data-start="6.625" hidden>이웃들과 언덕에 올랐다. 달을 보며 어떤 소원을 빌어 볼까?</span>
   </p>
  </div>
  <section id="periodIntro" tabindex="-1" hidden>
@@ -4009,8 +4085,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    </div>
   </div>
  </section>
- <div id="storyBoundary" hidden>
-  <button type="button" id="replayScene" hidden aria-label="다시 보기" title="다시 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+ <div id="storyBoundary" aria-live="polite" hidden>
   <button type="button" id="startStory"></button>
  </div>
  <div id="storyWhen" hidden></div>
@@ -4081,14 +4156,14 @@ document.addEventListener('click',window.openingClick);
   <div class="lmReading">
    <h2 id="lunarTitle"></h2>
    <div class="lmText">
-    <p>동지 무렵, 고향의 친척과 이웃에게 새해 달력인 <b>책력</b>을 보내기도 했어요.</p>
-    <p>책력에 적힌 절기를 보면 언제 씨를 뿌리고 농사를 지을지 미리 가늠할 수 있었어요.</p>
+    <p>친척과 이웃이 새해 농사일을 미리 준비할 수 있도록 달력을 선물했어요.</p>
+    <p>동지 무렵에는 새해 달력을 책으로 엮은 <b>책력</b>을 주고받았어요. 거기에 적힌 절기를 보고 씨 뿌릴 때를 가늠했지요.</p>
    </div>
    <div class="lmDetail" hidden>
-    <p>왼쪽 장을 보세요. 달 이름이 오른쪽부터 차례로 적혀 있어요.</p>
+    <p>첫 달인 <b>정월</b>은 왼쪽 장 맨 오른쪽에 있어요. 달 이름을 오른쪽부터 읽어 보세요.</p>
     <button id="monthCloseup" type="button" aria-label="정월이 적힌 부분 확대" aria-haspopup="dialog">
      <span class="lmSample" aria-hidden="true"></span>
-     <span><b>정월</b>은 새해 첫 달이에요.<br>정월 초하루가 설날이지요.</span>
+     <span><b>정월</b>을 크게 볼까요?<br>정월 초하루가 설날이에요.</span>
     </button>
    </div>
    <table class="lmDates" aria-label="2027년 양력 새해와 설날의 양력·음력 날짜">
@@ -4150,7 +4225,7 @@ document.addEventListener('click',window.openingClick);
  </div>
  <div>
   <h2>설에 어떤 간식을 먹었을까요?</h2>
-  <p id="dishDescription" aria-live="polite">옛 노랫말에 나오는 다섯 가지 먹거리예요. 접시를 누르면 간식을 하나씩 살펴볼 수 있어요.</p>
+  <p id="dishDescription" aria-live="polite">깨강정과 콩강정, 곶감, 대추, 밤을 먹었어요. 접시를 눌러 하나씩 살펴보세요.</p>
   <details class="oldSource"><summary>옛 노랫말 보기</summary>
    <p>깨강정 콩강정에 곳감대추 생률이라</p>
    <small>《농가월령가》 12월 노래 · 17쪽</small>
@@ -4160,7 +4235,7 @@ document.addEventListener('click',window.openingClick);
 
   <figure hidden id="relic-flying" class="trace">
    <button class="specimen" aria-label="연과 얼레를 찾아볼까요? 확대" aria-haspopup="dialog"><img src="pictures/fest-courant.jpg" alt="얼레를 든 아이들과 바닥에 놓인 가운데가 뚫린 연"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg></button>
-   <figcaption><h2>연과 얼레를 찾아볼까요?</h2><p>서 있는 아이가 연실을 감는 얼레를 들었어요. 발치에 놓인 연에도 동그란 구멍이 보이나요?</p>
+   <figcaption><h2>연과 얼레를 찾아볼까요?</h2><p>서 있는 아이의 손에는 연실을 감는 얼레가, 발치에는 가운데에 둥근 구멍이 난 연이 있어요.</p>
     <small><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Courant_-_Souvenir_de_S%C3%A9oul,_Cor%C3%A9e-22d.jpg">모리스 쿠랑 《Souvenir de Séoul, Corée》</a> · 1900년 간행<br>위키미디어 공용 · 퍼블릭 도메인</small><div class="yuPhotoActions"><button class="readScan" data-leaf="workbench">연 가운데 구멍을 낸 까닭</button><button class="readScan" data-leaf="flying">연에 담은 새해 소망</button></div>
    </figcaption>
   </figure>
@@ -4172,7 +4247,7 @@ document.addEventListener('click',window.openingClick);
   </figure>
   <figure hidden id="relic-cakes" class="trace">
    <button class="specimen" aria-label="백자 수복 꽃무늬 떡살 확대" aria-haspopup="dialog"><img src="pictures/fest-161535.jpg" alt="여러 방향으로 꽃 모양 무늬판이 뻗어 있는 흰 도자기 떡살"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg></button>
-   <figcaption><h2>떡에 꽃을 어떻게 새겼을까요?</h2><p>떡살은 절편처럼 말랑한 떡에 무늬를 찍는 도구예요. 이 하얀 도자기 떡살에 파인 꽃잎이 떡 위에서는 볼록하게 솟아요.</p>
+   <figcaption><h2>떡에 꽃을 어떻게 새겼을까요?</h2><p>꽃무늬를 새긴 떡살로 말랑한 떡을 꾹 눌렀어요. 이 도자기 떡살에 오목하게 파인 꽃잎이 떡 위에서는 볼록하게 솟아요.</p>
     <small><a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=161535&amp;schM=view&amp;searchId=search" target="_blank" rel="noopener">조선 · 국립중앙박물관 수정90</a> · 공공누리 제1유형</small>
    </figcaption>
   </figure>
@@ -4229,7 +4304,7 @@ document.addEventListener('click',window.openingClick);
    </div>
    <div class="yuStory">
     <h3>어느 편이 이길까요?</h3>
-    <p>두 편이 번갈아 윷을 던져요. 윷이나 모가 나오면 한 번 더 던져요. 말 네 개를 모두 윷판 밖으로 먼저 내보내는 편이 이겨요.</p>
+    <p>말 네 개를 모두 윷판 밖으로 먼저 내보내는 편이 이겨요. 두 편이 번갈아 윷을 던지고, 윷이나 모가 나오면 한 번 더 던져요.</p>
     <h3>설날 놀이를 그믐밤에도 했나요?</h3>
     <p>정월에 많이 하던 윷놀이를 섣달그믐에도 했어요. 윷을 던지며 졸음을 쫓았지요.</p>
     <button class="readScan" id="yuObject">조선 시대 윷판과 윷 보기</button>
@@ -4305,7 +4380,7 @@ document.addEventListener('click',window.openingClick);
    <section id="pouchLook" aria-labelledby="pouchLookTitle">
     <header>
      <h2 id="pouchLookTitle">무늬로 어떤 덕담을 전했을까요?</h2>
-     <p>양옆이 귀처럼 뾰족해서 <strong>귀주머니</strong>라고 해요. 사진의 금빛 무늬나 이름을 누르면 그 부분이 커져요.</p>
+     <p>‘수’ 글자로는 오래 살기를, 박쥐로는 복이 오기를 빌었어요. 사진 속 금빛 무늬나 이름을 누르면 크게 보여요.</p>
     </header>
     <figure>
      <div class="lookPhoto">
@@ -4319,8 +4394,8 @@ document.addEventListener('click',window.openingClick);
     <div class="lookDetails">
      <div id="lookNames" role="group" aria-label="무늬 이름으로 찾기"></div>
      <div id="lookMeaning" aria-live="polite" aria-atomic="true">
-      <h3>금박으로 찍은 무늬</h3>
-      <p>금을 아주 얇게 편 금박으로 무늬를 찍었어요. 가운데 동그라미 속에 어떤 글자가 숨어 있을까요?</p>
+      <h3>왜 귀주머니라고 할까요?</h3>
+      <p>양옆이 귀처럼 뾰족해서 <strong>귀주머니</strong>라고 해요. 양쪽 귀에 금을 얇게 편 금박으로 박쥐를 한 마리씩 찍었어요.</p>
      </div>
      <details id="lookTextiles">
       <summary>다른 천에는 어떤 무늬가 있을까요?</summary>
@@ -4335,7 +4410,7 @@ document.addEventListener('click',window.openingClick);
    </section>
    <div class="pathLead">
     <h2 id="pastTitle" tabindex="-1">누가 누구에게 주머니를 건넸을까요?</h2>
-    <p>허리에 차던 작은 주머니에 어떤 마음을 담아 선물했는지 살펴봐요.</p>
+    <p>조선의 임금은 신하들에게, 집에서는 어른들이 아이들에게 주머니를 건넸어요.</p>
    </div>
    <div class="chronology">
     <div class="scrollArt" aria-hidden="true"><div>
@@ -4344,22 +4419,22 @@ document.addEventListener('click',window.openingClick);
     <div class="thread">
      <article><small>신라와 고려</small><h3>허리에 찬 작은 주머니</h3>
      <p>옛 한복에는 호주머니가 없어 허리에 주머니를 찼어요. 신라의 혜공왕도 어릴 적 비단 주머니를 즐겨 찼대요.</p>
-     <details class="record"><summary>고려 사람들은 왜 여러 개를 찼을까요?</summary>
-      <p>《고려도경》에는 비단 향주머니를 많이 찰수록 부유한 집안으로 보았다는 이야기가 나와요.</p>
+     <details class="record"><summary>고려에서 향주머니를 많이 찬 사람은 어떻게 보였을까요?</summary>
+      <p>비단 향주머니를 많이 찬 여성을 보면 부유한 집안 사람이라고 여겼대요.</p>
       <a target="_blank" rel="noopener" href="https://db.history.go.kr/goryeo/level.do?levelId=cnkd_020_0020">서긍, 《고려도경》 권20 〈귀부인〉</a></details></article>
      <article><small>1485년 · 조선 성종</small><h3>성종이 건넨 자주색 비단 주머니</h3>
      <p>《국조사》에는 성종에게 주머니를 받은 관리들이 나와요. 왕의 말과 행동을 기록하던 사관도 그중 한 사람이었어요.</p>
      <details class="record"><summary>‘자단’은 무슨 뜻일까요?</summary>
-      <p>《국조사》에는 ‘자단 주머니’라고 적혀 있어요. 자단은 자주색 비단이에요.</p>
+      <p>자단은 자주색 비단이에요. 《국조사》에서는 이 비단으로 만든 주머니를 ‘자단 주머니’라고 불렀어요.</p>
       <a target="_blank" rel="noopener" href="https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_p111r_0010_0100_0130">《국조사》 성종 16년 국역</a></details></article>
      <article><small>1782년 · 조선 정조</small><h3>두 주머니에 담은 풍년의 바람</h3>
      <p>음력 1월 2일, 정조는 새해 인사를 하러 온 신하들에게 ‘해자낭’을 나눠 주었어요.</p>
      <p>해자낭은 해낭과 자낭이라는 두 비단 주머니를 함께 부르는 이름이에요. 풍년을 바라며 곡식의 씨를 태워 넣기도 했지요.</p>
-     <details><summary>그림에서 해낭과 자낭을 찾아볼까요?</summary><p>《동국세시기》에 나온 두 주머니를 그린 삽화예요. 둥근 쪽은 해낭, 길쭉한 쪽은 자낭이에요. 새해 첫 돼지날에 만든 주머니를 해낭, 첫 쥐날에 만든 주머니를 자낭이라고 불렀어요.</p><a target="_blank" rel="noopener" href="https://dh.aks.ac.kr/sillokwiki/index.php/%ED%95%B4%EC%9E%90%EB%82%AD%28%E4%BA%A5%E5%AD%90%E5%9B%8A%29">조선왕조실록사전 〈해자낭〉</a> · <a target="_blank" rel="noopener" href="https://sillok.history.go.kr/id/kva_10601002_002">《정조실록》 정조 6년</a></details></article>
+     <details><summary>그림에서 해낭과 자낭을 찾아볼까요?</summary><p>둥근 쪽이 해낭, 길쭉한 쪽이 자낭이에요. 《동국세시기》에 나온 두 주머니를 그린 그림이에요. 새해 첫 돼지날에 만든 주머니를 해낭, 첫 쥐날에 만든 주머니를 자낭이라고 불렀어요.</p><a target="_blank" rel="noopener" href="https://dh.aks.ac.kr/sillokwiki/index.php/%ED%95%B4%EC%9E%90%EB%82%AD%28%E4%BA%A5%E5%AD%90%E5%9B%8A%29">조선왕조실록사전 〈해자낭〉</a> · <a target="_blank" rel="noopener" href="https://sillok.history.go.kr/id/kva_10601002_002">《정조실록》 정조 6년</a></details></article>
      <article><small>1819년 · 조선 순조</small><h3>나비처럼 술을 늘어뜨린 주머니</h3>
      <p>궁중에서는 주머니에 실 장식인 ‘술’을 길게 달았어요. 김매순은 그 모습을 큰 나비에 빗댔어요.</p>
      <details class="record"><summary>어디가 나비 날개처럼 보였을까요?</summary>
-     <p>주머니 아래로 늘어진 실 장식을 보세요. 걸을 때마다 실이 양쪽으로 퍼지며 흔들리는 모습을 상상해 봐요.</p>
+     <p>주머니 아래로 길게 늘어진 실 장식인 ‘술’이에요. 걸을 때마다 술이 나비 날개처럼 흔들리는 모습을 떠올려 보세요.</p>
      <a href="https://kyudb.snu.ac.kr/book/text.do?book_cd=GA00031_00&amp;vol_no=0001" target="_blank" rel="noopener">서울대 규장각 《열양세시기》</a></details></article>
      <article><small>가정의 선물 풍습</small><h3>설 무렵과 첫돌, 회갑에</h3>
      <p>설 무렵에는 아이나 친척에게 복주머니를 선물했어요. 아이가 넉넉하게 살길 바라며 쌀·깨·조·팥을 담아 옷고름에 달아 주기도 했지요.</p>
@@ -4371,9 +4446,9 @@ document.addEventListener('click',window.openingClick);
    </div>
    <section class="relic">
     <figure><button id="seePouch" aria-label="금실로 수놓은 두 마리 학 크게 보기"><img loading="lazy" src="pictures/pouch-cranes.jpg" alt="붉은 비단에 두 마리 학과 구름을 금실로 수놓은 주머니"></button><figcaption><a class="museum" href="https://www.gogung.go.kr/gogung/pgm/psgudMng/view.do?menuNo=800065&amp;psgudSn=365955" target="_blank" rel="noopener">국립고궁박물관 소장 · 궁중219</a></figcaption></figure>
-    <div><h2>금실로 쓴 덕담을 읽어 볼까요?</h2>
-    <p>순종의 황후인 순정효황후가 영친왕비에게 선물한 주머니예요. 서로 목을 감은 학 두 마리와 구름을 찾아보세요. 오래 살기를 비는 열 가지 상징을 십장생이라고 해요. 학과 구름도 그중에 들어가요.</p>
-    <p>다른 주머니에는 꽃이나 ‘복’ 글자를 새기기도 했어요. 여러분이라면 어떤 무늬로 덕담을 전하고 싶나요?</p>
+    <div><h2>학과 구름은 어떤 덕담일까요?</h2>
+    <p>‘오래오래 사세요’라는 뜻이에요. 학과 구름은 오래 살기를 비는 열 가지 상징인 십장생에 들어가요.</p>
+    <p>순정효황후가 영친왕비에게 선물한 주머니에서 서로 목을 감은 학 두 마리와 구름을 찾아보세요.</p>
     <div class="lookActions"><button class="play" id="play">주머니 무늬 살펴보기</button><button type="button" data-bag-direct="round">두루주머니 만들기</button></div></div>
    </section>
   </section>
@@ -4412,7 +4487,7 @@ document.addEventListener('click',window.openingClick);
 <button type="button" aria-pressed="true"><img alt="" src="pictures/thread-76221.jpg">귀주머니</button>
 <button type="button" aria-pressed="false"><img alt="" src="pictures/pouch-cranes.jpg">두루주머니</button></div></details>
 <h3 class="formColors">바탕에 담는 오방색</h3><div class="options" id="fiveColors" aria-label="오방색 고르기"></div>
-<div id="colorMeaning" aria-live="polite"><div class="startColor"><h3>누구에게 선물하고 싶나요?</h3><p>동서남북과 한가운데를 나타내는 다섯 색을 오방색이라고 해요.</p><p>누구에게 어떤 마음을 전할지 떠올리며 한 가지 색을 골라 보세요.</p></div></div><div class="custom-color"><label for="bagcolor">직접 색 고르기</label><span class="color-picker" title="직접 색 고르기"><input type="color" id="bagcolor" value="#ffffff" aria-label="직접 색 고르기"></span><button id="white">처음 상태</button></div></div>
+<div id="colorMeaning" aria-live="polite"><div class="startColor"><h3>누구에게 선물하고 싶나요?</h3><p>선물을 받을 사람을 떠올리며 바탕색을 골라 보세요.</p><p>동서남북과 한가운데를 나타내는 다섯 색을 오방색이라고 해요.</p></div></div><div class="custom-color"><label for="bagcolor">직접 색 고르기</label><span class="color-picker" title="직접 색 고르기"><input type="color" id="bagcolor" value="#ffffff" aria-label="직접 색 고르기"></span><button id="white">처음 상태</button></div></div>
 <div id="s1" hidden><h2>문양으로 꾸미기</h2><p id="patternHint">원하는 자리를 누르면 양면에 찍혀요.</p>
 <div id="matchPouch"><button id="placeHere" type="button">가운데 찍기</button>
 <button id="followBag" type="button">모두 놓기</button>
@@ -4444,10 +4519,10 @@ document.addEventListener('click',window.openingClick);
 <button id="clear"  title="문양 모두 지우기" aria-label="문양 모두 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l11-12 6 6-10 11H9zM9 11l6 6M10 21h11"/></svg></button>
 </div><small class="credit">문양 제공　한국문화정보원 문화포털</small></div>
 <div id="s2" hidden><h2>주머니에 무엇을 담을까요?</h2>
-<div class="options" id="items"></div><p id="grainStory" aria-live="polite">농사가 잘돼야 한 해 먹을거리가 넉넉했어요. 그래서 곡식은 복되고 풍요로운 삶을 뜻하는 ‘복록’의 상징이었어요.</p>
+<div class="options" id="items"></div><p id="grainStory" aria-live="polite">쌀이나 깨 같은 곡식을 담아 한 해 동안 먹을 것이 넉넉하기를 빌었어요.</p>
 <details id="keepsake"><summary>곡식 말고 또 뭘 담았을까요?</summary>
-<p>1922년, 순정효황후는 어린 진 왕자가 넉넉하게 오래 살기를 바라며 주머니 세 개를 선물했어요. 그중 오각형 덮개가 달린 약주머니는 약재를 담는 용도예요. 그런데 이 주머니 안에는 노란 한지에 싼 노란 콩이 들어 있어요.</p>
-<p>향을 넣어 옷에 차는 향주머니도 있었어요. 내가 선물할 사람에게 꼭 필요한 물건은 뭘까요?</p>
+<p>병을 다스리는 약재나 좋은 냄새가 나는 향도 담았어요. 향을 넣어 옷에 차는 주머니는 향주머니라고 해요.</p>
+<p>1922년 순정효황후가 어린 진 왕자에게 선물한 약주머니에는 특별히 노란 한지에 싼 노란 콩이 들어 있어요.</p>
 <a target="_blank" rel="noopener" href="https://www.gogung.go.kr/gogung/pgm/psgudMng/view.do?menuNo=800065&amp;psgudSn=365959">국립고궁박물관에서 십장생무늬 약주머니 보기</a></details>
 <label for="own">내가 더 담고 싶은 것</label><input type="text" id="own" maxlength="40" placeholder="예를 들어, 직접 쓴 편지">
 </div>
@@ -4511,11 +4586,11 @@ function route(i){
 }
 function navState(i){$('prev').hidden=false;$('prev').setAttribute('aria-label',i===0?'문양 놀이로 돌아가기':'이전 단계');$('position').textContent=(stage+1)+' / 5'}
 $('start').onclick=()=>route(stage);
-$('seePouch').onclick=()=>study($('seePouch').firstElementChild.src,'영친왕비 쌍학무늬 두루주머니','이렇게 밑단이 둥근 주머니를 두루주머니라고 해요. 붉은 비단 위에 금실로 학과 구름을 수놓고, 입구에 일곱 개의 주름을 잡았어요. 양옆에는 남색 끈을 꿰어 매듭을 지었어요.','금실과 붉은 비단이 만나는 선을 눈으로 따라가 보세요. 학의 날개와 구름은 선의 모양이 어떻게 다른가요?',365955,'궁중219');
+$('seePouch').onclick=()=>study($('seePouch').firstElementChild.src,'영친왕비 쌍학무늬 두루주머니','이렇게 밑단이 둥근 주머니를 두루주머니라고 해요. 붉은 비단 위에 금실로 학과 구름을 수놓고, 입구에 일곱 개의 주름을 잡았어요. 양옆에는 남색 끈을 꿰어 매듭을 지었어요.','학의 날개에는 깃털이 길게 뻗었고, 구름 끝은 돌돌 말렸어요. 금실을 따라가 보세요.',365955,'궁중219');
 $('seeLetter').onclick=()=>study($('seeLetter').firstElementChild.src,'수 글자를 수놓은 귀주머니','양옆이 귀처럼 뾰족해 귀주머니라고 불러요. 위쪽의 ‘수’ 글자는 오래 살라는 덕담이에요. 아래쪽에는 봉황 두 마리가 마주 보고 있어요.','주머니를 묶어도 잘 보이게 하려면 글자를 어디에 수놓을까요?',366022,'궁중222');
 function grainStory(n){
  const el=$('grainStory');
- if(!n)el.textContent='농사가 잘돼야 한 해 먹을거리가 넉넉했어요. 그래서 곡식은 복되고 풍요로운 삶을 뜻하는 ‘복록’의 상징이었어요.';
+ if(!n)el.textContent='쌀이나 깨 같은 곡식을 담아 한 해 동안 먹을 것이 넉넉하기를 빌었어요.';
  else if(n==='볶은 콩')el.textContent='궁중에서는 볶은 노란 콩을 붉은 종이에 싸서 넣기도 했어요. 새해 첫 돼지날이나 첫 쥐날에 복주머니를 차면 나쁜 기운을 물리치고 복이 온다고 믿었어요.';
  else el.textContent='집에서는 '+selected.filter(x=>x!=='볶은 콩').join('·')+' 같은 곡식을 넣어 아이의 옷고름에 달아 줬어요. 한 해 동안 먹을 것이 넉넉하기를 빈 거예요.';
  if(!reduced())el.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320})
@@ -5454,49 +5529,49 @@ const flagPhotos={"371566": "pictures/pouch-flag-371566.jpg", "360731": "picture
 const lessons=[
  {name:'청',color:'#42647f',flag:'청룡기',id:371566,no:'창덕26873',
   title:'청색에 담긴 따뜻한 마음',meaning:'청색은 동쪽과 봄, 나무를 나타내요. 다른 사람을 아끼고 돌보는 마음도 담았어요.',
-  example:'청룡기에는 용을 금빛으로 그렸어요. 그럼 동쪽을 뜻하는 푸른색은 어디에 썼을까요?',
-  history:'청룡은 동쪽을 지키는 상상 속 동물이에요. 동쪽을 나타내려고 깃발 바탕에 푸른 비단을 쓰고 그 위에 청룡을 그렸어요.',
+  example:'동쪽을 나타내는 청룡기에는 푸른 바탕에 금빛 용을 그렸어요.',
+  history:'동쪽을 나타내려고 푸른 비단을 깃발 바탕에 썼어요. 그 위에 동쪽을 지키는 상상 속 동물인 청룡을 그렸어요.',
   more:'대한제국 황제가 행차할 때 쓰던 깃발이에요. 용을 둘러싼 구름 여섯 개와 둥근 여의주도 금빛이에요.',
-  ask:'용이 금빛이어도 동쪽 깃발임을 알 수 있는 단서가 두 가지 있어요. 무엇일까요?',
+  ask:'푸른 바탕 위에 금빛으로 그린 용을 찾아보세요.',
   read:'청색은 동쪽과 봄을 나타내요. 다른 사람을 아끼는 마음을 떠올리게 해요.',
-  direction:'동쪽',fabric:'푸른',cloth:'오른쪽 아래',dancer:'오른쪽',compare:'주머니 아래쪽에서 푸른 천과 나란히 놓인 천은 어떤 색인가요?',
-  action:'푸른 옷과 흰옷을 입은 두 사람 사이에는 누가 있나요?'},
+  direction:'동쪽',fabric:'푸른',cloth:'오른쪽 아래',dancer:'오른쪽',compare:'주머니 아래쪽에서 푸른 천과 붉은 천이 나란히 만나요.',
+  action:'푸른 옷과 흰옷을 입은 두 사람 사이에 노란 옷을 입은 사람이 있어요.'},
  {name:'적',color:'#ad4036',flag:'주작기',id:360731,no:'창덕26895',
   title:'적색에 담긴 예의',meaning:'적색은 남쪽과 여름, 불을 나타내요. 상대를 존중하는 마음을 행동으로 보여 주는 예의와도 연결했어요.',
   example:'군사들이 남쪽을 지킬 때 세운 깃발에는 붉은색과 새 그림이 함께 있어요.',
-  history:'날개를 펼친 새는 남쪽을 지키는 상상 속 동물인 주작이에요. 남쪽을 나타내는 붉은색을 깃발 바탕에도 썼어요.',
+  history:'남쪽을 나타내려고 깃발 바탕에 붉은색을 썼어요. 날개를 펼친 새는 남쪽을 지키는 상상 속 동물인 주작이에요.',
   more:'군사들이 머무는 곳을 진영이라고 해요. 남쪽에 있는 앞쪽 진영을 지키는 깃발이 주작기였어요.',
   ask:'깃발의 바탕과 새의 날개에서 붉은빛을 찾아볼까요?',
   read:'적색은 남쪽과 여름을 나타내요. 상대를 존중하는 마음을 떠올리게 해요.',
   direction:'남쪽',fabric:'붉은',cloth:'왼쪽 아래',dancer:'아래쪽',compare:'붉은 천과 푸른 천이 만나는 곳을 따라가 볼까요?',
-  action:'붉은 옷을 입은 사람 맞은편에는 어떤 색 옷을 입은 사람이 있나요?'},
+  action:'맞은편에서 검은 옷을 입은 사람은 북쪽을 맡았어요.'},
  {name:'황',color:'#c9aa57',flag:'황룡기',id:360680,no:'창덕26876',
   title:'황색에 담긴 믿음',meaning:'황색은 한가운데와 흙을 나타내요. 약속을 지키고 서로 믿는 마음과도 연결했어요.',
   example:'왕이 탄 가마 앞에 세운 황룡기는 행렬을 누가 이끄는지 알려 줬어요.',
-  history:'다섯 방향 중 한가운데를 나타내는 색은 노란색이에요. 그래서 한가운데를 상징하는 황룡기에는 노란 천을 쓰고 용을 그렸어요.',
+  history:'다섯 방향 중 한가운데를 나타내려고 노란 천을 썼어요. 그 위에 용을 그렸어요.',
   more:'왕이 탄 가마 앞에 황룡기를 세워 왕이 행렬 전체를 이끈다는 뜻을 나타냈어요.',
-  ask:'빛이 옅어진 깃발을 살펴보세요. 용 둘레의 구름과 바탕은 색이 어떻게 다른가요?',
+  ask:'빛이 옅어진 바탕에서 용을 둘러싼 구름을 찾아보세요.',
   read:'황색은 한가운데와 흙을 나타내요. 약속을 지키며 쌓은 믿음을 떠올리게 해요.',
-  direction:'한가운데',fabric:'노란',cloth:'한가운데',dancer:'한가운데',compare:'가운데 천에 수놓은 새 둘레에는 어떤 색 천이 있나요?',
-  action:'노란 옷을 입은 사람을 중심으로 나머지 네 사람은 어떻게 서 있나요?'},
+  direction:'한가운데',fabric:'노란',cloth:'한가운데',dancer:'한가운데',compare:'새를 수놓은 천 둘레에 푸른색, 붉은색, 흰색, 검은색 천을 이었어요.',
+  action:'노란 옷을 입은 사람을 가운데 두고 네 사람이 사방에 서 있어요.'},
  {name:'백',color:'#ffffff',flag:'백호기',id:369555,no:'창덕26861',
   title:'백색에 담긴 올곧은 마음',meaning:'백색은 서쪽과 가을, 쇠를 나타내요. 옳은 일을 실천하는 마음과도 연결했어요.',
-  example:'백호기에는 붉은 자국이 보여요. 박물관 기록에서 바탕 천의 원래 색을 찾아볼까요?',
-  history:'백호는 서쪽을 지키는 흰 호랑이예요. 서쪽을 뜻하는 흰색을 바탕에도 썼어요. 박물관 기록을 보면 흰 천 네 폭을 이었다고 해요.',
+  example:'백호기에는 붉은 자국이 남아 있지만 원래 바탕은 흰 천이었어요.',
+  history:'서쪽을 나타내려고 흰 천 네 폭을 이어 깃발을 만들었어요. 그 위에 서쪽을 지키는 흰 호랑이인 백호를 그렸어요.',
   more:'백호기는 군사들이 머무는 곳의 오른쪽 문에 세웠어요. 오른쪽에 있는 군사들에게 명령을 전할 때 썼지요.',
-  ask:'지금 보이는 색과 기록 속 색을 비교해 보세요. 희게 남은 부분이 보이나요?',
+  ask:'붉은 자국 사이에서 희게 남은 부분을 찾아보세요.',
   read:'백색은 서쪽과 가을을 나타내요. 옳은 일을 실천하는 마음을 떠올리게 해요.',
-  direction:'서쪽',fabric:'흰',cloth:'입구 왼쪽',dancer:'왼쪽',compare:'주머니 입구의 주름을 따라가면 흰 천 옆에 어떤 색 천이 보이나요?',
-  action:'흰옷을 입은 사람의 맞은편에는 어떤 색 옷을 입은 사람이 있나요?'},
+  direction:'서쪽',fabric:'흰',cloth:'입구 왼쪽',dancer:'왼쪽',compare:'입구에서 흰 천 바로 옆에 검은 천이 보여요.',
+  action:'맞은편에서 푸른 옷을 입은 사람은 동쪽을 맡았어요.'},
  {name:'흑',color:'#292d33',flag:'현무기',id:369556,no:'창덕26892',
   title:'흑색에 담긴 지혜',meaning:'흑색은 북쪽과 겨울, 물을 나타내요. 옳고 그른 일을 가려내는 지혜와도 연결했어요.',
   example:'북쪽을 지키는 현무를 그린 깃발과 북쪽을 맡은 춤꾼의 옷은 모두 검은색이에요.',
-  history:'뱀이 거북을 휘감은 모습이 현무예요. 북쪽을 지키는 상상 속 동물이지요. 북쪽을 나타내려고 깃발 바탕에도 검은 천을 썼어요.',
+  history:'북쪽을 나타내려고 깃발 바탕에 검은 천을 썼어요. 뱀이 거북을 휘감은 그림은 북쪽을 지키는 상상 속 동물인 현무예요.',
   more:'군대에서는 뒤쪽 군사들에게 명령을 전할 때 현무기를 썼어요. 왕이 행차할 때도 이 깃발을 들었어요.',
   ask:'현무기에서 북쪽을 알려 주는 그림과 색을 하나씩 찾아볼까요?',
   read:'흑색은 북쪽과 겨울을 나타내요. 옳고 그른 일을 가려내는 지혜를 떠올리게 해요.',
-  direction:'북쪽',fabric:'검은',cloth:'입구 오른쪽',dancer:'위쪽',compare:'검은 천 대신 흰 천을 한 번 더 쓰면 어느 방향을 나타내는 색이 빠질까요?',
-  action:'검은 옷을 입은 사람의 맞은편을 보세요. 남쪽을 맡은 사람은 어떤 색 옷을 입었나요?'}
+  direction:'북쪽',fabric:'검은',cloth:'입구 오른쪽',dancer:'위쪽',compare:'입구의 검은 천을 빼면 북쪽을 나타내는 색이 빠져요.',
+  action:'맞은편에서 붉은 옷을 입은 사람은 남쪽을 맡았어요.'}
 ];
 // These two objects bring the five colours together. Locations describe the image, not compass points.
 const colorPouch='pictures/pouch-obang.jpg',colorDance='pictures/pouch-cheoyong.jpg';
@@ -5506,14 +5581,14 @@ function compareColors(d){
   {src:colorPouch,title:'자수 장생무늬 오방낭',short:'오방낭',
    credit:'국립대구박물관 복식문화실',license:'공공누리 제1유형',
    source:'https://daegu.museum.go.kr/kor/sub03_01_03_03.do',sourceLabel:'국립대구박물관 전시 기록',
-   body:'오방낭은 다섯 방향을 나타내는 천 조각을 이어 만든 주머니예요. '+place+' 나타내는 '+d.fabric+' 천은 사진 속 주머니 '+d.cloth+'에 있어요.',
+   body:place+' 나타내려고 '+d.fabric+' 천을 썼어요. 다섯 방향을 뜻하는 천을 이은 이 주머니를 오방낭이라고 해요. 사진 속 주머니 '+d.cloth+'에서 '+d.fabric+' 천을 찾아보세요.',
    question:d.compare,
    more:'사진은 주머니를 오므린 모습이에요. 오방낭을 만들 때는 가운데에 노란 천을 놓고 그 둘레에 푸른색, 붉은색, 흰색, 검은색 천을 이어요.'},
   {src:colorDance,title:'《기사계첩》 속 오방처용무',short:'오방처용무',
    credit:'〈경현당석연도〉 부분',license:'위키미디어 공용 · 퍼블릭 도메인',
    imageLink:'https://commons.wikimedia.org/wiki/File:Korean_dance-Obang_Cheoyongmu-01.jpg',
    source:'https://www.gugak.go.kr/ency/topic/view/450',sourceLabel:'국립국악원 처용무 해설',
-   body:'처용무는 가면을 쓰고 추는 춤이에요. 다섯 사람이 각자 맡은 방향에 따라 옷 색을 달리했어요. 그림 '+d.dancer+'에 있는 사람은 '+place+' 맡아 '+d.fabric+' 옷을 입었어요.',
+   body:'그림 '+d.dancer+'에 있는 사람은 '+place+' 맡아서 '+d.fabric+' 옷을 입었어요. 처용무에서는 다섯 사람이 가면을 쓰고 맡은 방향에 따라 다른 색 옷을 입어요.',
    question:d.action,
    more:'1719년 숙종이 나이 많은 신하들을 위해 베푼 잔치를 그린 그림의 일부예요. 처용무에는 나쁜 일을 물리치고 복을 맞이하길 바라는 뜻이 담겨 있어요.'}
  ]
@@ -5614,7 +5689,7 @@ const tasks=[
  ['나비','소원이 이루어지길 바라며 수놓은 곤충은 무엇일까요?','봄에 꽃 사이를 날아다녀요.','봄에 나타나는 나비에는 바라던 일이 이루어지기를 비는 뜻도 있어요.'],
  ['포도덩굴','열매가 송이로 열려 자손의 번성을 뜻하는 식물은 무엇일까요?','한 송이에 열매가 많이 달리는 식물의 잎이에요.','열매가 송이마다 가득한 포도는 자손이 번성하기를 바라는 뜻으로 쓰였어요.'],
  ['구름','하늘에 떠 있으면 좋은 징조로 여긴 무늬는 무엇일까요?','하늘에 떠서 비를 내리고, 옛사람들이 좋은 징조로 여기기도 했어요.','옛사람들은 구름을 좋은 일이 생길 징조로 여기기도 했어요. 학과 함께 수놓아 장수를 빌기도 했지요.'],
- ['수자','오래 살기를 바라는 마음을 어떤 글자로 수놓았을까요?','귀주머니 가운데 동그란 글자를 떠올려 보세요.','귀주머니 위에 보였던 글자예요. 오래 살기를 비는 뜻이에요.'],
+ ['수자','오래 살기를 바라는 마음을 어떤 글자로 수놓았을까요?','귀주머니 가운데 동그란 글자를 떠올려 보세요.','오래 살기를 빌며 ‘수’ 글자를 수놓았어요. 푸른 귀주머니 가운데에도 같은 글자를 금박으로 찍었어요.'],
  ['복자','좋은 일이 가득하길 빌며 수놓은 글자는 무엇일까요?','박쥐를 뜻하는 한자와 소리가 같아요.','복 글자를 주머니에 직접 수놓아 좋은 일이 가득하기를 빌었어요.'],
  ['소나무','사계절 푸른 잎으로 장수를 상징하는 나무는 무엇일까요?','길게 뻗은 줄기와 가늘고 뾰족한 잎을 찾아요.','늘 푸른 소나무는 장수를 상징하는 십장생 중 하나예요.'],
  ['불로초','먹으면 늙지 않는다고 전해지는 풀은 무엇일까요?','잎이 여러 갈래로 뻗은 작은 풀을 찾아요.','십장생 수저집에 수놓은 불로초는 오래 살기를 바라는 마음을 담았어요.']
@@ -5622,9 +5697,9 @@ const tasks=[
 const mixed=arr=>{let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a};
 // Revisit the original foil patterns before offering other textiles from the album.
 const rounds=[
- ['박쥐','귀주머니 양쪽 귀에 어떤 동물이 있었나요?','나란히 놓인 두 마리는 복이 두 배가 되기를 비는 뜻이에요.','박쥐를 뜻하는 한자는 행복의 ‘복’과 소리가 같아요.'],
+ ['박쥐','귀주머니 양쪽 귀에 어떤 동물이 있었나요?','양쪽에 한 마리씩 날개를 펼치고 있어요.','양쪽 귀에 박쥐를 한 마리씩 찍었어요. 박쥐를 뜻하는 한자는 행복의 ‘복’과 소리가 같아요.'],
  ['수 글자','오래 살기를 빌며 가운데에 찍은 무늬는 무엇인가요?','둥근 테두리 안에 글자가 숨어 있어요.','목숨을 뜻하는 ‘수’ 글자를 동그랗게 꾸몄어요.'],
- ['영지버섯','빨간 끈 위에 찍은 무늬는 무엇인가요?','우산처럼 펴진 갓을 떠올려 보세요.','영지버섯을 전설 속 불로초에 빗대어 오래 살기를 빌었어요.'],
+ ['영지버섯','빨간 끈 위에 찍은 무늬는 무엇인가요?','우산처럼 펴진 갓을 떠올려 보세요.','빨간 끈 위에는 영지버섯을 찍었어요. 전설 속 불로초에 빗대어 오래 살기를 빌었지요.'],
  ...[0,7,10,2,3,4,5,6,9].map(i=>tasks[i])
 ];
 let deck=rounds.slice(),index=0,locked=false,wins=[],stash=null;
@@ -5744,6 +5819,26 @@ const arrow=(key,text,svg=next)=>'<button class="arrow" id="'+key+'" aria-label=
 const lensMark='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.2 15.2 5 5M7.3 10h5.4M10 7.3v5.4"/></svg>';
 const firstTotal=5;
 const art=new Image(),seasonArt=new Image(),inkSheet='pictures/ink-wash.png';
+// Card and calendar share the same ink paintings. The rooster is the
+// first transparent cell of the watercolour gift sheet.
+const roosterSource=new Image();
+let roosterStamp;
+function cardRooster(){
+ if(roosterStamp||!roosterSource.naturalWidth)return roosterStamp;
+ const tile=document.createElement('canvas');
+ tile.width=264;tile.height=284;
+ const t=tile.getContext('2d');
+ t.drawImage(roosterSource,38,29,tile.width,tile.height,0,0,tile.width,tile.height);
+ // Use the same monochrome rendering in the picker, on paper and in PNGs,
+ // including on browsers without CanvasRenderingContext2D.filter.
+ const pixels=t.getImageData(0,0,tile.width,tile.height),p=pixels.data;
+ for(let i=0;i<p.length;i+=4){
+  const value=.2126*p[i]+.7152*p[i+1]+.0722*p[i+2];
+  p[i]=p[i+1]=p[i+2]=value
+ }
+ t.putImageData(pixels,0,0);
+ return roosterStamp=tile
+}
 function prepareArtwork(n){
  if(n===1){
   if(!art.src)art.src=inkSheet;
@@ -5755,13 +5850,16 @@ const seasonNames=['매화','나비','빗방울','해','벼 이삭','눈꽃','�
 const artQuestions=['꽃봉오리와 활짝 핀 꽃을 어디에 놓을까요?','나비가 날아간 길을 선으로 그려 볼까요?','수면에 번지는 동그라미를 여러 크기로 놓아 볼까요?','해의 크기와 위치로 어느 때를 표현할까요?','이삭이 휜 방향을 따라 바람을 그려 볼까요?','크고 작은 눈꽃을 어떻게 배치할까요?','먼 산 위에 해를 낮게 띄워 볼까요?','눈을 얹은 소나무 아래에 얼마나 여백을 남길까요?','가지를 돌려 바람에 흔들리는 단풍을 표현해 보세요.'];
 const photos=['pictures/painting.jpg','pictures/jeongjo-1793.jpg','pictures/p70780-0.jpg','pictures/p70780-1.jpg'];
 const firstCover=find('.first',root).cloneNode(true);
-const mini=['호랑이','까치','모란','학','소나무','구름'];
+const mini=['호랑이','까치','모란','학','소나무','구름','닭'];
+// Keep the original card IDs, including the peony bud at 11. The nine
+// seasonal stamps use 12–20 on cards and 0–8 in calendars.
+const cardSeasonStart=12;
 const story=[
  [
   "세화",
   "새해 그림",
   "설에는 누구에게 그림을 선물했을까요?",
-  "설을 맞아 복을 빌고 나쁜 기운을 막으려고 그린 그림을 세화라고 해요. 집에 붙이거나 이웃에게 선물했지요. 동물뿐 아니라 선녀와 장군, 꽃과 건물도 그렸어요.",
+  "가족이나 이웃에게 새해 그림을 선물했어요. 복을 빌고 나쁜 기운을 막으려고 그린 이 그림을 세화라고 해요.",
   "선비 이문건의 《묵재일기》에는 섣달에 다른 집으로 세화 다섯 장을 보낸 이야기가 나와요. 또 어느 해에는 손자 숙길에게 한 장을 직접 그려 주었지요.",
   "〈까치와 호랑이〉 · 조선 · 국립중앙박물관 건희4066",
   "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=36552744&schM=view"
@@ -5770,15 +5868,15 @@ const story=[
   "정조의 선물 목록",
   "",
   "정조는 큰외숙모께 무엇을 보냈을까요?",
-  "1793년 섣달, 정조는 큰외숙모께 안부를 묻고 설 선물을 보냈어요. 편지에는 세의를 ‘셰의’라고 썼어요.",
-  "사진 속 편지 왼쪽 위에 선물 목록이 보여요. 쌀과 곶감 말고 또 무엇을 보냈을까요?",
+  "정조는 큰외숙모께 쌀과 곶감, 솜과 돈을 보냈어요. 1793년 섣달에 안부를 묻는 편지도 함께 보냈지요.",
+  "편지에는 설 선물인 세의를 ‘셰의’라고 썼어요. 왼쪽 위에 붙인 목록에서 선물 이름을 찾아보세요.",
   "《정조어필한글편지첩》 · 국립한글박물관",
   "https://www.hangeul.go.kr/webzine/202601/sub1_3.html"
  ],
  [
   "시전지",
   "편지지",
-  "마음을 적을 자리는 어디일까요?",
+  "시전지는 어디에 쓰는 종이일까요?",
   "시나 편지를 쓰던 종이를 시전지라고 해요. 나무판에 그림이나 무늬를 새겨 종이에 찍어 꾸미기도 했어요.",
   "시전지에 받는 사람의 안부를 묻고 한 줄 인사를 써요. 세화와 세의에 마음을 더해 보자기에 담아 봐요.",
   "시전지 판 · 조선 · 국립중앙박물관 신수11039",
@@ -5788,11 +5886,11 @@ const story=[
 const symbols=['나쁜 기운을 막고 평안하기를 빌었어요.','기쁜 소식을 전하는 새로 여겼어요.','크고 화려한 꽃에 부귀와 풍요를 담았어요.','십장생에 속하는 새로, 건강하게 오래 살기를 빌었어요.','겨울에도 푸른 소나무는 십장생의 하나로 장수를 뜻해요.','십장생의 하나예요. 좋은 일이 일어날 징조로도 여겼어요.'];
 const questions=[
  ['호랑이 위의 작은 새들은 어디에 있나요?', ['지붕 위','소나무 가지 사이','바위 위'],1,'소나무 가지 사이에 까치 두 마리가 보여요. 아래쪽에는 호랑이를 크게 그렸네요.','그림을 눌러 꼬리 위쪽을 살펴보세요.'],
- ['까치와 호랑이가 함께 전하는 덕담으로 어울리는 말은?', ['무사하고 기쁜 소식이 오길','꽃이 활짝 피길','벼가 잘 자라길'],0,'호랑이는 나쁜 기운을 막고, 까치는 반가운 소식을 전한다고 여겼어요.','반가운 손님이 오면 어떤 새가 운다고 했지요?'],
- ['이 그림 속 학과 소나무에는 어떤 소망을 담았을까요?', ['공부를 잘하기','재물이 늘기','건강하게 오래 살기'],2,'학과 소나무는 오래 살기를 비는 십장생 그림에서 함께 볼 수 있어요.','겨울에도 푸른 소나무를 떠올려 보세요.'],
- ['새해에 복을 빌며 그린 그림을 뭐라고 할까요?', ['세찬','세배','세화'],2,'선녀나 꽃을 그려도 새해를 축하하고 복을 비는 그림이라면 세화가 될 수 있어요.','설에 먹는 음식, 어른께 드리는 인사와 구별해 보세요.'],
- ['설을 앞두고 이웃집에 쌀을 보냈어요. 이렇게 나눈 설 선물을 뭐라고 할까요?', ['세의','세화','세찬'],0,'설을 앞두고 주고받은 선물이 세의예요. 설에 가족과 손님이 함께 먹는 음식은 세찬이라고 해요.','이웃에게 건넨 선물을 가리키는 말을 찾아보세요.'],
- ['정조가 큰외숙모께 쌀과 곶감 외에 또 무엇을 보냈을까요?', ['바늘과 버선','솜과 돈','붓과 먹'],1,'정조의 한글 편지에 붙은 목록에는 솜 다섯 근과 돈 백 냥도 적혀 있어요.','추울 때 옷이나 이불 속에 넣으면 따뜻한 것이 있었지요.']
+ ['까치와 호랑이가 함께 전하는 덕담으로 어울리는 말은?', ['무사하고 기쁜 소식이 오길','꽃이 활짝 피길','벼가 잘 자라길'],0,'“무사히 지내고 기쁜 소식이 오길 바라!” 호랑이는 나쁜 기운을 막고 까치는 좋은 소식을 전한다고 믿었어요.','반가운 손님이 오면 어떤 새가 운다고 했지요?'],
+ ['이 그림 속 학과 소나무에는 어떤 소망을 담았을까요?', ['공부를 잘하기','재물이 늘기','건강하게 오래 살기'],2,'건강하게 오래 살기를 바랐어요. 학과 소나무는 모두 오래 사는 것을 뜻해요.','겨울에도 푸른 소나무를 떠올려 보세요.'],
+ ['새해에 복을 빌며 그린 그림을 뭐라고 할까요?', ['세찬','세배','세화'],2,'세화예요. 선녀나 꽃을 그려서 새해에 복을 빌기도 했어요.','설에 먹는 음식, 어른께 드리는 인사와 구별해 보세요.'],
+ ['설을 앞두고 이웃집에 솜을 보냈어요. 이렇게 나눈 설 선물을 뭐라고 할까요?', ['세의','세화','세찬'],0,'설을 앞두고 주고받은 선물이 세의예요. 설에 가족과 손님이 함께 먹는 음식은 세찬이라고 해요.','정조가 편지에 ‘셰의’라고 쓴 말을 떠올려 보세요.'],
+ ['정조가 큰외숙모께 쌀과 곶감 외에 또 무엇을 보냈을까요?', ['바늘과 버선','솜과 돈','붓과 먹'],1,'솜 다섯 근과 돈 백 냥도 보냈어요. 정조의 편지에 붙은 선물 목록에서 확인할 수 있어요.','추울 때 옷이나 이불 속에 넣으면 따뜻한 것이 있었지요.']
 ];
 let unit=-1,fold3=false,mode3='study',scroll3=0,oldStage=0;
 const state=()=>({open:false,mode:'study',chapter:0,step:0,q:0,hit:false,wrong:[],format:0,name:'',reason:'',review:'',wish:'',recipient:'',gift:'',msg:'',month:0,papers:{},prefs:{},brush:'#282522',weight:6});
@@ -5965,7 +6063,7 @@ function zoom(src,caption,focus){
 }
 function token(n){return '<canvas width="230" height="230" data-sprite="'+n+'" aria-hidden="true"></canvas>'}
 
-const motifName=n=>unit===2?seasonNames[n]:mini[n>=6?2:n];
+const motifName=n=>unit===2?seasonNames[n]:n>=cardSeasonStart?seasonNames[n-cardSeasonStart]:n===11?'모란 봉오리':mini[n];
 // Painted motifs have irregular edges. Keep the tips of the brush and the white space around each subject.
 const washBounds=[
  [21,28,276,286],[329,33,290,278],[626,28,303,286],[940,22,301,292],
@@ -5975,8 +6073,16 @@ const washBounds=[
 ];
 function iconInk(t,n,x,y,w){
  const sheet=availableArt();
+ if(sheet===art&&n===6){
+  const bird=cardRooster();
+  if(bird){
+   const width=w*bird.width/bird.height;
+   t.drawImage(bird,x+(w-width)/2,y,width,w)
+  }
+  return
+ }
  if(!sheet.naturalWidth)return;
- const j=sheet===seasonArt?n+6:n===11?15:n>=6?2:n;
+ const j=sheet===seasonArt?n+6:n>=cardSeasonStart?n-cardSeasonStart+6:n===11?15:n;
  const [sx,sy,sw,sh]=washBounds[j],f=.98*w/Math.max(sw,sh);
  t.drawImage(sheet,sx,sy,sw,sh,x+(w-f*sw)/2,y+(w-f*sh)/2,f*sw,f*sh)
 }
@@ -6209,7 +6315,7 @@ function showLunarStory(page,title,source,url,dates=false){
   ref.href=modern?almanacUrl:url;
   ref.textContent=modern?'한국천문연구원 2027년 달력자료':source;
   caption.hidden=!modern;
-  caption.textContent=modern?'2027년에는 양력 새해가 밝고 37일 뒤에 음력 새해가 시작돼요.':'';
+  caption.textContent=modern?'2027년 설날은 양력 2월 7일 일요일이에요.':'';
   artifact.scrollTop=0
  }
  turn.onclick=()=>view(stage.dataset.month==='2'?1:2);
@@ -6245,7 +6351,7 @@ function captionReel(){
  function schedule(){
   if(timer||held||buffering||!remaining||!motion())return;
   until=performance.now()+remaining;
-  timer=setTimeout(()=>{timer=null;if(!step()){remaining=0;finish?.()}},remaining)
+  timer=setTimeout(()=>{timer=null;if(!step(false)){remaining=0;finish?.()}},remaining)
  }
  function show(){
   clearTimeout(timer);timer=null;
@@ -6255,13 +6361,13 @@ function captionReel(){
   remaining=Number(lines[i].dataset.duration)||Math.max(3550,1150+Array.from(line).length*119)+(line.endsWith('?')?1450:0);
   schedule()
  }
- function step(){
+ function step(manual=true){
   if(held||buffering)return true;
   if(i+1>=lines.length)return false;
-  // The second caption belongs to a different shot in two films.
+  // Seek only for an explicit jump. Normal playback keeps every drawing.
   // A child who reads ahead should see that shot too.
   const cue=Number(lines[i+1]?.dataset.start);
-  if(cue&&film&&!film.poster&&film.readyState>=1&&film.currentTime<cue-.1)film.currentTime=cue;
+  if(manual&&cue&&film&&!film.poster&&film.readyState>=1&&film.currentTime<cue-.1)film.currentTime=cue;
   i++;show();return true
  }
  function suspend(){
@@ -6325,14 +6431,14 @@ const periodReadings=[
  {
   "key": "flying",
   "title": "연싸움 구경은 어디에서 했을까요?",
-  "body": "섣달부터 날리던 연은 새해 첫 달인 정월에도 볼 수 있었어요. 대보름을 하루 이틀 앞두고 한양의 수표교 근처에 사람들이 모여 아이들의 연싸움을 구경했대요.",
+  "body": "한양의 수표교 근처에서 구경했어요. 대보름을 하루 이틀 앞두고 아이들이 연싸움을 하면 사람들이 모여들었대요.",
   "source": "한국민족문화대백과사전 〈연날리기〉",
   "url": "https://encykorea.aks.ac.kr/Article/E0036725"
  },
  {
   "key": "lane",
   "title": "그믐날 궁궐에서는 왜 북을 울렸을까요?",
-  "body": "조선 시대에는 섣달 마지막 날에 탈을 쓰고 북을 울리며 궁궐을 도는 ‘나례’를 열기도 했어요. 병을 퍼뜨린다고 믿었던 귀신을 쫓아내려는 뜻이었어요.",
+  "body": "병을 퍼뜨린다고 믿었던 귀신을 쫓으려고 북을 울렸어요. 섣달그믐에 탈을 쓰고 북을 울리며 궁궐을 돌던 의식을 ‘나례’라고 해요.",
   "source": "한국민족문화대백과사전 〈제석〉",
   "url": "https://encykorea.aks.ac.kr/Article/E0051300"
  },
@@ -6346,14 +6452,14 @@ const periodReadings=[
  {
   "key": "sunrise",
   "title": "그림으로도 새해 인사를 했을까요?",
-  "body": "새해에 복을 빌며 선물한 그림을 ‘세화’라고 해요. 궁궐에서 일한 화가들은 꽃과 풀, 사람, 높다란 누각도 그렸어요.",
+  "body": "네, 새해에 복을 받으라는 뜻으로 ‘세화’라는 그림을 선물했어요. 궁궐에서 일한 화가들은 꽃과 풀, 사람, 높다란 누각도 그렸어요.",
   "source": "한국민속대백과사전 〈세화〉",
   "url": "https://folkency.nfm.go.kr/topic/detail/4287"
  },
  {
   "key": "fullmoon",
   "title": "대보름 아침엔 왜 밤을 깨물었을까요?",
-  "body": "대보름 아침에는 밤 같은 딱딱한 열매를 깨무는 ‘부럼깨기’를 했어요. 한 해 동안 피부에 부스럼이 나지 않고 이가 튼튼하길 바랐대요.",
+  "body": "한 해 동안 부스럼이 나지 않고 이가 튼튼하길 바라서예요. 대보름 아침에 밤처럼 단단한 열매를 깨무는 풍습을 ‘부럼깨기’라고 해요.",
   "source": "한국민속대백과사전 〈부럼깨기〉",
   "url": "https://folkency.nfm.go.kr/topic/detail/4070"
  },
@@ -6367,7 +6473,7 @@ const periodReadings=[
  {
   "key": "fullmoon",
   "title": "보름달 아래서 왜 다리를 건넜을까요?",
-  "body": "냇물 위에 놓인 다리와 우리 몸의 다리는 이름이 같지요. 대보름 밤에 다리를 건너며 한 해 동안 두 다리가 아프지 않길 빌었어요.",
+  "body": "한 해 동안 두 다리가 아프지 않길 바라며 건넜어요. 냇물 위에 놓인 다리와 우리 몸의 다리는 이름이 같지요.",
   "source": "한국민족문화대백과사전 〈다리밟기〉",
   "url": "https://encykorea.aks.ac.kr/Article/E0013443"
  }
@@ -6424,7 +6530,7 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
  if(key==='dumplings'){
   const recipe=document.createElement('div');
   recipe.className='sourceCopy';
-  recipe.innerHTML='<h2>만두 안에는 무엇을 넣었을까요?</h2><p>장계향이 한글로 쓴 요리책 《음식디미방》에는 푹 삶아 으깬 무와 다진 꿩고기를 넣는 방법이 나와요.</p>';
+  recipe.innerHTML='<h2>만두 안에는 무엇을 넣었을까요?</h2><p>푹 삶아 으깬 무와 다진 꿩고기를 넣기도 했어요. 장계향이 한글로 쓴 요리책 《음식디미방》에 나오는 방법이에요.</p>';
   const pair=find('.sourceReading',page);
   pair.style.alignItems='flex-start';
   pair.append(recipe);actions=recipe
@@ -6503,34 +6609,34 @@ function photoFocus(scope,key){
 }
 
 // Generated from the same 24 fps schedule as the films.
-const exposureSheets={"yearpath":[[0,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[0,0],[34,1],[45,2],[55,3],[64,4],[80,5]]],[92,"","",0,0,[]],[156,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[156,5]]]],
+const exposureSheets={"yearpath":[[0,"","",0,0,[]],[38,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[38,0],[59,1],[74,2],[92,3],[105,4],[122,5]]],[137,"","",0,0,[]],[200,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[200,5]]]],
 "daylight":[[0,"pictures/plate-daylight.jpg","pictures/matte-daylight.png",4,5,[[0,0],[12,1],[18,2],[24,3],[30,4],[36,5],[42,6],[48,7],[54,8],[60,9],[66,10],[72,11],[78,12],[84,13],[90,14],[96,15],[102,16],[108,17],[114,18],[120,19]]]],
-"solstice":[[0,"pictures/plate-solstice.jpg","pictures/matte-solstice.png",2,3,[[0,0],[27,1],[39,2],[58,3],[69,4],[87,5]]]],
-"supper":[[0,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[0,0],[25,1],[42,2],[58,3],[74,4]]],[90,"","",0,0,[]],[154,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[154,4],[158,5]]]],
+"solstice":[[0,"pictures/plate-solstice.jpg","pictures/matte-solstice.png",2,3,[[0,0],[29,1],[46,2],[71,3],[87,4]]],[102,"pictures/plate-porridge.jpg","pictures/matte-porridge.png",3,1,[[102,0],[124,1],[139,2]]],[185,"pictures/plate-solstice.jpg","pictures/matte-solstice.png",2,3,[[185,5]]]],
+"supper":[[0,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[0,0],[25,1],[42,2],[58,3],[74,4]]],[90,"","",0,0,[]],[154,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[154,4],[166,5],[181,4],[194,3],[208,2],[220,3],[231,4],[241,5]]]],
 "neighbour":[[0,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",2,2,[[0,0],[54,1]]],[86,"","",0,0,[]],[138,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",2,2,[[138,2],[165,3]]]],
 "flying":[[0,"pictures/plate-flying.jpg","pictures/matte-flying.png",4,5,[[0,0],[17,1],[26,2],[35,3],[45,4],[55,5],[63,6],[72,7],[83,8],[95,9],[109,10],[123,11],[136,12],[150,13],[163,14],[178,15],[192,16],[208,17]]]],
-"sewing":[[0,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[0,0],[28,1],[41,2],[65,3],[76,4],[92,5]]],[101,"","",0,0,[]],[166,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[166,5]]]],
-"market":[[0,"pictures/plate-market.jpg","pictures/matte-market.png",2,3,[[0,0],[31,1],[43,2],[59,3],[76,4],[90,5]]],[102,"","",0,0,[]],[156,"pictures/plate-market.jpg","pictures/matte-market.png",2,3,[[156,5]]]],
+"sewing":[[0,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[0,0],[28,1],[41,2]]],[86,"","",0,0,[]],[152,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[152,2],[173,3]]]],
+"market":[[0,"","",0,0,[]],[51,"pictures/plate-market.jpg","pictures/matte-market.png",2,3,[[51,0],[82,1],[96,2],[114,3],[133,5]]]],
 "dumplings":[[0,"pictures/plate-dumplings.jpg","pictures/matte-dumplings.png",2,3,[[0,0],[54,1],[74,2],[85,3]]],[96,"","",0,0,[]],[160,"pictures/plate-dumplings.jpg","pictures/matte-dumplings.png",2,3,[[160,3],[179,4],[198,5]]]],
-"pounding":[[0,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",3,4,[[0,0],[18,6],[23,5],[28,10],[32,3],[36,7],[40,1],[43,9],[47,2],[53,8],[58,9],[61,1],[63,3],[65,10],[67,5],[68,6],[69,11],[70,4],[80,11],[83,0],[87,6],[92,5],[96,10],[100,3],[104,7],[107,1],[110,9],[114,2],[119,8],[123,9],[125,1],[127,3],[129,10],[131,5],[132,11],[133,4],[143,11],[147,0],[151,6],[157,5]]]],
-"moon":[[0,"pictures/plate-moon.jpg","pictures/matte-moon.png",2,3,[[0,0],[25,1],[45,2],[64,3],[82,4],[105,5]]]],
-"lane":[[0,"pictures/plate-lane.jpg","pictures/matte-lane.png",2,3,[[0,0],[32,1],[47,2],[60,3],[74,4],[91,5]]]],
-"room":[[0,"pictures/plate-room.jpg","pictures/matte-room.png",2,3,[[0,0],[31,1],[40,2],[49,3],[81,4],[90,1],[97,5]]]],
-"vigil":[[0,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[0,0],[33,1],[47,2],[61,3],[74,4]]],[87,"","",0,0,[]],[142,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[142,4],[146,5]]]],
-"mat":[[0,"pictures/plate-mat.jpg","pictures/matte-mat.png",2,3,[[0,0],[46,1],[56,2],[64,3],[72,4]]],[87,"","",0,0,[]],[148,"pictures/plate-mat.jpg","pictures/matte-mat.png",2,3,[[148,4],[162,5]]]],
-"prank":[[0,"pictures/plate-prank.jpg","pictures/matte-prank.png",2,3,[[0,0],[32,1],[46,2],[58,3],[74,4],[86,5]]]],
-"sunrise":[[0,"pictures/plate-sunrise.jpg","pictures/matte-sunrise.png",2,3,[[0,0],[22,1],[32,2],[44,3],[62,4],[75,5]]],[96,"pictures/plate-sebae.jpg","pictures/matte-sebae.png",2,3,[[96,0],[124,1],[138,2],[150,3],[190,4],[204,5]]]],
-"meal":[[0,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[0,0],[24,1],[38,2],[53,3]]],[60,"","",0,0,[]],[105,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[105,4],[122,5]]]],
-"blessings":[[0,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[0,0],[30,1],[44,2],[56,3],[73,4],[90,5]]],[102,"","",0,0,[]],[181,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[181,5]]]],
-"seesaw":[[0,"pictures/plate-seesaw.jpg","pictures/matte-seesaw.png",2,3,[[0,0],[22,1],[31,2],[38,3],[48,4],[55,5],[65,4],[71,3],[81,2],[87,1],[97,0]]]],
-"fullmoon":[[0,"pictures/plate-waxing.jpg","pictures/matte-waxing.png",2,3,[[0,0],[18,1],[32,2],[51,3],[64,4],[77,5]]],[96,"pictures/plate-fullmoon.jpg","pictures/matte-fullmoon.png",2,3,[[96,0],[137,1],[151,2],[179,3],[193,4],[210,5]]]],
+"pounding":[[0,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",3,4,[[0,0],[11,6],[16,5],[21,10],[26,3],[31,9],[42,3],[46,10],[49,5],[51,6],[53,11],[55,4],[65,11],[69,0]]],[73,"pictures/plate-rice.jpg","pictures/matte-rice.png",3,1,[[73,0],[88,1],[93,2],[104,1],[110,0]]],[118,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",3,4,[[118,0],[122,6],[127,5],[132,10],[137,3],[142,9],[149,3],[153,10],[156,5],[158,6],[160,11],[162,4],[169,11],[173,0]]]],
+"moon":[[0,"pictures/plate-moon.jpg","pictures/matte-moon.png",2,3,[[0,0],[30,1],[55,2],[81,3],[107,4],[135,5]]]],
+"lane":[[0,"","",0,0,[]],[71,"pictures/plate-lane.jpg","pictures/matte-lane.png",2,3,[[71,0],[97,1],[113,2],[128,3],[143,4],[159,5]]]],
+"room":[[0,"pictures/plate-room.jpg","pictures/matte-room.png",2,3,[[0,0],[43,1],[62,2],[78,3]]],[114,"","",0,0,[]],[171,"pictures/plate-room.jpg","pictures/matte-room.png",2,3,[[171,3],[188,4],[205,1],[218,5]]]],
+"vigil":[[0,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[0,0],[33,1],[47,2],[71,1]]],[84,"","",0,0,[]],[148,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[148,3],[165,4],[191,3],[204,1],[220,0],[235,5]]]],
+"mat":[[0,"pictures/plate-mat.jpg","pictures/matte-mat.png",2,3,[[0,0],[46,1],[58,2],[68,3],[77,4]]],[93,"","",0,0,[]],[163,"pictures/plate-mat.jpg","pictures/matte-mat.png",2,3,[[163,4],[183,5]]]],
+"prank":[[0,"pictures/plate-prank.jpg","pictures/matte-prank.png",2,3,[[0,0],[60,1],[88,2]]],[104,"pictures/plate-powder.jpg","pictures/matte-powder.png",3,1,[[104,0],[122,1],[159,2]]],[181,"pictures/plate-prank.jpg","pictures/matte-prank.png",2,3,[[181,4],[207,5]]]],
+"sunrise":[[0,"pictures/plate-sunrise.jpg","pictures/matte-sunrise.png",2,3,[[0,1],[29,2],[43,3],[61,4],[74,5]]],[96,"","",0,0,[]],[131,"pictures/plate-sebae.jpg","pictures/matte-sebae.png",2,3,[[131,0],[151,1],[165,2],[177,3],[219,4],[232,1],[242,5]]]],
+"meal":[[0,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[0,0],[29,1],[46,2],[62,3]]],[69,"","",0,0,[]],[123,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[123,4],[150,5]]]],
+"blessings":[[0,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[0,0],[30,1],[50,2]]],[102,"pictures/plate-wish.jpg","pictures/matte-wish.png",3,1,[[102,0],[123,1],[150,2]]],[181,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[181,4],[213,5]]]],
+"seesaw":[[0,"pictures/plate-seesaw.jpg","pictures/matte-seesaw.png",2,3,[[0,0],[21,1],[32,2],[38,3],[50,4],[56,5],[67,4],[73,3],[85,2],[91,1],[102,2],[108,3],[120,4],[126,5],[137,4],[143,3],[155,2],[161,1],[173,2],[181,3],[194,4],[201,5],[214,4],[221,3],[234,2],[241,0]]]],
+"fullmoon":[[0,"pictures/plate-waxing.jpg","pictures/matte-waxing.png",2,3,[[0,0],[18,1],[32,2],[51,3],[64,4],[77,5]]],[96,"","",0,0,[]],[159,"pictures/plate-fullmoon.jpg","pictures/matte-fullmoon.png",2,3,[[159,0],[185,1],[199,2],[222,1],[234,3],[249,4],[264,5]]]],
 "greeting":[[0,"pictures/plate-greeting.jpg","pictures/matte-greeting.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
-"paint1":[[0,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
-"paint2":[[0,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
-"book1":[[0,"pictures/plate-book1.jpg","pictures/matte-book1.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
-"book2":[[0,"pictures/plate-book2.jpg","pictures/matte-book2.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
-"purse1":[[0,"pictures/plate-purse1.jpg","pictures/matte-purse1.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
-"purse2":[[0,"pictures/plate-purse2.jpg","pictures/matte-purse2.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]]};
+"paint1":[[0,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",2,3,[[0,1]]],[40,"pictures/plate-ink.jpg","pictures/matte-ink.png",3,1,[[40,0],[58,1],[81,2]]],[103,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",2,3,[[103,3],[129,5]]]],
+"paint2":[[0,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",2,3,[[0,0],[28,1]]],[51,"pictures/plate-scroll.jpg","pictures/matte-scroll.png",3,1,[[51,0],[68,1],[91,2]]],[109,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",2,3,[[109,3],[123,4],[144,5]]]],
+"book1":[[0,"","",0,0,[]],[36,"pictures/plate-book1.jpg","pictures/matte-book1.png",2,3,[[36,0],[63,1],[78,2],[95,3],[113,4],[130,5]]]],
+"book2":[[0,"pictures/plate-book2.jpg","pictures/matte-book2.png",2,3,[[0,0],[28,1],[45,2]]],[65,"pictures/plate-letter.jpg","pictures/matte-letter.png",3,1,[[65,0],[80,1],[104,2]]],[126,"pictures/plate-book2.jpg","pictures/matte-book2.png",2,3,[[126,4],[141,5]]]],
+"purse1":[[0,"","",0,0,[]],[45,"pictures/plate-purse1.jpg","pictures/matte-purse1.png",2,3,[[45,0],[64,1],[84,2],[108,4],[127,5]]]],
+"purse2":[[0,"pictures/plate-purse2.jpg","pictures/matte-purse2.png",2,3,[[0,0],[23,1],[42,2]]],[65,"pictures/plate-knots.jpg","pictures/matte-knots.png",3,1,[[65,0],[80,1],[102,2]]],[125,"pictures/plate-purse2.jpg","pictures/matte-purse2.png",2,3,[[125,4],[144,5]]]]};
 
 // The complete film is both the playback clock and the fallback for missing layers.
 const winterFilms={
@@ -6564,7 +6670,7 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
-const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=7':path;
+const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=9':path;
 for(const key of Object.keys(winterFilms))winterFilms[key]=winterFilms[key].map(filmAsset);
 
 function layerFilm(video,key){
@@ -6653,22 +6759,25 @@ function layerFilm(video,key){
 // The observations follow moving objects, never the other way around.
 // Each tuple contains a frame number and two percentages on the full drawing.
 const cueMarks={
- sunrise:[[0,62,56],[96,32,62],[124,35,65],[138,39,69],[150,43,72],[190,38,66],[204,32,62]],
- room:[[0,33,65],[49,43,72],[81,36,67],[97,33,65]],
- fullmoon:[[0,67,29],[18,66,29],[32,64,29],[51,62,29],[64,61,29],[96,60.2,17.4]],
+ sunrise:[[0,62,56],[96,43,50],[131,32,62],[151,35,65],[165,39,69],[177,43,72],[219,38,66],[232,35,65],[242,32,62]],
+ room:[[0,33,65],[43,36,67],[62,39,69],[78,43,72],[114,47,69],[171,43,72],[188,38,66],[205,36,67],[218,33,65]],
+ fullmoon:[[0,67,29],[18,66,29],[32,64,29],[51,62,29],[64,61,29],[96,74,28],[159,60.2,17.4]],
  daylight:[[0,45.21,30.44],[12,45.21,32.02],[18,45.21,33.82],[24,45.21,35.74],[30,45.21,37.43],[36,45.21,39.23],[42,45.21,41.04],[48,45.21,42.84],[54,45.21,44.64],[60,45.21,46.56],[66,45.21,48.48],[72,45.21,50.39],[78,45.21,52.31],[84,45.21,54.23],[90,45.21,56.03],[96,45.21,57.72],[102,45.21,57.72],[108,45.21,57.72],[114,45.21,57.72],[120,45.21,57.72]],
  neighbour:[[0,46.05,63.47],[54,49.21,64.6],[86,49,48],[138,53.83,63.36],[165,55.52,62.01]],
  flying:[[0,43.8,33.48],[17,44.93,31.23],[26,46.28,28.64],[35,48.25,26.04],[45,50.17,23.56],[55,51.52,21.65],[63,53.1,19.73],[72,54.62,18.15],[83,55.81,16.91],[95,56.76,16.35],[109,56.99,17.14],[123,56.48,18.38],[136,55.58,19.28],[150,54.51,19.62],[163,53.27,18.94],[178,52.2,17.47],[192,51.47,16.01],[208,51.13,15.22]],
- sewing:[[0,56,64],[28,56,56],[41,56,46],[65,43,53],[76,35,58],[92,35,54],[101,55,53],[166,35,54]],
- lane:[[0,36,72],[32,40,72],[47,44,72],[60,49,72],[74,53,72],[91,55,72]],
- market:[[0,46,66],[31,46,55],[43,48,42],[102,33,47],[156,48,42]],
- yearpath:[[0,57,65],[92,58,59],[156,57,65]],
+ sewing:[[0,56,64],[28,56,56],[41,56,46],[86,57,53],[152,56,46],[173,43,53]],
+ lane:[[0,36,70],[71,36,72],[97,40,72],[113,44,72],[128,49,72],[143,53,72],[159,55,72]],
+ market:[[0,60,55],[51,46,66],[82,46,55],[96,48,42]],
+ yearpath:[[0,49,54],[38,57,65],[137,58,59],[200,57,65]],
  supper:[[0,50,57],[90,48,57],[154,50,57]],
  dumplings:[[0,51,71],[96,74,67],[160,51,71]],
- vigil:[[0,57,68],[87,61,46],[142,57,68]],
- mat:[[0,48.5,53],[87,45,49],[148,48.5,53]],
- meal:[[0,43.5,60],[60,48,47],[105,43.5,60]],
- blessings:[[0,51,43],[102,49,49],[181,51,43]]
+ vigil:[[0,57,68],[84,23,39],[148,57,68]],
+ mat:[[0,48.5,53],[93,50,55],[163,48.5,68]],
+ meal:[[0,43.5,60],[69,48,47],[123,43.5,60]],
+ blessings:[[0,51,43],[102,49,49],[181,51,43]],
+ solstice:[[0,51,56],[102,49,59],[185,51,56]],
+ pounding:[[0,52,76],[73,50,78],[118,52,76]],
+ prank:[[0,36,45],[104,40,48],[181,36,45]]
 };
 let playingScene=null;
 function insertFilm(holder,key){
@@ -6683,7 +6792,7 @@ function insertFilm(holder,key){
   let lastPoint;
   const locate=at=>{
    const still=video.poster||video.error||!motion();
-   const tick=still?({room:49,sunrise:150}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
+   const tick=still?({"room":78,"sunrise":177}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
    const point=points.reduce((last,p)=>p[0]<=tick?p:last,points[0]);
    if(point===lastPoint)return;
    lastPoint=point;
@@ -6737,26 +6846,56 @@ function holdFilm(video,held){
 function removeFilm(film){
  film.disposeLayers?.();film.remove()
 }
-function stopFilm(fade=false){
- const film=playingScene;
- if(!film)return;
- playingScene=null;holdFilm(film,true);
- // Keep the exiting drawing intact until the landscape has dissolved.
- if(fade&&motion()&&film.closest('.eveShot:not(.running)')){
-  film.classList.add('stillClosing');
-  setTimeout(()=>removeFilm(film),830)
- }else removeFilm(film)
+// Dissolve only after the incoming movie has a decodable picture. There is
+// never an empty frame between the two pictures, even on a slow connection.
+let clearDissolve;
+function stopFilm(){
+ clearDissolve?.();
+ if(!playingScene)return;
+ holdFilm(playingScene,true);
+ removeFilm(playingScene);
+ playingScene=null
+}
+function dissolve(previous,video){
+ const shot=previous.closest('.eveShot');
+ const events=new AbortController();
+ let fade;
+ shot.classList.add('outgoing');
+ const clear=clearDissolve=()=>{
+  events.abort();fade?.cancel();
+  shot.classList.remove('outgoing');
+  removeFilm(previous);
+  clearDissolve=null
+ };
+ const reveal=()=>{
+  if(fade||events.signal.aborted)return;
+  fade=shot.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in-out',fill:'forwards'});
+  fade.onfinish=clear
+ };
+ function ready(){
+  if(video.poster){
+   const img=new Image();
+   img.onload=img.onerror=reveal;
+   img.src=video.poster
+  }else if(video.readyState>=2)requestAnimationFrame(reveal)
+ }
+ for(const name of ['loadeddata','playing','framestill'])video.addEventListener(name,ready,{once:true,signal:events.signal});
+ ready()
 }
 function showFilm(key){
- stopFilm(true);
- if(!winterFilms[key])return;
+ clearDissolve?.();
+ if(!winterFilms[key]){stopFilm();return}
+ const previous=playingScene;
+ const blend=previous?.closest('.eveShot:not(.running)')&&motion()&&
+  (previous.readyState>=2||previous.poster);
+ if(blend)holdFilm(previous,true);
+ else stopFilm();
  const shot=find('.eveShot.'+key,villageHome);
  const frame=find('.artFrame,.eveView,.winterBookView,.moonHill,.neolYard',shot);
- const closing=find('.stillClosing',frame);
- if(closing)removeFilm(closing);
  shot.dataset.film=key;
  frame.classList.add('filmFrame');
- playingScene=insertFilm(frame,key)
+ playingScene=insertFilm(frame,key);
+ if(blend)dissolve(previous,playingScene)
 }
 function syncFilm(held){
  if(playingScene?.dataset.key==='greeting')held=document.hidden||periodIntro.hidden;
@@ -6840,7 +6979,7 @@ function telling(){return unit===0&&villageHome.classList.contains('opening')}
 function syncStory(){
  const frozen=paused||document.hidden||waitingForChoice||lookingAtObject||artifact.open||id('lens').open;
  const touchStill=matchMedia('(pointer:coarse)').matches&&!!playingScene?.poster;
- showStoryHint(waitingForChoice||lookingAtObject||paused||touchStill);
+ showStoryHint(lookingAtObject||paused||touchStill);
  villageHome.classList.toggle('frozen',frozen);
  villageHome.classList.toggle('paused',paused);
  storyControl(pauseButton,paused?'움직임과 음악 이어 보기':'움직임과 음악 멈추기');
@@ -6865,26 +7004,26 @@ artifact.addEventListener('click',e=>{if(e.target===artifact)artifact.close()});
 const winterPages={
  yearpath:{title:"왜 새해 달력을 선물했을까요?",source:"국립민속박물관 〈동지책력〉",url:"https://folkency.nfm.go.kr/topic/detail/3647"},
  fullmoon:{title:"보름달을 보며 무엇을 빌었을까요?",words:"정월대보름에 농부는 곡식이 잘 자라기를, 서당에 다니는 아이는 공부가 늘기를 빌었대요. 여러분이라면 어떤 소원을 빌고 싶나요?",source:"한국민족문화대백과사전 〈달맞이〉",url:"https://encykorea.aks.ac.kr/Article/E0013726"},
- daylight:{title:"음력 11월을 왜 동짓달이라고 할까요?",words:"동지는 일 년 중 밤이 가장 긴 날이에요. 옛 달력에서는 동지가 드는 달을 음력 11월로 정했어요. 그래서 이달을 ‘동짓달’이라고도 불러요.",source:"한국민족문화대백과사전 〈동지〉",url:"https://encykorea.aks.ac.kr/Article/E0016784"},
- solstice:{title:"동지를 작은설이라고 부른 까닭은?",words:"동지가 지나면 낮이 다시 길어져요. 옛사람들은 새해를 맞는 것처럼 여겨 ‘작은설’이라고도 불렀어요."},
+ daylight:{title:"음력 11월을 왜 동짓달이라고 할까요?",words:"동지가 들어 있는 달이라서 ‘동짓달’이라고 불러요. 옛 달력에서는 동지가 드는 달을 음력 11월로 정했어요.",source:"한국민족문화대백과사전 〈동지〉",url:"https://encykorea.aks.ac.kr/Article/E0016784"},
+ solstice:{title:"동지를 작은설이라고 부른 까닭은?",words:"동지를 새해가 시작되는 날처럼 여겼기 때문이에요. 가장 긴 밤이 지나면 낮이 조금씩 길어지거든요."},
  supper:{title:"왜 새알심이라고 불렀을까요?",words:"팥죽 속 하얀 떡이 작은 새의 알과 닮아서 붙은 이름이에요. 찹쌀가루를 반죽해 손바닥으로 동글동글 굴려 만들어요."},
- neighbour:{title:"팥죽을 누구와 나눴을까요?",words:"이웃과 친척이에요. 농촌의 한 해를 노래한 《농가월령가》에는 동짓날 팥죽을 쑤어 함께 나눠 먹자는 대목이 있어요.",source:"《농가월령가》 11월 노래 · 16쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=16",quote:"동지는 명일이라 일양이 생하도다<br>시식으로 팥죽수어 인리친척 난화먹세",gloss:"‘명일’은 명절, ‘인리’는 이웃 동네예요. 동지부터 낮이 다시 길어지니, 이때 먹는 팥죽을 이웃과 친척이 나눠 먹자는 뜻이에요."},
- workbench:{title:"방패연 한가운데에 왜 구멍이 있을까요?",words:"가운데 구멍으로 바람이 빠져나가요. 그래서 바람이 세게 불어도 종이가 쉽게 찢어지지 않아요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
- flying:{title:"연에 어떤 소망을 담았을까요?",words:"정월대보름에는 연에 ‘송액영복’이라고 적기도 했어요. 나쁜 일은 멀리 날려 보내고 복을 맞이하고 싶다는 뜻이에요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
+ neighbour:{title:"팥죽을 누구와 나눴을까요?",words:"이웃과 친척에게도 팥죽을 나눠 주었어요. 농촌의 한 해를 노래한 《농가월령가》에는 동짓날 팥죽을 쑤어 함께 나눠 먹자는 대목이 있어요.",source:"《농가월령가》 11월 노래 · 16쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=16",quote:"동지는 명일이라 일양이 생하도다<br>시식으로 팥죽수어 인리친척 난화먹세",gloss:"‘명일’은 명절, ‘인리’는 이웃 동네예요. 동지부터 낮이 다시 길어지니, 이때 먹는 팥죽을 이웃과 친척이 나눠 먹자는 뜻이에요."},
+ workbench:{title:"방패연 한가운데에 왜 구멍이 있을까요?",words:"센 바람에 연이 쉽게 찢어지지 않도록 구멍을 냈어요. 바람이 이 구멍으로 빠져나가거든요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
+ flying:{title:"연에 어떤 소망을 담았을까요?",words:"나쁜 일은 멀리 날아가고 복이 찾아오길 바랐어요. 정월대보름에는 이런 뜻을 담아 연에 ‘송액영복’이라고 적기도 했어요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
  market:{title:"설을 앞두고 장에서 무엇을 샀을까요?",words:"명태를 말린 북어예요. 《농가월령가》 섣달 노래에는 콩을 갈아 두부를 만들고 북어는 장에 가서 사자는 말이 나와요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"콩가라 두부하고 모밀쌀 메밀만두빗소<br>세육은 계를믿고 북어는 장에사세",gloss:"‘세육’은 설에 쓸 고기예요. 고기는 이웃끼리 힘을 모으는 모임인 ‘계’에서 마련하고, 북어는 장에서 사자는 뜻이에요."},
- dumplings:{title:"설을 앞두고 어떤 만두를 빚었을까요?",words:"《농가월령가》 섣달 노래에는 메밀만두를 빚자고 나와요. 메밀가루로 반죽해 속을 감싸는 얇은 만두피를 만들었어요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"콩가라 두부하고 모밀쌀 메밀만두빗소",gloss:"콩을 갈아 두부를 만들고 메밀로 만두를 빚자는 말이에요."},
+ dumplings:{title:"설을 앞두고 어떤 만두를 빚었을까요?",words:"메밀가루로 얇은 만두피를 만들어 메밀만두를 빚었어요. 《농가월령가》 섣달 노래에도 메밀만두가 나와요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"콩가라 두부하고 모밀쌀 메밀만두빗소",gloss:"콩을 갈아 두부를 만들고 메밀로 만두를 빚자는 말이에요."},
  pounding:{title:"담 너머에서 무슨 소리가 날까요?",words:"떡메로 찐 쌀가루를 치는 소리예요. 설을 앞두고 이 집 저 집에서 떡을 만들었어요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"앞뒷집 타병성은 에도나고 제도나네",gloss:"한자는 한글로 읽었어요. ‘타병성’은 떡을 치는 소리예요."},
  treats:{title:"어떤 먹거리가 노래에 나올까요?",words:"깨강정, 콩강정, 곶감, 대추, 밤이 나와요. ‘생률’은 익히지 않은 밤이에요.",source:"《농가월령가》 12월 노래 · 17쪽",url:"https://www.gasa.go.kr/GDATA/pdf/V00001112.pdf#page=17",quote:"깨강정 콩강정에 곳감대추 생률이라"},
  moon:{title:"그믐이 다가오면 달은 어떻게 변할까요?",words:"보름달이 왼쪽만 밝은 반달로, 다시 가느다란 그믐달로 바뀌어요. 음력 한 달의 마지막 날을 그믐이라고 해요.",source:"한국천문연구원 〈달의 위상〉",url:"https://www.kasi.re.kr/kor/publication/post/photoGallery/4378"},
- lane:{title:"등불을 들고 어디로 갔을까요?",words:"친척 어른들께 한 해의 마지막 인사를 드리러 갔어요. 해가 진 뒤에도 골목을 오가는 등불이 끊이지 않았대요."},
- room:{title:"설 전날에도 세배를 했을까요?",words:"섣달그믐 저녁에 친척 어른을 찾아뵙고 올린 마지막 절을 묵은세배라고 해요. 한 해 동안 고마웠던 사람을 떠올려 보세요."},
+ lane:{title:"등불을 들고 어디로 갔을까요?",words:"친척 어른들 댁에 갔어요. 한 해의 마지막 인사를 드리러 가는 길이지요. 해가 진 뒤에도 골목을 오가는 등불이 끊이지 않았대요."},
+ room:{title:"설 전날에도 세배를 했을까요?",words:"네, 설 전날 저녁에는 묵은세배를 드렸어요. 친척 어른들을 찾아뵙고 한 해의 마지막 인사로 올리는 절이에요."},
  vigil:{title:"그믐밤에 왜 불을 밝혔을까요?",words:"온 가족이 잠들지 않고 새해를 맞으려고 방과 부엌에 등불을 켰어요. 이렇게 밤을 지새우는 풍습이 수세예요."},
- prank:{title:"잠든 아이의 눈썹이 하얘진 까닭",words:"그믐밤에 자면 눈썹이 하얗게 센다는 말이 있었어요. 잠이 든 아이의 눈썹에 친구들이 몰래 흰 가루를 묻힌 거예요."},
- mat:{title:"옛날에도 말을 네 개씩 썼을까요?",words:"두 사람이 마주 보고 윷을 던지며 말을 네 개씩 썼대요. ‘말’은 윷판 위에서 옮기는 작은 표시예요."},
+ prank:{title:"잠든 아이의 눈썹이 왜 하얘졌을까요?",words:"친구들이 몰래 눈썹에 흰 가루를 묻혔거든요. 그믐밤에 자면 눈썹이 하얗게 센다는 말에서 나온 장난이에요."},
+ mat:{title:"옛날에도 말을 네 개씩 썼을까요?",words:"네, 두 사람이 마주 앉아 말을 네 개씩 놓고 윷놀이를 했대요. ‘말’은 윷판 위에서 옮기는 작은 표시예요."},
  sunrise:{title:"새해 첫날에는 누구를 찾아갔을까요?",words:"먼저 집안 어른께 세배를 드렸어요. 아침을 먹고 나면 친척과 이웃 어른들도 찾아뵈었지요."},
- meal:{title:"떡국과 나이는 무슨 사이일까요?",words:"설마다 떡국을 먹으니 몇 번 설을 보냈는지 세어 볼 수 있었겠지요. 그래서 “떡국 몇 그릇 먹었니?”는 “몇 살이니?”라는 뜻으로도 썼어요."},
+ meal:{title:"떡국과 나이는 무슨 사이일까요?",words:"설날에 떡국을 먹으면 한 살 더 먹는다고 여겼어요. 그래서 “떡국 몇 그릇 먹었니?”는 “몇 살이니?”라는 뜻으로도 썼지요."},
  blessings:{title:"덕담은 어떤 말일까요?",words:"새해에 좋은 일이 생기길 비는 인사예요. 옛날에는 소원이 벌써 이루어진 것처럼 말하기도 했어요. 친구를 사귀고 싶은 동생에게 어떤 말을 할까요?",source:"국립민속박물관 어린이박물관 〈덕담〉",url:"https://www.nfm.go.kr/kids/elecontents/view.do?topic=9"},
- seesaw:{title:"두 사람은 어떻게 번갈아 뛰었을까요?",words:"가운데에 짚단을 받쳐요. 한 아이가 널판을 디디면 맞은편 아이가 위로 솟아요. 둘이 번갈아 발을 굴러야 계속 뛸 수 있어요.",source:"국립민속박물관 〈널뛰기〉 · 유득공 《경도잡지》 소개",url:"https://folkency.nfm.go.kr/topic/detail/3470"},
+ seesaw:{title:"두 사람은 어떻게 번갈아 뛰었을까요?",words:"한 아이가 널판을 힘껏 디디면 맞은편 아이가 위로 솟아요. 그 아이가 내려와 널판을 디디면 이번엔 처음 아이가 떠올라요.",source:"국립민속박물관 〈널뛰기〉 · 유득공 《경도잡지》 소개",url:"https://folkency.nfm.go.kr/topic/detail/3470"},
 };
 // The scan is a different copy of the 1911 edition. Its PDF numbers
 // differ from both the printed pagination and the Kyujanggak folios.
@@ -7038,7 +7177,7 @@ function placeStoryHint(){
  storyHint.style.left=x+'px';storyHint.style.top=Math.max(6,y-stage.top)+'px'
 }
 function showStoryHint(show){
- if(!show||!storyStep){storyHint.remove();return}
+ if(!show||!storyStep||waitingForChoice){storyHint.remove();return}
  const button=pictureButtons.find(b=>!b.hidden);
  if(!button)return;
  storyHint.htmlFor=button.id;
@@ -7077,7 +7216,7 @@ function introducePeriod(index,page){
  storyStep=index;paused=false;
  const scene=page.dataset.chapter;
  villageHome.dataset.scene='period';
- setBoundary(true);boundary.hidden=true;
+ setBoundary(true);
  id('narration').hidden=id('giftQuestion').hidden=true;
  backScene.hidden=false;setTime('');
  chapterPages.forEach(part=>part.hidden=part!==page);
@@ -7098,27 +7237,35 @@ function introducePeriod(index,page){
  }
 }
 enterPeriod.onclick=()=>{if(!periodIntro.hidden)playNext()};
-const replayScene=id('replayScene'),startStory=id('startStory'),boundary=id('storyBoundary');
+const startStory=id('startStory'),boundary=id('storyBoundary');
+const chapterInvitations=[
+ '다온과 함께 섣달을 보내러 가기',
+ '다온과 함께 그믐밤을 보내러 가기',
+ '다온과 함께 설날을 맞으러 가기',
+ '다온과 함께 보름달을 보러 가기',
+ '다온과 함께 한 해 돌아보기'
+];
 let waitingForChoice=false;
 function setBoundary(wait){
  waitingForChoice=wait;lookingAtObject=false;
- if(!wait)storyHint.remove();
+ storyHint.remove();
  villageHome.classList.toggle('choosing',wait);
- boundary.hidden=!wait;
+ const reading=villageHome.dataset.scene==='period';
+ boundary.hidden=!wait||reading;
  pauseButton.hidden=wait;forwardScene.hidden=wait;
- replayScene.hidden=!storyStep;
- if(wait){
-  const next=periods[periodIndex(storyStep)+1];
-  if(storyStep===0){
-   const prompt=document.createElement('span');
-   prompt.textContent=matchMedia('(pointer:coarse)').matches?'화면을 누르면 이야기가 시작돼요':'화면을 클릭하면 이야기가 시작돼요';
-   startStory.replaceChildren(prompt)
-  }else{
-   startStory.textContent=next?(next.name==='설날'?'정월':next.name)+' 이야기':'이야기 돌아보기';
-   storyControl(replayScene,periods[periodIndex(storyStep)].name+' 다시 보기')
-  }
-  if(document.activeElement===pauseButton||document.activeElement===forwardScene)startStory.focus({preventScroll:true})
+ if(boundary.hidden)return;
+ const prompt=document.createElement('span');
+ if(!storyStep){
+  prompt.textContent=matchMedia('(pointer:coarse)').matches?'화면을 누르면 이야기가 시작돼요':'화면을 클릭하면 이야기가 시작돼요'
+ }else{
+  // Keep the last frame still. Only the centre invitation is active.
+  id('narration').hidden=true;
+  pictureButtons.forEach(button=>button.hidden=true);
+  villageHome.setAttribute('aria-labelledby','startStory');
+  prompt.textContent=chapterInvitations[periodIndex(storyStep)]
  }
+ startStory.replaceChildren(prompt);
+ if(document.activeElement===pauseButton||document.activeElement===forwardScene)startStory.focus({preventScroll:true})
 }
 function playNext(){
  if(!periodIntro.hidden){
@@ -7128,8 +7275,7 @@ function playNext(){
  }
  if(waitingForChoice)showMoment(storyStep+1)
 }
-startStory.onclick=playNext;
-replayScene.onclick=()=>{if(waitingForChoice&&storyStep)showMoment(periods[periodIndex(storyStep)].start)};
+startStory.onclick=e=>{if(!dragged||!e.detail)playNext()};
 function completeScene(){
  if(!storyStep||waitingForChoice)return;
  const next=storyStep+1;
@@ -7137,7 +7283,6 @@ function completeScene(){
   showMoment(next);return
  }
  villageReel.clear();
- if(playingScene&&!playingScene.ended)playingScene.useStill();
  setBoundary(true);syncStory()
 }
 function finishVillage(remember=true){
@@ -7221,7 +7366,7 @@ storyButton.onclick=()=>{if(telling())finishVillage();else openVillage(true)};
 // Keep a swipe from also being interpreted as a tap.
 villageHome.addEventListener('pointerdown',e=>{
  dragged=false;
- contact=telling()&&(!waitingForChoice||storyStep>0)&&e.isPrimary&&e.button===0&&!e.target.closest('button,a,.pictureHint')?
+ contact=telling()&&(!waitingForChoice||storyStep>0)&&e.isPrimary&&e.button===0&&!e.target.closest('button:not(#startStory),a,.pictureHint')?
   {id:e.pointerId,x:e.clientX,y:e.clientY}:null
 });
 villageHome.addEventListener('pointercancel',()=>contact=null);
@@ -7261,7 +7406,7 @@ const threadPairs={
  학:['흉배와 수저집에 날아가는 학이 각각 몇 마리씩 있나요?',
   [18869,'학 한 마리를 수놓은 흉배','구름 사이로 날개를 활짝 편 학','pictures/thread-18869.jpg'],
   [1499,'십장생 수저집','붉은 천 위로 학 두 마리가 소나무 가지 사이를 나는 모습','pictures/thread-1499.jpg']],
- 소나무:['사슴 위로 뻗은 솔가지를 찾아보세요. 두 나무의 줄기는 어느 쪽으로 굽었나요?',
+ 소나무:['두 수저집에서 사슴 위로 뻗은 솔가지는 어느 쪽을 향하나요?',
   [1483,'금빛 바탕의 수저집','짙은 푸른색 줄기에서 여러 갈래로 뻗은 솔가지','pictures/thread-1483.jpg'],
   [1504,'붉은 바탕의 수저집','사슴 위로 굽어 올라간 소나무와 부채처럼 펼친 솔잎','pictures/thread-1504.jpg']],
  구름:['구름 끝이 돌돌 말린 곳을 따라가 보세요. 그릇에는 무엇을 둘러싸고 있나요?',
@@ -7288,7 +7433,7 @@ const threadPairs={
  모란:['보자기에서는 새가 앉은 가지를, 활옷에서는 양쪽 소매를 따라 모란꽃을 찾아보세요.',
   [61201,'모란과 공작을 수놓은 보자기','비스듬히 뻗은 모란 가지에 앉은 공작 한 마리','pictures/thread-61201.jpg'],
   [17108,'혼례 때 입은 활옷','양쪽 소매에 꽃을 줄지어 수놓은 붉은 활옷','pictures/thread-17108.jpg']],
- 포도덩굴:['포도송이 옆의 가느다란 덩굴을 따라가 보세요. 어디에서 빙그르르 말리나요?',
+ 포도덩굴:['백자 항아리에서 포도덩굴 끝이 동그랗게 말린 곳은 어디인가요?',
   [114112,'포도무늬 비단','포도송이와 덩굴이 여러 줄로 이어지는 갈색 비단','pictures/thread-114112.jpg'],
   [21949,'포도를 그린 백자 항아리','커다란 푸른 잎사귀 옆에 동그랗게 말린 포도덩굴','pictures/thread-21949.jpg']],
  나비:['옥으로 깎은 날개와 실로 수놓은 날개를 비교해 보세요. 서로 다른 재료가 어떻게 느껴지나요?',
@@ -7297,10 +7442,10 @@ const threadPairs={
 };
 const threadFindings={
  학:'흉배에는 한 마리, 붉은 수저집에는 두 마리가 날고 있어요. 수저집 오른쪽의 솔가지 옆을 보면 흰 날개가 보여요.',
- 소나무:'두 수저집 모두 왼쪽에서 자란 나무가 사슴 위로 가지를 뻗었어요. 가지 끝은 오른쪽을 향해요.',
- 구름:'하얀 그릇 한가운데에 푸른 꽃이 있어요. 꽃 주위를 동그랗게 둘러싼 무늬가 구름이에요.',
- 불로초:'오른쪽 흉배에서 흰 학 두 마리가 분홍빛 불로초를 함께 물고 있어요.',
- 수자:'옥색 주머니의 붉은 매듭 바로 위를 보세요. 금빛으로 ‘수’ 한 글자를 수놓았어요.',
+ 소나무:'두 수저집 모두 가지 끝이 오른쪽을 향해요. 왼쪽에서 자란 나무가 사슴 위로 가지를 뻗었어요.',
+ 구름:'구름이 하얀 그릇 한가운데의 푸른 꽃을 동그랗게 둘러싸고 있어요.',
+ 불로초:'쌍학 흉배예요. 흰 학 두 마리가 분홍빛 불로초 하나를 함께 물고 있어요.',
+ 수자:'옥색 주머니의 붉은 매듭 바로 위에 금실로 ‘수’ 한 글자를 수놓았어요.',
  복자:'떡살에는 글자의 획을 구부려 둥근 모양으로 새겼어요. 둥근 글자와 꽃이 번갈아 나와요.',
  박쥐:'주머니 양쪽 귀에는 날개를 펼친 금빛 박쥐가 있어요. 노리개 가운데 박쥐도 양옆으로 날개를 활짝 폈어요.',
  연꽃:'위에서 내려다본 모습이에요. 가운데 동그라미를 둘러싸고 꽃잎이 사방으로 펼쳐져 있어요.',
@@ -7360,34 +7505,34 @@ const museum=n=>'https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId
 const diaryPage=n=>'https://folkency.nfm.go.kr/api/file/download/reference/218#page='+n;
 const royalReading='https://dh.aks.ac.kr/Encyves/wiki/index.php/정조가_큰외숙모_여흥민씨에게_보낸_한글편지_(해독)';
 const records=[
- ['숙길이가 아기였을 때도 집에 세화가 있었을까요?','《묵재일기》를 펼쳐 1551년 섣달그믐으로 가 볼까요? 걸음마를 하던 숙길이는 세화를 손가락으로 가리키며 즐겁게 소리를 냈어요. 그날 창에는 새해 그림이 줄지어 붙어 있었지요.',diaryPage(22),'국립민속박물관 자료에서 《묵재일기》 읽기 (22쪽, 주 40)'],
- ['선물 목록은 어떻게 쓰였을까요?','정조는 편지에 선물을 ‘수대로’ 받으시라고 썼어요. 목록을 보며 선물이 빠짐없이 왔는지 확인할 수 있겠지요.',royalReading,'한국학중앙연구원 · 정조의 편지와 목록 풀이'],
- ['나무판에 왜 줄까지 새겼을까요?','판에 먹을 묻혀 찍으면 같은 무늬의 편지지를 여러 장 만들 수 있어요. 글씨를 가지런히 쓰도록 일정한 간격으로 줄을 새긴 판도 있어요. 다른 판에서는 새와 꽃병이 어디에 있는지 찾아보세요.',museum(2006)+'&searchId=search','국립중앙박물관에서 다른 시전지 판 보기']
+ ['숙길이가 아기였을 때도 집에 세화가 있었을까요?','네, 숙길이네 창에 세화가 줄지어 붙어 있었어요. 《묵재일기》를 보면 1551년 섣달그믐에 걸음마를 하던 숙길이가 그림을 가리키며 즐겁게 소리를 냈대요.',diaryPage(22),'국립민속박물관 자료에서 《묵재일기》 읽기 (22쪽, 주 40)'],
+ ['선물 목록은 어떻게 쓰였을까요?','선물 이름과 수량을 보고 빠짐없이 왔는지 확인할 수 있었어요. 정조는 편지에 선물을 ‘수대로’ 받으시라고 썼어요.',royalReading,'한국학중앙연구원 · 정조의 편지와 목록 풀이'],
+ ['나무판에 왜 줄까지 새겼을까요?','글씨를 가지런히 쓸 수 있도록 줄을 새겼어요. 판에 먹을 묻혀 찍으면 같은 간격으로 줄이 그어진 편지지를 여러 장 만들 수 있어요.',museum(2006)+'&searchId=search','국립중앙박물관에서 다른 시전지 판 보기']
 ];
 const folk='https://folkency.nfm.go.kr/topic/detail/4287',historyArt='https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_035_0040_0020_0010_0050';
 const peonyScroll='pictures/p608-0.jpg',peonyDetail='pictures/p608-1.jpg';
 const stories=[
- ['고려 말 · 14세기','임금이 이색에게','이색은 몸이 아플 때 임금에게 받은 그림을 꺼냈어요. 그림 속 학과 소나무, 구름을 하나씩 바라보며 오래 살고 싶은 마음을 시에 담았어요.','이색은 그림을 보고 무엇을 남겼나요?','《목은시고》에는 이색이 십장생을 하나씩 노래한 시가 실려 있어요. 그림 속 학을 시 한 줄로 표현한다면 어떻게 쓸까요?',folk,'국립민속박물관에서 이색의 기록 살펴보기'],
- ['1408년 · 조선 태종','도화원에서 궁궐로 올리던 세화','왕실이 상을 치르는 동안에는 그림을 맡은 도화원에서 세화를 바치지 말라는 명이 내려졌어요. 새해를 축하하는 그림이었기 때문이지요.','세화를 바치지 말라는 기록에서 무얼 알 수 있나요?','《태종실록》에는 그 기간을 3년이라고 적었어요. 평소에는 궁궐에서 새해를 앞두고 그림을 준비했다는 사실을 짐작할 수 있지요.','https://sillok.history.go.kr/id/kca_10811002_001','《태종실록》에서 세화에 관한 명령 읽기'],
+ ['고려 말 · 14세기','임금이 이색에게','이색은 몸이 아플 때 임금에게 받은 그림을 꺼냈어요. 그림 속 학과 소나무, 구름을 하나씩 바라보며 오래 살고 싶은 마음을 시에 담았어요.','이색은 그림을 보고 무엇을 남겼나요?','그림 속 십장생을 하나씩 노래한 시를 남겼어요. 이 시는 《목은시고》에 실려 있어요.',folk,'국립민속박물관에서 이색의 기록 살펴보기'],
+ ['1408년 · 조선 태종','왜 궁궐에 세화를 바치는 일을 멈췄을까요?','태조가 세상을 떠나 온 나라가 슬픔을 나누는 때였기 때문이에요. 태종은 그림을 맡은 관청인 도화원에 3년 동안 새해를 축하하는 세화를 바치지 말라고 했어요.','세화를 바치지 말라는 기록에서 무얼 알 수 있나요?','평소에는 도화원에서 새해가 되면 궁궐에 세화를 바쳤다는 걸 짐작할 수 있어요.','https://sillok.history.go.kr/id/kca_10811002_001','《태종실록》에서 세화에 관한 명령 읽기'],
  ['1510년 · 조선 중종','궁궐에서 신하들에게','《중종실록》에는 화가들이 그린 꽃과 풀, 인물, 높은 누각 그림을 그림에 밝은 신하들이 살펴봤다는 이야기가 나와요. 궁에서 쓸 그림을 고르고 나머지는 신하들에게 나눠 주었어요.','모란을 그린 병풍도 새해 선물이었을까요?','조선 중기에는 모란 병풍과 학을 탄 신선 그림도 세화로 쓰였어요. 병풍에서 모란의 모양과 배치를 살펴보세요.',historyArt,'우리역사넷에서 세화의 소재 살펴보기'],
  ['1555년 · 조선 명종','이문건이 이웃 홍씨 댁에','경상도 성주에 살던 선비 이문건은 음력 12월 29일, 홍씨 댁에 세화 다섯 장을 보냈다고 일기에 적었어요.','여러분이라면 어떤 그림을 보낼까요?','반가운 소식을 기다리는 이웃에게는 까치를, 건강하게 지내길 바라는 친구에게는 학과 소나무를 그려 줄 수 있어요.',diaryPage(22),'《묵재일기》에서 선물을 보낸 대목 읽기 (22쪽)'],
  ['1561년 · 조선 명종','할아버지가 손자 숙길이에게','음력 12월 11일, 열 살 숙길이는 글공부를 하고 세화를 따라 그렸어요. 닷새 뒤에는 할아버지 이문건이 숙길이에게 세화 한 장을 그려 주었어요.','집에서 그림에 색도 칠했을까요?','1563년 섣달에는 숙길이와 아이들이 세화에 색을 칠하기 시작했다고 적혀 있어요.',diaryPage(20),'《묵재일기》에서 세화를 그린 날 찾아보기 (20~23쪽)'],
- ['1569년 · 조선 선조','관청에서 유희춘에게','유희춘은 음력 12월 28일에 봉상시라는 관청에서 세화를 받았다고 일기에 적었어요.','실록과 일기는 어떻게 다를까요?','《중종실록》에서는 그림을 고르는 일을, 유희춘의 《미암일기》에서는 선물을 받은 사람과 날짜를 알 수 있어요.',diaryPage(7),'국립민속박물관 자료에서 《미암일기》 기록 읽기(7쪽)'],
- ['조선 후기 · 19세기','종이 가게에서 집집으로','서민들은 종이를 파는 지물포에서 세화를 사기도 했어요. 홍석모가 쓴 《동국세시기》에는 여염집, 곧 보통 사람들이 사는 집의 벽에 닭과 호랑이 그림을 붙였다고 나와요.','문을 지키는 그림도 모두 세화일까요?','새해를 축하하고 복을 빌며 그린 그림을 세화라고 해요. 문에 붙여 나쁜 기운을 막는 그림은 문배라고 불렀어요. 설에 그린 호랑이를 문에 붙이면 두 쓰임이 겹칠 수 있지요.',aks('0029894'),'한국민족문화대백과사전에서 민간의 세화 읽기']
+ ['1569년 · 조선 선조','관청에서 유희춘에게','유희춘은 음력 12월 28일에 봉상시라는 관청에서 세화를 받았다고 일기에 적었어요.','유희춘의 일기에서 무엇을 알 수 있을까요?','누가 언제 어디서 세화를 받았는지 알 수 있어요. 유희춘은 《미암일기》에 날짜와 세화를 보낸 관청 이름까지 적었어요.',diaryPage(7),'국립민속박물관 자료에서 《미암일기》 기록 읽기(7쪽)'],
+ ['조선 후기 · 19세기','종이 가게에서 집집으로','서민들은 종이를 파는 지물포에서 세화를 사기도 했어요. 홍석모가 쓴 《동국세시기》에는 여염집, 곧 보통 사람들이 사는 집의 벽에 닭과 호랑이 그림을 붙였다고 나와요.','문을 지키는 그림도 모두 세화일까요?','모두 세화인 건 아니에요. 문에 붙여 나쁜 기운을 막는 그림은 문배예요. 설에 복을 빌며 그린 호랑이를 문에 붙이면 세화이면서 문배가 될 수 있어요.',aks('0029894'),'한국민족문화대백과사전에서 민간의 세화 읽기']
 ];
 const motifsToRead=[
- ['호랑이','나쁜 기운을 막는 힘','힘차게 내딛는 앞발과 굵은 줄무늬를 보세요. 호랑이의 힘으로 나쁜 기운을 쫓는다는 뜻을 담았어요. 이를 벽사라고 해요.','우스꽝스러운 호랑이도 있나요?','까치와 호랑이를 함께 그린 그림을 작호도라고 해요. 작은 까치 앞에서 큰 호랑이가 쩔쩔매는 모습으로 힘센 사람을 놀린 그림도 있어요.',aks('0048152'),'작호도 살펴보기'],
- ['까치','반가운 소식','검은 머리와 흰 배, 긴 꼬리를 찾아보세요. 까치가 울면 반가운 손님이 찾아오거나 좋은 소식이 들린다고 믿었어요.','호랑이와 함께 그리면 어떤 인사가 될까요?','호랑이가 나쁜 기운을 막아 주고 까치가 기쁜 소식을 전하는 장면으로 읽어 볼 수 있어요. 두 동물의 눈길이 어디로 향하는지도 살펴보세요.',aks('0011213'),'까치와 관련된 옛이야기 읽기'],
- ['모란','넉넉하고 귀한 삶','여러 겹의 꽃잎이 화려하게 펼쳐져요. 모란은 살림이 넉넉하고 귀한 대접을 받는다는 부귀를 상징해 부귀화라고도 불렀어요.','병풍에는 왜 모란을 가득 그렸을까요?','궁중에서는 혼례와 제례 등에 모란 병풍을 펼쳤어요. 여러 폭에 걸쳐 큰 꽃과 봉오리를 반복하면 어떤 분위기가 생기는지 살펴보세요.',museum(608),'국립중앙박물관 모란도 보기'],
- ['학','건강하게 오래 살기를','긴 목과 다리, 날개 끝의 검은 깃을 살펴보세요. 학은 장수를 비는 십장생의 하나예요. 세화에는 신선이 학을 타고 가는 모습도 등장해요.','세화에 신선이 왜 등장할까요?','옛이야기 속 신선은 늙지 않고 오래 사는 존재예요. 학과 신선을 함께 그려 오래 살기를 바라는 뜻을 강조했어요.',historyArt,'학을 탄 신선이 등장하는 세화 읽기'],
- ['소나무','사철 푸른 생명력','추운 겨울에도 초록빛 잎을 간직해요. 옛사람들은 그 모습에서 오래 이어지는 생명력을 떠올려 십장생 그림에 소나무를 그렸어요.','소나무 곁엔 무엇을 그렸을까요?','학과 소나무를 한 장에 그리면 나무와 새가 같은 덕담을 전해요. 이색의 시에도 두 소재가 함께 나와요.',aks('0034031'),'십장생도 속 소나무 찾아보기'],
- ['구름','좋은 일이 생길 징조','둥글게 감아 올린 구름의 선을 따라가 보세요. 좋은 일이 일어날 징조로 여긴 구름을 상서로운 구름, 곧 서운이라고 불러요.','구름도 장수의 뜻을 담을 수 있나요?','이색이 글을 남긴 십장생 그림에도 구름이 있었어요. 함께 등장하는 새와 나무에 따라 구름을 다르게 읽을 수 있어요.',aks('0034031'),'《목은집》 속 십장생 읽기'],
+ ['호랑이','나쁜 기운을 막는 힘','힘차게 내딛는 앞발과 굵은 줄무늬를 보세요. 호랑이의 힘으로 나쁜 기운을 쫓는다는 뜻을 담았어요. 이를 벽사라고 해요.','우스꽝스러운 호랑이도 있나요?','작은 까치 앞에서 큰 호랑이가 쩔쩔매는 그림도 있어요. 이렇게 까치와 호랑이를 함께 그린 그림을 작호도라고 해요.',aks('0048152'),'작호도 살펴보기'],
+ ['까치','반가운 소식','검은 머리와 흰 배, 긴 꼬리를 찾아보세요. 까치가 울면 반가운 손님이 찾아오거나 좋은 소식이 들린다고 믿었어요.','호랑이와 함께 그리면 어떤 인사가 될까요?','“나쁜 일은 물러가고 기쁜 소식이 찾아오길 바라!” 호랑이는 나쁜 기운을 막고 까치는 기쁜 소식을 전한다고 여겼어요.',aks('0011213'),'까치와 관련된 옛이야기 읽기'],
+ ['모란','넉넉하고 귀한 삶','여러 겹의 꽃잎이 화려하게 펼쳐져요. 모란은 살림이 넉넉하고 귀한 대접을 받는다는 부귀를 상징해 부귀화라고도 불렀어요.','병풍 속 모란에는 어떤 바람을 담았을까요?','살림이 넉넉하고 귀한 대접을 받으며 살기를 바랐어요. 궁궐에서는 혼례나 제사를 지낼 때 모란 병풍을 펼치기도 했어요.',museum(608),'국립중앙박물관 모란도 보기'],
+ ['학','건강하게 오래 살기를','긴 목과 다리, 날개 끝의 검은 깃을 살펴보세요. 학은 장수를 비는 십장생의 하나예요. 세화에는 신선이 학을 타고 가는 모습도 등장해요.','세화에 신선이 왜 등장할까요?','오래 살기를 바라는 마음을 전하려고 그렸어요. 옛이야기에서 신선은 늙지 않고 오래 산다고 해요.',historyArt,'학을 탄 신선이 등장하는 세화 읽기'],
+ ['소나무','사철 푸른 생명력','추운 겨울에도 초록빛 잎을 간직해요. 옛사람들은 그 모습에서 오래 이어지는 생명력을 떠올려 십장생 그림에 소나무를 그렸어요.','소나무 곁엔 무엇을 그렸을까요?','소나무 곁에 학을 그리기도 했어요. 둘 다 오래 살기를 바라는 마음을 담고 있어요. 이색의 시에도 함께 나와요.',aks('0034031'),'십장생도 속 소나무 찾아보기'],
+ ['구름','좋은 일이 생길 징조','둥글게 감아 올린 구름의 선을 따라가 보세요. 좋은 일이 일어날 징조로 여긴 구름을 상서로운 구름, 곧 서운이라고 불러요.','구름도 장수의 뜻을 담을 수 있나요?','네, 십장생 그림에서는 구름에도 오래 살기를 바라는 마음을 담았어요. 이색이 시로 남긴 그림에도 구름이 있었어요.',aks('0034031'),'《목은집》 속 십장생 읽기'],
  ['닭','나쁜 일을 막아 주기를','조선 사람들은 새해를 맞아 닭 그림을 붙이며 집안이 무사하기를 빌었어요.','벽에는 닭만 그려 붙였을까요?','〈한양가〉에는 닭과 개, 사자와 호랑이를 다락 벽에 붙인 이야기가 나와요. 여러분이라면 이 네 동물을 어떻게 나란히 그릴까요?',historyArt,'우리역사넷에서 닭과 호랑이를 그린 기록 읽기']
 ];
 // Each stop stands on its own. The painting is a visual reference, not the gift in the record.
 const historyStops=[
  ['고려 말','학과 소나무가 있는 그림을 보면 누구 생각이 나나요?',4,0],
- ['1408년','궁궐에서는 왜 새해 그림을 잠시 쉬었을까요?'],
+ ['1408년'],
  ['1510년','그림 속 모란을 한 송이만 남기면 느낌이 어떻게 달라질까요?',2,0],
  ['1555년','이웃에게 다섯 장을 보낸다면 어떤 그림을 고를까요?'],
  ['1561년','할아버지가 그려 준 그림에는 무엇이 있었을까요? 상상해 봐요.'],
@@ -7397,7 +7542,7 @@ const historyStops=[
 // Where the account gives no specific subject to look for, show the
 // exchange in the record instead of pairing it with an unrelated painting.
 const recordedExchanges={
- 1:['《태종실록》','11월 2일','임금','도화원','세화를 잠시 쉬라는 명령'],
+ 1:['《태종실록》','11월 2일','임금','도화원','세화를 3년간 바치지 말라는 명령'],
  3:['《묵재일기》','12월 29일','이문건','이웃 홍씨 댁','세화 다섯 장'],
  4:['《묵재일기》','12월 16일','할아버지','손자 숙길이','직접 그린 세화 한 장'],
  5:['《미암일기》','12월 28일','봉상시','유희춘','관청에서 보낸 세화']
@@ -7438,8 +7583,9 @@ function readingStop(symbols){
    paintingDetail(b,subject,side,()=>zoomPainting(src,name,alt,subject,side))
   }
   const titleLine=symbols?'<h3>'+label+' · '+heading+'</h3>':'<h3 class="whoGave">'+heading+'</h3><small>'+label+'</small>';
+  const reflection=symbols?greetingIdeas[i]:historyStops[i][1];
   block.innerHTML=titleLine+'<p>'+words+'</p>'+
-   '<p class="thinkOne">'+(symbols?greetingIdeas[i]:historyStops[i][1])+'</p>'+
+   (reflection?'<p class="thinkOne">'+reflection+'</p>':'')+
    readMore(question,answer,link,source);
   if(!symbols){
    if(subject!=null)figure.insertAdjacentHTML('beforeend','<small>감상용 그림 · 기록 속 작품과는 달라요.</small>');
@@ -7489,8 +7635,8 @@ function pouchStudy(enterGame){
  const units=[
  ['오래 살기를 비는 무늬',[0,10,7,11],'학과 사철 푸른 소나무, 하늘을 흐르는 구름은 십장생에 들어가요. 먹으면 늙지 않는다는 전설 속 불로초도 그중 하나예요. 구름은 좋은 일이 생길 징조로도 보았어요.',['십장생 그림은 모두 같았을까요?','그림마다 고르는 소재가 조금씩 달랐어요. 해와 산, 물, 돌, 사슴, 거북도 볼 수 있어요. 같은 덕담을 여러 모습으로 표현한 거예요.',aks('0034031'),'십장생에 등장하는 사물 살펴보기']],
  ['글자와 소리로 전한 복',[8,9,1],'‘수’는 오래 살기를, ‘복’은 좋은 일이 가득하기를 바라는 글자예요. 박쥐를 뜻하는 한자도 ‘복’이라고 읽어요. 그래서 주머니에 박쥐를 수놓아 복을 빌었어요.',null],
- ['꽃에 담긴 서로 다른 마음',[2,3,4],'한 뿌리에서 꽃과 잎이 어우러지는 연꽃에는 가족의 화목을, 추위 속에서 피는 매화에는 굳은 마음을 담기도 했어요. 크고 화려한 모란은 살림이 넉넉하고 귀하게 지내기를 비는 부귀의 상징이에요.',['연꽃은 어떤 곳에서 피어날까요?','진흙에 뿌리를 내리고도 맑은 꽃을 피우는 모습에서 깨끗한 마음을 떠올리기도 했어요. 같은 꽃이라도 그림의 쓰임에 따라 뜻이 달라져요.',portal(2),'문화포털에서 연꽃무늬 보기']],
- ['열매와 날개에 담은 바람',[6,5],'한 송이에 알이 많이 달리는 포도에는 자손이 많아지고 집안이 번성하기를 바라는 마음을 담았어요. 꽃을 찾아 날아드는 나비는 바라던 일이 이루어지기를 비는 뜻으로도 썼어요.',['포도알이 보이지 않아도 알아볼 수 있나요?','덩굴의 굽은 선과 잎 가장자리의 갈라진 모양도 식물을 알아보는 단서예요. 놀이에 나오는 무늬와 옛 도안을 비교해 보세요.',portal(6),'문화포털에서 포도덩굴무늬 보기']]
+ ['꽃에 담긴 서로 다른 마음',[2,3,4],'한 뿌리에서 꽃과 잎이 어우러지는 연꽃에는 가족의 화목을, 추위 속에서 피는 매화에는 굳은 마음을 담기도 했어요. 크고 화려한 모란은 살림이 넉넉하고 귀하게 지내기를 비는 부귀의 상징이에요.',['연꽃은 어떤 곳에서 피어날까요?','연꽃은 물 아래 진흙에 뿌리를 내리고 물 위로 꽃을 피워요. 옛사람들은 그 맑은 꽃을 보며 깨끗한 마음을 떠올리기도 했어요.',portal(2),'문화포털에서 연꽃무늬 보기']],
+ ['열매와 날개에 담은 바람',[6,5],'한 송이에 알이 많이 달리는 포도에는 자손이 많아지고 집안이 번성하기를 바라는 마음을 담았어요. 꽃을 찾아 날아드는 나비는 바라던 일이 이루어지기를 비는 뜻으로도 썼어요.',['포도알이 보이지 않아도 알아볼 수 있나요?','구불구불한 덩굴과 가장자리가 갈라진 잎을 보면 포도나무임을 짐작할 수 있어요. 옛 도안에서 두 가지를 찾아보세요.',portal(6),'문화포털에서 포도덩굴무늬 보기']]
  ];
  let page=0;
  function show(){
@@ -7581,11 +7727,11 @@ function letterReading(pic){
 // Keep the contextual paintings distinct from the historical accounts of New Year pictures.
 const paintingRecords=[
  ['호랑이','문을 지키는 그림, 문배','설날에 호랑이로 나쁜 기운을 몰아내고 용으로 복을 불러들이려 두 그림을 대문에 붙였어요. 1825년 조수삼의 〈세시기〉에는 문 바깥쪽에 두 장군을 붙인 이야기도 나와요.',historyArt,'《추재집》 권8 〈세시기〉 · 우리역사넷 주 706',aks('0039733'),'한국민족문화대백과사전 〈용호도〉'],
- ['까치','누가 더 당당해 보이나요?','호랑이와 까치를 함께 그린 그림을 작호도라고 해요. 호랑이는 나쁜 기운을 막고 까치는 좋은 소식을 가져온다고 여겼어요. 두 동물이 서로 무슨 말을 할까요?',aks('0048152'),'한국민족문화대백과사전 〈작호도〉'],
+ ['까치','누가 더 당당해 보이나요?','높은 가지에 앉은 까치와 고개를 든 호랑이의 자세를 비교해 보세요. 이렇게 두 동물을 함께 그린 그림을 작호도라고 해요.',aks('0048152'),'한국민족문화대백과사전 〈작호도〉'],
  ['모란','여러 폭에 가득 핀 모란','조선 중기에는 모란을 그린 병풍도 세화로 썼어요. 모란은 넉넉하고 귀하게 살기를 바라는 꽃이에요. 꽃봉오리와 활짝 핀 꽃을 각각 찾아보세요.',historyArt,'조선 중기의 세화 기록 · 우리역사넷 주 709'],
  ['학','신선이 타고 온 동물은?','조선 중기의 세화에는 신선이 학을 타거나 사슴을 탄 모습이 등장해요. 병을 든 선녀도 그렸지요. 오래 산다는 신선이 학을 타고 온다면 누구에게 어떤 덕담을 전할까요?',historyArt,'신선 그림에 관한 기록 · 우리역사넷 주 709'],
  ['소나무','임금이 건넨 십장생도','성종 때 성현은 임금에게 세화를 받고 시를 지었어요. 시에 소나무와 대나무, 거북과 학, 흰 사슴과 붉은 불로초가 나와요. 오래 살기를 비는 열 가지를 모아 그린 그림을 십장생도라고 해요.',aks('0034031'),'성현 《허백당집》의 시 읽기'],
- ['구름','구름도 십장생에 들어갈까요?','고려 말 이색은 병을 앓을 때 십장생 그림을 보며 시를 남겼어요. 구름과 물, 돌, 소나무, 학을 노래했지요. 성현의 시와 견주어 보세요. 그림마다 소재와 수가 조금씩 달라요.',aks('0034031'),'이색 《목은집》과 성현 《허백당집》 비교하기'],
+ ['구름','구름도 십장생에 들어갈까요?','네, 구름도 십장생 가운데 하나예요. 고려 말 이색은 십장생 그림을 보고 구름과 물, 돌, 소나무, 학을 시로 노래했어요. 그림마다 고른 소재는 조금씩 달라요.',aks('0034031'),'이색 《목은집》과 성현 《허백당집》 비교하기'],
  ['닭','새해에 닭을 그려 붙인 까닭은요?','《동국세시기》에는 새해에 나쁜 일을 막으려고 집 안 벽에 닭과 호랑이 그림을 붙였다고 나와요. 〈한양가〉에는 닭과 개, 사자와 호랑이 그림을 다락 벽에 붙인 이야기도 있어요.',historyArt,'《동국세시기》와 〈한양가〉 · 우리역사넷']
 ];
 function relatedStudy(chapter,label){
@@ -7687,8 +7833,8 @@ function pairedStudy(){
   '<button type="button" class="atlasLink" id="oneWork">〈호랑이와 까치〉 한 점으로 돌아가기</button><h3>더 살펴볼 소재를 골라 보세요</h3>'+
   '<div class="paintingShelf" role="group" aria-label="조선 그림에서 찾아볼 소재 고르기">'+paintingRecords.map(([name],n)=>'<button data-painting="'+n+'" aria-controls="paintingView paintingNote"><span aria-hidden="true">'+icon(n)+'</span>'+name+'</button>').join('')+'</div></div>'+
   '<figure id="paintingView"></figure><div class="paintingReading"><div id="paintingNote" aria-live="polite" aria-atomic="true"></div>'+
-  readMore('세화에는 또 무엇을 그렸을까요?','임금에게 세화를 받은 성현은 그림 속 거북과 흰 사슴, 붉은 불로초를 시에 담았어요. 여기서 ‘소나무’를 누르면 조선 화가가 그린 사슴도 찾을 수 있어요.',aks('0034031'),'성현이 세화를 보고 쓴 시 · 《허백당집》')+
-  readMore('사람들은 새해 그림을 어디서 구했을까요?','종이와 종이로 만든 물건을 팔던 가게를 ‘지물포’라고 해요. 이곳에서는 새해 그림도 팔았어요. 궁궐에서는 음력 12월 20일 무렵 화가들이 세화를 올리면 임금이 왕실 가족과 신하들에게 나눠 주었어요.',aks('0029894'),'한국민족문화대백과사전 〈세화〉')+
+  readMore('세화에는 또 무엇을 그렸을까요?','거북과 흰 사슴, 붉은 불로초도 그렸어요. 임금에게 세화를 받은 성현이 시에 남긴 모습이에요. ‘소나무’를 눌러 다른 그림 속 사슴도 찾아보세요.',aks('0034031'),'성현이 세화를 보고 쓴 시 · 《허백당집》')+
+  readMore('사람들은 새해 그림을 어디서 구했을까요?','종이 가게인 ‘지물포’에서 세화를 사기도 했어요. 궁궐에서는 화가들이 그린 세화를 임금이 왕실 가족과 신하들에게 나눠 주었어요.',aks('0029894'),'한국민족문화대백과사전 〈세화〉')+
   readMore(...records[0])+foot(1,firstTotal)+'</div></article>';
  function read(n){
   S.paintingView=n;
@@ -7719,7 +7865,7 @@ function pairedStudy(){
 // Each item is part of this one painting (Dongwon 2613). Only the
 // currently pointed-at item is previewed. Click to centre its detail.
 const tigerDetails=[
- [0,'호랑이','눈동자가 어디로 향하나요? 굵은 줄무늬를 따라가 보세요.','호랑이의 힘으로 나쁜 기운을 막고 싶었어요.',4,59,37,24,2.5],
+ [0,'호랑이','호랑이 얼굴을 둘러싼 굵은 줄무늬를 따라가 보세요.','호랑이의 힘으로 나쁜 기운을 막고 싶었어요.',4,59,37,24,2.5],
  [1,'까치','호랑이가 높이 치켜든 꼬리 곁에서 작은 새 두 마리를 찾아보세요.','까치가 반가운 소식을 가져온다고 여겼어요.',33,18,44,16,2.1],
  [4,'소나무','호랑이 다리 사이로 보이는 굵은 줄기를 따라가 보세요.','겨울에도 푸른 소나무를 보며 오래 살기를 빌었어요.',53,58,29,31,2.5]
 ];
@@ -7836,7 +7982,7 @@ function giftButtons(items,attribute,current){
 }
 // Keep the original twelve food indices stable for the letter, quiz and timeline.
 const royalParcels=[
- ['솜과 돈','솜 다섯 근과 돈 백 냥','정조는 큰외숙모께 솜과 돈도 보냈어요. 여러분이 솜을 받는다면 무엇을 만들고 싶나요?','솜'],
+ ['솜과 돈','솜 다섯 근과 돈 백 냥','솜을 옷이나 이불에 넣으면 따뜻해요. 여러분이 솜을 받는다면 무엇을 만들고 싶나요?','솜'],
  ['전복과 생선','전복이 두 번 나와요','큰 전복과 가을에 말린 전복을 따로 적었어요. 광어 두 마리와 생대구, 청어도 보냈어요.','광어'],
  ['꿩과 꿀','살진 꿩 한 마리와 꿀 다섯 되','옛날에는 꿀을 어떻게 재었을까요? 곡식이나 꿀을 작은 그릇에 담아 ‘되’라는 단위로 양을 쟀어요.','꿩']
 ];
@@ -7846,7 +7992,7 @@ function giftStudy(){
  id('piece').innerHTML='<article class="scene giftStudy">'+
   '<div class="giftIntro"><div class="atlasHeading"><h2>세의 <small>설 선물</small></h2>'+relatedStudy(0,'세화 · 새해 그림 보기')+'</div>'+
 
-  '<p>설을 앞두고 가까운 사람에게 보내던 선물을 <b>세의</b>라고 해요. 받을 사람에게 무엇이 필요했을까요?</p>'+
+  '<p>설을 앞두고 가까운 사람에게 보내던 선물을 <b>세의</b>라고 해요. 쌀이나 고기를 보내 설 음식 준비를 돕기도 했어요.</p>'+
   '<h3>정조의 선물 목록</h3><div class="parcelRow">'+royalParcels.map(([name],n)=>'<button data-parcel="'+n+'" aria-controls="giftStory">'+name+'</button>').join('')+'</div>'+
   '<div id="giftStory" aria-live="polite" aria-atomic="true"></div></div>'+
   '<div class="giftCollection"><button class="recallList" aria-label="정조의 편지 전체 사진 확대"><img src="'+photos[1]+'" alt="왼쪽 위에 선물 목록을 붙인 편지">'+lensMark+'</button>'+
@@ -7854,8 +8000,8 @@ function giftStudy(){
   '<details class="moreArt"><summary>설에 나눈 다른 먹거리</summary>'+
   '<p>설에 가족이나 손님과 먹는 음식은 <b>세찬</b>, 차례상에 올리는 음식은 <b>제수</b>라고 해요.</p>'+giftButtons(moreGifts,'learn',i)+'</details></div>'+
   '<div class="giftReading">'+
-  readMore('딸은 왜 친정에 먹을 보냈을까요?', '《현풍곽씨언간》에 실린 1624년 편지를 보면 딸은 친정에 바늘과 버선, 먹 넉 장을 보냈어요. 그중 한 장은 동생 대임이에게 주어 글씨를 쓰게 해 달라고 부탁했지요.',story[1][6],'국립한글박물관 · 《현풍곽씨언간》 원문과 풀이')+
-  readMore('받은 선물을 누구와 나눴을까요?', '조운종의 〈세시기속〉에는 높은 벼슬을 한 사람들이 선물로 받은 꿩과 감 등을 살림이 어려운 친척이나 친구에게 나눠 주었다는 이야기가 나와요.',...giftSources.sharing)+
+  readMore('딸은 왜 친정에 먹을 보냈을까요?', '동생 대임이가 글씨를 쓸 수 있도록 먹을 보냈어요. 1624년 편지에서 딸은 어머니께 먹 넉 장 가운데 한 장을 대임이에게 주시라고 부탁했어요.',story[1][6],'국립한글박물관 · 《현풍곽씨언간》 원문과 풀이')+
+  readMore('받은 선물을 누구와 나눴을까요?', '살림이 어려운 친척이나 친구와 나누었어요. 조운종의 〈세시기속〉에는 높은 벼슬을 한 사람들이 선물로 받은 꿩과 감을 나눠 준 이야기가 나와요.',...giftSources.sharing)+
   foot(4,firstTotal)+'</div></article>';
  function read(j,show=false){
   S.giftView=j;
@@ -7918,17 +8064,17 @@ const days=[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,24,8,22,7,22];
 const termText=['작은 추위라는 이름이에요.','큰 추위라는 뜻이에요.','봄의 시작을 알려요.','눈이 녹고 봄비가 내리는 때를 말해요.','겨울잠을 자던 동물들이 깨어날 무렵이에요.','낮과 밤의 길이가 비슷해져요.','하늘이 맑아진다는 뜻이에요.','곡식을 기르는 봄비가 내릴 때예요.','여름이 시작된다는 뜻이에요.','햇볕을 받은 만물이 자라나요.','보리를 베고 모내기를 할 무렵이에요.','우리나라에서 낮이 가장 길어요.','작은 더위라는 뜻이에요.','큰 더위라는 뜻이에요.','가을이 시작된다는 뜻이에요.','여름 더위가 물러날 때예요.','풀잎에 흰 이슬이 맺힐 무렵이에요.','낮과 밤의 길이가 비슷해져요.','찬 이슬이 맺힐 때예요.','서리가 내릴 무렵이에요.','겨울이 시작된다는 뜻이에요.','첫눈이 내릴 무렵이에요.','큰 눈이 온다는 뜻이에요.','우리나라에서 밤이 가장 길어요.'];
 const seasonTest=[
  ['농사지을 때를 살피는 이웃에게 어떤 선물이 쓸모 있을까요?', ['그림','책력','편지'],1,'책력을 펼치면 언제쯤 씨를 뿌리고 모를 심을지 절기를 짚어 볼 수 있어요.','한 해의 날짜와 절기를 적어 둔 책을 찾아보세요.'],
- ['볍씨를 물에 담글 때 내리는 봄비를 그린다면?', ['상강','망종','곡우'],2,'곡우의 ‘곡’은 곡식, ‘우’는 비예요. 봄비에 곡식이 자라는 모습을 떠올려요.','어린 싹과 비를 함께 찾아보세요.'],
+ ['볍씨를 물에 담그는 봄날에 어울리는 절기는 무엇일까요?', ['상강','망종','곡우'],2,'곡우예요. 곡식을 키우는 봄비가 내릴 무렵이라 볍씨에 싹이 트도록 물에 담갔어요.','그림 속 어린 싹을 키우는 봄비를 떠올려 보세요.'],
  ['겨울잠에서 깬 개구리를 어느 절기에 그릴까요?', ['경칩','동지','하지'],0,'경칩은 겨울을 난 동물들이 움직이기 시작할 무렵이에요.','봄이 되어 얼었던 연못이 녹는 때예요.'],
- ['한 해 중 밤이 가장 긴 날, 어떤 절기일까요?', ['춘분','동지','입추'],1,'2027년에는 12월 22일이 동지예요. 옛사람들은 이 무렵 새해 책력을 나누었어요.','겨울에 새해 달력을 주고받은 날이에요.']
+ ['한 해 중 밤이 가장 긴 날, 어떤 절기일까요?', ['춘분','동지','입추'],1,'우리나라에서 밤이 가장 긴 날은 동지예요. 2027년에는 12월 22일이에요.','겨울에 새해 달력을 주고받은 날이에요.']
 ];
 const almanacUrl='https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027';
 const kimLetter='https://yn.ugyo.net/dir/list?uci=KSAC%2BK08%2BKSM-XF.1865.4717-20160630.071425701536';
 // The first five columns on the left page of this particular almanac run right to left.
 const moonMonths=[
- ['정월','설날은 언제일까요?','음력 1월을 정월이라고 해요. 정월의 첫날인 초하루가 바로 설날이에요.'],
+ ['정월','설날은 언제일까요?','설날은 음력 1월 1일이에요. 음력 1월을 정월이라고 해서 이날을 정월 초하루라고도 불러요.'],
  ['이월','이월이 지나면 바로 삼월일까요?','이 책력에서는 이월이 지나면 다시 이월이 와요. 뒤에 오는 달을 윤이월이라고 해요.'],
- ['윤이월','이월이 왜 두 번 나올까요?','음력 열두 달은 양력 한 해보다 약 11일 짧아요. 계절과 맞추려고 가끔 윤달을 넣어요. 이 책에서는 이월 바로 뒤의 윤달을 ‘윤이월’로 읽어요.'],
+ ['윤이월','이월이 왜 두 번 나올까요?','이 책력에는 이월 뒤에 한 달을 더 넣었어요. 이렇게 더한 달을 윤달이라고 해요. 음력 열두 달은 양력 한 해보다 약 11일 짧아서 계절에 맞추려고 가끔 윤달을 넣어요.'],
  ['삼월','삼월은 몇 번째 칸에 있나요?','오른쪽에서 네 번째 칸이에요. 이월과 삼월 사이에 윤이월이 있어서 한 칸씩 밀렸어요.'],
  ['사월','다섯 번째 칸이 왜 사월일까요?','이월이 두 번이라 사월은 다섯 번째 칸에 있어요. 이렇게 윤달이 있는 해에는 열세 달이 있어요.']
 ];
@@ -7952,7 +8098,7 @@ function oldBookFigure(){
   <button id="lookMonth" class="flip" type="button" aria-expanded="false" aria-controls="monthLens">달 이름을 한글로 보기</button>
   <div id="monthLens" hidden>
    <h3>이월이 두 번 보이나요?</h3>
-   <p>옛 책력 《시헌서》의 첫 다섯 달이에요.<br><span id="monthHint">오른쪽부터 한 칸씩 눌러 보세요.</span></p>
+   <p>이 책력에는 이월 다음에 윤이월이 와요.<br><span id="monthHint">오른쪽부터 한 칸씩 눌러 보세요.</span></p>
    <div class="monthStrip" role="group" aria-label="시헌서에 적힌 순서대로 첫 다섯 달">
     <div id="monthInk" hidden aria-hidden="true"></div>${choices}
    </div>
@@ -8039,8 +8185,8 @@ function studyTwo(){
   bindOldBook();
  }else{
   const readings={
-   4:['연못의 얼음이 녹고 겨울잠을 자던 개구리가 깨어날 무렵이에요.','농가에서는 무엇을 했을까요?','어떤 고장에서는 경칩에 흙을 다루면 탈이 없다고 믿어 흙으로 벽을 바르거나 담을 쌓았어요.'],
-   7:['봄비가 곡식을 키우는 때예요. 농가에서는 볍씨에 싹이 트도록 물에 담가 두었어요.','곡우에는 꼭 비가 올까요?','곡우는 봄비가 내릴 무렵을 가리켜요. 그날 실제로 비가 올지는 해마다, 지역마다 달라요.'],
+   4:['연못의 얼음이 녹고 겨울잠을 자던 개구리가 깨어날 무렵이에요.','농가에서는 무엇을 했을까요?','어떤 고장에서는 흙으로 벽을 바르거나 담을 쌓았어요. 경칩에 흙을 다루면 탈이 없다고 믿었거든요.'],
+   7:['봄비가 곡식을 키우는 때예요. 농가에서는 볍씨에 싹이 트도록 물에 담가 두었어요.','곡우에는 꼭 비가 올까요?','곡우에도 비가 오지 않을 수 있어요. 곡우는 봄비가 내릴 무렵을 가리키는 이름이에요.'],
    23:['우리나라에서 밤이 가장 긴 날이에요. 동지를 지나면 다시 낮이 조금씩 길어져요.','농부에게 새 책력이 왜 반가웠을까요?','새 책력에서 이듬해 곡우와 망종을 찾아 볍씨를 물에 담그고 모를 심을 때를 미리 가늠할 수 있었어요.']
   };
   bind('[data-example]',b=>{
@@ -8089,29 +8235,29 @@ function printAll(canvas){
 }
 
 const seasons=[
- ['0030350','작은 추위인데 왜 이렇게 추울까요?','우리나라에서는 소한 무렵이 대한보다 추운 해도 많아요. 그래서 대한이 소한 집에 놀러 갔다가 얼어 죽었다는 익살스러운 속담도 생겼어요.','처마의 고드름과 얼어붙은 강','ice'],
- ['0014906','대한 다음에는 어떤 계절이 올까요?','‘큰 추위’라는 뜻의 대한은 스물네 절기 중 마지막이에요. 대한이 지나면 첫 절기인 입춘이 와요.','서리꽃이 핀 두 나무와 얼어붙은 호수','snow'],
- ['0047822','왜 대문에 글을 붙였을까요?','입춘에는 ‘입춘대길’처럼 봄을 맞아 복을 비는 글을 문에 붙였어요. 새해에 호랑이 그림을 붙이던 풍습과 어떤 점이 닮았나요?','눈 녹은 흙에서 올라온 새싹','petal'],
- ['0039984','눈이 녹으면 무엇이 달라질까요?','우수는 빗물이라는 뜻이에요. 얼었던 물이 흐르고 눈 대신 비가 내리는 때를 가리켜요. 그림 속 물방울을 따라가며 겨울에 얼어 있던 곳을 찾아보세요.','가지 끝에서 떨어지는 물방울과 개울','drip'],
- ['0002973','개구리가 깨어날 때 사람들은 무얼 했을까요?','땅속에서 겨울을 보낸 동물이 움직일 무렵이에요. 어떤 고장에서는 이날 흙을 다루면 탈이 없다고 믿어 흙벽을 바르고 담을 고쳤어요.','물가에서 깨어난 개구리','ripple'],
+ ['0030350','‘작은 추위’인 소한이 대한보다 더 추울 때도 있나요?','우리나라에서는 소한 무렵이 대한보다 추운 해도 많아요. 그래서 대한이 소한 집에 놀러 갔다가 얼어 죽었다는 익살스러운 속담도 생겼어요.','처마의 고드름과 얼어붙은 강','ice'],
+ ['0014906','대한 다음에는 어떤 계절이 올까요?','절기로는 봄이 와요. 마지막 절기인 대한이 지나면 봄의 시작을 알리는 입춘이 찾아와요.','서리꽃이 핀 두 나무와 얼어붙은 호수','snow'],
+ ['0047822','왜 대문에 글을 붙였을까요?','봄을 맞아 집에 복이 깃들기를 바랐어요. 그래서 대문에 ‘입춘대길’ 같은 글을 써 붙였어요.','눈 녹은 흙에서 올라온 새싹','petal'],
+ ['0039984','눈이 녹으면 무엇이 달라질까요?','얼었던 개울에 물이 흐르고 눈 대신 비가 내리기 시작해요. 우수는 ‘빗물’이라는 뜻이에요. 그림 속 물방울을 따라가며 겨울에 얼어 있던 곳을 찾아보세요.','가지 끝에서 떨어지는 물방울과 개울','drip'],
+ ['0002973','개구리가 깨어날 때 사람들은 무얼 했을까요?','어떤 고장에서는 흙벽을 바르고 담을 고쳤어요. 이날 흙을 다루면 탈이 없다고 믿었거든요.','물가에서 깨어난 개구리','ripple'],
  ['0057969','농가에서는 어떤 일을 시작했을까요?','춘분 무렵에는 일찍 피는 꽃의 씨를 뿌렸어요. 낮과 밤의 길이가 비슷해진 뒤에는 낮이 점점 길어져요. 가을의 추분과 나란히 살펴보세요.','호수 위에 나란히 펼쳐진 봄의 낮과 밤','equal'],
- ['0056438','곡우보다 먼저 준비한 일은 무엇일까요?','농가에서는 이 무렵부터 봄 농사에 나섰어요. 다음 절기인 곡우에 어린 벼를 기를 수 있도록 먼저 논밭을 손질해야 했어요.','맑은 하늘 아래 봄꽃에 둘러싸인 정자','petal'],
+ ['0056438','곡우보다 먼저 준비한 일은 무엇일까요?','먼저 논밭을 손질했어요. 다음 절기인 곡우 무렵에 어린 벼를 기를 준비를 한 거예요.','맑은 하늘 아래 봄꽃에 둘러싸인 정자','petal'],
  ['0004135','왜 볍씨를 물에 담가 두었을까요?','농가에서는 싹을 틔우려고 볍씨를 물에 담갔어요. 볍씨를 뿌려 어린 벼를 기르는 곳을 못자리라고 해요. 볍씨를 담은 가마니를 솔가지로 덮는 풍습도 있었어요.','어린 싹이 돋은 밭에 내리는 봄비','rain'],
  ['0047827','농부는 왜 논밭을 더 자주 살폈을까요?','기온이 오르면 작물도 자라지만 잡초와 해충도 늘어요. 어린 작물이 잘 자라도록 논밭을 손질할 일이 많아졌어요.','초록 잎 너머의 여름 논','green'],
- ['0030041','들판에 무엇이 차오를까요?','소만은 조금씩 찬다는 뜻이에요. 보리 이삭에 낟알이 차고 어린 벼도 자라요. 일찍 익은 보리를 베거나 모내기를 서두르는 집도 있었어요.','낟알이 여무는 푸른 보리','gold'],
+ ['0030041','들판에 무엇이 차오를까요?','보리 이삭에 낟알이 차올라요. 소만은 ‘조금씩 찬다’는 뜻이에요. 일찍 익은 보리를 베거나 모내기를 서두르는 집도 있었어요.','낟알이 여무는 푸른 보리','gold'],
  ['0017898','보리와 벼를 한꺼번에 돌봤을까요?','보리를 거두는 일과 어린 벼를 논에 옮겨 심는 모내기가 겹치는 바쁜 때였어요. 전남 일부 지역에서는 풋보리를 불에 그슬려 먹으며 풍년을 빌기도 했어요.','황금빛으로 익은 보리와 한 단으로 묶은 어린 모','gold'],
- ['0060712','동지와 낮의 길이가 어떻게 다를까요?','우리나라에서는 하지에 낮이 가장 길어요. 한낮의 해도 높이 떠요. 동지와 하지의 하늘을 그린다면 어느 쪽에 밝은 색을 더 많이 쓸까요?','논 위로 높이 떠오른 해','beam'],
- ['0030120','더위가 시작되면 논에서는 무엇을 했을까요?','모내기를 마친 뒤에도 할 일이 남았어요. 벼 사이의 잡초를 뽑는 논매기를 하고 논두렁의 풀도 깎았어요.','푸른 잎 아래 펼친 부채','green'],
+ ['0060712','동지와 낮의 길이가 어떻게 다를까요?','우리나라에서는 하지에 낮이 가장 길고 동지에 낮이 가장 짧아요. 동지와 하지의 하늘을 그린다면 어느 쪽에 밝은 색을 더 많이 쓸까요?','논 위로 높이 떠오른 해','beam'],
+ ['0030120','더위가 시작되면 논에서는 무엇을 했을까요?','벼 사이의 잡초를 뽑고 논두렁의 풀도 깎았어요. 논에서 잡초를 뽑는 일을 논매기라고 해요.','푸른 잎 아래 펼친 부채','green'],
  ['0014489','무더위에도 농사일이 이어졌나요?','‘큰 더위’라는 뜻의 대서에도 논밭의 풀을 뽑았어요. 그림 속 연꽃 위로 내리쬐는 햇빛은 어떤 색일까요?','뜨거운 해 아래 핀 연꽃','beam'],
- ['0047821','벌써 겨울 먹거리를 준비했을까요?','늦더위가 남아 있어도 절기로는 가을의 시작이에요. 농가에서는 서리가 내리기 전에 거두려고 이 무렵에 김장에 쓸 무와 배추를 심기도 했어요.','벼 이삭에 앉은 고추잠자리','gold'],
+ ['0047821','벌써 겨울 먹거리를 준비했을까요?','이때부터 김장에 쓸 무와 배추를 심는 집도 있었어요. 서리가 내리기 전에 거두려고 늦더위가 남아 있을 때 심은 거예요.','벼 이삭에 앉은 고추잠자리','gold'],
  ['0055711','더위가 물러갈 때 풀을 깎은 까닭은요?','뜨거운 햇살이 누그러지면 풀이 자라는 속도도 느려져요. 그래서 이때 논두렁의 풀을 깎거나 산소 주변을 정리하는 벌초를 했어요.','바람을 따라 기우는 억새','wind'],
  ['0022092','풀잎은 밤사이 왜 젖었을까요?','밤에 기온이 내려가면 공기 중 수증기가 물방울이 되어 풀잎에 맺혀요. 햇살을 받아 하얗게 반짝이는 이슬에서 가을이 깊어짐을 읽었어요.','풀잎에 맺힌 이슬','dew'],
  ['0057853','낮과 밤은 춘분과 비슷한데 들판은요?','봄에 씨를 뿌렸던 밭에서는 가을걷이가 시작돼요. 곡식을 거두고 목화를 따고 고추를 말렸어요. 추분을 지나면 밤이 점점 길어져요.','곡식이 익은 들판의 낮과 밤','equal'],
- ['0061573','백로 때 이슬과 무엇이 다를까요?','한로는 찬 이슬이라는 뜻이에요. 백로 때보다 공기가 차가워졌지요. 붉은 단풍 옆에 찬 기운을 더하려면 어떤 색을 쓰면 좋을까요?','붉은 잎에 맺힌 찬 이슬','dew'],
+ ['0061573','백로 때 이슬과 무엇이 다를까요?','백로 때보다 공기가 더 차가워져 찬 이슬이 맺혀요. 그래서 ‘찬 이슬’이라는 뜻의 한로라고 불러요. 붉은 단풍 옆에 찬 기운을 더하려면 어떤 색을 쓰면 좋을까요?','붉은 잎에 맺힌 찬 이슬','dew'],
  ['0027000','이슬이 맺히던 땅이 왜 하얘졌을까요?','맑은 가을밤 땅 가까이 기온이 아주 낮아지면 풀과 낙엽에 하얀 얼음 결정이 생겨요. 서리가 내릴 무렵이라는 이름에 늦가을의 추위가 담겨 있어요.','서리로 가장자리가 하얘진 단풍잎','ice'],
  ['0047786','왜 겨울이 시작될 때 김장을 했을까요?','더 추워져 무와 배추가 얼기 전에 겨우내 먹을 김치를 담갔어요. 고장마다 추워지는 시기가 달라 김장하는 날도 달랐어요. 입추에 심은 채소를 떠올려 보세요.','배추와 장독이 놓인 마당','leaf'],
- ['0030127','소설이면 꼭 눈이 내렸을까요?','소설은 ‘작은 눈’이라는 뜻이에요. 햇볕이 따스해 ‘작은 봄’이라 부르기도 했어요. 첫눈이 오는 날은 해마다 달라요.','감나무와 기와 위에 내린 눈','flurry'],
- ['0014495','소설과 대설의 차이는 무엇일까요?','옛사람들은 눈이 내릴 무렵과 많이 내릴 무렵을 나누어 이름을 붙였어요. 같은 마을을 그린다면 지붕과 나뭇가지 위의 눈을 어떻게 다르게 표현할까요?','지붕과 소나무에 소복이 쌓인 눈','snow'],
+ ['0030127','소설이면 꼭 눈이 내렸을까요?','소설에도 눈이 오지 않을 수 있어요. 첫눈이 오는 날은 해마다 달라요.','감나무와 기와 위에 내린 눈','flurry'],
+ ['0014495','소설과 대설의 차이는 무엇일까요?','소설은 첫눈이 내릴 무렵을, 대설은 눈이 많이 내릴 무렵을 가리켜요. 같은 마을을 그린다면 지붕과 나뭇가지 위의 눈을 어떻게 다르게 표현할까요?','지붕과 소나무에 소복이 쌓인 눈','snow'],
  ['0016784','동지에 왜 붉은 팥죽을 쑤었을까요?','붉은색이 나쁜 기운을 물리친다고 믿었어요. 팥죽을 장독이나 집 안 여러 곳에 놓았다가 가족과 나누어 먹기도 했어요. 궁궐에서는 이 무렵 새 책력을 나누었지요.','겨울밤 달빛 아래 새알심을 띄운 팥죽','steam']
 ];
 // Each sheet contains four rows of three drawings, starting with 입춘 and 입추.
@@ -8914,9 +9060,15 @@ function layerPicker(p,update,cancel){
  }
 }
 const peonyNames={2:'활짝 핀 모란',11:'모란 봉오리'};
+function cardHint(n){
+ if(n>=cardSeasonStart)return '';
+ const meaning=n===6?'새해에 나쁜 일을 막고 집안이 무사하기를 빌었어요.':symbols[n===11?2:n];
+ return motifName(n)+' · '+meaning
+}
 function maker(){
  if(unit===2&&S.step===1){planYear();return}
  const card=unit===1;
+ if(card&&!roosterSource.src)roosterSource.src='pictures/gift-ink.png';
  if(card&&S.step===1)S.tool=0;
  let m=card?-1:S.month,p=paper(),refresh=()=>{};
  const enlarged=!card&&S.step===2;
@@ -8949,7 +9101,7 @@ function maker(){
  }
  function update(){
   const e=p.els[p.selected],n=e?.n;
-  if(id('whyInk'))id('whyInk').textContent=card&&S.tool===1?'먹의 진하기와 붓의 굵기를 골라 보세요.':n!=null?(card?motifName(n)+' · '+symbols[n>=6?2:n]:artQuestions[n]):card?'소재를 눌러 그림에 넣어 보세요.':m?'내가 떠올린 풍경을 자유롭게 그려 보세요.':'받을 사람을 떠올리며 표지를 그려 보세요.';
+  if(id('whyInk'))id('whyInk').textContent=card&&S.tool===1?'먹의 진하기와 붓의 굵기를 골라 보세요.':n!=null?(card?cardHint(n):artQuestions[n]):card?'소재를 눌러 그림에 넣어 보세요.':m?'내가 떠올린 풍경을 자유롭게 그려 보세요.':'받을 사람을 떠올리며 표지를 그려 보세요.';
   els('[data-add]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.add===n));
   refreshLayers?.();
   if(id('undoWork')){
@@ -8965,7 +9117,6 @@ function maker(){
    if(!S.tool&&n!=null)id('under').textContent='그림은 끌어서 옮기고, 파란 손잡이로 돌리거나 키워 보세요.';
    tune()
   }
-  if(id('flowerList')&&(n===2||n>=6)){id('flowerList').hidden=false;id('pickPeony').setAttribute('aria-expanded','true')}
   draw()
  }
  function fit(e){
@@ -9037,6 +9188,9 @@ function maker(){
  const refreshLayers=layerPicker(p,update,()=>cancelDemo?.());
  tokens();update();
  const image=availableArt();if(!image.complete)image.addEventListener('load',()=>{if(c.isConnected)draw()},{once:true});
+ if(card&&!roosterSource.complete)roosterSource.addEventListener('load',()=>{
+  if(c.isConnected&&unit===1){tokens();draw()}
+ },{once:true});
  function action(key){
   cancelDemo?.();
   if(id(key).disabled)return;
@@ -9059,8 +9213,15 @@ function maker(){
   update()
  }
  for(const [key] of editActions)ev(key,()=>action(key));
- ev('pickPeony',()=>{const list=id('flowerList');list.hidden=!list.hidden;id('pickPeony').setAttribute('aria-expanded',!list.hidden)});
- bind('[data-add]',b=>{if(card&&+b.dataset.add!==2&&+b.dataset.add<6){id('flowerList').hidden=true;id('pickPeony').setAttribute('aria-expanded','false')}stamp(+b.dataset.add)});
+ bind('[data-add]',b=>stamp(+b.dataset.add));
+ bind('[data-art-group]',b=>{
+  S.artGroup=b.dataset.artGroup;
+  els('[data-art-group]',root).forEach(option=>{
+   const selected=option===b;
+   option.setAttribute('aria-pressed',selected);
+   id(option.getAttribute('aria-controls')).hidden=!selected
+  })
+ });
  bind('[data-modepick]',b=>{S.tool=+b.dataset.modepick;update()});
  bind('[data-format]',b=>{S.format=+b.dataset.format;maker()});
  bind('[data-month]',b=>{S.month=+b.dataset.month;if(S.month)S.lastMonth=S.month;maker();find('[data-month="'+S.month+'"]',root)?.focus({preventScroll:true})});
@@ -9264,7 +9425,8 @@ function maker(){
    const message=id('message'),lesson=unit;
    message.textContent='';
    try{
-    await Promise.all([card?letterReady():yearFiles(),image.decode()]);
+    await Promise.all([card?letterReady():yearFiles(),image.decode(),
+     card&&p.els.some(e=>e.n===6)?roosterSource.decode():null]);
     if(!c.isConnected||lesson!==unit)return;
     renderPaper(c,p,m);await fn()
    }catch{message.textContent='그림을 준비하지 못했어요. 잠시 후 다시 눌러 주세요.'}
@@ -9293,7 +9455,7 @@ function maker(){
   ev('printWork',send(()=>printAll(c)));
   ev('recordSave',send(()=>{
    const out=document.createElement('canvas'),t=out.getContext('2d');
-   const info=[(card?'새해 카드':'나의 2027년 책력 · '+pageLabel(m))+(S.name.trim()?'     '+S.name.trim():''),p.msg.trim()?(card?'시전지에 쓴 인사   ':'작품에 쓴 글   ')+p.msg.trim():'',card&&S.wish.trim()&&S.wish.trim()!==p.msg.trim()?'소망   '+S.wish.trim():'',card&&S.gift?'세의   '+S.gift:'',names()?'소재   '+names():'',card?(S.reason?'선택한 이유   '+S.reason:''):(m?[(p.city||S.prefs.city||'서울')+' · '+m+'월 기상청 평년값   '+climateData[p.city||S.prefs.city||'서울'][m-1].join('℃   ')+' mm (1991~2020)',p.reason?'내가 찾은 단서   '+p.reason:''].filter(Boolean).join('\n'):''),S.review?'작품 소개   '+S.review:'',S.trial?'표현 방법   '+S.trial:''].filter(Boolean);
+   const info=[(card?'새해 카드':'나의 2027년 책력 · '+pageLabel(m))+(S.name.trim()?'     '+S.name.trim():''),p.msg.trim()?(card?'시전지에 쓴 인사   ':'작품에 쓴 글   ')+p.msg.trim():'',card&&S.wish.trim()&&S.wish.trim()!==p.msg.trim()?'소망   '+S.wish.trim():'',card&&S.gift?'세의   '+S.gift:'',names()?'소재   '+names():'',card?(S.reason?'선택한 이유   '+S.reason:''):(m?[(p.city||S.prefs.city||'서울')+' · '+m+'월 기상청 평년값   '+climateData[p.city||S.prefs.city||'서울'][m-1].join('℃   ')+' mm (1991~2020)',p.reason?'내가 찾은 단서   '+p.reason:''].filter(Boolean).join('\n'):''),S.review?'작품 소개   '+S.review:'',!card&&S.trial?'표현 방법   '+S.trial:''].filter(Boolean);
    const blocks=info.map((line,i)=>{
     const font=(i?'34':'bold 44')+'px sans-serif';t.font=font;
     return {font,rows:lines(t,line.replace(/\n+/g,' ').trim(),1200)}
@@ -9321,11 +9483,22 @@ function palette(){
   return '<div class="gallery seasonsArt calendarFirst" style="--total:'+primary.length+'">'+buttons(primary)+'</div>'+
    '<details class="moreArt"><summary>다른 계절의 소재도 보기</summary><div class="gallery seasonsArt">'+buttons(extra)+'</div><div id="extraLayouts"></div></details>'
  }
- const variants=Object.values(peonyNames);
- const item=i=>i===2?'<button id="pickPeony" aria-expanded="false">'+token(2)+mini[2]+'</button>':'<button data-add="'+i+'">'+token(i)+mini[i]+'</button>';
+ const item=i=>'<button type="button" data-add="'+i+'"'+(i===2?' id="pickPeony" aria-label="활짝 핀 모란"':'')+'>'+token(i)+motifName(i)+'</button>';
+ const groups=[
+  ['paintings','옛 그림',[3,5,6,2,11,18]],
+  ['nature','계절 풍경',[12,13,14,15,16,17,19,20]],
+  ['layouts','함께 놓기']
+ ];
+ const active=S.artGroup||'paintings';
  return '<div class="gallery artFirst">'+tigerDetails.map(([n])=>item(n)).join('')+'</div>'+
-  '<details class="moreArt"><summary>다른 소재도 넣어 보기</summary><div class="gallery artFirst">'+[2,3,5].map(item).join('')+'</div>'+
-  '<div class="gallery" id="flowerList" hidden>'+variants.map((v,i)=>'<button aria-label="'+v+'" title="'+v+'" data-add="'+(i?11:2)+'">'+token(i?11:2)+'</button>').join('')+'</div><div id="extraLayouts"></div></details>'
+  '<details class="moreArt cardPalette"><summary>다른 소재도 넣어 보기</summary>'+
+  '<div class="artGroups" role="group" aria-label="그림 종류">'+groups.map(([key,label])=>
+   '<button type="button" data-art-group="'+key+'" aria-controls="palette-'+key+'" aria-pressed="'+(active===key)+'">'+label+'</button>'
+  ).join('')+'</div>'+
+  groups.map(([key,label,items])=>'<div id="palette-'+key+'"'+(active===key?'':' hidden')+'>'+
+   (items?'<div class="gallery artFirst" role="group" aria-label="'+label+'">'+items.map(item).join('')+'</div>':
+    '<p class="hint">놓은 소재를 바꿔요. 붓으로 그린 선은 남아요.</p><div id="extraLayouts"></div>')+'</div>'
+  ).join('')+'</details>'
 }
 function slider(k,t,a,b,v){return '<div class="slider"><label for="'+k+'">'+t+'</label><input id="'+k+'" type="range" min="'+a+'" max="'+b+'" value="'+v+'"><output id="'+k+'Out">'+v+(k==='rotateObj'?'°':k==='thick'?'':'%')+'</output></div>'}
 function range(k,fn,suffix='%'){id(k).oninput=e=>{fn(+e.target.value);id(k+'Out').textContent=e.target.value+suffix}}
@@ -9343,13 +9516,25 @@ function compositions(m,wide){
  if(m<0)return [
   ['까치와 호랑이','#faf2dd',wide?
    [[4,.67,.45,.63,0,true],[1,.54,.23,.23],[0,.32,.50,.47]]:
-   [[4,.66,.42,.59,0,true],[1,.50,.27,.25],[0,.34,.54,.51]]],
+   [[4,.66,.42,.59,0,true],[1,.50,.27,.25],[0,.34,.54,.51]],'호랑이와 까치가 서로 바라보도록 방향을 바꿔 볼까요?'],
   ['모란 꽃다발','#fff4eb',wide?
    [[11,.71,.43,.41,12],[2,.30,.38,.33,-20,true],[2,.49,.52,.51]]:
-   [[11,.67,.39,.44,15],[2,.34,.33,.34,-20,true],[2,.43,.55,.51]]],
+   [[11,.67,.39,.44,15],[2,.34,.33,.34,-20,true],[2,.43,.55,.51]],'꽃송이마다 크기를 달리하면 어느 꽃이 먼저 보이나요?'],
   ['구름 위의 학','#f0f5ed',wide?
    [[5,.28,.31,.32],[5,.7,.59,.37,0,true],[3,.51,.41,.56]]:
-   [[5,.29,.26,.33],[5,.66,.62,.38,0,true],[3,.49,.41,.61]]]
+   [[5,.29,.26,.33],[5,.66,.62,.38,0,true],[3,.49,.41,.61]],'학이 날아갈 쪽에 여백을 남겨 보세요.'],
+  ['닭과 모란','#fff6e2',wide?
+   [[11,.74,.47,.34],[2,.57,.62,.32],[6,.34,.48,.57,0,true]]:
+   [[11,.76,.53,.34],[2,.58,.64,.36],[6,.36,.43,.59,0,true]],'수탉의 긴 꼬리와 모란 꽃잎이 잘 보이게 놓아 보세요.'],
+  ['솔숲의 학','#edf5ef',wide?
+   [[4,.31,.56,.60],[5,.72,.64,.29],[3,.65,.32,.42]]:
+   [[4,.36,.59,.63],[5,.75,.52,.29],[3,.61,.28,.50]],'소나무 위로 학이 날아가요. 학 한 마리를 더 놓아 볼까요?'],
+  ['눈 속 매화','#edf5fa',wide?
+   [[17,.22,.31,.16],[17,.70,.63,.14],[12,.5,.48,.64]]:
+   [[17,.26,.23,.21],[17,.74,.64,.18],[12,.49,.45,.73]],'매화 가지 사이에 크고 작은 눈꽃을 놓아 보세요.'],
+  ['산 위의 해','#fff3e6',wide?
+   [[15,.60,.31,.29],[18,.49,.56,.68],[3,.30,.29,.23,0,true]]:
+   [[15,.63,.32,.31],[18,.50,.52,.83],[3,.28,.28,.24,0,true]],'해가 산 위로 막 떠오르는 모습을 표현해 보세요.']
  ];
  const designs=[
   ['봄나들이','#fff6f4',[[0,.30,.53,.39],[1,.59,.40,.21,16],[1,.78,.61,.14,-22]],
@@ -9376,26 +9561,40 @@ function mountKits(p,c,m,update,stopDemo){
  let recallCurrent;
  if(m<0){
   const [main,...other]=buttons;
-  area.innerHTML='<div class="studyKit"><button id="recallPainting" aria-haspopup="dialog"><img alt=""></button><div><strong></strong><span></span><small></small></div></div>';
+  area.innerHTML='<div class="studyKit"><button id="recallPainting" aria-haspopup="dialog"><img alt=""></button><div class="seasonSample" hidden></div><div><strong></strong><span></span><small></small></div></div>';
   const row=find('.studyKit',area),recall=id('recallPainting');
+  const sample=find('.seasonSample',row);
   recall.insertAdjacentHTML('beforeend',lensMark);
   // Use the same photograph and detail as the observation page, even when
   // the pupil switches layers or undoes an edit. Never stamp it automatically.
   let previous;
   recallCurrent=()=>{
-   const n=p.els[p.selected]?.n;
-   const index=n===11?2:n??-1;
-   if(previous===index)return;
-   previous=index;
+   const n=p.els[p.selected]?.n??-1;
+   if(previous===n)return;
+   previous=n;
+   // For seasonal additions, show the student's stamp and a composition
+   // prompt. Only cite a museum object when it actually shows the motif.
+   const landscape=n===18,season=n>=cardSeasonStart&&!landscape;
+   recall.hidden=season;sample.hidden=!season;
+   if(season){
+    sample.innerHTML=token(n);tokens();
+    find('strong',row).textContent=motifName(n)+' 놓기';
+    find('span',row).textContent=artQuestions[n-cardSeasonStart];
+    find('small',row).textContent='';
+    return
+   }
+   const index=n===11?2:landscape?5:n,side=n===6?1:0;
    const part=tigerDetails.find(([id])=>id===index);
-   const [src,,title,code,alt]=paintingPairs[part||index<0?1:index][1];
-   const label=index<0?'옛 그림 다시 보기':mini[index]+' 자세히 보기';
+   const [src,,title,code,alt]=paintingPairs[part||index<0?1:index][1+side];
+   const label=index<0?'옛 그림 다시 보기':motifName(n)+' 자세히 보기';
    find('img',recall).src=src;
    find('strong',row).textContent=label;
-   find('span',row).textContent=index<0?'까치는 어디에 앉았나요? 내 그림에선 어디에 둘까요?':part?part[2]:greetingIdeas[index];
+   find('span',row).textContent=index<0?'옛 그림 속 까치는 소나무 가지에 앉아 있어요. 내 그림에선 어디에 둘까요?':
+    landscape?'십장생도에서 겹겹이 이어지는 산의 선을 따라가 보세요.':
+    n===6?'왼쪽 수탉의 길게 휜 꼬리를 찾아보세요.':part?part[2]:greetingIdeas[index];
    find('small',row).textContent='국립중앙박물관 '+code;
    recall.setAttribute('aria-label',label+' · '+title);
-   recall.onclick=()=>part||index<0?seeTiger(part):zoomPainting(src,title,alt,index,0)
+   recall.onclick=()=>part||index<0?seeTiger(part):zoomPainting(src,title,alt,index,side)
   };
   main.lastChild.textContent='세 가지 함께 놓기';
   main.setAttribute('aria-label','호랑이와 까치, 소나무를 함께 놓기');
@@ -9432,18 +9631,14 @@ function mountKits(p,c,m,update,stopDemo){
  }
  buttons.forEach((b,i)=>b.onclick=()=>{
   stopDemo();
-  if(id('flowerList')){id('flowerList').hidden=true;id('pickPeony').setAttribute('aria-expanded','false')}
-  const [,color,layout]=kits[i];
+  const [,color,layout,prompt]=kits[i];
   storePoint(p);
   if(!p.stock)p.paper=color;p.kit=i;
   // Keep hand-drawn strokes and the student's own writing when changing kits.
   p.els=[...pieces(layout),...p.els.filter(e=>e.pts)];
   p.selected=layout.length-1;S.tool=0;
   update();
-  if(m<0&&id('whyInk')){
-   const prompts=['호랑이와 까치가 서로 바라보도록 방향을 바꿔 볼까요?','꽃송이마다 크기를 달리하면 어느 꽃이 먼저 보이나요?','학이 날아갈 쪽에 여백을 남겨 보세요. 어떤 느낌이 드나요?'];
-   id('whyInk').textContent=prompts[i]
-  }
+  if(m<0&&id('whyInk'))id('whyInk').textContent=prompt;
   revealMotifs(c,p,m,p.els.slice(0,layout.length))
  });
  area.refresh=()=>{
@@ -9458,6 +9653,7 @@ function mountKits(p,c,m,update,stopDemo){
  };
  area.refresh();
  if(sheet.complete)previews();else sheet.addEventListener('load',previews,{once:true})
+ if(m<0&&!roosterSource.complete)roosterSource.addEventListener('load',previews,{once:true})
 }
 
 const letterStyle=size=>'400 '+size+'px "HyeanGungseo","EBSHunmin",Batang,serif';
@@ -9833,14 +10029,14 @@ function studioFinish(card,p,m,names){
    (card?btn('giftSave','선물 한 장에 저장'):'')+btn('send',card?'선물 보내기':'한 쪽 보내기')+btn('printWork',card?'카드 인쇄':'전체 인쇄')+'</div>'+status+'</div>'
  }
  const title=card?'누구에게 어떤 마음을 전하고 싶나요?':m?m+'월의 어떤 모습을 담았나요?':'이 책력의 첫 장을 누가 펼치면 좋을까요?';
- const hint=card?(S.gift?'‘'+S.gift+'’ 선물과 그림을 함께 고른 까닭을 떠올려 보세요.':'선물을 받는 사람이 카드를 펼치는 순간을 떠올려 보세요.'):
+ const hint=card?'':
   m?terms[termFocus(m,p)]+' 무렵의 색과 풍경을 떠올려 보세요.':'책력을 받을 사람과 함께 보내고 싶은 날을 떠올려 보세요.';
  const styleHint=names?'‘'+names.split(' · ')[0]+'’의 크기나 위치를 어떻게 정했나요?':'붓의 굵기나 종이의 색을 어떻게 골랐나요?';
  return '<div class="result"><span class="atelierLabel">'+(card?'새해 카드':'한글 책력')+'</span><h2>나의 작품 소개</h2>'+
- '<label for="review">'+title+'</label><p class="writeHint">'+safe(hint)+'</p>'+
- '<textarea id="review" rows="3" maxlength="150" placeholder="'+(card?'나는 ___에게 ___을 선물하고 싶어서…':'내가 이 장에 담고 싶은 이야기는…')+'">'+safe(S.review)+'</textarea>'+
- '<label for="trial">어떤 표현에 가장 공을 들였나요?</label><p class="writeHint">'+safe(styleHint)+'</p>'+
- '<textarea id="trial" rows="2" maxlength="90" placeholder="___을 돋보이게 하려고 ___을 바꿨어요.">'+safe(S.trial||'')+'</textarea>'+
+ '<label for="review">'+title+'</label>'+(hint?'<p class="writeHint">'+safe(hint)+'</p>':'')+
+ '<textarea id="review" rows="3" maxlength="150" placeholder="'+(card?'예) 할머니께 오래오래 건강하시라는 마음을 담았어요.':'내가 이 장에 담고 싶은 이야기는…')+'">'+safe(S.review)+'</textarea>'+
+ (card?'':'<label for="trial">어떤 표현에 가장 공을 들였나요?</label><p class="writeHint">'+safe(styleHint)+'</p>'+
+ '<textarea id="trial" rows="2" maxlength="90" placeholder="___을 돋보이게 하려고 ___을 바꿨어요.">'+safe(S.trial||'')+'</textarea>')+
  '<label for="student">만든 사람</label><input type="text" id="student" maxlength="24" placeholder="이름이나 별명" value="'+safe(S.name)+'">'+
  '<button class="go" id="recordSave">활동 기록 저장</button>'+status+'</div>'
 }
@@ -9860,10 +10056,9 @@ function mountLetter(c,title){
  '<span class="parcelStage"><span class="softSilk"></span><canvas class="paintedCard"></canvas>'+
  (S.gift?'<span class="giftToken">'+(i>=0?giftIcon(i):'<b>'+safe(S.gift)+'</b>')+'</span>':'')+
  (note?'<span class="myNote"><canvas></canvas></span>':'')+
- '<span class="silkCorner foldA"></span><span class="silkCorner foldB"></span><span class="silkCorner foldC"></span></span>'+
- '<img class="wrapped" alt="매화 자수가 놓인 청록색 보자기"></button>';
+ '</span><img class="wrapped" alt="매화 자수가 놓인 청록색 보자기"></button>';
  c.before(area);c.hidden=true;
- const el=find('#envelope',area),image=find('img',area),artwork=find('.paintedCard',el);
+ const el=find('#envelope',area),image=find('.wrapped',el),artwork=find('.paintedCard',el);
  image.src=silk.src;
  artwork.width=c.width;artwork.height=c.height;
  const tools=id('under');tools.className='letterTools';
@@ -9881,12 +10076,22 @@ function mountLetter(c,title){
   el.setAttribute('aria-label',text);id('foldLetter').textContent=text
  }
  refresh();wrap(false);
- let touched=false;
- const toggle=()=>{touched=true;wrap(!el.classList.contains('tied'))};
+ // Keep the contents visible until the finished bundle is ready to paint.
+ let requested=false,ready=false;
+ const toggle=()=>{
+  if(ready)wrap(!el.classList.contains('tied'));
+  else requested=true
+ };
  el.onclick=toggle;ev('foldLetter',toggle);
  ev('largeLetter',()=>zoom(c.toDataURL(),title()));
- // Keep an unfinished bundle open, with direct links to its missing pieces.
- if(motion()&&p.els.length&&S.gift&&note)image.decode().then(()=>{if(!touched&&area.isConnected)wrap(true)}).catch(()=>{});
+ image.decode().then(()=>{
+  ready=true;
+  if(area.isConnected&&(requested||(motion()&&p.els.length&&S.gift&&note)))wrap(true)
+ }).catch(()=>{
+  if(!area.isConnected)return;
+  el.disabled=id('foldLetter').disabled=true;
+  id('message').textContent='보자기 그림을 불러오지 못했어요. 카드와 인사는 펼쳐서 볼 수 있어요.'
+ });
  return refresh
 }
 async function giftPrint(c,p,state){
@@ -9918,12 +10123,12 @@ function mountBookStory(){
  const host=find('#piece .bookStory');
  const foot=find('.stepfoot',host);
  const chapters=[
-  ['누가 누구에게 건넸을까요?','달력을 만드는 관청인 관상감에서 새 책력을 임금에게 올렸어요. 임금은 신하들에게, 관리들은 고향의 친척과 이웃에게도 보냈어요.','관상감|임금|관리|친척과 이웃','국립민속박물관 〈동지책력〉'],
-  ['동짓날에만 주고받았을까요?','새해가 된 뒤에도 책력을 받았다는 일기가 있어요. 보낸 날은 적혀 있지 않아요.','1746년 정월 초여드레 · 일기를 쉽게 풀면|전에 성주 고을을 다스리던 분이 편지와 책력을 보내 주셨다. 해마다 나를 기억해 주니 고맙다.','권상일 《청대일기》 · 국사편찬위원회'],
-  ['책력 한 권이 왜 반가웠을까요?','이듬해 농사 때를 미리 살필 수 있고, 멀리 사는 가족의 안부도 나눌 수 있었어요.','1865년 동짓달 · 김진명의 답장|김진명은 사돈 남흥수에게 가족이 잘 지내는지 묻고, 새 책력을 보내 줘서 고맙다고 했어요.','한국국학진흥원 · 김진명이 남흥수에게 쓴 편지'],
-  ['날짜마다 무슨 일을 적었을까요?','조선의 달력인 일과력에는 날짜와 절기, 보름달이 뜨는 때를 적었어요. 이사하기 좋다고 여긴 날을 알려 주는 책력도 있었어요.','내가 골라 적는 날|내 책력에는 2027년 양력 날짜와 절기, 명절 몇 가지가 들어 있어요. 선물 받을 사람과 어떤 날을 더 표시하고 싶나요?','한국민족문화대백과사전 〈일과력〉 · 우리역사넷 〈시헌서〉']
+  ['누가 누구에게 건넸을까요?','관상감이라는 관청에서 책력을 만들어 임금에게 올리면 임금은 신하들에게 나눠 주었어요. 관리들은 고향의 친척과 이웃에게도 보냈어요.','관상감|임금|관리|친척과 이웃','국립민속박물관 〈동지책력〉'],
+  ['동짓날에만 책력을 받았을까요?','새해가 밝은 뒤에 받은 사람도 있어요. 권상일은 일기에 책력을 받았다고 썼어요. 상대가 보낸 날은 알 수 없어요.','1746년 정월 초여드레 · 일기를 쉽게 풀면|전에 성주 고을을 다스리던 분이 편지와 책력을 보내 주셨다. 해마다 나를 기억해 주니 고맙다.','권상일 《청대일기》 · 국사편찬위원회'],
+  ['책력과 함께 어떤 마음을 전했을까요?','멀리 사는 가족이 잘 지내길 바라는 마음을 전했어요. 편지로 안부를 묻고 책력을 보내 줘서 고맙다고 인사하기도 했어요.','1865년 동짓달 · 김진명의 답장|김진명은 사돈 남흥수에게 가족이 잘 지내는지 묻고, 새 책력을 보내 줘서 고맙다고 했어요.','한국국학진흥원 · 김진명이 남흥수에게 쓴 편지'],
+  ['옛 책력에는 무엇이 적혀 있었을까요?','조선의 달력인 일과력에는 날짜와 절기, 보름달이 뜨는 때를 적었어요. 이사하기 좋다고 여긴 날을 알려 주는 책력도 있었어요.','내가 골라 적는 날|내 책력에는 2027년 양력 날짜와 절기, 명절 몇 가지가 들어 있어요. 선물 받을 사람을 위해 어떤 날을 더 표시하고 싶나요?','한국민족문화대백과사전 〈일과력〉 · 우리역사넷 〈시헌서〉']
  ];
- host.innerHTML='<h2>달력을 선물한 까닭은?</h2><p>동지 무렵, 조선 사람들은 다음 해 달력을 선물했어요. 책으로 엮은 달력을 <b>책력</b>이라고 해요.</p><div class="bookQuestions" role="group" aria-label="책력 이야기">'+['누구에게','동지에만?','왜 줬을까?','담긴 내용'].map((word,i)=>'<button data-story-leaf="'+i+'">'+word+'</button>').join('')+'</div><div class="bookAnswer" aria-live="polite"></div>';
+ host.innerHTML='<h2>달력을 선물한 까닭은?</h2><p>받는 사람이 새해에 언제쯤 씨를 뿌릴지 미리 살필 수 있었거든요. 조선에서는 동지 무렵에 책으로 엮은 달력인 <b>책력</b>을 선물했어요.</p><div class="bookQuestions" role="group" aria-label="책력 이야기">'+['누구에게','동지에만?','담긴 마음','담긴 내용'].map((word,i)=>'<button data-story-leaf="'+i+'">'+word+'</button>').join('')+'</div><div class="bookAnswer" aria-live="polite"></div>';
  host.append(foot);
  const output=find('.bookAnswer',host);
  bind('[data-story-leaf]',b=>{
@@ -10049,11 +10254,11 @@ function mountPouchLook(returnToReading){
   {name:'영지버섯',where:'빨간 끈 위',x:174,y:111,w:80,h:85,scale:3.1,tool:'영지버섯',wish:'오래도록 건강하기를',
    note:'우산처럼 퍼진 갓을 따라가 보세요. 영지버섯은 먹으면 늙지 않는다는 전설 속 불로초로도 그렸어요.',link:url(8525)},
   {name:'수 글자',where:'가운데',x:180,y:239,w:82,h:84,scale:3.3,tool:'수 글자',wish:'오래 살기를',
-   note:'‘목숨 수’ 글자를 둥글게 꾸몄어요. 글자 둘레에는 어떤 모양의 잎이 보이나요?',link:origin},
+   note:'가운데 금빛 동그라미가 ‘목숨 수’ 글자예요. 글자를 둥글게 꾸미고 둘레에 잎 무늬를 찍었어요.',link:origin},
   {name:'왼쪽 박쥐',where:'왼쪽 귀',x:87,y:258,w:49,h:76,scale:3.9,tool:'박쥐',wish:'복이 두 배로 오기를',
    note:'박쥐를 뜻하는 한자는 ‘복’이라고 읽어요. 행복의 ‘복’과 소리가 같지요. 반대쪽 귀에도 한 마리가 있어요.',link:url(76224)},
   {name:'오른쪽 박쥐',where:'오른쪽 귀',x:278,y:261,w:50,h:75,scale:3.9,tool:'박쥐',wish:'복이 두 배로 오기를',
-   note:'왼쪽 박쥐를 거울에 비춘 듯 날개가 반대로 펼쳐졌어요. 내 주머니에도 양쪽 귀에 한 마리씩 놓아 볼까요?',link:url(76224)},
+   note:'박쥐를 뜻하는 한자는 행복의 ‘복’과 소리가 같아요. 복이 두 배로 오기를 바라며 양쪽에 한 마리씩 찍었어요.',link:url(76224)},
   {name:'덩굴',where:'아래 테두리',x:181,y:318,w:97,h:34,scale:3.1,tool:'덩굴',wish:'건강이 오래 이어지기를',
    note:'밑단을 따라 금빛 줄기가 돌돌 말렸어요. 길게 뻗은 덩굴에 오래 살기를 바라는 마음을 담기도 했어요.',link:url(76222)}
  ];
@@ -10126,7 +10331,7 @@ function mountPouchLook(returnToReading){
   }else if(!earShape&&['학','구름'].includes(motif)){
    // These normalized centres are on the two intertwined necks and the cloud by the right wing.
    const crane=motif==='학';
-   const label=crane?'가운데서 두 마리 학의 목이 어떻게 이어지나요?':'오른쪽 날개 위에 돌돌 말린 구름을 찾아보세요.';
+   const label=crane?'가운데에서 학 두 마리가 서로 긴 목을 감고 있어요.':'오른쪽 날개 위에 돌돌 말린 구름을 찾아보세요.';
    zoom(find('img',id('seePouch')).src,label+' · 국립고궁박물관 궁중219',{
     scale:crane?2.1:3.3,quiet:true,boxes:[crane?[.27,.425,.41,.24]:[.56,.39,.13,.07]]
    })
@@ -10217,7 +10422,7 @@ function giftSequence(n){
   ['basket','정조가 보낸 세의','종이에는 설 선물인 세의를 적었어요. 쌀 한 섬, 솜 다섯 근, 돈 백 냥도 있네요.','내가 솜을 선물 받았다면 무엇을 만들었을까요?',story[1][6],'정조의 선물 목록 읽기','<div class="presents">'+[9,12,13].map(i=>'<figure>'+giftIcon(i)+'<figcaption>'+letterGifts[i].name+'</figcaption></figure>').join('')+'</div>']
  ];
  if(n===2)return [
-  ['book','1865년 동짓달','동지 무렵, 남흥수가 사돈 김진명에게 책력을 보냈어요. 이듬해 날짜와 절기를 살피는 달력이에요.','책력을 받은 김진명은 답장에 뭐라고 썼을까요?',kimLetter,'한국국학진흥원에서 편지 읽기',snow(9,0,24,49)+glow(90,65)],
+  ['book','1865년 동짓달','남흥수가 사돈 김진명에게 새해 달력인 책력을 보냈어요. 절기를 보고 농사일을 미리 준비할 수 있는 선물이지요.','책력을 받은 김진명은 답장에 뭐라고 썼을까요?',kimLetter,'한국국학진흥원에서 편지 읽기',snow(9,0,24,49)+glow(90,65)],
   ['book lower','음력 11월 27일','김진명은 사돈댁 식구들의 안부를 물었어요. 새 책력을 보내 주어 고맙다는 말도 덧붙였지요.','내가 책력을 받았다면 어떤 날부터 찾아볼까요?',kimLetter,'김진명의 편지 읽기',snow(8,0,24,44)+glow(73,47)]
  ];
  return [
@@ -10272,14 +10477,14 @@ function poster(){
 function giftBreak(label){
  atGiftBreak=true;giftReel.clear();
  const film=find("video",storybook);
- if(film&&!film.ended)film.useStill();
+ if(film&&!film.ended)holdFilm(film,true);
  id('pauseGift').hidden=true;
  const next=id('nextGift');
  next.textContent=label;next.classList.remove('readStep');
  if(storyIndex>=0){
   const replay=document.createElement('button');
   replay.id='giftAgain';storyControl(replay,'이야기 다시 보기');
-  replay.append(replayScene.firstElementChild.cloneNode(true));
+  replay.append(storyButton.lastElementChild.cloneNode(true));
   replay.onclick=()=>pageOfGift(unit===1&&storyIndex>=2?2:0);
   find('.giftControls',storybook).append(replay)
  }
@@ -10352,7 +10557,7 @@ const introductions=[
  [['세화와 세의 퀴즈','이문건의 일기와 정조의 편지에는 어떤 설 선물 이야기가 담겨 있었나요?','누가 누구에게 무엇을 보냈는지 떠올리며 답을 골라 보세요.','퀴즈 시작'],
   ['새해 카드 만들기','설에 그림으로 복을 빌고, 받는 사람에게 필요한 선물을 골랐어요.','누구에게 카드를 건넬까요? 세화를 그린 카드와 세의, 짧은 인사를 적은 시전지를 보자기에 담아 보세요.','카드 만들기']],
  [['절기 알아맞히기','책력에는 날짜와 함께 계절이 바뀌는 때를 알려 주는 절기가 적혀 있어요.','그림 속 날씨와 사람들이 하는 일을 보고 어울리는 답을 골라 보세요.','시작하기'],
-  ['한글 책력 만들기','동지 무렵에는 가까운 사람에게 이듬해 달력을 선물했어요.','누구와 함께 보낼 한 해인가요? 2027년 절기 날짜를 확인하고, 그날의 날씨와 하고 싶은 일은 따로 상상해 적어 보세요.','책력 만들기']],
+  ['한글 책력 만들기','새해 농사일을 미리 준비할 수 있도록 가까운 사람에게 책력을 선물했어요.','누구와 함께 보낼 한 해인가요? 2027년 절기 날짜를 확인하고, 그날의 날씨와 하고 싶은 일은 따로 상상해 적어 보세요.','책력 만들기']],
  [['문양 맞추기 놀이','복주머니에는 누군가에게 빌어 주고 싶은 복을 무늬로 수놓았어요.','힌트를 읽고 그 뜻에 어울리는 무늬를 누르거나 주머니에 끌어 놓으세요.','시작하기'],
   ['복주머니 만들어 보기','복주머니는 새해에 좋은 일이 생기길 바라며 선물하던 작은 주머니예요.','누구에게 어떤 복을 빌어 주고 싶나요? 그 뜻과 어울리는 색과 무늬를 고르세요. 가장 돋보이게 할 무늬 둘레는 조금 비워 두고, 앞뒤를 살펴보세요.','만들기 시작']]
 ];
