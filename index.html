@@ -3465,10 +3465,7 @@ body{overflow-x:clip}
 #welcome.opening .eveShot[data-film].outgoing{
  z-index:2;visibility:visible;opacity:1;pointer-events:none
 }
-@media(prefers-reduced-motion:no-preference){
- #periodIntro:not([hidden]) .periodLayout{animation:chapterArrives .32s ease-out}
- @keyframes chapterArrives{from{opacity:0}to{opacity:1}}
-}
+/* Waiting for input freezes the film. Keep the reading page fully opaque. */
 #welcome .eveShot[data-film] .paintedFilm{object-fit:contain;transform:none;animation:none}
 #welcome .eveShot[data-film] :is(.findObject,.storySpot){animation:none;min-width:44px;min-height:44px}
 #welcome .vista>.snow,#welcome .hamlet :is(.nearBranch,.lit){display:none}
@@ -3511,7 +3508,7 @@ body{overflow-x:clip}
  --toolbar:calc(var(--air) + var(--rail) + env(safe-area-inset-top));
  --controls:calc(var(--toolbar) - var(--rail) / 2 - 22px);
  --foot:calc(var(--air) + var(--captions) + env(safe-area-inset-bottom));
- --corner:clamp(9px,1vw,16px)
+ --corner:4px
 }
 #giftPrelude.giftBreak .presents figure{animation:none}
 #giftPrelude p#storyTag[tabindex="-1"]:focus{outline:none}
@@ -3543,7 +3540,7 @@ body{overflow-x:clip}
  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23abcce3' stroke-width='1.75' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7.5 3v4m9-4v4M3 10.5h18M8 15h2m4 0h2'/%3E%3C/svg%3E")
 }
 #giftPrelude[open]:has(.giftStage) .giftControls,#welcome.opening:has(.running[data-film]) .eveControls{
- right:var(--inset);color:#e6f2ff;background:#ffffff10;box-shadow:inset 0 0 0 1px #d9efff24
+ right:var(--inset);color:#e6f2ff;background:none;box-shadow:none
 }
 #giftPrelude[open]:has(.giftStage) .giftControls button:enabled:hover,
 #welcome.opening:has(.running[data-film]) .eveControls button:enabled:hover{background:#e6f3ff20;color:white}
@@ -3569,7 +3566,7 @@ body{overflow-x:clip}
 #giftPrelude[open] .storyCredit{margin:0;color:#b6cbe0;letter-spacing:-.012em;font-size:clamp(12px,1.06vw,17px)}
 #giftPrelude[open]:has(.giftStage) #nextGift{
  top:calc(100% - var(--foot) + var(--captions) / 2);left:auto;right:var(--inset);
- bottom:auto;translate:0 -50%;z-index:3;border-radius:99px
+ bottom:auto;translate:0 -50%;z-index:3;border-radius:4px
 }
 #giftPrelude[open]:has(.giftStage).giftBreak #nextGift,
 #giftPrelude[open]:has(.giftStage) #nextGift:focus-visible{
@@ -3622,7 +3619,6 @@ body{overflow-x:clip}
  #giftPrelude[open]:has(.giftStage).giftBreak #nextGift,
  #giftPrelude[open]:has(.giftStage) #nextGift:focus-visible{font-size:13px;padding-inline:.95em;gap:.5em}
 }
-
 
 /* The two canvases and original movie share a viewport, including letterboxing. */
 .filmStack,.filmStack>canvas{
@@ -3683,7 +3679,7 @@ body{overflow-x:clip}
 }
 #welcome.opening[data-scene=hamlet] #startStory span{top:34%}
 #welcome.opening #startStory span::before{
- content:'';position:absolute;inset:-.5em -1.2em;z-index:-1;border-radius:2em;
+ content:'';position:absolute;inset:-.48em -.95em;z-index:-1;border-radius:3px;
  background:#09264ddf
 }
 #welcome.opening #startStory:focus-visible{outline-offset:-6px}
@@ -3716,14 +3712,14 @@ body{overflow-x:clip}
 /* One toolbar for playback. The next chapter remains a separate action. */
 #welcome .eveControls,#giftPrelude .giftControls{
  display:flex;align-items:center;gap:0;z-index:6;
- border-radius:24px;color:#193852;background:rgba(249,252,255,.83);
+ border-radius:4px;color:#193852;background:rgba(249,252,255,.83);
  box-shadow:0 2px 10px #09204312
 }
 #giftPrelude .giftControls{position:absolute;right:max(3vw,10px,env(safe-area-inset-right))}
 #welcome.opening .eveControls{gap:0;right:max(var(--edge),env(safe-area-inset-right))}
 #welcome .eveControls button,#giftPrelude .giftControls :is(#pauseGift,#leaveGift,#giftAgain){
  position:static;min-width:44px;width:44px;height:44px;min-height:44px;
- padding:0;border-radius:50%;box-shadow:none;
+ padding:0;border-radius:4px;box-shadow:none;
  background:transparent;color:inherit;text-decoration:none;
  -webkit-backdrop-filter:none;backdrop-filter:none
 }
@@ -3782,7 +3778,7 @@ body{overflow-x:clip}
  #welcome.opening:not([data-scene=hamlet]) #narration p{max-width:22em}
 }
 
-/* A still page to read before the next movement. Preserve the complete painting. */
+/* Calendar chapter and final gift summary */
 #welcome[data-scene=period] .vista{visibility:hidden}
 #periodIntro{
  position:absolute;inset:0;z-index:2;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
@@ -3800,11 +3796,11 @@ body{overflow-x:clip}
 .periodLayout figure{margin:0}
 .periodLayout small{display:block;font-size:.95em;font-weight:600;color:#addce3}
 .periodLayout h2{font-size:2.65em;letter-spacing:-.045em;line-height:1.25;margin:.1em 0 .35em}
-.periodLayout p{font-size:1.08em;color:inherit;line-height:1.6;max-width:23em;text-wrap:pretty}
+.periodLayout p{font-size:1.08em;color:inherit;line-height:1.6;max-width:27em;text-wrap:pretty}
 .periodLayout ul{padding:.85em 0 0 1.1em;margin:1em 0 1.45em;border-top:1px solid #b8d8e94a;color:#daedf7}
 .periodLayout li+li{margin-top:.25em}
 .periodLayout li::marker{color:#97cdd5;font-size:.82em}
-#enterPeriod{background:#f9f6eb;color:#0b354b;font-size:1em;padding:.58em 1.45em;border-radius:3em}
+#enterPeriod{background:#f9f6eb;color:#0b354b;font-size:1em;padding:.62em 1.18em;border-radius:4px;min-height:44px}
 #enterPeriod:hover{background:white}
 @media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){
  .periodLayout{width:min(86%,32em);grid-template-columns:1fr;gap:3dvh;font-size:clamp(15px,2.1dvh,21px)}
@@ -3855,6 +3851,127 @@ body{overflow-x:clip}
 #welcome.frozen #storyWhen span,
 #giftPrelude.bookHeld .giftWords, #giftPrelude.bookHeld .giftWords .filmLine{
  animation-play-state:running!important
+}
+
+/* 자료와 만들기에서는 다음 동작만 채우고, 보기 전환은 밑줄로 구분한다. */
+@media screen{
+ /* 색 견본, 그림 확대 영역, 놀이의 문양은 원래 모양을 유지한다. */
+ :where(#course,#third,#artifact,#lens,#beforeTask,#lunarStory) button:not(:where(
+  .swatches button,.monthStrip button,.reading figure button,.focusPic,.quizZoom,
+  #seeLetter,#seePouch,#envelope,#pouchSpots button,#choices button,.pickDish
+ )),
+ #course :is(.artActions,#layers select),#kitArea .studyKit,#third #s1 :is(.tools,#markOrder select),
+ #artifact .specimen svg,#course :is(.recallList svg,.lookCloser),#recallPainting svg{
+  border-radius:4px!important
+ }
+ #course .stepfoot #prior,#embroidery .stepfoot #bagBack,#third #activity .nav #prev,
+ #beforeTask button:not(#beginTask){
+  color:#1c4676;background:transparent;box-shadow:none
+ }
+ #course .stepfoot #prior:enabled:hover,#embroidery .stepfoot #bagBack:enabled:hover,
+ #third #activity .nav #prev:enabled:hover,#beforeTask button:not(#beginTask):enabled:hover{
+  background:#eaf2f7
+ }
+ #course :is(.choicesRow,.bookQuestions,.stopTabs:not(.datesInOrder),.metric,.artGroups,.yearOrder,#seasonGuide .yearReading .yearOrder) button[aria-pressed],
+ #third #activity .panel #faceSwitch button[aria-pressed],#lunarStory .djTopics input+span{
+  background:transparent;color:#405c70;box-shadow:inset 0 -1px #c7d7de;border-color:transparent;border-radius:0!important
+ }
+ #course :is(.choicesRow,.bookQuestions,.stopTabs:not(.datesInOrder),.metric,.artGroups,.yearOrder,#seasonGuide .yearReading .yearOrder) button[aria-pressed=true],
+ #third #activity .panel #faceSwitch button[aria-pressed=true],#lunarStory .djTopics input:checked+span{
+  background:transparent;color:#0d595c;box-shadow:inset 0 -3px currentColor
+ }
+ #course .cardPalette .artGroups{background:transparent;border-radius:0}
+ #course :is(.choicesRow,.bookQuestions,.stopTabs:not(.datesInOrder),.metric,.artGroups,.yearOrder,#seasonGuide .yearReading .yearOrder) button[aria-pressed]:enabled:hover,
+ #third #activity .panel #faceSwitch button:enabled:hover,#lunarStory .djTopics label:hover span{
+  background:#e9f4f3
+ }
+ #artifact .lookAt button:not(.pointedPart){
+  color:#d4e9f4;background:transparent;box-shadow:inset 0 0 0 1px #83a1b7
+ }
+ #artifact .lookAt button:not(.pointedPart):enabled:hover{background:#244460}
+ #artifact form button{background:#132d49;color:#fff}
+ #artifact form button:hover{background:#31516c}
+}
+
+/* Let the frame group its controls. Keep their full 44px touch targets. */
+#giftPrelude .giftControls,#welcome .eveControls{border-radius:4px}
+#giftPrelude[open] #nextGift,#welcome .pictureHint,#giftPrelude .pictureHint,
+#welcome .readStep,#lessons [data-course]{border-radius:4px}
+#giftPrelude[open]:has(.giftStage) .giftControls,#welcome.opening:has(.running[data-film]) .eveControls,
+#welcome[data-scene=period] .eveControls{
+ color:#e4f0fd;box-shadow:none;background:none
+}
+#welcome[data-scene=period] .eveControls button:hover{color:white;background:#ffffff1c}
+#giftPrelude .giftControls :is(#leaveGift,#pauseGift,#giftAgain),
+#welcome .eveControls button{border-radius:4px}
+#welcome:not(.opening) .eveControls{box-shadow:none;background:#f5fbffcf}
+#welcome.opening[data-scene=hamlet] #startStory span{top:50%}
+#enterPeriod{display:inline-flex;align-items:center;justify-content:center;gap:.8em}
+#enterPeriod::after{
+ content:'';width:.42em;height:.42em;rotate:45deg;
+ border:solid currentColor;border-width:2px 2px 0 0
+}
+/* The date leaf turns once, not the illustration or the surrounding text.
+   Its four dates are a reading scale, not additional choices. */
+#periodIntro[data-period=summary] :is(.paperTurn,.seasonDates){display:none}
+#periodIntro:not([data-period=summary]) figure{
+ position:relative;isolation:isolate;width:100%;padding:.56em .56em 0;
+ background:#f8f3e7;box-shadow:0 3px #c8c0af,0 5px #ece7d9,0 7px #bfb9ad;
+ perspective:1300px;color:#183854
+}
+#periodIntro:not([data-period=summary]) figure img{
+ border-radius:0;width:100%;height:auto;max-height:none;display:block;aspect-ratio:1.85;object-fit:cover
+}
+#periodIntro:not([data-period=summary]) figure::before{
+ position:absolute;content:'';z-index:2;inset:-.44em 0 auto;height:.98em;pointer-events:none;
+ background:linear-gradient(90deg,transparent 0 15%,#b3844e 15% 16%,transparent 16% 84%,#b3844e 84% 85%,transparent 85%)
+}
+#periodIntro .seasonDates{
+ position:relative;display:grid;grid-template-columns:repeat(4,1fr);
+ align-items:center;line-height:1.45;text-align:center;font-size:.93em;
+ padding-block:.92em .84em;letter-spacing:-.025em;white-space:nowrap;color:#586772
+}
+#periodIntro .seasonDates::after{
+ position:absolute;content:'';height:3px;width:25%;bottom:0;
+ left:calc(25% * var(--page));background:#a33c2d
+}
+#periodIntro .seasonDates .current{font-weight:750;color:#952f20}
+#periodIntro .paperTurn{
+ position:absolute;inset:0;pointer-events:none;opacity:0;transform-origin:center top;
+ background:linear-gradient(#e9e2d4,#fcf8ee 13%,#fcf8ee 85%,#e3d9c6);backface-visibility:hidden
+}
+#periodIntro .paperTurn::before{
+ position:absolute;content:'';inset:7%;border-block:2px solid #a2885c;
+ background:repeating-linear-gradient(90deg,#96795240 0 1px,transparent 1px 7.69%)
+}
+#periodIntro .paperTurn::after{
+ content:'책력';position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.45em .15em;
+ font:2em/1.4 HyeanGungseo,serif;writing-mode:vertical-rl;background:#fcf8ee;border:1px solid #84704b
+}
+#welcome.opening #seasonRecap:not([hidden]){
+ position:absolute;z-index:2;left:var(--inset);top:calc(100% - var(--foot));
+ margin:0;width:var(--window-w);height:var(--captions);padding-inline:1%;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ text-wrap:balance;word-break:keep-all;letter-spacing:-.025em;
+ font-size:clamp(16px,min(1.68vw,2.86dvh),31px);font-weight:550;
+ line-height:1.55;color:#f4f7fb;pointer-events:none
+}
+@media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){
+ #periodIntro:not([data-period=summary]) figure{
+  width:min(100%,51dvh);margin:0 auto .4em;font-size:clamp(13px,3.8vw,18px)
+ }
+ #periodIntro:not([data-period=summary]) .periodLayout{padding-top:calc(60px + env(safe-area-inset-top));padding-bottom:24px;gap:3.4dvh}
+ #periodIntro .seasonDates{font-size:1em}
+ #welcome.opening #seasonRecap:not([hidden]){align-items:flex-start;padding:clamp(16px,2.7dvh,26px) 2% 0}
+}
+@media(max-height:680px) and (orientation:landscape){
+ #periodIntro:not([data-period=summary]) figure{width:min(100%,102dvh);margin-inline:auto;font-size:clamp(12px,2.5dvh,15px)}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #periodIntro:not([data-period=summary]) figure{padding:.38em .38em 0}
+ #periodIntro .seasonDates{font-size:12px}
+ #periodIntro:not([data-period=summary]) .periodLayout{padding-top:54px}
+ #welcome.opening #seasonRecap:not([hidden]){font-size:14px;line-height:1.4}
 }
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -3966,7 +4083,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" data-start="4" hidden>찾았다! 저기 마른 명태 두 마리가 보인다.</span>
   </p>
   <p data-time="섣달|저녁" data-place="dumplings" hidden>
-   <span class="filmLine">장을 본 날 저녁, 할머니와 <b>만두</b>를 빚는다.</span>
+   <span class="filmLine">저녁엔 온 가족이 둘러앉아 <b>만두</b>를 빚었다.</span>
    <span class="filmLine" data-start="4.0000" hidden>메밀로 만든 만두피에 소를 한 숟갈.</span>
    <span class="filmLine" data-start="6.6667" hidden>설에 먹을 만두가 터지지 않게 꼭꼭 눌러야지.</span>
   </p>
@@ -3980,7 +4097,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="섣달그믐|해 질 녘" data-place="lane" hidden>
    <span class="filmLine">드디어 그믐날. 해가 지니 골목에 등불이 켜진다.</span>
-   <span class="filmLine" data-start="2.9583" hidden>나도 어른들께 인사를 드리러 길을 나섰다.</span>
+   <span class="filmLine" data-start="2.9583" hidden>등을 든 이웃을 따라 나도 할머니 댁으로 향했다.</span>
   </p>
   <p data-time="섣달그믐|저녁" data-place="room" hidden>
    <span class="filmLine">할머니 댁에 도착해 두 손을 모으고 절을 올렸다.</span>
@@ -3993,7 +4110,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" data-start="6.1667" hidden>아, 졸려. 어떻게 잠을 쫓지?</span>
   </p>
   <p data-time="섣달그믐|밤놀이" data-place="mat" hidden>
-   <span class="filmLine">“할머니, 우리 <b>윷놀이</b> 해요!”</span>
+   <span class="filmLine">“다 같이 <b>윷놀이</b> 해요! 동생은 우리 편!”</span>
    <span class="filmLine" data-start="3.875" hidden>윷가락 네 개가 데굴데굴 굴렀다.</span>
    <span class="filmLine" data-start="6.7917" hidden>우리 편 말은 몇 칸이나 갈까?</span>
   </p>
@@ -4030,25 +4147,31 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  </div>
  <section id="periodIntro" tabindex="-1" hidden>
   <div class="periodLayout">
-   <figure><img alt=""></figure>
+   <figure>
+    <img alt="">
+    <figcaption class="seasonDates" aria-hidden="true">
+     <span>동지</span><span>섣달</span><span>섣달그믐</span><span>정월</span>
+    </figcaption>
+    <div class="paperTurn" aria-hidden="true"></div>
+   </figure>
    <div>
     <div data-chapter="daylight" hidden>
-     <small>양력 12월 22일 무렵</small>
+     <small>음력 11월 · 양력 12월 22일 무렵</small>
      <h2>동지</h2>
-     <p>일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요. 동지가 들어 있는 음력 11월을 <b>동짓달</b>이라고 해요.</p>
+     <p>조선의 연말 이야기는 <b>동지</b>부터 시작해요.<br>일&nbsp;년 중 밤이 가장 길고 낮이 가장 짧은 날이에요.</p>
      <ul>
-      <li>새해 달력인 책력을 주고받았어요.</li>
+      <li>새해 달력인 <b>책력</b>을 주고받았어요.</li>
       <li>팥죽을 쑤어 이웃과 나눠 먹었어요.</li>
      </ul>
     </div>
     <div data-chapter="flying" hidden>
      <small>음력 12월</small>
      <h2>섣달</h2>
-     <p>설을 준비하는 한 해의 마지막 달이에요.</p>
+     <p>섣달은 한 해의 마지막 달이에요.<br>집집마다 새해 첫날인 설을 준비했어요.</p>
      <ul>
       <li>아이들은 겨울바람에 연을 날렸어요.</li>
       <li>설날에 입을 새 옷인 <b>설빔</b>을 마련했어요.</li>
-      <li>장을 보고 만두를 빚고 떡을 만들었어요.</li>
+      <li>장에서 재료를 사서 만두와 떡을 만들었어요.</li>
      </ul>
     </div>
     <div data-chapter="moon" hidden>
@@ -4064,7 +4187,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <div data-chapter="sunrise" hidden>
      <small>음력 1월</small>
      <h2>정월</h2>
-     <p>새해 첫 달이에요. 첫날은 <b>설날</b>, 열닷샛날은 <b>정월대보름</b>이에요.</p>
+     <p>그믐밤이 지나고 새해 첫 달이 밝았어요.<br>첫날은 <b>설날</b>, 열닷샛날은 <b>정월대보름</b>이에요.</p>
      <ul>
       <li>설날에는 세배를 하고 떡국을 먹었어요.</li>
       <li>덕담을 나누고 널뛰기도 했어요.</li>
@@ -4085,6 +4208,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    </div>
   </div>
  </section>
+ <p id="seasonRecap" role="status" hidden></p>
  <div id="storyBoundary" aria-live="polite" hidden>
   <button type="button" id="startStory"></button>
  </div>
@@ -6670,7 +6794,7 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
-const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=9':path;
+const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=10':path;
 for(const key of Object.keys(winterFilms))winterFilms[key]=winterFilms[key].map(filmAsset);
 
 function layerFilm(video,key){
@@ -7207,6 +7331,14 @@ const periods=[
 const periodIndex=i=>periods.reduce((current,p,n)=>p.start<=i?n:current,0);
 const periodIntro=id('periodIntro'),enterPeriod=id('enterPeriod');
 const chapterPages=els('[data-chapter]',periodIntro);
+const seasonRecap=id('seasonRecap');
+const seasonNotes={
+ neighbour:'동지에는 새해 달력을 주고받고 이웃과 팥죽을 나눴어요.',
+ pounding:'섣달에는 설빔을 마련하고 만두와 떡을 만들며 설을 준비했어요.',
+ prank:'섣달그믐에는 묵은세배를 드리고 등불을 밝힌 채 새해를 기다렸어요.',
+ seesaw:'정월 첫날에는 세배를 드리고 떡국을 먹으며 덕담을 나눴어요.',
+ fullmoon:'정월에는 설날에 서로 복을 빌고, 대보름에는 달을 보며 소원을 빌었어요.'
+};
 // Four reading pages precede the five musical movements. Both January stories
 // share an introduction, with a separate pause before the first full moon.
 function introducePeriod(index,page){
@@ -7226,7 +7358,21 @@ function introducePeriod(index,page){
  periodIntro.setAttribute('aria-labelledby',title.id);
  periodIntro.dataset.period=scene;
  const closing=scene==='summary';
- find('img',periodIntro).src=winterFilms[closing?'greeting':scene][1];
+ const cover=find('figure',periodIntro);
+ const covers={daylight:'daylight',flying:'flying',moon:'lane',sunrise:'sunrise',summary:'greeting'};
+ find('img',cover).src=winterFilms[covers[scene]][1];
+ if(!closing){
+  const month=chapterPages.indexOf(page);
+  els('.seasonDates span',cover).forEach((label,i)=>label.classList.toggle('current',i===month));
+  cover.style.setProperty('--page',month);
+  const leaf=find('.paperTurn',cover);
+  leaf.getAnimations?.().forEach(a=>a.cancel());
+  if(motion()&&leaf.animate)leaf.animate([
+   {transform:'rotateX(0deg)',opacity:1},
+   {transform:'rotateX(67deg)',opacity:1,offset:.61},
+   {transform:'rotateX(108deg)',opacity:0}
+  ],{duration:690,easing:'cubic-bezier(.33,.07,.2,1)'})
+ }
  enterPeriod.textContent=closing?'새해 선물 고르기':(scene==='sunrise'?'정월':periods[periodIndex(index)].name)+' 이야기 보기';
  periodIntro.hidden=false;periodIntro.scrollTop=0;
  periodIntro.focus({preventScroll:true});syncStory();
@@ -7248,6 +7394,8 @@ const chapterInvitations=[
 let waitingForChoice=false;
 function setBoundary(wait){
  waitingForChoice=wait;lookingAtObject=false;
+ seasonRecap.hidden=true;
+ seasonRecap.textContent='';
  storyHint.remove();
  villageHome.classList.toggle('choosing',wait);
  const reading=villageHome.dataset.scene==='period';
@@ -7258,7 +7406,10 @@ function setBoundary(wait){
  if(!storyStep){
   prompt.textContent=matchMedia('(pointer:coarse)').matches?'화면을 누르면 이야기가 시작돼요':'화면을 클릭하면 이야기가 시작돼요'
  }else{
-  // Keep the last frame still. Only the centre invitation is active.
+  // Keep the last shot still. Use its existing caption space for a recap,
+  // so there is no extra screen or additional action to get to the next date.
+  seasonRecap.textContent=seasonNotes[villageHome.dataset.scene]||'';
+  seasonRecap.hidden=!seasonRecap.textContent;
   id('narration').hidden=true;
   pictureButtons.forEach(button=>button.hidden=true);
   villageHome.setAttribute('aria-labelledby','startStory');
