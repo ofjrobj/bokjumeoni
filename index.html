@@ -2511,7 +2511,7 @@ body{overflow-x:clip}
 
 #lunarStory [hidden],#lunarStory[data-month="3"] :is(#lunarPage,.lmText,.lmDetail){display:none!important}
 #lunarStory p{line-height:1.62;margin:.75em 0 0;color:#23415a;font-size:1em;text-align:left}
-#lunarStory .lmGift{background:url('pictures/frame-yearpath.jpg') center /cover no-repeat;aspect-ratio:1.79;border-radius:9px}
+#lunarStory .lmGift{background:var(--gift-picture) center /cover no-repeat;aspect-ratio:1.79;border-radius:9px}
 #lunarStory .lmOriginal{animation:captionArrive .35s both}
 #lunarStory #monthCloseup{display:flex;align-items:center;gap:1em;text-align:left;color:#153b50;line-height:1.6;padding:0;margin:1em 0;background:none;font-size:1em;border-radius:0;cursor:zoom-in}
 #lunarStory .lmSample{width:3.1em;aspect-ratio:30/51;background:url('pictures/book.jpg') 38.34% 22%/2230% auto;box-shadow:0 1px 6px #63371924;border-radius:3px;flex:none}
@@ -6224,7 +6224,9 @@ function showLunarStory(page,title,source,url,dates=false){
   const book=mode===2,modern=mode===3;
   stage.dataset.month=mode;
   if(extra)extra.hidden=mode!==1;
-  find('.lmGift',stage).hidden=mode!==1;
+  const gift=find('.lmGift',stage);
+  gift.hidden=mode!==1;
+  if(mode===1)gift.style.setProperty('--gift-picture',`url("${winterFilms.yearpath[1]}")`);
   find('.lmOriginal',stage).hidden=!book;
   find('.lmText',stage).hidden=mode!==1;
   find('.lmDetail',stage).hidden=!book;
@@ -6563,7 +6565,7 @@ const winterFilms={
 };
 // Make sure a returning class gets the current edition of all films and posters.
 for(const key of Object.keys(winterFilms)){
- winterFilms[key]=winterFilms[key].map(path=>path.startsWith('pictures/')?path+'?cut=5':path)
+ winterFilms[key]=winterFilms[key].map(path=>path.startsWith('pictures/')?path+'?cut=6':path)
 }
 // The observations follow moving objects, never the other way around.
 // Each tuple contains a frame number and two percentages on the full drawing.
