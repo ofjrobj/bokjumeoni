@@ -894,7 +894,7 @@ body{overflow-x:clip}
 #welcome:not([hidden]):not(.opening)+#lessons{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;min-height:var(--lessonSpace);padding:10px 0;max-width:min(85%,1380px);margin:auto}
 #welcome:not([hidden])+#lessons [data-course="0"]{display:none}
 #welcome:not([hidden])+#lessons button{display:flex;flex-direction:column;gap:.25em;align-items:center;justify-content:center;color:#122f60;font-size:clamp(20px,1.82vw,36px);line-height:1.4;font-weight:750;letter-spacing:-.05em;padding:.3em 0;transition:transform .3s,color .25s;animation:eveningText .7s .16s both}
-#welcome:not([hidden])+#lessons [data-course="2"]{animation-delay:.31s}
+#welcome:not([hidden])+#lessons [data-course="1"]{animation-delay:.31s}
 #welcome:not([hidden])+#lessons [data-course="3"]{animation-delay:.46s}
 #welcome:not([hidden])+#lessons span{font-size:max(.62em,13px);letter-spacing:.02em;color:#3364a3;font-weight:650}
 #welcome:not([hidden])+#lessons small{display:block;font-weight:400;font-size:.7em;letter-spacing:-.025em;color:#496687}
@@ -1856,20 +1856,36 @@ body{overflow-x:clip}
 /* Keep a single tray open alongside the three motifs from the first painting. */
 #course .letterDesk .cardPalette{margin:4px 0 10px}
 #course .letterDesk .cardPalette summary{min-height:44px;padding:8px 0;margin:0}
-.cardPalette .artGroups,.cardPalette #extraLayouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.cardPalette .artGroups{padding:3px;background:#eef3f5;border-radius:13px}
-.cardPalette .artGroups button{min-width:0;padding:5px 2px;min-height:44px;font-size:14px;border-radius:10px;background:none;color:#1f4551}
+.cardPalette #extraLayouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.cardPalette .artGroups{display:grid;grid-template-columns:1.32fr 1fr 1.32fr 1fr 1.32fr;gap:2px}
+.cardPalette .artGroups button{min-width:0;padding:5px 0;min-height:44px;font-size:clamp(12px,3.6vw,14px);line-height:1.25;word-break:keep-all;background:none;color:#1f4551}
 .cardPalette .artGroups button[aria-pressed=true]{background:#166369;color:#fff}
 #course .cardPalette .gallery button,.cardPalette #extraLayouts button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:64px;padding:5px 2px;gap:3px;font-size:14px;line-height:1.3;word-break:keep-all}
 #course .cardPalette .gallery canvas{width:min(46px,11vw)}
-#course .cardPalette #palette-nature .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+#course .cardPalette #palette-plants .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:400px){
+ #course .cardPalette :is(#palette-nature,#palette-animals) .gallery{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 .cardPalette #extraLayouts canvas{width:min(90%,78px);height:auto;pointer-events:none}
 #course .letterDesk .artFirst button[aria-pressed=true],.cardPalette #extraLayouts button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #166369}
 #course .cardPalette .hint{margin:8px 0;font-size:13px}
 #kitArea .seasonSample canvas{width:100%;height:auto}
 @media(max-width:370px){
- #course .cardPalette .gallery button,.cardPalette #extraLayouts button,.cardPalette .artGroups button{font-size:13px}
+ #course .cardPalette .gallery button,.cardPalette #extraLayouts button{font-size:13px}
 }
+
+#course .inkOrigin{font-size:13px;line-height:1.5;margin:0 0 6px;color:#405f6c;word-break:keep-all}
+#course .letterDesk .artFirst small{font-size:12px;font-weight:500;color:#416970;font-variant-numeric:tabular-nums}
+#course #inkForms{margin:9px 0 13px;padding:9px 0 4px;border-block:1px solid #b6cdca;scroll-margin-block:calc(var(--desk-offset,54px) + 12px) 12px}
+#inkForms strong{display:block;color:#134e54;font-size:14px;font-weight:650;margin-bottom:5px}
+#inkForms>div{display:grid;grid-template-columns:repeat(var(--across),minmax(0,1fr));gap:3px}
+#course #inkForms button{position:relative;display:grid;justify-items:center;align-content:start;min-width:0;gap:2px;padding:4px 1px 7px;background:#fbfaf6;border:0;border-radius:2px;color:#203e52;font-size:13px;line-height:1.45;word-break:keep-all}
+#inkForms canvas{width:clamp(52px,14vw,82px);max-width:98%;height:auto;pointer-events:none}
+#course #inkForms button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #106166;background:#eaf5f1;color:#07595b}
+#course #inkForms button[aria-pressed=true]:before{content:'';position:absolute;top:6px;left:6px;width:5px;height:9px;border:solid #106166;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#course .studyKit small a{color:#1b5960;font-size:12px;text-underline-offset:3px;text-decoration:underline}
+@media(hover:hover){#course #inkForms button:hover{background:#eef5f3}}
+@media(max-width:410px){#course #inkForms button{font-size:12px}#course .cardPalette .gallery button{font-size:12px}}
 
 /* Shared camera stage. The painting, near branches, falling snow and actors
    have different distances and speeds. Captions stay fixed to the viewport. */
@@ -3413,25 +3429,19 @@ body{overflow-x:clip}
 }
 
 
-/* The film aperture stays fixed. Lettering and museum photos are outside it.
-   Video, plate, cel and target always share the original drawing coordinates. */
+/* The entire viewport is the stage. A single proportional drawing holds
+   the video, its two registered layers and all of the hit targets. */
 #welcome.opening,#giftPrelude{
- --film-bg:#0a1e38;
- --toolbar:calc(clamp(56px,8dvh,88px) + env(safe-area-inset-top));
- --controls:calc((var(--toolbar) - 44px + env(safe-area-inset-top)) / 2);
- --captions:clamp(106px,14dvh,164px);
- --actions:clamp(54px,7.7dvh,82px);
- --action-gap:calc((var(--actions) - 44px) / 2);
- --foot:calc(var(--captions) + env(safe-area-inset-bottom));
- --film-height:calc(100dvh - var(--toolbar) - var(--foot));
- --ratio:calc(1920 / 952);
- --aperture:1.85;
+ --film-bg:#0a1e38;--ratio:calc(1920 / 952);
+ --inset:max(3.1vw,env(safe-area-inset-left),env(safe-area-inset-right),12px);
+ --controls:calc(clamp(6px,2.35dvh,32px) + env(safe-area-inset-top));
+ --foot:calc(clamp(74px,12dvh,128px) + env(safe-area-inset-bottom));
+ --film-height:calc(100dvh - var(--controls) - 54px - var(--foot));
+ --sky:#bcdbee;--ground:#b5cfe8;--focal:50%;--limit:134vw;
  background:var(--film-bg)
 }
-#giftPrelude{--captions:clamp(132px,17dvh,198px)}
 #welcome.opening .vista,#giftPrelude .giftStage{
- inset:var(--toolbar) 0 var(--foot);background:none;
- perspective:none;transition:none;transform:none;scale:none;filter:none
+ inset:0;background:none;perspective:none;transition:none;transform:none;scale:none;filter:none
 }
 #welcome.opening .vista::after,
 #welcome .eveShot:is([data-film],.hamlet)::before,
@@ -3444,23 +3454,44 @@ body{overflow-x:clip}
 #welcome .eveShot:is(.yearpath,.solstice,.room,.lane,.vigil,.sunrise,.fullmoon)[data-film]{--ratio:calc(1920 / 1070)}
 #welcome .eveShot.mat[data-film]{--ratio:calc(1630 / 1080)}
 #welcome .eveShot.flying[data-film]{--ratio:calc(1920 / 992)}
+#welcome.opening .eveShot[data-film],#giftPrelude[open] .giftStage:not(.note,.basket){
+ position:absolute;inset:0;overflow:hidden;width:100%;height:100%;border-radius:0;
+ background:linear-gradient(var(--sky) 0 38%,var(--ground) 62% 100%)
+}
 #welcome.opening .eveShot[data-film] .filmFrame,
 #welcome.opening .eveShot.hamlet .eveView,
-#giftPrelude .giftStage:not(.note,.basket) .giftPlate{
- position:absolute;inset:0;margin:auto;translate:none;
- width:min(100%,calc(var(--ratio) * var(--film-height)));height:auto;
+#giftPrelude[open] .giftStage:not(.note,.basket) .giftPlate{
+ position:absolute;inset:50% auto auto var(--focal);translate:calc(0% - var(--focal)) -50%;margin:0;
+ width:max(100%,min(var(--limit),calc(100dvh * var(--ratio))));height:auto;
  min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:var(--ratio);
  mask:none;animation:none;transform:none;scale:none;filter:none
 }
-#welcome.opening .eveShot[data-film]{
- position:absolute;inset:0;margin:auto;overflow:hidden;
- width:min(100%,calc(var(--film-height) * var(--aperture)));
- height:min(100%,calc(100vw / var(--aperture)));
- border-radius:var(--corner)
+#welcome.opening .eveShot[data-film] .filmFrame{background:none}
+#welcome.opening .eveShot.hamlet{--limit:400vw}
+#welcome .eveShot.neighbour{--focal:27%;--limit:123vw;--sky:#305590;--ground:#d9e5fa}
+#welcome .eveShot.daylight{--sky:#97b6f1;--ground:#d2dff5}
+#welcome .eveShot:is(.yearpath,.flying){--sky:#bde7f9;--ground:#e3f5fe}
+#welcome .eveShot:is(.moon,.lane,.fullmoon){--sky:#0d2c4b;--ground:#daebf9}
+#welcome .eveShot:is(.seesaw,.fullmoon,.pounding){--limit:118vw}
+#welcome .eveShot:is(.solstice,.supper,.sewing,.dumplings,.room,.mat,.sunrise,.prank,.meal){
+ --sky:#624033;--ground:#a16d4c
 }
-#welcome.opening .eveShot[data-film] .filmFrame{
- background:none;inset:50% auto auto 50%;translate:-50% -50%;margin:0;
- width:max(100%,calc(100% * var(--ratio) / var(--aperture)))
+#welcome .eveShot.sunrise[data-film]::before{
+ content:'';display:block;position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(#aac9ec 0 38%,#dfebfd 62% 100%);transition:opacity .45s ease
+}
+#welcome .eveShot.sunrise.snowyYard[data-film]::before{opacity:1}
+@media(prefers-reduced-motion:reduce){#welcome .eveShot.sunrise[data-film]::before{transition:none}}
+#welcome .eveShot:is(.mat,.vigil){--sky:#101f3a;--ground:#513633}
+#giftPrelude .giftStage{--sky:#294956;--ground:#98704e}
+#giftPrelude .giftStage.purse{--sky:#bbdef4;--ground:#b7907a}
+/* Blend the edges into the same sky and ground when a full-height crop
+   would lose a character. No copy of the image or blur behind the film. */
+@media(max-aspect-ratio: 17/10){
+ #welcome.opening .eveShot[data-film] .filmFrame,
+ #giftPrelude[open] .giftStage:not(.note,.basket) .giftPlate{
+  mask-image:linear-gradient(transparent,#000 9% 91%,transparent)
+ }
 }
 #welcome.opening .eveShot[data-film].outgoing{
  z-index:2;visibility:visible;opacity:1;pointer-events:none
@@ -3493,32 +3524,11 @@ body{overflow-x:clip}
 #periodIntro figure:has(.paintedFilm,.filmStack) img{display:none}
 #giftPrelude .giftControls,#welcome.opening .eveControls,#welcome.opening #storyWhen,
 #giftPrelude[open] p#storyTag{top:var(--controls)}
-/* A shared 1.85:1 picture window. Size the picture first, then align the
-   date, controls, subtitles and action to its edges. The poster and the
-   exhibition pages keep their own layout. */
-#welcome.opening:has(.running[data-film]),#giftPrelude[open]:has(.giftStage){
- --rail:clamp(64px,10dvh,94px);
- --captions:clamp(92px,14dvh,144px);
- --gutter:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right),12px);
- --available:calc(100dvh - var(--rail) - var(--captions) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
- --window-w:min(1800px,100vw - 2 * var(--gutter),var(--available) * var(--aperture));
- --film-height:calc(var(--window-w) / var(--aperture));
- --inset:calc((100vw - var(--window-w)) / 2);
- --air:calc((var(--available) - var(--film-height)) / 2);
- --toolbar:calc(var(--air) + var(--rail) + env(safe-area-inset-top));
- --controls:calc(var(--toolbar) - var(--rail) / 2 - 22px);
- --foot:calc(var(--air) + var(--captions) + env(safe-area-inset-bottom));
- --corner:4px
-}
+/* Documents retain their original proportions and remain fully visible. */
+#giftPrelude:has(.giftStage){--foot:calc(clamp(96px,14dvh,160px) + env(safe-area-inset-bottom))}
 #giftPrelude.giftBreak .presents figure{animation:none}
 #giftPrelude p#storyTag[tabindex="-1"]:focus{outline:none}
-#giftPrelude[open] .giftStage{
- inset-inline:var(--inset);border-radius:var(--corner)
-}
-#giftPrelude[open] .giftStage:not(.note,.basket) .giftPlate{
- inset:50% auto auto 50%;translate:-50% -50%;margin:0;
- width:calc(var(--film-height) * var(--ratio))
-}
+#giftPrelude[open] .giftStage:is(.note,.basket){inset:calc(var(--controls) + 54px) 0 var(--foot)}
 #giftPrelude[open] .giftStage.note .openLetter{
  width:min(94%,calc((var(--film-height) - 54px) * 815 / 469));margin-top:30px
 }
@@ -3547,10 +3557,11 @@ body{overflow-x:clip}
 #giftPrelude[open]:has(.giftStage) .giftControls button:focus-visible,
 #welcome.opening:has(.running[data-film]) .eveControls button:focus-visible{outline-color:#efc77d}
 #welcome.opening #narration,#giftPrelude[open] .giftWords{
- position:absolute;top:calc(100% - var(--foot));bottom:auto;
- left:var(--inset,0);width:var(--window-w,100%);margin:0;
+ position:absolute;top:auto;bottom:0;
+ left:var(--inset);width:calc(100% - 2 * var(--inset));margin:0;
  display:flex;flex-direction:column;align-items:center;justify-content:center;
- height:var(--captions);padding:0;text-shadow:none
+ min-height:var(--foot);padding:0 0 env(safe-area-inset-bottom);pointer-events:none;
+ text-shadow:0 1px 6px #06152c99
 }
 #welcome.opening #narration[hidden]{display:none}
 #welcome.opening #narration p,#giftPrelude[open] .giftWords p{margin:0}
@@ -3565,7 +3576,7 @@ body{overflow-x:clip}
 #giftPrelude[open] .giftWords .filmLine{text-wrap:pretty}
 #giftPrelude[open] .storyCredit{margin:0;color:#b6cbe0;letter-spacing:-.012em;font-size:clamp(12px,1.06vw,17px)}
 #giftPrelude[open]:has(.giftStage) #nextGift{
- top:calc(100% - var(--foot) + var(--captions) / 2);left:auto;right:var(--inset);
+ top:calc(100% - var(--foot) / 2 - env(safe-area-inset-bottom) / 2);left:auto;right:var(--inset);
  bottom:auto;translate:0 -50%;z-index:3;border-radius:4px
 }
 #giftPrelude[open]:has(.giftStage).giftBreak #nextGift,
@@ -3579,48 +3590,48 @@ body{overflow-x:clip}
  content:'';width:.42em;height:.42em;rotate:45deg;border:solid currentColor;border-width:1.8px 1.8px 0 0
 }
 #giftPrelude[open]:has(.giftStage) #nextGift:hover{background:white}
-#welcome.opening:has(.running[data-film]):has(#readAhead:focus-visible) #narration{
- height:calc(var(--captions) - var(--actions))
+/* The upper and lower washes are independent of the drawing. */
+#welcome.opening:is([data-scene=hamlet],:has(.running[data-film])) .vista::after,
+#giftPrelude[open] .giftStage:not(.note,.basket)::after{
+ content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:linear-gradient(#031427b0,transparent max(16%,calc(var(--controls) + 76px))),
+            linear-gradient(0deg,#05162de8,#071b35a8 calc(var(--foot) * .75),transparent calc(var(--foot) * 1.85))
 }
+#welcome.opening #readAhead:focus-visible{top:auto;bottom:max(4px,env(safe-area-inset-bottom))}
+#welcome.opening:has(.running[data-film]):has(#readAhead:focus-visible) #narration{bottom:52px}
 @media(prefers-reduced-motion:reduce){
  #welcome .eveShot{transition:none}
- #welcome.opening:has(.running[data-film]) #narration{height:calc(var(--captions) - var(--actions))}
-}
-@media(max-aspect-ratio:1/1){
- #welcome.opening #openingTitle{font-size:clamp(20px,5.35vw,36px)}
+ #welcome.opening:has(.running[data-film]) #narration{bottom:52px}
+ #welcome.opening:has(.running[data-film]) #readAhead{top:auto;bottom:max(4px,env(safe-area-inset-bottom))}
 }
 @media(max-width:720px) and (min-height:511px), (max-aspect-ratio:1/1){
- #welcome.opening:has(.running[data-film]){--captions:140px;--actions:54px}
- #giftPrelude[open]:has(.giftStage){--captions:172px}
- #welcome.opening:has(.running[data-film]) #narration,
+ #welcome.opening{--foot:calc(19dvh + env(safe-area-inset-bottom))}
+ #giftPrelude[open]:has(.giftStage){--foot:calc(max(168px,24dvh) + env(safe-area-inset-bottom))}
  #giftPrelude[open] .giftWords{
-  justify-content:flex-start;padding:clamp(16px,2.7dvh,26px) 4px 0;align-items:center;text-align:center
+  padding:8px 5px calc(56px + env(safe-area-inset-bottom));align-items:center;text-align:center
  }
  #giftPrelude[open] .giftWords p{font-size:clamp(16px,4.4vw,21px)}
  #giftPrelude[open] .giftWords .filmLine{text-wrap:balance}
  #giftPrelude[open] .storyCredit{font-size:clamp(11px,3.1vw,14px)}
  #giftPrelude[open]:has(.giftStage) #nextGift{
-  left:50%;right:auto;translate:-50% 0;top:calc(100% - var(--foot) + 111px)
+  left:50%;right:auto;translate:-50% 0;top:auto;bottom:max(16px,env(safe-area-inset-bottom))
  }
- #welcome.opening:has(.running[data-film]) #readAhead{bottom:calc(var(--foot) - 132px)}
 }
 @media(max-width:380px){
  #welcome.opening #storyWhen span,#giftPrelude[open] p#storyTag{font-size:13px;gap:.42em}
  #welcome.opening #storyWhen span::before{display:none}
 }
 @media(max-height:510px) and (orientation:landscape){
- #welcome.opening,#giftPrelude{--toolbar:calc(52px + env(safe-area-inset-top));--captions:84px;--actions:50px}
- #welcome.opening[data-scene=hamlet]{--captions:78px}
- #welcome.opening #openingTitle{font-size:clamp(18px,5.75dvh,27px)}
- #welcome.opening:has(.running[data-film]),#giftPrelude[open]:has(.giftStage){--rail:54px;--captions:76px}
+ #welcome.opening,#giftPrelude{--controls:max(2px,env(safe-area-inset-top));--foot:calc(52px + env(safe-area-inset-bottom))}
+ #giftPrelude[open]:has(.giftStage){--foot:calc(64px + env(safe-area-inset-bottom))}
  #giftPrelude[open] .storyCredit{display:none}
- #giftPrelude[open] .giftWords{padding:0 140px 0 0;text-align:left;justify-content:center;align-items:flex-start}
+ #giftPrelude[open] .giftWords{padding-right:128px;text-align:left;justify-content:center;align-items:flex-start}
  #giftPrelude[open] .giftWords p{font-size:clamp(14px,3.9dvh,18px)}
  #giftPrelude[open]:has(.giftStage).giftBreak #nextGift,
  #giftPrelude[open]:has(.giftStage) #nextGift:focus-visible{font-size:13px;padding-inline:.95em;gap:.5em}
 }
 
-/* The two canvases and original movie share a viewport, including letterboxing. */
+/* Scenery, stationary figures and the moving foreground share the video's aspect ratio. */
 .filmStack,.filmStack>canvas{
  position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 }
@@ -3717,13 +3728,13 @@ body{overflow-x:clip}
 }
 #giftPrelude .giftControls{position:absolute;right:max(3vw,10px,env(safe-area-inset-right))}
 #welcome.opening .eveControls{gap:0;right:max(var(--edge),env(safe-area-inset-right))}
-#welcome .eveControls button,#giftPrelude .giftControls :is(#pauseGift,#leaveGift,#giftAgain){
+#welcome .eveControls button,#giftPrelude .giftControls :is(#pauseGift,#leaveGift,#giftAgain,#giftSound){
  position:static;min-width:44px;width:44px;height:44px;min-height:44px;
  padding:0;border-radius:4px;box-shadow:none;
  background:transparent;color:inherit;text-decoration:none;
  -webkit-backdrop-filter:none;backdrop-filter:none
 }
-#welcome .eveControls button:enabled:hover,#giftPrelude .giftControls button:is(#pauseGift,#leaveGift,#giftAgain):hover{background:#fff}
+#welcome .eveControls button:enabled:hover,#giftPrelude .giftControls button:is(#pauseGift,#leaveGift,#giftAgain,#giftSound):hover{background:#fff}
 #welcome .eveControls svg,#giftPrelude .giftControls svg{
  display:block;width:20px;height:20px;margin:auto;pointer-events:none;
  stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9;fill:none
@@ -3902,7 +3913,7 @@ body{overflow-x:clip}
  color:#e4f0fd;box-shadow:none;background:none
 }
 #welcome[data-scene=period] .eveControls button:hover{color:white;background:#ffffff1c}
-#giftPrelude .giftControls :is(#leaveGift,#pauseGift,#giftAgain),
+#giftPrelude .giftControls :is(#leaveGift,#pauseGift,#giftAgain,#giftSound),
 #welcome .eveControls button{border-radius:4px}
 #welcome:not(.opening) .eveControls{box-shadow:none;background:#f5fbffcf}
 #welcome.opening[data-scene=hamlet] #startStory span{top:50%}
@@ -3919,23 +3930,38 @@ body{overflow-x:clip}
  background:#f8f3e7;box-shadow:0 3px #c8c0af,0 5px #ece7d9,0 7px #bfb9ad;
  perspective:1300px;color:#183854
 }
-#periodIntro:not([data-period=summary]) figure img{
- border-radius:0;width:100%;height:auto;max-height:none;display:block;aspect-ratio:1.85;object-fit:cover
+#periodIntro:not([data-period=summary]) .summaryScene{display:none}
+#periodIntro:not([data-period=summary]) .periodLayout{
+ width:min(91%,1440px);grid-template-columns:1.2fr 1fr;gap:5%;
+ font-size:clamp(15px,min(1.36vw,2.5dvh),21px)
+}
+#periodIntro:not([data-period=summary]) h2{font-size:2.25em}
+#periodIntro:not([data-period=summary]) #enterPeriod{
+ background:none;color:#ffdfa1;padding:.45em 0;text-align:left;line-height:1.5;
+ word-break:keep-all;text-wrap:balance;white-space:normal;max-width:100%;
+ font-size:1em;font-weight:650
+}
+#periodIntro:not([data-period=summary]) #enterPeriod:hover{text-decoration:underline;text-underline-offset:.3em}
+#enterPeriod::after{flex:none}
+#periodIntro .seasonDates{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.48em;
+ font-size:.9em;text-align:center;color:#405367
+}
+#periodIntro .seasonDates video{
+ display:block;aspect-ratio:768/416;width:100%;height:auto;max-height:none;
+ object-fit:cover;pointer-events:none;border-radius:0
+}
+#periodIntro .seasonDates span{
+ display:block;position:relative;padding-block:.43em .5em;line-height:1.4
+}
+#periodIntro .seasonDates .current span{font-weight:750;color:#942f21}
+#periodIntro .seasonDates .current span::after{
+ content:'';position:absolute;bottom:0;height:3px;width:28%;left:36%;background:currentColor
 }
 #periodIntro:not([data-period=summary]) figure::before{
  position:absolute;content:'';z-index:2;inset:-.44em 0 auto;height:.98em;pointer-events:none;
  background:linear-gradient(90deg,transparent 0 15%,#b3844e 15% 16%,transparent 16% 84%,#b3844e 84% 85%,transparent 85%)
 }
-#periodIntro .seasonDates{
- position:relative;display:grid;grid-template-columns:repeat(4,1fr);
- align-items:center;line-height:1.45;text-align:center;font-size:.93em;
- padding-block:.92em .84em;letter-spacing:-.025em;white-space:nowrap;color:#586772
-}
-#periodIntro .seasonDates::after{
- position:absolute;content:'';height:3px;width:25%;bottom:0;
- left:calc(25% * var(--page));background:#a33c2d
-}
-#periodIntro .seasonDates .current{font-weight:750;color:#952f20}
 #periodIntro .paperTurn{
  position:absolute;inset:0;pointer-events:none;opacity:0;transform-origin:center top;
  background:linear-gradient(#e9e2d4,#fcf8ee 13%,#fcf8ee 85%,#e3d9c6);backface-visibility:hidden
@@ -3949,29 +3975,111 @@ body{overflow-x:clip}
  font:2em/1.4 HyeanGungseo,serif;writing-mode:vertical-rl;background:#fcf8ee;border:1px solid #84704b
 }
 #welcome.opening #seasonRecap:not([hidden]){
- position:absolute;z-index:2;left:var(--inset);top:calc(100% - var(--foot));
- margin:0;width:var(--window-w);height:var(--captions);padding-inline:1%;
+ position:absolute;z-index:2;left:var(--inset);bottom:0;
+ margin:0;width:calc(100% - 2 * var(--inset));min-height:var(--foot);
  display:flex;align-items:center;justify-content:center;text-align:center;
  text-wrap:balance;word-break:keep-all;letter-spacing:-.025em;
- font-size:clamp(16px,min(1.68vw,2.86dvh),31px);font-weight:550;
- line-height:1.55;color:#f4f7fb;pointer-events:none
+ font-size:clamp(16px,min(1.52vw,2.75dvh),26px);font-weight:550;
+ padding:4px 1% max(4px,env(safe-area-inset-bottom));
+ line-height:1.55;color:white;pointer-events:none;text-shadow:0 1px 6px #06152c99
 }
+#welcome.opening[data-scene=hamlet]{
+ --foot:calc(clamp(118px,22dvh,240px) + env(safe-area-inset-bottom))
+}
+#welcome.opening[data-scene=hamlet] #openingTitle{
+ font-size:clamp(21px,min(2.55vw,4.2dvh),42px);line-height:1.35;font-weight:650
+}
+#welcome.opening[data-scene=hamlet] #openingTitle small{
+ color:#e2effa;font-weight:450;font-size:clamp(13px,1.12vw,17px);margin-top:.55em
+}
+#welcome.opening #startStory{font-size:clamp(14px,1.18vw,18px);font-weight:540}
+#welcome.opening #narration p{
+ font-size:clamp(16px,min(1.56vw,2.75dvh),26px);line-height:1.52;word-break:keep-all
+}
+#giftPrelude[open] .giftWords p{font-size:clamp(16px,min(1.54vw,2.62dvh),25px);line-height:1.5}
+#welcome.opening #narration{pointer-events:none}
 @media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){
  #periodIntro:not([data-period=summary]) figure{
-  width:min(100%,51dvh);margin:0 auto .4em;font-size:clamp(13px,3.8vw,18px)
+  width:min(100%,48dvh);margin:0 auto .35em;font-size:clamp(13px,3.8vw,17px)
  }
- #periodIntro:not([data-period=summary]) .periodLayout{padding-top:calc(60px + env(safe-area-inset-top));padding-bottom:24px;gap:3.4dvh}
- #periodIntro .seasonDates{font-size:1em}
- #welcome.opening #seasonRecap:not([hidden]){align-items:flex-start;padding:clamp(16px,2.7dvh,26px) 2% 0}
+ #periodIntro:not([data-period=summary]) .periodLayout{
+  width:min(88%,32em);grid-template-columns:1fr;gap:3dvh;
+  padding:calc(62px + env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));
+  font-size:clamp(15px,1.9dvh,20px)
+ }
+ #periodIntro:not([data-period=summary]) h2{font-size:1.85em}
+ #periodIntro:not([data-period=summary]) .periodLayout ul{margin-bottom:.55em}
+ #welcome.opening[data-scene=hamlet] #openingTitle{font-size:clamp(19px,5.25vw,32px)}
+ #welcome.opening #narration p,#welcome.opening #seasonRecap:not([hidden]){font-size:clamp(16px,4.25vw,21px)}
+}
+@media(orientation:portrait) and (max-height:730px){
+ #periodIntro:not([data-period=summary]) .periodLayout{padding-top:50px;gap:14px;font-size:14px}
+ #periodIntro:not([data-period=summary]) figure{width:min(100%,42dvh)}
+ #periodIntro:not([data-period=summary]) h2{font-size:1.5em;display:inline-block;margin-left:.4em}
+ #periodIntro:not([data-period=summary]) small{display:inline-block}
+ #periodIntro:not([data-period=summary]) .periodLayout ul{margin:.45em 0 .3em;padding-top:.4em}
+ #periodIntro .seasonDates span{padding-block:.25em}
 }
 @media(max-height:680px) and (orientation:landscape){
- #periodIntro:not([data-period=summary]) figure{width:min(100%,102dvh);margin-inline:auto;font-size:clamp(12px,2.5dvh,15px)}
+ #periodIntro:not([data-period=summary]) figure{width:min(100%,95dvh);margin-inline:auto;font-size:clamp(12px,2.5dvh,15px)}
+ #periodIntro:not([data-period=summary]) .periodLayout{font-size:14px}
 }
-@media(max-height:490px) and (orientation:landscape){
+@media(max-height:510px) and (orientation:landscape){
  #periodIntro:not([data-period=summary]) figure{padding:.38em .38em 0}
  #periodIntro .seasonDates{font-size:12px}
- #periodIntro:not([data-period=summary]) .periodLayout{padding-top:54px}
- #welcome.opening #seasonRecap:not([hidden]){font-size:14px;line-height:1.4}
+ #periodIntro:not([data-period=summary]) .periodLayout{
+  width:94%;grid-template-columns:38% 1fr;gap:4%;padding:48px 0 4px;font-size:13px
+ }
+ #periodIntro:not([data-period=summary]) h2{font-size:1.45em}
+ #periodIntro:not([data-period=summary]) .periodLayout ul{margin:.4em 0 .25em;padding-top:.4em}
+ #welcome.opening #narration p,#welcome.opening #seasonRecap:not([hidden]),#giftPrelude[open] .giftWords p{font-size:14px;line-height:1.4}
+ #welcome.opening[data-scene=hamlet]{--foot:calc(80px + env(safe-area-inset-bottom))}
+ #welcome.opening[data-scene=hamlet] #openingTitle small{margin-top:.25em}
+}
+/* Snow crosses the landscape on its own plane and never drifts over an interior. */
+@media(prefers-reduced-motion:no-preference){
+ #welcome.opening:is([data-scene=hamlet],[data-scene=daylight],[data-scene=neighbour],[data-scene=lane],[data-scene=seesaw],[data-scene=blessings]) .vista>.snow{
+  display:block;z-index:2;opacity:.92
+ }
+ #welcome.opening .vista>.snow i,#welcome.opening[data-scene=hamlet] .vista>.snow i{
+  top:-4%;width:min(.38vw,var(--w));min-width:2px;height:auto;aspect-ratio:1;
+  animation-name:winterFlake;animation-timing-function:linear;animation-iteration-count:infinite;
+  filter:none;box-shadow:none;scale:1
+ }
+ #welcome.opening.choosing:not(.paused) .vista>.snow i{animation-play-state:running!important}
+ @keyframes winterFlake{
+  0%{transform:translate(0,0);opacity:0}
+  12%{opacity:.92}
+  48%{transform:translate(-2vw,50dvh)}
+  85%{opacity:.6}
+  100%{transform:translate(1vw,108dvh);opacity:0}
+ }
+}
+
+#giftSound[aria-pressed=false] .playing,#giftSound[aria-pressed=true] .quiet{display:none}
+@media(max-width:380px){
+ #giftPrelude[open]:has(#giftSound) p#storyTag::before{display:none}
+}
+@media(min-aspect-ratio:19/10){
+ #welcome.opening .eveShot[data-film].fullmoon .filmFrame{top:calc(50% + clamp(0px,27.86vw - 50dvh,4dvh))}
+ #giftPrelude[open] .giftStage.purse.lower .giftPlate{top:calc(50% + clamp(0px,24.79vw - 50dvh,2dvh))}
+}
+@media(prefers-reduced-motion:reduce) and (orientation:landscape){
+ #welcome.opening:has(.running[data-film]) #readAhead{
+  left:auto;right:var(--inset);translate:none;bottom:calc((var(--foot) - 44px) / 2)
+ }
+ #welcome.opening:has(.running[data-film]) #narration,
+ #welcome.opening:has(.running[data-film]):has(#readAhead:focus-visible) #narration{
+  bottom:0;padding-right:104px
+ }
+}
+
+/* The month, historical gift and classroom activity share one target. */
+#welcome:not([hidden])+#lessons button[data-course]:not([data-course="0"]){gap:.15em;padding-block:3px}
+#welcome:not([hidden])+#lessons button[data-course] span{color:#206366;font-weight:600;letter-spacing:-.02em}
+@media(max-height:480px) and (orientation:landscape){
+ #welcome:not([hidden])+#lessons button[data-course]:not([data-course="0"]){font-size:16px;line-height:1.3;gap:2px}
+ #welcome:not([hidden])+#lessons button[data-course] :is(span,small){font-size:12px}
 }
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -4043,7 +4151,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <div class="snow"></div>
  </div>
  <div id="narration" aria-live="polite" aria-atomic="true">
-  <h1 id="openingTitle" data-place="hamlet" data-time="">조선 시대 연말은 어떤 모습이었을까?<small>“다온”과 함께 연말을 즐기러 가 볼까요?</small></h1>
+  <h1 id="openingTitle" data-place="hamlet" data-time="">조선 시대 연말은 어떤 모습이었을까?<small>다온이와 함께 동지부터 정월까지 가 볼까요?</small></h1>
   <p data-time="음력 11월|동짓달" data-place="daylight" hidden>
    <span class="filmLine">오늘은 <b>동지</b>. 벌써 해가 산 너머로 숨는다.</span>
    <span class="filmLine" hidden>이렇게 긴 밤엔 무얼 하면 좋을까?</span>
@@ -4148,17 +4256,20 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <section id="periodIntro" tabindex="-1" hidden>
   <div class="periodLayout">
    <figure>
-    <img alt="">
-    <figcaption class="seasonDates" aria-hidden="true">
-     <span>동지</span><span>섣달</span><span>섣달그믐</span><span>정월</span>
-    </figcaption>
+    <img class="summaryScene" alt="">
+    <div class="seasonDates" role="list" aria-label="겨울 이야기 순서">
+     <div role="listitem"><video muted playsinline disablepictureinpicture preload="none" aria-hidden="true" data-clip="pictures/leaf-daylight.mp4" data-film-key="daylight"></video><span>동지</span></div>
+     <div role="listitem"><video muted playsinline disablepictureinpicture preload="none" aria-hidden="true" data-clip="pictures/leaf-flying.mp4" data-film-key="flying"></video><span>섣달</span></div>
+     <div role="listitem"><video muted playsinline disablepictureinpicture preload="none" aria-hidden="true" data-clip="pictures/leaf-lane.mp4" data-film-key="lane"></video><span>섣달그믐</span></div>
+     <div role="listitem"><video muted playsinline disablepictureinpicture preload="none" aria-hidden="true" data-clip="pictures/leaf-sunrise.mp4" data-film-key="sunrise"></video><span>정월</span></div>
+    </div>
     <div class="paperTurn" aria-hidden="true"></div>
    </figure>
    <div>
     <div data-chapter="daylight" hidden>
      <small>음력 11월 · 양력 12월 22일 무렵</small>
      <h2>동지</h2>
-     <p>조선의 연말 이야기는 <b>동지</b>부터 시작해요.<br>일&nbsp;년 중 밤이 가장 길고 낮이 가장 짧은 날이에요.</p>
+     <p><b>동지</b>는 일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요.</p>
      <ul>
       <li>새해 달력인 <b>책력</b>을 주고받았어요.</li>
       <li>팥죽을 쑤어 이웃과 나눠 먹었어요.</li>
@@ -4167,9 +4278,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <div data-chapter="flying" hidden>
      <small>음력 12월</small>
      <h2>섣달</h2>
-     <p>섣달은 한 해의 마지막 달이에요.<br>집집마다 새해 첫날인 설을 준비했어요.</p>
+     <p>섣달은 한 해의 마지막 달이에요.<br>사람들은 새해 첫날인 설을 준비했어요.</p>
      <ul>
-      <li>아이들은 겨울바람에 연을 날렸어요.</li>
+      <li>섣달부터 연을 날리기 시작했어요.</li>
       <li>설날에 입을 새 옷인 <b>설빔</b>을 마련했어요.</li>
       <li>장에서 재료를 사서 만두와 떡을 만들었어요.</li>
      </ul>
@@ -4181,7 +4292,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      <ul>
       <li>어른들께 한 해의 마지막 절인 <b>묵은세배</b>를 드렸어요.</li>
       <li>등불을 밝히고 밤새 새해를 기다렸어요.</li>
-      <li>온 가족이 모여 윷놀이도 했어요.</li>
+      <li>윷놀이를 하며 밤을 새우기도 했어요.</li>
      </ul>
     </div>
     <div data-chapter="sunrise" hidden>
@@ -4216,8 +4327,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <button class="readStep" id="readBack" aria-keyshortcuts="ArrowLeft">이전 장면</button>
  <button class="readStep" id="readAhead" aria-keyshortcuts="ArrowRight">계속 보기</button>
  <div id="giftQuestion" hidden>
-  <p>동지에는 팥죽을, 설날에는 덕담을 나눴어요.</p>
-  <h1>연말에는 어떤 선물을 <br>주고받았을까?</h1>
+  <h1>새해를 맞아 무엇을<br>주고받았을까?</h1>
  </div>
  <audio id="eveMusic" class="seasonSong" loop preload="none" src="winter-1.mp3"></audio>
  <audio class="seasonSong" loop preload="none" src="winter-2.mp3"></audio>
@@ -4241,9 +4351,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <nav id="lessons" aria-label="만들고 싶은 선물 고르기">
  <strong id="lessonTitle" hidden></strong>
  <button data-course="0" aria-label="처음으로" title="처음으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></svg></button>
- <button data-course="1"><strong>세화와 세의</strong><small>새해 카드 만들기</small></button>
- <button data-course="2"><strong>동지책력</strong><small>한글 책력 만들기</small></button>
- <button data-course="3"><strong>복주머니</strong><small>덕담 담아 꾸미기</small></button>
+ <button data-course="2"><span>동지 무렵</span><strong>동지책력</strong><small>한글 책력 만들기</small></button>
+ <button data-course="1"><span>섣달부터 설까지</span><strong>세화와 세의</strong><small>새해 카드 만들기</small></button>
+ <button data-course="3"><span>정월 초</span><strong>복주머니</strong><small>덕담 담아 꾸미기</small></button>
 </nav>
 <div id="course" hidden>
 <section class="season first">
@@ -4280,7 +4390,7 @@ document.addEventListener('click',window.openingClick);
   <div class="lmReading">
    <h2 id="lunarTitle"></h2>
    <div class="lmText">
-    <p>친척과 이웃이 새해 농사일을 미리 준비할 수 있도록 달력을 선물했어요.</p>
+    <p>새해에 중요한 날과 농사철을 미리 살필 수 있도록 달력을 선물했어요. 멀리 사는 친척에게 안부도 전했지요.</p>
     <p>동지 무렵에는 새해 달력을 책으로 엮은 <b>책력</b>을 주고받았어요. 거기에 적힌 절기를 보고 씨 뿌릴 때를 가늠했지요.</p>
    </div>
    <div class="lmDetail" hidden>
@@ -4543,22 +4653,22 @@ document.addEventListener('click',window.openingClick);
     <div class="thread">
      <article><small>신라와 고려</small><h3>허리에 찬 작은 주머니</h3>
      <p>옛 한복에는 호주머니가 없어 허리에 주머니를 찼어요. 신라의 혜공왕도 어릴 적 비단 주머니를 즐겨 찼대요.</p>
-     <details class="record"><summary>고려에서 향주머니를 많이 찬 사람은 어떻게 보였을까요?</summary>
-      <p>비단 향주머니를 많이 찬 여성을 보면 부유한 집안 사람이라고 여겼대요.</p>
+     <details class="record"><summary>고려의 귀부인들은 무엇을 자랑했을까요?</summary>
+      <p>향주머니를 여러 개 차고 다니는 것을 자랑으로 여겼대요.</p>
       <a target="_blank" rel="noopener" href="https://db.history.go.kr/goryeo/level.do?levelId=cnkd_020_0020">서긍, 《고려도경》 권20 〈귀부인〉</a></details></article>
      <article><small>1485년 · 조선 성종</small><h3>성종이 건넨 자주색 비단 주머니</h3>
      <p>《국조사》에는 성종에게 주머니를 받은 관리들이 나와요. 왕의 말과 행동을 기록하던 사관도 그중 한 사람이었어요.</p>
      <details class="record"><summary>‘자단’은 무슨 뜻일까요?</summary>
       <p>자단은 자주색 비단이에요. 《국조사》에서는 이 비단으로 만든 주머니를 ‘자단 주머니’라고 불렀어요.</p>
       <a target="_blank" rel="noopener" href="https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_p111r_0010_0100_0130">《국조사》 성종 16년 국역</a></details></article>
-     <article><small>1782년 · 조선 정조</small><h3>두 주머니에 담은 풍년의 바람</h3>
-     <p>음력 1월 2일, 정조는 새해 인사를 하러 온 신하들에게 ‘해자낭’을 나눠 주었어요.</p>
-     <p>해자낭은 해낭과 자낭이라는 두 비단 주머니를 함께 부르는 이름이에요. 풍년을 바라며 곡식의 씨를 태워 넣기도 했지요.</p>
-     <details><summary>그림에서 해낭과 자낭을 찾아볼까요?</summary><p>둥근 쪽이 해낭, 길쭉한 쪽이 자낭이에요. 《동국세시기》에 나온 두 주머니를 그린 그림이에요. 새해 첫 돼지날에 만든 주머니를 해낭, 첫 쥐날에 만든 주머니를 자낭이라고 불렀어요.</p><a target="_blank" rel="noopener" href="https://dh.aks.ac.kr/sillokwiki/index.php/%ED%95%B4%EC%9E%90%EB%82%AD%28%E4%BA%A5%E5%AD%90%E5%9B%8A%29">조선왕조실록사전 〈해자낭〉</a> · <a target="_blank" rel="noopener" href="https://sillok.history.go.kr/id/kva_10601002_002">《정조실록》 정조 6년</a></details></article>
+     <article><small>1782년 · 조선 정조</small><h3>정조가 나눠 준 해자낭</h3>
+     <p>음력 1월 2일, 정조는 옛 관례를 되살려 신하들에게 ‘해자낭’을 나눠 주었어요.</p>
+     <p>해자낭은 해낭과 자낭이라는 두 비단 주머니를 함께 부르는 이름이에요.</p>
+     <details><summary>그림에서 해낭과 자낭을 찾아볼까요?</summary><p>둥근 쪽이 해낭, 길쭉한 쪽이 자낭이에요. 《동국세시기》의 설명을 읽고 그 모습을 상상해 그렸어요. 새해 첫 돼지날에 만든 주머니를 해낭, 첫 쥐날에 만든 주머니를 자낭이라고 불렀어요.</p><a target="_blank" rel="noopener" href="https://dh.aks.ac.kr/sillokwiki/index.php/%ED%95%B4%EC%9E%90%EB%82%AD%28%E4%BA%A5%E5%AD%90%E5%9B%8A%29">조선왕조실록사전 〈해자낭〉</a> · <a target="_blank" rel="noopener" href="https://sillok.history.go.kr/id/kva_10601002_002">《정조실록》 정조 6년</a></details></article>
      <article><small>1819년 · 조선 순조</small><h3>나비처럼 술을 늘어뜨린 주머니</h3>
      <p>궁중에서는 주머니에 실 장식인 ‘술’을 길게 달았어요. 김매순은 그 모습을 큰 나비에 빗댔어요.</p>
      <details class="record"><summary>어디가 나비 날개처럼 보였을까요?</summary>
-     <p>주머니 아래로 길게 늘어진 실 장식인 ‘술’이에요. 걸을 때마다 술이 나비 날개처럼 흔들리는 모습을 떠올려 보세요.</p>
+     <p>주머니 아래로 길게 늘어진 실 장식인 ‘술’이에요.</p>
      <a href="https://kyudb.snu.ac.kr/book/text.do?book_cd=GA00031_00&amp;vol_no=0001" target="_blank" rel="noopener">서울대 규장각 《열양세시기》</a></details></article>
      <article><small>가정의 선물 풍습</small><h3>설 무렵과 첫돌, 회갑에</h3>
      <p>설 무렵에는 아이나 친척에게 복주머니를 선물했어요. 아이가 넉넉하게 살길 바라며 쌀·깨·조·팥을 담아 옷고름에 달아 주기도 했지요.</p>
@@ -4712,11 +4822,17 @@ function navState(i){$('prev').hidden=false;$('prev').setAttribute('aria-label',
 $('start').onclick=()=>route(stage);
 $('seePouch').onclick=()=>study($('seePouch').firstElementChild.src,'영친왕비 쌍학무늬 두루주머니','이렇게 밑단이 둥근 주머니를 두루주머니라고 해요. 붉은 비단 위에 금실로 학과 구름을 수놓고, 입구에 일곱 개의 주름을 잡았어요. 양옆에는 남색 끈을 꿰어 매듭을 지었어요.','학의 날개에는 깃털이 길게 뻗었고, 구름 끝은 돌돌 말렸어요. 금실을 따라가 보세요.',365955,'궁중219');
 $('seeLetter').onclick=()=>study($('seeLetter').firstElementChild.src,'수 글자를 수놓은 귀주머니','양옆이 귀처럼 뾰족해 귀주머니라고 불러요. 위쪽의 ‘수’ 글자는 오래 살라는 덕담이에요. 아래쪽에는 봉황 두 마리가 마주 보고 있어요.','주머니를 묶어도 잘 보이게 하려면 글자를 어디에 수놓을까요?',366022,'궁중222');
+function grainTraditions(){
+ const family=selected.filter(x=>x!=='볶은 콩');
+ const customs=[];
+ if(family.length)customs.push('집에서는 '+family.join('·')+' 같은 곡식을 아이의 주머니에 담아 먹을 것이 넉넉하기를 빌었어요.');
+ if(selected.includes('볶은 콩'))customs.push('궁중에서는 나쁜 기운을 막고 복을 빌려고 볶은 콩을 붉은 종이에 싸서 주머니에 넣었어요.');
+ return customs.join(' ')
+}
 function grainStory(n){
  const el=$('grainStory');
  if(!n)el.textContent='쌀이나 깨 같은 곡식을 담아 한 해 동안 먹을 것이 넉넉하기를 빌었어요.';
- else if(n==='볶은 콩')el.textContent='궁중에서는 볶은 노란 콩을 붉은 종이에 싸서 넣기도 했어요. 새해 첫 돼지날이나 첫 쥐날에 복주머니를 차면 나쁜 기운을 물리치고 복이 온다고 믿었어요.';
- else el.textContent='집에서는 '+selected.filter(x=>x!=='볶은 콩').join('·')+' 같은 곡식을 넣어 아이의 옷고름에 달아 줬어요. 한 해 동안 먹을 것이 넉넉하기를 빈 거예요.';
+ else el.textContent=grainTraditions();
  if(!reduced())el.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320})
 }
 function initWinter(){
@@ -4942,7 +5058,7 @@ const motifInfo={
  '구름':['옷감에 수놓거나 짜 넣은 구름은 좋은 일이 생길 징조로 여겼어요.',28560],
  '포도덩굴':['포도알이 한 송이에 가득 열린 모습에 자손이 번성하기를 바라는 마음을 담았어요.',101131],
  '매화':['추위 속에서도 꽃을 피우는 매화는 굳은 마음과 절개를 상징했어요.',34391],
- '박쥐':['박쥐를 뜻하는 한자는 ‘복’이라고 읽어요. 행복의 ‘복’과 소리가 같지요.',76224],
+ '박쥐':['박쥐의 한자 이름은 편복(蝙蝠)이에요. 끝 글자 ‘복(蝠)’이 행복의 ‘복(福)’과 소리가 같아요.',76224],
  '학':['관복 가슴에 붙인 흉배의 학이에요. 십장생 중 하나로 오래 살기를 바라는 뜻이 있어요.',15278],
  '연꽃':['조각보에 쓰인 연꽃이에요. 한 뿌리에서 여러 꽃과 잎이 나서 화목을 뜻하기도 했어요.',14628],
  '나비':['노리개에 쓰인 나비예요. 봄에 나타나는 나비에 좋은 일이 찾아오기를 바라는 마음을 담았어요.',43002]
@@ -5158,7 +5274,7 @@ function previewKits(n){
 const observedPrints={
  '영지버섯':[134,70,79,82,'사진에서 빨간 끈 위에 보이는 버섯이에요. 불로초에 빗대어 건강하게 오래 살기를 빌었어요.'],
  '수 글자':[136,195,87,87,'사진 속 주머니 가운데에는 ‘수’ 글자가 있어요. 오래 살기를 비는 글자예요.'],
- '박쥐':[254,221,49,75,'박쥐를 뜻하는 글자도 ‘복’이라고 읽어요. 두 마리로 복이 두 배가 되길 빌었어요.'],
+ '박쥐':[254,221,49,75,'박쥐의 한자 이름인 ‘편복’에는 행복의 ‘복’과 같은 소리가 들어 있어요.'],
  '덩굴':[137,305,86,27,'사진 속 밑단을 따라 줄기가 이어져요. 끊이지 않는 선으로 오래 살기를 빌었어요.']
 };
 for(const [name,box] of Object.entries(observedPrints)){
@@ -5566,7 +5682,7 @@ function reading(){
    '나비':'봄을 알리는 나비는 바라던 일이 이루어지기를 비는 무늬예요.'
   };let meaning;
   if(seen.includes('학')&&seen.includes('구름'))meaning='학과 구름은 십장생에 들어가요. 두 무늬 모두 건강하게 오래 살기를 바라는 마음을 담고 있어요.';
-  else if(seen.length===1&&seen[0]==='박쥐')meaning='박쥐를 뜻하는 ‘복’과 행복의 ‘복’의 소리가 같아 행복을 비는 무늬예요.';
+  else if(seen.length===1&&seen[0]==='박쥐')meaning='박쥐의 한자 이름 ‘편복’에 행복의 ‘복’과 같은 소리가 들어 있어, 복을 빌며 박쥐를 그렸어요.';
   else if(seen.length===1)meaning=single[seen[0]];
   else meaning=seen.slice(0,2).map(n=>n+(hasEnd(n)?'은 ':'는 ')+of(n)).join(', ')+(hasEnd(of(seen[1]))?'을':'를')+' 뜻해요.';
   if(seen.length>2){
@@ -5581,8 +5697,7 @@ function reading(){
  }
  if(selected.length){
   const list=selected.join('·');
-  let placed=list+(hasEnd(list)?'을':'를')+' 담았어요. ';
-  parts.push(placed+(selected.includes('볶은 콩')?'궁중에서는 볶은 콩을 담은 주머니로 나쁜 기운을 막고 복을 빌었어요.':'옛사람들은 한 해 먹을거리가 넉넉하길 바라며 곡식을 담았어요.'))
+  parts.push(list+(hasEnd(list)?'을':'를')+' 담았어요. '+grainTraditions())
  }
  if(own)parts.push('주머니에 ‘'+own+'’'+(selected.length?'도':hasEnd(own)?'을':'를')+' 담았어요.');
  return {title,parts,seen}
@@ -5592,7 +5707,7 @@ function renderReading(){
  let {title,parts}=reading();$('artTitle').textContent=title;
  const lead=document.createElement('p'),more=document.createElement('details'),summary=document.createElement('summary');
  lead.textContent=(earShape?'처음 본 귀주머니처럼 양옆에 귀가 있어요. ':'실물 두루주머니처럼 밑단이 둥글어요. ')+(marks.length||pattern?'어느 무늬가 먼저 눈에 들어오나요?':'이 색을 보면 어떤 기분이 드나요?');
- summary.textContent='내가 고른 색과 무늬 다시 보기';more.append(summary);
+ summary.textContent=selected.length?'색과 무늬, 담은 곡식 다시 보기':'내가 고른 색과 무늬 다시 보기';more.append(summary);
  parts.forEach(v=>{let p=document.createElement('p');p.textContent=v;more.append(p)});
  $('reading').replaceChildren(lead,more)
 }
@@ -5806,7 +5921,7 @@ $('pouchRecord').onclick=()=>saveArtwork(false,true);
 
 const tasks=[
  ['학','십장생 중 장수를 상징하는 새는 무엇일까요?','긴 목과 날개를 가진 십장생을 찾아요.','학은 십장생 가운데 하나예요. 오래 살기를 바라는 뜻으로 수놓았어요.'],
- ['박쥐','한자 이름에 ‘복’ 소리가 들어가는 동물은 무엇일까요?','밤에 날아다니며 거꾸로 매달려 쉬어요.','박쥐를 뜻하는 글자는 행복의 ‘복’과 소리가 같아요. 그래서 박쥐를 수놓아 복을 빌었어요.'],
+ ['박쥐','한자 이름에 ‘복’ 소리가 들어가는 동물은 무엇일까요?','밤에 날아다니며 거꾸로 매달려 쉬어요.','박쥐의 한자 이름 ‘편복’의 끝 글자는 행복의 ‘복’과 소리가 같아요. 그래서 박쥐를 수놓아 복을 빌었어요.'],
  ['연꽃','진흙 속에서 피어나 가족의 화목을 뜻하는 꽃은 무엇일까요?','한 뿌리에서 여러 꽃과 잎이 나와요.','한 뿌리에서 꽃과 잎이 함께 자라는 연꽃은 화목을 뜻하기도 해요.'],
  ['매화','추위를 견디고 피어 굳은 마음을 나타내는 꽃은 무엇일까요?','아직 추운 이른 봄에 꽃을 피워요.','매화는 추위 속에서 피어나 굳은 마음을 상징해요.'],
  ['모란','크고 화려한 꽃으로 부귀를 나타낸 무늬는 무엇일까요?','꽃이 크고 화려해 부귀를 상징해요.','화려하게 피어나는 모란은 재물이 넉넉하고 귀하게 되라는 뜻을 담았어요.'],
@@ -5814,14 +5929,14 @@ const tasks=[
  ['포도덩굴','열매가 송이로 열려 자손의 번성을 뜻하는 식물은 무엇일까요?','한 송이에 열매가 많이 달리는 식물의 잎이에요.','열매가 송이마다 가득한 포도는 자손이 번성하기를 바라는 뜻으로 쓰였어요.'],
  ['구름','하늘에 떠 있으면 좋은 징조로 여긴 무늬는 무엇일까요?','하늘에 떠서 비를 내리고, 옛사람들이 좋은 징조로 여기기도 했어요.','옛사람들은 구름을 좋은 일이 생길 징조로 여기기도 했어요. 학과 함께 수놓아 장수를 빌기도 했지요.'],
  ['수자','오래 살기를 바라는 마음을 어떤 글자로 수놓았을까요?','귀주머니 가운데 동그란 글자를 떠올려 보세요.','오래 살기를 빌며 ‘수’ 글자를 수놓았어요. 푸른 귀주머니 가운데에도 같은 글자를 금박으로 찍었어요.'],
- ['복자','좋은 일이 가득하길 빌며 수놓은 글자는 무엇일까요?','박쥐를 뜻하는 한자와 소리가 같아요.','복 글자를 주머니에 직접 수놓아 좋은 일이 가득하기를 빌었어요.'],
+ ['복자','좋은 일이 가득하길 빌며 수놓은 글자는 무엇일까요?','박쥐의 한자 이름 ‘편복’의 끝 글자와 소리가 같아요.','복 글자를 주머니에 직접 수놓아 좋은 일이 가득하기를 빌었어요.'],
  ['소나무','사계절 푸른 잎으로 장수를 상징하는 나무는 무엇일까요?','길게 뻗은 줄기와 가늘고 뾰족한 잎을 찾아요.','늘 푸른 소나무는 장수를 상징하는 십장생 중 하나예요.'],
  ['불로초','먹으면 늙지 않는다고 전해지는 풀은 무엇일까요?','잎이 여러 갈래로 뻗은 작은 풀을 찾아요.','십장생 수저집에 수놓은 불로초는 오래 살기를 바라는 마음을 담았어요.']
 ];
 const mixed=arr=>{let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a};
 // Revisit the original foil patterns before offering other textiles from the album.
 const rounds=[
- ['박쥐','귀주머니 양쪽 귀에 어떤 동물이 있었나요?','양쪽에 한 마리씩 날개를 펼치고 있어요.','양쪽 귀에 박쥐를 한 마리씩 찍었어요. 박쥐를 뜻하는 한자는 행복의 ‘복’과 소리가 같아요.'],
+ ['박쥐','귀주머니 양쪽 귀에 어떤 동물이 있었나요?','양쪽에 한 마리씩 날개를 펼치고 있어요.','양쪽 귀에 박쥐를 한 마리씩 찍었어요. 박쥐의 한자 이름 ‘편복’의 끝 글자는 행복의 ‘복’과 소리가 같아요.'],
  ['수 글자','오래 살기를 빌며 가운데에 찍은 무늬는 무엇인가요?','둥근 테두리 안에 글자가 숨어 있어요.','목숨을 뜻하는 ‘수’ 글자를 동그랗게 꾸몄어요.'],
  ['영지버섯','빨간 끈 위에 찍은 무늬는 무엇인가요?','우산처럼 펴진 갓을 떠올려 보세요.','빨간 끈 위에는 영지버섯을 찍었어요. 전설 속 불로초에 빗대어 오래 살기를 빌었지요.'],
  ...[0,7,10,2,3,4,5,6,9].map(i=>tasks[i])
@@ -5937,35 +6052,56 @@ function launchGame(){createCatcher();gameRound()}
 if(Object.keys(motifData).every(n=>masks[n]))launchGame();else window.addEventListener('load',launchGame,{once:true});
 </script><script>
 (()=>{
+// Each row is one subject. Order within the full list matches the Photoshop layers, row by row.
+const inkSubjects=[
+ ["호랑이",[0,"앉은 모습"],[41,"걷는 모습"],[42,"돌아보기"]],
+ ["까치",[1,"가지에 앉기"],[44,"위 보기"],[43,"내려앉기"],[79,"날아가기"]],
+ ["모란",[2,"활짝 핀 꽃"],[11,"꽃봉오리"],[37,"왼쪽 옆모습"],[38,"숙인 꽃"],[40,"정면 한 송이"],[39,"두 송이"],[77,"세 송이"],[78,"잎사귀"]],
+ ["학",[3,"날아가기"],[47,"외발로 서기"],[48,"고개 숙이기"],[81,"날개 펴기"]],
+ ["소나무",[4,"굽은 줄기"],[45,"높은 줄기"],[46,"솔방울 가지"]],
+ ["구름",[5,"두 줄기"],[60,"긴 구름"]],
+ ["닭",[6,"고개 들기"],[56,"모이 쪼기"]],
+ ["매화",[12,"휘어진 가지"],[49,"옆으로"],[76,"위로"]],
+ ["나비",[13,"날개 펴기"],[59,"옆모습"]],
+ ["해",[15,"옅은 해"],[73,"짙은 해"]],
+ ["벼 이삭",[16,"오른쪽으로"],[65,"왼쪽으로"]],
+ ["산수",[18,"겹겹의 산"],[68,"높은 봉우리"]],
+ ["설송",[19,"굽은 줄기"],[74,"곧은 줄기"]],
+ ["단풍",[20,"흩어진 잎"],[64,"잎 달린 가지"]],
+ ["사슴",[21,"고개 들기"],[52,"풀 뜯기"],[82,"앉은 새끼"]],
+ ["토끼",[22,"웅크리기"],[53,"뛰어가기"],[83,"정면 보기"]],
+ ["잉어",[23,"아래로"],[54,"옆으로"],[84,"위로"]],
+ ["거북",[24,"옆모습"],[55,"앞으로 걷기"]],
+ ["대나무",[25,"곧은 줄기"],[61,"늘어진 잎"]],
+ ["연꽃",[26,"활짝 핀 꽃"],[50,"긴 줄기"],[75,"꽃봉오리"]],
+ ["국화",[27,"한 송이"],[62,"두 송이"]],
+ ["난초",[28,"위로"],[63,"옆으로"]],
+ ["복숭아",[29,"두 알"],[69,"한 알"]],
+ ["석류",[30,"벌어진 열매"],[70,"둥근 열매"]],
+ ["포도",[31,"한 송이"],[71,"두 송이"]],
+ ["감",[32,"두 알"],[72,"한 알"]],
+ ["제비",[33,"오르기"],[57,"내려오기"]],
+ ["잠자리",[34,"위에서"],[58,"옆에서"]],
+ ["바위",[35,"우뚝 선 바위"],[66,"겹친 바위"]],
+ ["파도",[36,"높은 파도"],[67,"낮은 물결"]]
+];
+const inkFrames=new Map();
+for(const [name,...forms] of inkSubjects){
+ for(const [id,label] of forms){
+  inkFrames.set(id,{name,label,forms,base:forms[0][0],slot:inkFrames.size})
+ }
+}
+const subjectId=n=>inkFrames.get(n)?.base??n;
+
 const id=x=>document.getElementById(x),root=id('course'),els=(s,e=document)=>Array.from(e.querySelectorAll(s)),find=(s,e=document)=>e.querySelector(s),bind=(s,fn,e=document)=>els(s,e).forEach(b=>b.onclick=()=>fn(b)),safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const back='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>',next='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
 const arrow=(key,text,svg=next)=>'<button class="arrow" id="'+key+'" aria-label="'+text+'">'+svg+'</button>';
 const lensMark='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15.2 15.2 5 5M7.3 10h5.4M10 7.3v5.4"/></svg>';
 const firstTotal=5;
 const art=new Image(),seasonArt=new Image(),inkSheet='pictures/ink-wash.png';
-// Card and calendar share the same ink paintings. The rooster is the
-// first transparent cell of the watercolour gift sheet.
-const roosterSource=new Image();
-let roosterStamp;
-function cardRooster(){
- if(roosterStamp||!roosterSource.naturalWidth)return roosterStamp;
- const tile=document.createElement('canvas');
- tile.width=264;tile.height=284;
- const t=tile.getContext('2d');
- t.drawImage(roosterSource,38,29,tile.width,tile.height,0,0,tile.width,tile.height);
- // Use the same monochrome rendering in the picker, on paper and in PNGs,
- // including on browsers without CanvasRenderingContext2D.filter.
- const pixels=t.getImageData(0,0,tile.width,tile.height),p=pixels.data;
- for(let i=0;i<p.length;i+=4){
-  const value=.2126*p[i]+.7152*p[i+1]+.0722*p[i+2];
-  p[i]=p[i+1]=p[i+2]=value
- }
- t.putImageData(pixels,0,0);
- return roosterStamp=tile
-}
 function prepareArtwork(n){
  if(n===1){
-  if(!art.src)art.src=inkSheet;
+  if(!art.src)art.src='pictures/ink-forms.png';
   letterReady()
  }else if(n===2&&!seasonArt.src)seasonArt.src=inkSheet
 }
@@ -5975,9 +6111,25 @@ const artQuestions=['꽃봉오리와 활짝 핀 꽃을 어디에 놓을까요?',
 const photos=['pictures/painting.jpg','pictures/jeongjo-1793.jpg','pictures/p70780-0.jpg','pictures/p70780-1.jpg'];
 const firstCover=find('.first',root).cloneNode(true);
 const mini=['호랑이','까치','모란','학','소나무','구름','닭'];
-// Keep the original card IDs, including the peony bud at 11. The nine
-// seasonal stamps use 12–20 on cards and 0–8 in calendars.
 const cardSeasonStart=12;
+const cardArtQuestions=[...artQuestions,
+ '사슴이 바라보는 쪽에 여백을 남겨 볼까요?',
+ '토끼가 바라보는 쪽에 무엇을 놓아 볼까요?',
+ '잉어를 돌려서 헤엄치는 방향을 정해 보세요.',
+ '크기가 다른 거북 두 마리를 나란히 놓아 볼까요?',
+ '대나무를 여러 번 놓아 작은 숲을 만들어 보세요.',
+ '연꽃 가까이에 잠자리를 놓아 볼까요?',
+ '작은 국화를 큰 국화 곁에 놓아 보세요.',
+ '난초 잎이 휘어지는 쪽에 여백을 남겨 보세요.',
+ '둥근 복숭아와 길쭉한 잎을 살펴보세요.',
+ '석류의 둥근 모양이 잘 보이게 놓아 볼까요?',
+ '포도송이가 위에서 아래로 늘어지게 놓아 보세요.',
+ '감나무 가지에 새 한 마리를 앉혀 볼까요?',
+ '제비가 날아갈 자리를 어디에 남겨 둘까요?',
+ '잠자리 날개의 가는 선이 잘 보이는 자리를 찾아보세요.',
+ '바위 뒤에서 풀잎이 보이도록 그림을 겹쳐 보세요.',
+ '파도를 이어 놓고 물결을 붓으로 더 그려 보세요.'
+];
 const story=[
  [
   "세화",
@@ -6013,7 +6165,7 @@ const questions=[
  ['까치와 호랑이가 함께 전하는 덕담으로 어울리는 말은?', ['무사하고 기쁜 소식이 오길','꽃이 활짝 피길','벼가 잘 자라길'],0,'“무사히 지내고 기쁜 소식이 오길 바라!” 호랑이는 나쁜 기운을 막고 까치는 좋은 소식을 전한다고 믿었어요.','반가운 손님이 오면 어떤 새가 운다고 했지요?'],
  ['이 그림 속 학과 소나무에는 어떤 소망을 담았을까요?', ['공부를 잘하기','재물이 늘기','건강하게 오래 살기'],2,'건강하게 오래 살기를 바랐어요. 학과 소나무는 모두 오래 사는 것을 뜻해요.','겨울에도 푸른 소나무를 떠올려 보세요.'],
  ['새해에 복을 빌며 그린 그림을 뭐라고 할까요?', ['세찬','세배','세화'],2,'세화예요. 선녀나 꽃을 그려서 새해에 복을 빌기도 했어요.','설에 먹는 음식, 어른께 드리는 인사와 구별해 보세요.'],
- ['설을 앞두고 이웃집에 솜을 보냈어요. 이렇게 나눈 설 선물을 뭐라고 할까요?', ['세의','세화','세찬'],0,'설을 앞두고 주고받은 선물이 세의예요. 설에 가족과 손님이 함께 먹는 음식은 세찬이라고 해요.','정조가 편지에 ‘셰의’라고 쓴 말을 떠올려 보세요.'],
+ ['정조가 편지에 쓴 ‘셰의’를 지금은 어떻게 쓸까요?', ['세의','세화','세배'],0,'세의예요. 정조는 설을 앞두고 큰외숙모께 쌀과 솜 등을 선물했어요.','편지에 적힌 ‘셰의’를 소리 내어 읽어 보세요.'],
  ['정조가 큰외숙모께 쌀과 곶감 외에 또 무엇을 보냈을까요?', ['바늘과 버선','솜과 돈','붓과 먹'],1,'솜 다섯 근과 돈 백 냥도 보냈어요. 정조의 편지에 붙은 선물 목록에서 확인할 수 있어요.','추울 때 옷이나 이불 속에 넣으면 따뜻한 것이 있었지요.']
 ];
 let unit=-1,fold3=false,mode3='study',scroll3=0,oldStage=0;
@@ -6187,7 +6339,7 @@ function zoom(src,caption,focus){
 }
 function token(n){return '<canvas width="230" height="230" data-sprite="'+n+'" aria-hidden="true"></canvas>'}
 
-const motifName=n=>unit===2?seasonNames[n]:n>=cardSeasonStart?seasonNames[n-cardSeasonStart]:n===11?'모란 봉오리':mini[n];
+const motifName=n=>unit===2?seasonNames[n]:inkFrames.get(n)?.name;
 // Painted motifs have irregular edges. Keep the tips of the brush and the white space around each subject.
 const washBounds=[
  [21,28,276,286],[329,33,290,278],[626,28,303,286],[940,22,301,292],
@@ -6197,22 +6349,20 @@ const washBounds=[
 ];
 function iconInk(t,n,x,y,w){
  const sheet=availableArt();
- if(sheet===art&&n===6){
-  const bird=cardRooster();
-  if(bird){
-   const width=w*bird.width/bird.height;
-   t.drawImage(bird,x+(w-width)/2,y,width,w)
-  }
+ if(!sheet.naturalWidth)return;
+ if(sheet===art){
+  const {slot}=inkFrames.get(n),side=sheet.naturalWidth/8;
+  t.drawImage(sheet,slot%8*side,Math.floor(slot/8)*side,side,side,x,y,w,w);
   return
  }
- if(!sheet.naturalWidth)return;
- const j=sheet===seasonArt?n+6:n>=cardSeasonStart?n-cardSeasonStart+6:n===11?15:n;
- const [sx,sy,sw,sh]=washBounds[j],f=.98*w/Math.max(sw,sh);
+ const [sx,sy,sw,sh]=washBounds[n+6];
+ const f=.98*w/Math.max(sw,sh);
  t.drawImage(sheet,sx,sy,sw,sh,x+(w-f*sw)/2,y+(w-f*sh)/2,f*sw,f*sh)
 }
-function tokens(){
+function tokens(scope=root){
+ if(!(scope instanceof Element))scope=root;
  const sheet=availableArt();if(!sheet.complete){sheet.addEventListener('load',tokens,{once:true});return}
- els('canvas[data-sprite]',root).forEach(c=>{const t=c.getContext('2d');t.clearRect(0,0,c.width,c.height);iconInk(t,+c.dataset.sprite,0,0,c.width)})
+ els('canvas[data-sprite]',scope).forEach(c=>{const t=c.getContext('2d');t.clearRect(0,0,c.width,c.height);iconInk(t,+c.dataset.sprite,0,0,c.width)})
 }
 function quiz(){
  const set=unit===1?questions:seasonTest, [q,opts,ok,why,clue]=set[S.q],last=S.q===set.length-1;
@@ -6734,16 +6884,16 @@ function photoFocus(scope,key){
 
 // Generated from the same 24 fps schedule as the films.
 const exposureSheets={"yearpath":[[0,"","",0,0,[]],[38,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[38,0],[59,1],[74,2],[92,3],[105,4],[122,5]]],[137,"","",0,0,[]],[200,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[200,5]]]],
-"daylight":[[0,"pictures/plate-daylight.jpg","pictures/matte-daylight.png",4,5,[[0,0],[12,1],[18,2],[24,3],[30,4],[36,5],[42,6],[48,7],[54,8],[60,9],[66,10],[72,11],[78,12],[84,13],[90,14],[96,15],[102,16],[108,17],[114,18],[120,19]]]],
+"daylight":[[0,"pictures/plate-daylight.jpg","pictures/matte-daylight.png",12,11,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120]]]],
 "solstice":[[0,"pictures/plate-solstice.jpg","pictures/matte-solstice.png",2,3,[[0,0],[29,1],[46,2],[71,3],[87,4]]],[102,"pictures/plate-porridge.jpg","pictures/matte-porridge.png",3,1,[[102,0],[124,1],[139,2]]],[185,"pictures/plate-solstice.jpg","pictures/matte-solstice.png",2,3,[[185,5]]]],
 "supper":[[0,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[0,0],[25,1],[42,2],[58,3],[74,4]]],[90,"","",0,0,[]],[154,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[154,4],[166,5],[181,4],[194,3],[208,2],[220,3],[231,4],[241,5]]]],
-"neighbour":[[0,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",2,2,[[0,0],[54,1]]],[86,"","",0,0,[]],[138,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",2,2,[[138,2],[165,3]]]],
-"flying":[[0,"pictures/plate-flying.jpg","pictures/matte-flying.png",4,5,[[0,0],[17,1],[26,2],[35,3],[45,4],[55,5],[63,6],[72,7],[83,8],[95,9],[109,10],[123,11],[136,12],[150,13],[163,14],[178,15],[192,16],[208,17]]]],
+"neighbour":[[0,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",10,16,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85]]],[86,"","",0,0,[]],[138,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",10,16,[[138,86],[139,87],[140,88],[141,89],[142,90],[143,91],[144,92],[145,93],[146,94],[147,95],[148,96],[149,97],[150,98],[151,99],[152,100],[153,101],[154,102],[155,103],[156,104],[157,105],[158,106],[159,107],[160,108],[161,109],[162,110],[163,111],[164,112],[165,113],[166,114],[167,115],[168,116],[169,117],[170,118],[171,119],[172,120],[173,121],[174,122],[175,123],[176,124],[177,125],[178,126],[179,127],[180,128],[181,129],[182,130],[183,131],[184,132],[185,133],[186,134],[187,135],[188,136],[189,137],[190,138],[191,139],[192,140],[193,141],[194,142],[195,143],[196,144],[197,145],[198,146],[199,147],[200,148],[201,149],[202,150],[203,151]]]],
+"flying":[[0,"pictures/plate-flying.jpg","pictures/matte-flying.png",12,18,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135],[136,136],[137,137],[138,138],[139,139],[140,140],[141,141],[142,142],[143,143],[144,144],[145,145],[146,146],[147,147],[148,148],[149,149],[150,150],[151,151],[152,152],[153,153],[154,154],[155,155],[156,156],[157,157],[158,158],[159,159],[160,160],[161,161],[162,162],[163,163],[164,164],[165,165],[166,166],[167,167],[168,168],[169,169],[170,170],[171,171],[172,172],[173,173],[174,174],[175,175],[176,176],[177,177],[178,178],[179,179],[180,180],[181,181],[182,182],[183,183],[184,184],[185,185],[186,186],[187,187],[188,188],[189,189],[190,190],[191,191],[192,192],[193,193],[194,194],[195,195],[196,196],[197,197],[198,198],[199,199],[200,200],[201,201],[202,202],[203,203],[204,204],[205,205],[206,206],[207,207],[208,208]]]],
 "sewing":[[0,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[0,0],[28,1],[41,2]]],[86,"","",0,0,[]],[152,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[152,2],[173,3]]]],
 "market":[[0,"","",0,0,[]],[51,"pictures/plate-market.jpg","pictures/matte-market.png",2,3,[[51,0],[82,1],[96,2],[114,3],[133,5]]]],
 "dumplings":[[0,"pictures/plate-dumplings.jpg","pictures/matte-dumplings.png",2,3,[[0,0],[54,1],[74,2],[85,3]]],[96,"","",0,0,[]],[160,"pictures/plate-dumplings.jpg","pictures/matte-dumplings.png",2,3,[[160,3],[179,4],[198,5]]]],
 "pounding":[[0,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",3,4,[[0,0],[11,6],[16,5],[21,10],[26,3],[31,9],[42,3],[46,10],[49,5],[51,6],[53,11],[55,4],[65,11],[69,0]]],[73,"pictures/plate-rice.jpg","pictures/matte-rice.png",3,1,[[73,0],[88,1],[93,2],[104,1],[110,0]]],[118,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",3,4,[[118,0],[122,6],[127,5],[132,10],[137,3],[142,9],[149,3],[153,10],[156,5],[158,6],[160,11],[162,4],[169,11],[173,0]]]],
-"moon":[[0,"pictures/plate-moon.jpg","pictures/matte-moon.png",2,3,[[0,0],[30,1],[55,2],[81,3],[107,4],[135,5]]]],
+"moon":[[0,"pictures/plate-moon.jpg","pictures/matte-moon.png",12,12,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135]]]],
 "lane":[[0,"","",0,0,[]],[71,"pictures/plate-lane.jpg","pictures/matte-lane.png",2,3,[[71,0],[97,1],[113,2],[128,3],[143,4],[159,5]]]],
 "room":[[0,"pictures/plate-room.jpg","pictures/matte-room.png",2,3,[[0,0],[43,1],[62,2],[78,3]]],[114,"","",0,0,[]],[171,"pictures/plate-room.jpg","pictures/matte-room.png",2,3,[[171,3],[188,4],[205,1],[218,5]]]],
 "vigil":[[0,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[0,0],[33,1],[47,2],[71,1]]],[84,"","",0,0,[]],[148,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[148,3],[165,4],[191,3],[204,1],[220,0],[235,5]]]],
@@ -6753,7 +6903,7 @@ const exposureSheets={"yearpath":[[0,"","",0,0,[]],[38,"pictures/plate-yearpath.
 "meal":[[0,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[0,0],[29,1],[46,2],[62,3]]],[69,"","",0,0,[]],[123,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[123,4],[150,5]]]],
 "blessings":[[0,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[0,0],[30,1],[50,2]]],[102,"pictures/plate-wish.jpg","pictures/matte-wish.png",3,1,[[102,0],[123,1],[150,2]]],[181,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[181,4],[213,5]]]],
 "seesaw":[[0,"pictures/plate-seesaw.jpg","pictures/matte-seesaw.png",2,3,[[0,0],[21,1],[32,2],[38,3],[50,4],[56,5],[67,4],[73,3],[85,2],[91,1],[102,2],[108,3],[120,4],[126,5],[137,4],[143,3],[155,2],[161,1],[173,2],[181,3],[194,4],[201,5],[214,4],[221,3],[234,2],[241,0]]]],
-"fullmoon":[[0,"pictures/plate-waxing.jpg","pictures/matte-waxing.png",2,3,[[0,0],[18,1],[32,2],[51,3],[64,4],[77,5]]],[96,"","",0,0,[]],[159,"pictures/plate-fullmoon.jpg","pictures/matte-fullmoon.png",2,3,[[159,0],[185,1],[199,2],[222,1],[234,3],[249,4],[264,5]]]],
+"fullmoon":[[0,"pictures/plate-waxing.jpg","pictures/matte-waxing.png",10,8,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77]]],[96,"","",0,0,[]],[159,"pictures/plate-fullmoon.jpg","pictures/matte-fullmoon.png",2,3,[[159,0],[185,1],[199,2],[222,1],[234,3],[249,4],[264,5]]]],
 "greeting":[[0,"pictures/plate-greeting.jpg","pictures/matte-greeting.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
 "paint1":[[0,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",2,3,[[0,1]]],[40,"pictures/plate-ink.jpg","pictures/matte-ink.png",3,1,[[40,0],[58,1],[81,2]]],[103,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",2,3,[[103,3],[129,5]]]],
 "paint2":[[0,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",2,3,[[0,0],[28,1]]],[51,"pictures/plate-scroll.jpg","pictures/matte-scroll.png",3,1,[[51,0],[68,1],[91,2]]],[109,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",2,3,[[109,3],[123,4],[144,5]]]],
@@ -6794,9 +6944,25 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
-const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=10':path;
+const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=11':path;
 for(const key of Object.keys(winterFilms))winterFilms[key]=winterFilms[key].map(filmAsset);
 
+// A Photoshop cutout is needed only in views with seated or watching figures.
+// Detail shots in the same film have their own backgrounds and no spectators.
+const stillCast=new Map([
+ ['pictures/plate-solstice.jpg','pictures/cast-solstice.png'],
+ ['pictures/plate-blessings.jpg','pictures/cast-blessings.png'],
+ ['pictures/plate-wish.jpg','pictures/cast-wish.png'],
+ ['pictures/plate-pounding.jpg','pictures/cast-pounding.png'],
+ ['pictures/plate-prank.jpg','pictures/cast-prank.png'],
+ ['pictures/plate-powder.jpg','pictures/cast-powder.png'],
+ ['pictures/plate-meal.jpg','pictures/cast-meal.png'],
+ ['pictures/plate-seesaw.jpg','pictures/cast-seesaw.png'],
+ ['pictures/plate-sunrise.jpg','pictures/cast-sunrise.png'],
+ ['pictures/plate-market.jpg','pictures/cast-market.png'],
+ ['pictures/plate-vigil.jpg','pictures/cast-vigil.png'],
+ ['pictures/plate-fullmoon.jpg','pictures/cast-fullmoon.png']
+]);
 function layerFilm(video,key){
  const sheets=exposureSheets[key];
  if(!sheets?.length||video.poster||!motion())return;
@@ -6804,6 +6970,7 @@ function layerFilm(video,key){
  stack.className='filmStack';stack.hidden=true;stack.setAttribute('aria-hidden','true');
  plate.className='filmPlate';cel.className='filmCel';
  stack.append(plate,cel);video.after(stack);
+ let resting;
  const paper=plate.getContext('2d'),ink=cel.getContext('2d');
  if(!paper||!ink){stack.remove();return}
  const events=new AbortController();
@@ -6820,6 +6987,7 @@ function layerFilm(video,key){
  function dispose(){
   cancel();events.abort();observer?.disconnect();stack.remove();
   plate.width=cel.width=0;
+  if(resting)resting.width=0;
   video.disposeLayers=null
  }
  video.disposeLayers=dispose;
@@ -6848,6 +7016,15 @@ function layerFilm(video,key){
    if(current!==section){
     plate.width=cel.width=w;plate.height=cel.height=h;
     paper.drawImage(base,0,0,w,h);
+    if(section.people){
+     if(!resting){
+      resting=document.createElement('canvas');
+      resting.className='filmPeople';cel.before(resting);
+      listen(resting,'contextlost',dispose)
+     }
+     resting.width=w;resting.height=h;
+     resting.getContext('2d').drawImage(section.people,0,0,w,h)
+    }else if(resting)resting.width=0;
     current=section;stack.dataset.section=section.start
    }
    const sw=atlas.naturalWidth/cols,sh=atlas.naturalHeight/rows;
@@ -6872,11 +7049,15 @@ function layerFilm(video,key){
  for(const section of sections){
   if(!section.background||!section.mask)continue;
   const base=section.base=new Image(),atlas=section.atlas=new Image();
+  const cast=stillCast.get(section.background);
+  if(cast)section.people=new Image();
   const loaded=()=>{
+   if(cast&&(!section.people.complete||!section.people.naturalWidth))return;
    if(!base.naturalWidth||!atlas.naturalWidth||!base.complete||!atlas.complete)return;
    section.ready=true;refresh()
   };
   listen(base,'load',loaded);listen(atlas,'load',loaded);
+  if(cast){listen(section.people,'load',loaded);section.people.src=filmAsset(cast)}
   base.src=filmAsset(section.background);atlas.src=filmAsset(section.mask)
  }
 }
@@ -6918,9 +7099,18 @@ function insertFilm(holder,key){
    const still=video.poster||video.error||!motion();
    const tick=still?({"room":78,"sunrise":177}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
    const point=points.reduce((last,p)=>p[0]<=tick?p:last,points[0]);
-   if(point===lastPoint)return;
+   const moving=!still&&(key==='daylight'||key==='flying');
+   if(point===lastPoint&&!moving)return;
    lastPoint=point;
-   const [,x,y]=point;
+   if(key==='sunrise')holder.closest('.eveShot')?.classList.toggle('snowyYard',tick<96);
+   let [,x,y]=point;
+   if(moving){
+    const next=points[points.indexOf(point)+1];
+    if(next){
+     const t=(tick-point[0])/(next[0]-point[0]);
+     x+=(next[1]-x)*t;y+=(next[2]-y)*t
+    }
+   }
    target.style.left=x+'%';target.style.top=y+'%';
    if(playingScene===video)placeStoryHint()
   };
@@ -6993,7 +7183,7 @@ function dissolve(previous,video){
  };
  const reveal=()=>{
   if(fade||events.signal.aborted)return;
-  fade=shot.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in-out',fill:'forwards'});
+  fade=shot.animate([{opacity:1},{opacity:0}],{duration:620,easing:'ease-in-out',fill:'forwards'});
   fade.onfinish=clear
  };
  function ready(){
@@ -7052,6 +7242,9 @@ function chooseDish(index){
  platterText.textContent=index<0?feastIntro:plates[index].getAttribute('aria-label')+' · '+flavours[index]
 }
 plates.forEach((button,i)=>button.onclick=()=>chooseDish(button.getAttribute('aria-pressed')==='true'?-1:i));
+const outdoorSnow=find('.vista>.snow',villageHome);
+outdoorSnow.setAttribute('aria-hidden','true');
+if(!outdoorSnow.childElementCount)flakes(outdoorSnow);
 let storySeen=false,storyStep=0,paused=false,playMusic=false;
 try{storySeen=localStorage.getItem(seenStory)==='seen'}catch{}
 function storyControl(button,label){
@@ -7108,6 +7301,7 @@ function syncStory(){
  villageHome.classList.toggle('paused',paused);
  storyControl(pauseButton,paused?'움직임과 음악 이어 보기':'움직임과 음악 멈추기');
  syncFilm(frozen||!telling());
+ syncCalendar();
  villageReel.hold(frozen||!telling());
  // Music follows the listener. Only the picture pauses for a question or a chapter boundary.
  if(!playMusic||paused||document.hidden||!telling()){stopMusic();return}
@@ -7339,6 +7533,53 @@ const seasonNotes={
  seesaw:'정월 첫날에는 세배를 드리고 떡국을 먹으며 덕담을 나눴어요.',
  fullmoon:'정월에는 설날에 서로 복을 빌고, 대보름에는 달을 보며 소원을 빌었어요.'
 };
+const seasonClips=els('.seasonDates video',periodIntro);
+const calendarQuestions={
+ daylight:'먼저, 동지를 맞은 조선 사람들의 하루를 보러 갈까요?',
+ flying:'다온이네는 설을 어떻게 준비했을까요?',
+ moon:'한 해의 마지막 밤, 다온이네 집에 가 볼까요?',
+ sunrise:'새해 첫날, 다온이는 누구에게 세배할까요?',
+ summary:'새해 선물 고르기'
+};
+let leafTurn;
+function syncCalendar(){
+ const reading=telling()&&!periodIntro.hidden&&periodIntro.dataset.period!=='summary';
+ const play=reading&&!document.hidden&&motion()&&!leafTurn;
+ for(const clip of seasonClips){
+  if(!play){clip.pause();continue}
+  if(!clip.ended&&clip.paused&&clip.hasAttribute('src'))clip.play().catch(()=>{})
+ }
+}
+function resetCalendar(){
+ leafTurn?.cancel();leafTurn=null;
+ for(const clip of seasonClips)clip.pause()
+}
+function unfoldCalendar(cover,month){
+ seasonClips.forEach((clip,i)=>{
+  const cell=clip.parentElement;
+  cell.classList.toggle('current',i===month);
+  if(i===month)cell.setAttribute('aria-current','step');
+  else cell.removeAttribute('aria-current');
+  clip.poster=winterFilms[clip.dataset.filmKey][1];
+  if(motion()){
+   if(!clip.hasAttribute('src'))clip.src=filmAsset(clip.dataset.clip);
+   else clip.currentTime=0;
+   clip.preload='auto'
+  }
+ });
+ const leaf=find('.paperTurn',cover);
+ if(!motion()||!leaf.animate)return;
+ // Leave a beat to read the cover, then lift the page on its upper binding.
+ const turn=leafTurn=leaf.animate([
+  {transform:'rotateX(0deg)',opacity:1},
+  {transform:'rotateX(0deg)',opacity:1,offset:.15},
+  {transform:'rotateX(56deg)',opacity:1,offset:.65},
+  {transform:'rotateX(88deg)',opacity:0}
+ ],{duration:1950,easing:'cubic-bezier(.39,.1,.43,.97)'});
+ turn.onfinish=()=>{
+  if(leafTurn===turn){leafTurn=null;syncCalendar()}
+ }
+}
 // Four reading pages precede the five musical movements. Both January stories
 // share an introduction, with a separate pause before the first full moon.
 function introducePeriod(index,page){
@@ -7359,21 +7600,10 @@ function introducePeriod(index,page){
  periodIntro.dataset.period=scene;
  const closing=scene==='summary';
  const cover=find('figure',periodIntro);
- const covers={daylight:'daylight',flying:'flying',moon:'lane',sunrise:'sunrise',summary:'greeting'};
- find('img',cover).src=winterFilms[covers[scene]][1];
- if(!closing){
-  const month=chapterPages.indexOf(page);
-  els('.seasonDates span',cover).forEach((label,i)=>label.classList.toggle('current',i===month));
-  cover.style.setProperty('--page',month);
-  const leaf=find('.paperTurn',cover);
-  leaf.getAnimations?.().forEach(a=>a.cancel());
-  if(motion()&&leaf.animate)leaf.animate([
-   {transform:'rotateX(0deg)',opacity:1},
-   {transform:'rotateX(67deg)',opacity:1,offset:.61},
-   {transform:'rotateX(108deg)',opacity:0}
-  ],{duration:690,easing:'cubic-bezier(.33,.07,.2,1)'})
- }
- enterPeriod.textContent=closing?'새해 선물 고르기':(scene==='sunrise'?'정월':periods[periodIndex(index)].name)+' 이야기 보기';
+ resetCalendar();
+ if(closing)find('.summaryScene',cover).src=winterFilms.greeting[1];
+ else unfoldCalendar(cover,chapterPages.indexOf(page));
+ enterPeriod.textContent=calendarQuestions[scene];
  periodIntro.hidden=false;periodIntro.scrollTop=0;
  periodIntro.focus({preventScroll:true});syncStory();
  // The exchange plays once on the recap. Keep the original gift menu picture intact.
@@ -7437,7 +7667,7 @@ function completeScene(){
  setBoundary(true);syncStory()
 }
 function finishVillage(remember=true){
- periodIntro.hidden=true;
+ resetCalendar();periodIntro.hidden=true;
  setBoundary(false);
  const redirect=villageHome.contains(document.activeElement);
  villageReel.clear();stopMusic();stopFilm();
@@ -7466,7 +7696,7 @@ function showMoment(index,begin=false){
  if(chapter&&!begin&&(index>=storyStep||waitingForChoice&&periodIntro.hidden)){
   introducePeriod(index,chapter);return
  }
- periodIntro.hidden=true;
+ resetCalendar();periodIntro.hidden=true;
  const fromChoice=waitingForChoice;setBoundary(false);storyStep=index;
  const previous=villageHome.dataset.scene;
  if(!index||scene!==previous){
@@ -7665,7 +7895,7 @@ const peonyScroll='pictures/p608-0.jpg',peonyDetail='pictures/p608-1.jpg';
 const stories=[
  ['고려 말 · 14세기','임금이 이색에게','이색은 몸이 아플 때 임금에게 받은 그림을 꺼냈어요. 그림 속 학과 소나무, 구름을 하나씩 바라보며 오래 살고 싶은 마음을 시에 담았어요.','이색은 그림을 보고 무엇을 남겼나요?','그림 속 십장생을 하나씩 노래한 시를 남겼어요. 이 시는 《목은시고》에 실려 있어요.',folk,'국립민속박물관에서 이색의 기록 살펴보기'],
  ['1408년 · 조선 태종','왜 궁궐에 세화를 바치는 일을 멈췄을까요?','태조가 세상을 떠나 온 나라가 슬픔을 나누는 때였기 때문이에요. 태종은 그림을 맡은 관청인 도화원에 3년 동안 새해를 축하하는 세화를 바치지 말라고 했어요.','세화를 바치지 말라는 기록에서 무얼 알 수 있나요?','평소에는 도화원에서 새해가 되면 궁궐에 세화를 바쳤다는 걸 짐작할 수 있어요.','https://sillok.history.go.kr/id/kca_10811002_001','《태종실록》에서 세화에 관한 명령 읽기'],
- ['1510년 · 조선 중종','궁궐에서 신하들에게','《중종실록》에는 화가들이 그린 꽃과 풀, 인물, 높은 누각 그림을 그림에 밝은 신하들이 살펴봤다는 이야기가 나와요. 궁에서 쓸 그림을 고르고 나머지는 신하들에게 나눠 주었어요.','모란을 그린 병풍도 새해 선물이었을까요?','조선 중기에는 모란 병풍과 학을 탄 신선 그림도 세화로 쓰였어요. 병풍에서 모란의 모양과 배치를 살펴보세요.',historyArt,'우리역사넷에서 세화의 소재 살펴보기'],
+ ['1510년 · 조선 중종','궁궐에서 신하들에게','《중종실록》에는 화가들이 그린 꽃과 풀, 인물, 높은 누각 그림을 그림에 밝은 신하들이 살펴봤다는 이야기가 나와요. 궁에서 쓸 그림을 고르고 나머지는 신하들에게 나눠 주었어요.','모란을 그린 병풍도 새해 선물이었을까요?','조선 중기에는 모란 병풍과 학을 탄 신선 그림도 세화로 쓰였어요. 병풍에서 모란의 모양과 배치를 살펴보세요.','https://folkency.nfm.go.kr/topic/detail/4287','국립민속박물관 〈세화〉에서 중종 때 기록 보기'],
  ['1555년 · 조선 명종','이문건이 이웃 홍씨 댁에','경상도 성주에 살던 선비 이문건은 음력 12월 29일, 홍씨 댁에 세화 다섯 장을 보냈다고 일기에 적었어요.','여러분이라면 어떤 그림을 보낼까요?','반가운 소식을 기다리는 이웃에게는 까치를, 건강하게 지내길 바라는 친구에게는 학과 소나무를 그려 줄 수 있어요.',diaryPage(22),'《묵재일기》에서 선물을 보낸 대목 읽기 (22쪽)'],
  ['1561년 · 조선 명종','할아버지가 손자 숙길이에게','음력 12월 11일, 열 살 숙길이는 글공부를 하고 세화를 따라 그렸어요. 닷새 뒤에는 할아버지 이문건이 숙길이에게 세화 한 장을 그려 주었어요.','집에서 그림에 색도 칠했을까요?','1563년 섣달에는 숙길이와 아이들이 세화에 색을 칠하기 시작했다고 적혀 있어요.',diaryPage(20),'《묵재일기》에서 세화를 그린 날 찾아보기 (20~23쪽)'],
  ['1569년 · 조선 선조','관청에서 유희춘에게','유희춘은 음력 12월 28일에 봉상시라는 관청에서 세화를 받았다고 일기에 적었어요.','유희춘의 일기에서 무엇을 알 수 있을까요?','누가 언제 어디서 세화를 받았는지 알 수 있어요. 유희춘은 《미암일기》에 날짜와 세화를 보낸 관청 이름까지 적었어요.',diaryPage(7),'국립민속박물관 자료에서 《미암일기》 기록 읽기(7쪽)'],
@@ -8149,7 +8379,7 @@ function giftStudy(){
   '<div class="giftCollection"><button class="recallList" aria-label="정조의 편지 전체 사진 확대"><img src="'+photos[1]+'" alt="왼쪽 위에 선물 목록을 붙인 편지">'+lensMark+'</button>'+
   '<small>'+cite(story[1][6],'1793년 섣달 · 정조의 한글 편지 · 국립한글박물관')+'</small>'+giftButtons(firstGifts,'learn',i)+
   '<details class="moreArt"><summary>설에 나눈 다른 먹거리</summary>'+
-  '<p>설에 가족이나 손님과 먹는 음식은 <b>세찬</b>, 차례상에 올리는 음식은 <b>제수</b>라고 해요.</p>'+giftButtons(moreGifts,'learn',i)+'</details></div>'+
+  '<p>설에 차리는 음식을 <b>세찬</b>이라고 해요. 그중 차례상에 올리는 음식은 <b>제수</b>이기도 해요. 설을 잘 쇠라고 보내는 선물도 세찬이라 불렀어요.</p>'+giftButtons(moreGifts,'learn',i)+'</details></div>'+
   '<div class="giftReading">'+
   readMore('딸은 왜 친정에 먹을 보냈을까요?', '동생 대임이가 글씨를 쓸 수 있도록 먹을 보냈어요. 1624년 편지에서 딸은 어머니께 먹 넉 장 가운데 한 장을 대임이에게 주시라고 부탁했어요.',story[1][6],'국립한글박물관 · 《현풍곽씨언간》 원문과 풀이')+
   readMore('받은 선물을 누구와 나눴을까요?', '살림이 어려운 친척이나 친구와 나누었어요. 조운종의 〈세시기속〉에는 높은 벼슬을 한 사람들이 선물로 받은 꿩과 감을 나눠 준 이야기가 나와요.',...giftSources.sharing)+
@@ -8387,7 +8617,7 @@ function printAll(canvas){
 
 const seasons=[
  ['0030350','‘작은 추위’인 소한이 대한보다 더 추울 때도 있나요?','우리나라에서는 소한 무렵이 대한보다 추운 해도 많아요. 그래서 대한이 소한 집에 놀러 갔다가 얼어 죽었다는 익살스러운 속담도 생겼어요.','처마의 고드름과 얼어붙은 강','ice'],
- ['0014906','대한 다음에는 어떤 계절이 올까요?','절기로는 봄이 와요. 마지막 절기인 대한이 지나면 봄의 시작을 알리는 입춘이 찾아와요.','서리꽃이 핀 두 나무와 얼어붙은 호수','snow'],
+ ['0014906','대한 다음에는 어떤 계절이 올까요?','봄이 와요. 입춘부터 세면 대한이 마지막 절기예요. 대한 다음에는 다시 입춘이 와요.','서리꽃이 핀 두 나무와 얼어붙은 호수','snow'],
  ['0047822','왜 대문에 글을 붙였을까요?','봄을 맞아 집에 복이 깃들기를 바랐어요. 그래서 대문에 ‘입춘대길’ 같은 글을 써 붙였어요.','눈 녹은 흙에서 올라온 새싹','petal'],
  ['0039984','눈이 녹으면 무엇이 달라질까요?','얼었던 개울에 물이 흐르고 눈 대신 비가 내리기 시작해요. 우수는 ‘빗물’이라는 뜻이에요. 그림 속 물방울을 따라가며 겨울에 얼어 있던 곳을 찾아보세요.','가지 끝에서 떨어지는 물방울과 개울','drip'],
  ['0002973','개구리가 깨어날 때 사람들은 무얼 했을까요?','어떤 고장에서는 흙벽을 바르고 담을 고쳤어요. 이날 흙을 다루면 탈이 없다고 믿었거든요.','물가에서 깨어난 개구리','ripple'],
@@ -9194,7 +9424,7 @@ function layerPicker(p,update,cancel){
   const items=[];
   for(let i=p.els.length-1;i>=0;i--){
    const e=p.els[i];
-   if(!e.pts)items.push({i,name:unit===1?(peonyNames[e.n]||motifName(e.n)):motifName(e.n)})
+   if(!e.pts)items.push({i,name:unit===1?motifName(e.n)+' · '+inkFrames.get(e.n).label:motifName(e.n)})
   }
   area.hidden=!items.length;
   const signature=items.map(({i,name})=>i+name).join(',');
@@ -9210,16 +9440,15 @@ function layerPicker(p,update,cancel){
   center.disabled=!chosen||(e.x===.5&&e.y===.5)
  }
 }
-const peonyNames={2:'활짝 핀 모란',11:'모란 봉오리'};
 function cardHint(n){
+ n=subjectId(n);
  if(n>=cardSeasonStart)return '';
- const meaning=n===6?'새해에 나쁜 일을 막고 집안이 무사하기를 빌었어요.':symbols[n===11?2:n];
+ const meaning=n===6?'새해에 나쁜 일을 막고 집안이 무사하기를 빌었어요.':symbols[n];
  return motifName(n)+' · '+meaning
 }
 function maker(){
  if(unit===2&&S.step===1){planYear();return}
  const card=unit===1;
- if(card&&!roosterSource.src)roosterSource.src='pictures/gift-ink.png';
  if(card&&S.step===1)S.tool=0;
  let m=card?-1:S.month,p=paper(),refresh=()=>{};
  const enlarged=!card&&S.step===2;
@@ -9250,10 +9479,37 @@ function maker(){
  function updateHistory(){
   id('undoWork').disabled=!p.undo.length;id('redoWork').disabled=!p.redo.length
  }
+ function showForms(n){
+  const panel=id('inkForms');
+  if(!panel)return;
+  const current=!S.tool&&inkFrames.get(n);
+  panel.hidden=!current;
+  if(!current)return;
+  const {base,name,forms}=current;
+  if(panel.dataset.subject!==String(base)){
+   panel.dataset.subject=base;
+   const first=find('[data-add="'+base+'"]',root)?.closest('.controls > .artFirst');
+   (first||find('.cardPalette',root)).after(panel);
+   panel.innerHTML='<strong>'+name+' 모양 바꾸기</strong>'+
+    '<div role="group" aria-label="'+name+' 모양" style="--across:'+Math.min(4,forms.length)+'">'+
+    forms.map(([value,label])=>'<button type="button" data-shape="'+value+'">'+token(value)+'<span>'+label+'</span></button>').join('')+'</div>';
+   bind('[data-shape]',button=>{
+    const selected=p.els[p.selected],shape=+button.dataset.shape;
+    if(!selected||subjectId(selected.n)!==base||selected.n===shape)return;
+    cancelDemo?.();
+    storePoint(p);
+    p.els[p.selected]={...selected,n:shape};
+    update()
+   },panel);
+   tokens(panel)
+  }
+  els('[data-shape]',panel).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.shape===n))
+ }
  function update(){
   const e=p.els[p.selected],n=e?.n;
   if(id('whyInk'))id('whyInk').textContent=card&&S.tool===1?'먹의 진하기와 붓의 굵기를 골라 보세요.':n!=null?(card?cardHint(n):artQuestions[n]):card?'소재를 눌러 그림에 넣어 보세요.':m?'내가 떠올린 풍경을 자유롭게 그려 보세요.':'받을 사람을 떠올리며 표지를 그려 보세요.';
-  els('[data-add]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.add===n));
+  els('[data-add]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.add===(card?subjectId(n):n)));
+  if(card)showForms(n);
   refreshLayers?.();
   if(id('undoWork')){
    updateHistory();
@@ -9339,9 +9595,7 @@ function maker(){
  const refreshLayers=layerPicker(p,update,()=>cancelDemo?.());
  tokens();update();
  const image=availableArt();if(!image.complete)image.addEventListener('load',()=>{if(c.isConnected)draw()},{once:true});
- if(card&&!roosterSource.complete)roosterSource.addEventListener('load',()=>{
-  if(c.isConnected&&unit===1){tokens();draw()}
- },{once:true});
+
  function action(key){
   cancelDemo?.();
   if(id(key).disabled)return;
@@ -9364,7 +9618,10 @@ function maker(){
   update()
  }
  for(const [key] of editActions)ev(key,()=>action(key));
- bind('[data-add]',b=>stamp(+b.dataset.add));
+ bind('[data-add]',b=>{
+  stamp(+b.dataset.add);
+  if(card)id('inkForms').scrollIntoView({block:'nearest',behavior:'instant'})
+ });
  bind('[data-art-group]',b=>{
   S.artGroup=b.dataset.artGroup;
   els('[data-art-group]',root).forEach(option=>{
@@ -9576,8 +9833,7 @@ function maker(){
    const message=id('message'),lesson=unit;
    message.textContent='';
    try{
-    await Promise.all([card?letterReady():yearFiles(),image.decode(),
-     card&&p.els.some(e=>e.n===6)?roosterSource.decode():null]);
+    await Promise.all([card?letterReady():yearFiles(),image.decode()]);
     if(!c.isConnected||lesson!==unit)return;
     renderPaper(c,p,m);await fn()
    }catch{message.textContent='그림을 준비하지 못했어요. 잠시 후 다시 눌러 주세요.'}
@@ -9634,22 +9890,28 @@ function palette(){
   return '<div class="gallery seasonsArt calendarFirst" style="--total:'+primary.length+'">'+buttons(primary)+'</div>'+
    '<details class="moreArt"><summary>다른 계절의 소재도 보기</summary><div class="gallery seasonsArt">'+buttons(extra)+'</div><div id="extraLayouts"></div></details>'
  }
- const item=i=>'<button type="button" data-add="'+i+'"'+(i===2?' id="pickPeony" aria-label="활짝 핀 모란"':'')+'>'+token(i)+motifName(i)+'</button>';
+ const item=i=>{
+  const {name,forms}=inkFrames.get(i);
+  return '<button type="button" data-add="'+i+'" aria-controls="inkForms" aria-label="'+name+' 넣기, 모양 '+forms.length+'가지">'+token(i)+'<span>'+name+' <small>'+forms.length+'</small></span></button>'
+ };
  const groups=[
-  ['paintings','옛 그림',[3,5,6,2,11,18]],
-  ['nature','계절 풍경',[12,13,14,15,16,17,19,20]],
+  ['plants','꽃과 나무',[2,12,26,27,28,25,19]],
+  ['animals','동물',[3,21,22,23,24,6,33,34,13]],
+  ['fruit','열매와 잎',[29,30,31,32,16,20]],
+  ['nature','풍경',[18,35,36,15,5]],
   ['layouts','함께 놓기']
  ];
- const active=S.artGroup||'paintings';
+ const active=S.artGroup||groups[0][0];
  return '<div class="gallery artFirst">'+tigerDetails.map(([n])=>item(n)).join('')+'</div>'+
-  '<details class="moreArt cardPalette"><summary>다른 소재도 넣어 보기</summary>'+
+  '<details class="moreArt cardPalette" open><summary>다른 소재도 넣기</summary>'+
+  '<p class="inkOrigin">조선 그림에 나오는 소재를 새로 그렸어요. 숫자는 모양의 수예요.</p>'+
   '<div class="artGroups" role="group" aria-label="그림 종류">'+groups.map(([key,label])=>
    '<button type="button" data-art-group="'+key+'" aria-controls="palette-'+key+'" aria-pressed="'+(active===key)+'">'+label+'</button>'
   ).join('')+'</div>'+
   groups.map(([key,label,items])=>'<div id="palette-'+key+'"'+(active===key?'':' hidden')+'>'+
    (items?'<div class="gallery artFirst" role="group" aria-label="'+label+'">'+items.map(item).join('')+'</div>':
     '<p class="hint">놓은 소재를 바꿔요. 붓으로 그린 선은 남아요.</p><div id="extraLayouts"></div>')+'</div>'
-  ).join('')+'</details>'
+  ).join('')+'</details><section id="inkForms" hidden></section>'
 }
 function slider(k,t,a,b,v){return '<div class="slider"><label for="'+k+'">'+t+'</label><input id="'+k+'" type="range" min="'+a+'" max="'+b+'" value="'+v+'"><output id="'+k+'Out">'+v+(k==='rotateObj'?'°':k==='thick'?'':'%')+'</output></div>'}
 function range(k,fn,suffix='%'){id(k).oninput=e=>{fn(+e.target.value);id(k+'Out').textContent=e.target.value+suffix}}
@@ -9668,9 +9930,9 @@ function compositions(m,wide){
   ['까치와 호랑이','#faf2dd',wide?
    [[4,.67,.45,.63,0,true],[1,.54,.23,.23],[0,.32,.50,.47]]:
    [[4,.66,.42,.59,0,true],[1,.50,.27,.25],[0,.34,.54,.51]],'호랑이와 까치가 서로 바라보도록 방향을 바꿔 볼까요?'],
-  ['모란 꽃다발','#fff4eb',wide?
-   [[11,.71,.43,.41,12],[2,.30,.38,.33,-20,true],[2,.49,.52,.51]]:
-   [[11,.67,.39,.44,15],[2,.34,.33,.34,-20,true],[2,.43,.55,.51]],'꽃송이마다 크기를 달리하면 어느 꽃이 먼저 보이나요?'],
+  ['모란 세 송이','#fff4eb',wide?
+   [[38,.71,.43,.41,12],[37,.30,.38,.33,-6],[2,.49,.52,.51]]:
+   [[38,.67,.39,.44,15],[37,.34,.33,.34,-6],[2,.43,.55,.51]],'꽃송이마다 크기를 달리하면 어느 꽃이 먼저 보이나요?'],
   ['구름 위의 학','#f0f5ed',wide?
    [[5,.28,.31,.32],[5,.7,.59,.37,0,true],[3,.51,.41,.56]]:
    [[5,.29,.26,.33],[5,.66,.62,.38,0,true],[3,.49,.41,.61]],'학이 날아갈 쪽에 여백을 남겨 보세요.'],
@@ -9680,12 +9942,30 @@ function compositions(m,wide){
   ['솔숲의 학','#edf5ef',wide?
    [[4,.31,.56,.60],[5,.72,.64,.29],[3,.65,.32,.42]]:
    [[4,.36,.59,.63],[5,.75,.52,.29],[3,.61,.28,.50]],'소나무 위로 학이 날아가요. 학 한 마리를 더 놓아 볼까요?'],
-  ['눈 속 매화','#edf5fa',wide?
-   [[17,.22,.31,.16],[17,.70,.63,.14],[12,.5,.48,.64]]:
-   [[17,.26,.23,.21],[17,.74,.64,.18],[12,.49,.45,.73]],'매화 가지 사이에 크고 작은 눈꽃을 놓아 보세요.'],
+  ['매화와 제비','#edf5fa',wide?
+   [[33,.27,.32,.28],[57,.65,.32,.22],[49,.5,.61,.67]]:
+   [[33,.27,.26,.27],[57,.66,.33,.27],[49,.49,.59,.73]],'제비 두 마리가 매화 가지를 스치듯 날게 해 볼까요?'],
   ['산 위의 해','#fff3e6',wide?
    [[15,.60,.31,.29],[18,.49,.56,.68],[3,.30,.29,.23,0,true]]:
-   [[15,.63,.32,.31],[18,.50,.52,.83],[3,.28,.28,.24,0,true]],'해가 산 위로 막 떠오르는 모습을 표현해 보세요.']
+   [[15,.63,.32,.31],[18,.50,.52,.83],[3,.28,.28,.24,0,true]],'해가 산 위로 막 떠오르는 모습을 표현해 보세요.'],
+  ['사슴과 솔숲','#f1f6ed',wide?
+   [[19,.70,.40,.62],[21,.32,.49,.53],[52,.48,.61,.30]]:
+   [[19,.66,.31,.60],[21,.29,.45,.49],[52,.55,.54,.29]],'두 사슴의 크기를 다르게 하면 누가 더 가까워 보이나요?'],
+  ['국화와 토끼','#fff9e9',wide?
+   [[27,.32,.38,.55],[62,.43,.54,.35,0,true],[22,.65,.54,.44]]:
+   [[27,.31,.34,.51],[62,.43,.47,.35,0,true],[22,.69,.51,.43]],'꽃과 토끼 사이를 조금 더 띄워 볼까요?'],
+  ['연꽃과 잠자리','#eef8f5',wide?
+   [[26,.38,.51,.60],[34,.64,.24,.29,24],[58,.76,.50,.17,-16]]:
+   [[26,.43,.49,.68],[34,.57,.20,.31,24],[58,.79,.32,.20,-16]],'잠자리의 날개를 살짝 기울여 보세요.'],
+  ['파도와 잉어','#ecf5fb',wide?
+   [[36,.29,.56,.39],[67,.70,.60,.34,0,true],[23,.49,.37,.53,0,true]]:
+   [[36,.27,.52,.42],[67,.72,.56,.41,0,true],[23,.49,.35,.57,0,true]],'물결 위로 잉어가 뛰어오르는 모습을 표현해 보세요.'],
+  ['감과 제비','#fff6eb',wide?
+   [[32,.67,.53,.53],[33,.34,.36,.43],[57,.22,.59,.22]]:
+   [[32,.63,.50,.55],[33,.35,.29,.45],[57,.20,.49,.22]],'감이 열린 가지와 제비 사이에 하늘을 남겨 보세요.'],
+  ['대나무와 바위','#f2f5ec',wide?
+   [[25,.36,.38,.57],[28,.68,.44,.40],[35,.52,.56,.48]]:
+   [[25,.36,.33,.57],[28,.71,.45,.39],[35,.47,.52,.51]],'바위 뒤로 보이는 잎의 높이를 바꿔 보세요.']
  ];
  const designs=[
   ['봄나들이','#fff6f4',[[0,.30,.53,.39],[1,.59,.40,.21,16],[1,.78,.61,.14,-22]],
@@ -9700,6 +9980,41 @@ function compositions(m,wide){
  const kitList=designs.map(([name,color,month,cover])=>[name,color,m?month:cover]);
  if(m&&typeof seasonalKit==='function')kitList[seasonOf(2*m-2)]=seasonalKit(m);
  return kitList
+}
+// Evidence for the subject, not a claim that this pose or layout appeared on a New Year card.
+const longevityArt=['십장생도 10폭 병풍','https://modu.museum.go.kr/explore/video/20705'];
+const fruitArt='https://contents.history.go.kr/front/km/print.do?levelId=km_010_0030_0030_0010&whereStr=';
+const inkReferences={
+ 12:['어몽룡 〈달밤에 핀 매화〉',1244],
+ 13:['전 이교익 〈화첩〉',1224],
+ 15:longevityArt,
+ 16:['김홍도 〈벼타작〉','https://www.museum.go.kr/MUSEUM/contents/M0504000000.do?relicId=543&schM=view'],
+ 19:['이인상 〈눈내린 소나무 그림〉',1423],
+ 20:['정선 〈단풍 숲에 멈춘 수레〉',1804],
+ 21:longevityArt,
+ 22:['전 이교익 〈화첩〉',1224],
+ 23:['메트로폴리탄 미술관 〈용과 잉어〉','https://www.metmuseum.org/art/collection/search/853892'],
+ 24:longevityArt,
+ 25:['강세황 〈포도, 국화, 대나무〉',6020],
+ 26:['전 김식 〈화조도〉',94411],
+ 27:['강세황 〈포도, 국화, 대나무〉',6020],
+ 28:['조희룡 〈난초〉',8467],
+ 29:['장시흥 〈선도도〉',fruitArt],
+ 30:['호림박물관 〈책거리 8폭 병풍〉','https://artsandculture.google.com/asset/eight-panel-folding-screen-of-painting-of-bookshelves-unknown/4AH8ijGBU1Hc4Q?hl=ko'],
+ 31:['이계호 〈포도〉',1035],
+ 32:['장시흥 〈시도〉',fruitArt],
+ 33:['전 김식 〈화조도〉',94411],
+ 34:['전 신사임당 〈초충도병〉','https://encykorea.aks.ac.kr/Article/E0033040'],
+ 35:['모란도 10폭 병풍','https://www.museum.go.kr/MUSEUM/contents/M0501000000.do?relicRecommendId=962059&schM=view'],
+ 36:['김홍도 〈파상군선도〉',122567]
+};
+function inkReference(row,[text,ref]){
+ const link=document.createElement('a');
+ link.href=typeof ref==='number'?museum(ref):ref;
+ link.target='_blank';link.rel='noopener noreferrer';
+ link.textContent=text;
+ link.setAttribute('aria-label',text+' 자료 보기 (새 창)');
+ find('small',row).replaceChildren(link)
 }
 function mountKits(p,c,m,update,stopDemo){
  const area=id('kitArea'),g=geometry(c,m),sheet=availableArt();
@@ -9720,30 +10035,30 @@ function mountKits(p,c,m,update,stopDemo){
   // the pupil switches layers or undoes an edit. Never stamp it automatically.
   let previous;
   recallCurrent=()=>{
-   const n=p.els[p.selected]?.n??-1;
-   if(previous===n)return;
-   previous=n;
+   const shape=p.els[p.selected]?.n??-1,n=subjectId(shape);
+   if(previous===shape)return;
+   previous=shape;
    // For seasonal additions, show the student's stamp and a composition
    // prompt. Only cite a museum object when it actually shows the motif.
    const landscape=n===18,season=n>=cardSeasonStart&&!landscape;
    recall.hidden=season;sample.hidden=!season;
    if(season){
-    sample.innerHTML=token(n);tokens();
+    sample.innerHTML=token(shape);tokens(sample);
     find('strong',row).textContent=motifName(n)+' 놓기';
-    find('span',row).textContent=artQuestions[n-cardSeasonStart];
-    find('small',row).textContent='';
+    find('span',row).textContent=cardArtQuestions[n-cardSeasonStart];
+    inkReference(row,inkReferences[n]);
     return
    }
-   const index=n===11?2:landscape?5:n,side=n===6?1:0;
+   const index=landscape?5:n,side=n===6?1:0;
    const part=tigerDetails.find(([id])=>id===index);
-   const [src,,title,code,alt]=paintingPairs[part||index<0?1:index][1+side];
+   const [src,ref,title,code,alt]=paintingPairs[part||index<0?1:index][1+side];
    const label=index<0?'옛 그림 다시 보기':motifName(n)+' 자세히 보기';
    find('img',recall).src=src;
    find('strong',row).textContent=label;
    find('span',row).textContent=index<0?'옛 그림 속 까치는 소나무 가지에 앉아 있어요. 내 그림에선 어디에 둘까요?':
     landscape?'십장생도에서 겹겹이 이어지는 산의 선을 따라가 보세요.':
     n===6?'왼쪽 수탉의 길게 휜 꼬리를 찾아보세요.':part?part[2]:greetingIdeas[index];
-   find('small',row).textContent='국립중앙박물관 '+code;
+   inkReference(row,['국립중앙박물관 '+code,ref]);
    recall.setAttribute('aria-label',label+' · '+title);
    recall.onclick=()=>part||index<0?seeTiger(part):zoomPainting(src,title,alt,index,side)
   };
@@ -9804,7 +10119,7 @@ function mountKits(p,c,m,update,stopDemo){
  };
  area.refresh();
  if(sheet.complete)previews();else sheet.addEventListener('load',previews,{once:true})
- if(m<0&&!roosterSource.complete)roosterSource.addEventListener('load',previews,{once:true})
+
 }
 
 const letterStyle=size=>'400 '+size+'px "HyeanGungseo","EBSHunmin",Batang,serif';
@@ -10275,11 +10590,11 @@ function mountBookStory(){
  const foot=find('.stepfoot',host);
  const chapters=[
   ['누가 누구에게 건넸을까요?','관상감이라는 관청에서 책력을 만들어 임금에게 올리면 임금은 신하들에게 나눠 주었어요. 관리들은 고향의 친척과 이웃에게도 보냈어요.','관상감|임금|관리|친척과 이웃','국립민속박물관 〈동지책력〉'],
-  ['동짓날에만 책력을 받았을까요?','새해가 밝은 뒤에 받은 사람도 있어요. 권상일은 일기에 책력을 받았다고 썼어요. 상대가 보낸 날은 알 수 없어요.','1746년 정월 초여드레 · 일기를 쉽게 풀면|전에 성주 고을을 다스리던 분이 편지와 책력을 보내 주셨다. 해마다 나를 기억해 주니 고맙다.','권상일 《청대일기》 · 국사편찬위원회'],
+  ['권상일은 책력을 받고 왜 고마워했을까요?','해마다 잊지 않고 자신을 챙겨 줬기 때문이에요. 새해 첫 달에 쓴 일기에 그 마음을 남겼어요.','1746년 정월 초여드레 · 일기를 쉽게 풀면|전에 성주 고을을 다스리던 분이 편지와 책력을 보내 주셨다. 해마다 나를 기억해 주니 고맙다.','권상일 《청대일기》 · 국사편찬위원회'],
   ['책력과 함께 어떤 마음을 전했을까요?','멀리 사는 가족이 잘 지내길 바라는 마음을 전했어요. 편지로 안부를 묻고 책력을 보내 줘서 고맙다고 인사하기도 했어요.','1865년 동짓달 · 김진명의 답장|김진명은 사돈 남흥수에게 가족이 잘 지내는지 묻고, 새 책력을 보내 줘서 고맙다고 했어요.','한국국학진흥원 · 김진명이 남흥수에게 쓴 편지'],
-  ['옛 책력에는 무엇이 적혀 있었을까요?','조선의 달력인 일과력에는 날짜와 절기, 보름달이 뜨는 때를 적었어요. 이사하기 좋다고 여긴 날을 알려 주는 책력도 있었어요.','내가 골라 적는 날|내 책력에는 2027년 양력 날짜와 절기, 명절 몇 가지가 들어 있어요. 선물 받을 사람을 위해 어떤 날을 더 표시하고 싶나요?','한국민족문화대백과사전 〈일과력〉 · 우리역사넷 〈시헌서〉']
+  ['옛 책력에는 무엇이 적혀 있었을까요?','조선의 달력인 일과력에는 날짜와 절기, 달이 둥글게 차는 때를 적었어요. 이사하기 좋다고 여긴 날을 알려 주는 책력도 있었어요.','내가 골라 적는 날|내 책력에는 2027년 양력 날짜와 절기, 명절 몇 가지가 들어 있어요. 선물 받을 사람을 위해 어떤 날을 더 표시하고 싶나요?','한국민족문화대백과사전 〈일과력〉 · 우리역사넷 〈시헌서〉']
  ];
- host.innerHTML='<h2>달력을 선물한 까닭은?</h2><p>받는 사람이 새해에 언제쯤 씨를 뿌릴지 미리 살필 수 있었거든요. 조선에서는 동지 무렵에 책으로 엮은 달력인 <b>책력</b>을 선물했어요.</p><div class="bookQuestions" role="group" aria-label="책력 이야기">'+['누구에게','동지에만?','담긴 마음','담긴 내용'].map((word,i)=>'<button data-story-leaf="'+i+'">'+word+'</button>').join('')+'</div><div class="bookAnswer" aria-live="polite"></div>';
+ host.innerHTML='<h2>달력을 선물한 까닭은?</h2><p>받는 사람이 새해의 날짜와 절기를 미리 살펴 농사일을 준비할 수 있었거든요. 조선에서는 동지 무렵에 책으로 엮은 달력인 <b>책력</b>을 선물했어요.</p><div class="bookQuestions" role="group" aria-label="책력 이야기">'+['누구에게','권상일의 일기','담긴 마음','담긴 내용'].map((word,i)=>'<button data-story-leaf="'+i+'">'+word+'</button>').join('')+'</div><div class="bookAnswer" aria-live="polite"></div>';
  host.append(foot);
  const output=find('.bookAnswer',host);
  bind('[data-story-leaf]',b=>{
@@ -10577,9 +10892,9 @@ function giftSequence(n){
   ['book lower','음력 11월 27일','김진명은 사돈댁 식구들의 안부를 물었어요. 새 책력을 보내 주어 고맙다는 말도 덧붙였지요.','내가 책력을 받았다면 어떤 날부터 찾아볼까요?',kimLetter,'김진명의 편지 읽기',snow(8,0,24,44)+glow(73,47)]
  ];
  return [
-  ['purse','설을 앞둔 집','아이에게 줄 작은 주머니를 벌리고 쌀과 깨, 조와 팥을 조금씩 담아요.','이 작은 주머니에 어떤 소원을 담았을까요?',pouch,'국립민속박물관에서 복주머니 읽기',
+  ['purse','정월 초','정월에는 아이에게 줄 복주머니에 쌀이나 깨, 조, 팥 같은 곡식을 담기도 했어요.','이 작은 주머니에 어떤 소원을 담았을까요?',pouch,'국립민속박물관에서 복주머니 읽기',
    glow(8,61)],
-  ['purse lower','정월 어느 날','아이가 먹을 걱정 없이 넉넉하게 살길 바랐어요. 그래서 곡식을 넣은 복주머니를 아이의 옷고름에 달아 주었지요.','내가 주머니를 선물한다면 어떤 소원을 담을까요?',pouch,'복주머니에 담긴 소원 읽기',snow(70,0,16,37)+'<i class="knotGleam"></i>']
+  ['purse lower','정월 어느 날','아이에게 복이 깃들기를 바랐어요. 곡식을 넣은 주머니를 옷고름이나 허리에 달아 주었지요.','내가 주머니를 선물한다면 어떤 소원을 담을까요?',pouch,'복주머니에 담긴 소원 읽기',snow(70,0,16,37)+'<i class="knotGleam"></i>']
  ]
 }
 const giftControls='<div class="giftControls" role="group" aria-label="이야기 재생"><button id="pauseGift"></button><button id="leaveGift" title="이야기를 건너뛰고 학습으로" aria-label="이야기를 건너뛰고 학습으로">'+find('svg',storyButton).outerHTML+'</button></div>';
@@ -10587,6 +10902,24 @@ const storybook=document.createElement('dialog');
 storybook.id='giftPrelude';storybook.setAttribute('aria-labelledby','storyTag');
 document.body.append(storybook);
 let lookingAtLetter=false,returnToLesson=null,storyIndex=0,giftTouch,atGiftBreak=false,bookHeld=false;
+// Keep one quiet track across the diary and the letter. Replacing a
+// picture must never replace the playback clock. Start on the reader's tap.
+const brushMusic=new Audio();
+brushMusic.loop=true;brushMusic.preload='none';brushMusic.src='brush.mp3';
+let listenToBrush=true;
+function giftSoundLabel(){
+ const control=id('giftSound');
+ if(!control)return;
+ control.setAttribute('aria-pressed',String(listenToBrush));
+ storyControl(control,listenToBrush?'배경음악 끄기':'배경음악 켜기')
+}
+function syncGiftMusic(frozen){
+ const listening=unit===1&&storybook.open&&storyIndex>=0&&listenToBrush;
+ if(frozen||!listening){brushMusic.pause();return}
+ if(brushMusic.paused)brushMusic.play().catch(error=>{
+  if(error.name!=='AbortError'&&brushMusic.paused){listenToBrush=false;giftSoundLabel()}
+ })
+}
 function holdGift(stop){
  const frozen=stop||document.hidden||atGiftBreak||lookingAtLetter;
  bookHeld=stop;giftReel.hold(frozen);
@@ -10599,6 +10932,7 @@ function holdGift(stop){
   storyControl(toggle,stop?'이어서 보기':'잠시 멈추기');
   toggle.replaceChildren(pauseButton.children[stop?1:0].cloneNode(true))
  }
+ syncGiftMusic(frozen);
  holdFilm(find('video',storybook),frozen)
 }
 document.addEventListener('visibilitychange',()=>{if(storybook.open)holdGift(bookHeld)});
@@ -10608,6 +10942,14 @@ function clearGift(){
 }
 function presentGift(){
  if(!storybook.open)storybook.showModal();
+ if(unit===1&&storyIndex>=0){
+  const control=document.createElement('button');
+  control.id='giftSound';control.type='button';
+  control.append(find('svg',musicSwitch).cloneNode(true));
+  find('.giftControls',storybook).prepend(control);
+  control.onclick=()=>{listenToBrush=!listenToBrush;giftSoundLabel();holdGift(bookHeld)};
+  giftSoundLabel()
+ }
  id('leaveGift').onclick=()=>leaveGift(true);
  id('nextGift').onclick=advanceGift;
  id('pauseGift').onclick=event=>{event.stopPropagation();holdGift(!bookHeld)};
@@ -10659,7 +11001,7 @@ function pageOfGift(step){
  storybook.innerHTML='<div class="giftStage '+scene+'"><div class="giftPlate">'+inside+'</div></div>'+
  '<p id="storyTag">'+date+'</p>'+giftControls+
  '<div class="giftWords" aria-live="polite"><p>'+[body,question].flatMap(s=>s.replace(/([.!?]) +/g,'$1\n').split('\n')).map((s,i)=>'<span class="filmLine"'+(i?' hidden':'')+'>'+safe(s)+'</span>').join('')+'</p>'+
- '<small class="storyCredit">'+(unit===1?step<2?'이문건 《묵재일기》 · 기록을 바탕으로 그린 그림':'《정조어필한글편지첩》 · 국립한글박물관':unit===2?'김진명의 답장 · 1865년 · 한국국학진흥원':'국립민속박물관 〈복주머니〉 · 풍습을 그린 그림')+'</small></div>'+
+ '<small class="storyCredit">'+(unit===1?step<2?'이문건 《묵재일기》 · 그림의 소재는 상상했어요':'《정조어필한글편지첩》 · 국립한글박물관':unit===2?'김진명의 답장 · 1865년 · 한국국학진흥원':'국립민속박물관 〈복주머니〉 · 풍습을 그린 그림')+'</small></div>'+
  '<button class="readStep" id="nextGift">계속 보기</button>';
  const [kind,lower]=scene.split(' '),key=kind+(lower?'2':'1');
  if(winterFilms[key])insertFilm(find('.giftPlate',storybook),key);
@@ -10685,6 +11027,7 @@ function endGiftPage(){
  pageOfGift(storyIndex+1)
 }
 function leaveGift(proceed){
+ brushMusic.pause();brushMusic.currentTime=0;
  clearGift();const done=returnToLesson;returnToLesson=null;storybook.close();storybook.replaceChildren();
  if(proceed)done?.()
 }
@@ -10706,11 +11049,11 @@ storybook.oncancel=e=>{e.preventDefault();leaveGift(true)};
 const introductions=[
  null,
  [['세화와 세의 퀴즈','이문건의 일기와 정조의 편지에는 어떤 설 선물 이야기가 담겨 있었나요?','누가 누구에게 무엇을 보냈는지 떠올리며 답을 골라 보세요.','퀴즈 시작'],
-  ['새해 카드 만들기','설에 그림으로 복을 빌고, 받는 사람에게 필요한 선물을 골랐어요.','누구에게 카드를 건넬까요? 세화를 그린 카드와 세의, 짧은 인사를 적은 시전지를 보자기에 담아 보세요.','카드 만들기']],
+  ['새해 카드 만들기','세화에 담긴 바람을 떠올리며 오늘은 새해 카드를 만들어요.','누구에게 카드를 건넬까요? 세화를 그린 카드와 세의, 짧은 인사를 적은 시전지를 보자기에 담아 보세요.','카드 만들기']],
  [['절기 알아맞히기','책력에는 날짜와 함께 계절이 바뀌는 때를 알려 주는 절기가 적혀 있어요.','그림 속 날씨와 사람들이 하는 일을 보고 어울리는 답을 골라 보세요.','시작하기'],
-  ['한글 책력 만들기','새해 농사일을 미리 준비할 수 있도록 가까운 사람에게 책력을 선물했어요.','누구와 함께 보낼 한 해인가요? 2027년 절기 날짜를 확인하고, 그날의 날씨와 하고 싶은 일은 따로 상상해 적어 보세요.','책력 만들기']],
+  ['한글 책력 만들기','옛 책력에서 본 절기를 오늘 우리가 쓰는 달력에 표시해 봐요.','누구와 함께 보낼 한 해인가요? 2027년 절기 날짜를 확인하고, 그날의 날씨와 하고 싶은 일은 따로 상상해 적어 보세요.','책력 만들기']],
  [['문양 맞추기 놀이','복주머니에는 누군가에게 빌어 주고 싶은 복을 무늬로 수놓았어요.','힌트를 읽고 그 뜻에 어울리는 무늬를 누르거나 주머니에 끌어 놓으세요.','시작하기'],
-  ['복주머니 만들어 보기','복주머니는 새해에 좋은 일이 생기길 바라며 선물하던 작은 주머니예요.','누구에게 어떤 복을 빌어 주고 싶나요? 그 뜻과 어울리는 색과 무늬를 고르세요. 가장 돋보이게 할 무늬 둘레는 조금 비워 두고, 앞뒤를 살펴보세요.','만들기 시작']]
+  ['복주머니 만들어 보기','옛 주머니의 무늬를 떠올리며 내 덕담을 담을 복주머니를 꾸며 봐요.','누구에게 어떤 복을 빌어 주고 싶나요? 그 뜻과 어울리는 색과 무늬를 고르세요. 가장 돋보이게 할 무늬 둘레는 조금 비워 두고, 앞뒤를 살펴보세요.','만들기 시작']]
 ];
 const beforeTask=document.createElement('dialog');
 beforeTask.id='beforeTask';beforeTask.setAttribute('aria-labelledby','beforeHeading');beforeTask.setAttribute('aria-describedby','beforeMeaning beforeAction');
