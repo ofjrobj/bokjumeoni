@@ -1887,6 +1887,20 @@ body{overflow-x:clip}
 @media(hover:hover){#course #inkForms button:hover{background:#eef5f3}}
 @media(max-width:410px){#course #inkForms button{font-size:12px}#course .cardPalette .gallery button{font-size:12px}}
 
+/* Six suggestions share the same horizontal space as the full subject index. */
+#course .calendarPalette .artGroups{grid-template-columns:1.22fr 1.28fr .85fr 1.28fr .85fr;gap:3px}
+#course .calendarPalette .artGroups button{border-radius:2px;font-size:clamp(12px,2.7vw,14px)}
+#course .calendarPalette .seasonsArt{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0}
+#course .calendarPalette #palette-month .seasonsArt{grid-template-columns:repeat(3,minmax(0,1fr))}
+#course .calendarPalette .seasonsArt button{background:#f3f6f1;line-height:1.4;border-radius:3px}
+#course .calendarPalette .seasonsArt button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #166369;background:#eaf5f1}
+#course .calendarPalette .seasonsArt small{font-size:12px;font-weight:500;color:#416970}
+#course .calendarPalette .seasonsArt canvas{height:auto}
+@media(min-width:480px) and (max-width:760px),(min-width:1120px){
+ #course .calendarPalette #palette-month .seasonsArt{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #course .calendarPalette #palette-animals .seasonsArt{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
 /* Shared camera stage. The painting, near branches, falling snow and actors
    have different distances and speeds. Captions stay fixed to the viewport. */
 #welcome.opening{
@@ -2893,15 +2907,44 @@ body{overflow-x:clip}
 }
 #giftPrelude.bookHeld *,#giftPrelude.bookHeld *:after{animation-play-state:paused!important}
 .giftPoster{
- position:absolute;inset:var(--toolbar) 0 var(--foot);
- width:min(100%,calc(var(--film-height) * 1254 / 596));aspect-ratio:1254/596;
- isolation:isolate;margin:auto;background:#d6edf5
+ position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#d8f0f6
 }
-.posterScene,.giftPoster img{display:block;width:100%;height:100%;object-fit:contain}
-.giftPoster #storyTag{
- position:absolute;left:6%;top:50%;width:40%;transform:translateY(-50%);
- background:none;color:#0e2d54;padding:0;font-size:clamp(15px,min(3.95vw,6.15dvh),76px);
- line-height:1.35;font-weight:800;text-align:left;letter-spacing:-.05em;text-wrap:balance
+.posterScene,.giftPoster img{display:block;width:100%;height:100%}
+.giftPoster img{object-fit:cover;object-position:63% center}
+.giftPoster .posterText{
+ position:absolute;inset:0 auto 0 max(7vw,env(safe-area-inset-left));width:33%;
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ gap:clamp(16px,4dvh,46px)
+}
+.giftPoster .posterText #storyTag{
+ outline:none;position:static;max-width:9em;background:none;color:#0e2d54;margin:0;padding:0;
+ font-size:clamp(20px,min(3.65vw,6.1dvh),72px);line-height:1.35;font-weight:760;
+ text-align:left;letter-spacing:-.045em;word-break:keep-all;text-wrap:balance
+}
+#giftPrelude.giftBreak .giftPoster .posterText #nextGift{
+ position:static;translate:none;transform:none;margin:0;min-height:44px;
+ border-radius:4px;padding:.72em 1.3em
+}
+@media(max-aspect-ratio: 3/2){
+ .giftPoster img{object-fit:fill}
+ .giftPoster .posterScene{
+  position:absolute;width:143%;height:auto;aspect-ratio:1254/596;right:-11%;bottom:0;
+  mask-image:linear-gradient(transparent,black 10%)
+ }
+ .giftPoster .posterText{left:5vw;width:32%}
+}
+@media(max-aspect-ratio: 6/5){
+ .giftPoster .posterScene{width:min(195vw,130dvh);left:50%;right:auto;translate:-62% 0}
+ .giftPoster:is(.poster1,.poster2) .posterScene{width:min(162vw,130dvh);translate:-69% 0}
+ .giftPoster .posterText{
+  inset:max(24px,env(safe-area-inset-top)) 5% auto;width:90%;
+  height:calc(100dvh - min(92.7vw,61.8dvh) - max(24px,env(safe-area-inset-top)));
+  align-items:center;gap:clamp(12px,2dvh,28px)
+ }
+ .giftPoster .posterText #storyTag{max-width:12em;text-align:center;font-size:clamp(21px,min(7vw,4.7dvh),52px)}
+}
+@media(min-aspect-ratio: 22/10){
+ .giftPoster .posterScene{width:auto;height:100%;position:absolute;right:0;aspect-ratio:1254/596;mask-image:linear-gradient(90deg,transparent,black 18%)}
 }
 #pauseGift{position:absolute;top:max(14px,3dvh);right:calc(3vw + 7.3em);z-index:2;background:#fffef2eb;color:#13294c;width:44px;height:44px;min-height:0;padding:11px;display:grid;place-items:center;border-radius:50%;font-size:clamp(14px,1.3vw,21px)}
 #pauseGift svg{width:100%;fill:currentColor;pointer-events:none}
@@ -3971,7 +4014,7 @@ body{overflow-x:clip}
  background:repeating-linear-gradient(90deg,#96795240 0 1px,transparent 1px 7.69%)
 }
 #periodIntro .paperTurn::after{
- content:'책력';position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.45em .15em;
+ content:'새 달력';position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.45em .15em;
  font:2em/1.4 HyeanGungseo,serif;writing-mode:vertical-rl;background:#fcf8ee;border:1px solid #84704b
 }
 #welcome.opening #seasonRecap:not([hidden]){
@@ -3987,6 +4030,7 @@ body{overflow-x:clip}
  --foot:calc(clamp(118px,22dvh,240px) + env(safe-area-inset-bottom))
 }
 #welcome.opening[data-scene=hamlet] #openingTitle{
+ text-wrap:balance;word-break:keep-all;
  font-size:clamp(21px,min(2.55vw,4.2dvh),42px);line-height:1.35;font-weight:650
 }
 #welcome.opening[data-scene=hamlet] #openingTitle small{
@@ -4081,6 +4125,16 @@ body{overflow-x:clip}
  #welcome:not([hidden])+#lessons button[data-course]:not([data-course="0"]){font-size:16px;line-height:1.3;gap:2px}
  #welcome:not([hidden])+#lessons button[data-course] :is(span,small){font-size:12px}
 }
+
+/* Inline reading stays with the selected motif, off the printable canvas. */
+.motifNote{
+ display:block;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;
+ font-size:clamp(14px,1.05vw,18px);color:#213c49;text-align:left;
+ border-inline-start:3px solid #56877e;padding:.25em .8em;margin:.65em 0
+}
+.motifNote b{color:#085c5a;display:block;font-weight:720}
+.motifNote a{display:inline-block;color:#365d72;text-underline-offset:.21em;font-size:.91em}
+#s1 #motifMeaning{min-height:0}
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -4151,18 +4205,18 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <div class="snow"></div>
  </div>
  <div id="narration" aria-live="polite" aria-atomic="true">
-  <h1 id="openingTitle" data-place="hamlet" data-time="">조선 시대 연말은 어떤 모습이었을까?<small>다온이와 함께 동지부터 정월까지 가 볼까요?</small></h1>
+  <h1 id="openingTitle" data-place="hamlet" data-time="">조선 사람들은 어떻게 한 해를 보내고 새해를 맞았을까?<small>다온이와 함께 겨울 마을로 가 볼까요?</small></h1>
   <p data-time="음력 11월|동짓달" data-place="daylight" hidden>
    <span class="filmLine">오늘은 <b>동지</b>. 벌써 해가 산 너머로 숨는다.</span>
-   <span class="filmLine" hidden>이렇게 긴 밤엔 무얼 하면 좋을까?</span>
+   <span class="filmLine" hidden>한 해가 다 가네. 이번 설날은 언제일까?</span>
   </p>
-  <p data-time="동지 무렵|책력" data-place="yearpath" hidden>
-   <span class="filmLine">낮에 우리 집에 온 선물이 생각난다.</span>
-   <span class="filmLine" data-start="3.8333" hidden>새해 날짜와 절기가 담긴 달력, <b>책력</b>이다.</span>
-   <span class="filmLine" data-start="8.3333" hidden>나는 설날부터 찾아봐야지!</span>
+  <p data-time="동짓날|새 달력" data-place="yearpath" hidden>
+   <span class="filmLine" data-duration="3833">참, 오늘 선물로 받은 새 달력을 펼쳐 보자!</span>
+   <span class="filmLine" data-start="3.8333" data-duration="3584" hidden>이렇게 책으로 만든 달력을 <b>책력</b>이라고 한대.</span>
+   <span class="filmLine" data-start="7.4167" hidden>찾았다! 새해 첫 달인 <b>정월</b>의 첫날이 설날이구나!</span>
   </p>
   <p data-time="동짓날|해 질 녘" data-place="solstice" hidden>
-   <span class="filmLine">해가 저물자 부엌에서 구수한 냄새가 난다.</span>
+   <span class="filmLine">달력을 덮는데 부엌에서 구수한 냄새가 솔솔!</span>
    <span class="filmLine" data-start="4.25" hidden>할머니가 쑤신 동지 <b>팥죽</b>이다!</span>
    <span class="filmLine" data-start="7.7083" hidden>할머니는 팥의 붉은빛이 나쁜 기운을 쫓는다고 믿으신다.</span>
   </p>
@@ -4178,17 +4232,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="음력 12월|섣달" data-place="flying" hidden>
    <span class="filmLine">섣달 스무날 무렵, 연날리기 좋은 바람이 분다.</span>
-   <span class="filmLine" data-start="3.0000" hidden>친구가 얼레를 풀자 <b>연</b>이 높이 솟았다.</span>
+   <span class="filmLine" data-start="3.0000" hidden>친구가 연줄을 풀자 <b>연</b>이 높이 솟았다.</span>
    <span class="filmLine" data-start="6.7500" hidden>“설이 지나도 대보름까지 같이 날리자!”</span>
   </p>
   <p data-time="섣달|설 준비" data-place="sewing" hidden>
    <span class="filmLine">집에 돌아오니 어머니가 새 저고리를 꺼내신다.</span>
    <span class="filmLine" data-start="3.5833" hidden>설날에 입는 새 옷을 <b>설빔</b>이라고 한다.</span>
-   <span class="filmLine" data-start="7.2083" hidden>알록달록한 소매에 팔을 쏙 넣어 보고 싶다.</span>
+   <span class="filmLine" data-start="7.2083" hidden>내 몸에 대 보니 소매 길이가 딱 맞는다!</span>
   </p>
   <p data-time="섣달|장날" data-place="market" hidden>
-   <span class="filmLine">며칠 뒤 장이 섰다. 설에 쓸 <b>북어</b>를 사러 왔다.</span>
-   <span class="filmLine" data-start="4" hidden>찾았다! 저기 마른 명태 두 마리가 보인다.</span>
+   <span class="filmLine">며칠 뒤, 설에 먹을 생선을 사러 장에 왔다.</span>
+   <span class="filmLine" data-start="4" hidden>저기 있네! 명태를 말린 게 바로 <b>북어</b>란다.</span>
   </p>
   <p data-time="섣달|저녁" data-place="dumplings" hidden>
    <span class="filmLine">저녁엔 온 가족이 둘러앉아 <b>만두</b>를 빚었다.</span>
@@ -4197,7 +4251,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="섣달|이튿날" data-place="pounding" hidden>
    <span class="filmLine">이튿날, 담 너머에서 쿵, 쿵!</span>
-   <span class="filmLine" data-start="3.0417" hidden>설에 먹을 떡을 <b>떡메</b>로 치는 소리구나!</span>
+   <span class="filmLine" data-start="3.0417" hidden>떡을 치는 커다란 나무망치, <b>떡메</b> 소리구나!</span>
   </p>
   <p data-time="섣달 끝|새벽" data-place="moon" hidden>
    <span class="filmLine">새벽마다 바라본 달이 눈썹처럼 가늘어졌다.</span>
@@ -4228,19 +4282,19 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" data-start="7.5417" hidden>흰 가루를 눈썹에 살짝 묻히는 장난이었구나!</span>
   </p>
   <p data-time="음력 1월 1일|설날" data-place="sunrise" hidden>
-   <span class="filmLine" data-duration="4000">드디어 <b>설날</b> 아침! 길에서 이웃 어른을 만났다.</span>
+   <span class="filmLine" data-duration="4000">달력에서 찾아본 <b>설날</b>이 드디어 왔다!</span>
    <span class="filmLine" data-start="4" hidden>설빔을 입고 할머니께 새해 첫 절, <b>세배</b>를 드렸다.</span>
    <span class="filmLine" data-start="9.125" hidden>“할머니, 새해 복 많이 받으세요!”</span>
   </p>
   <p data-time="정월 초하루|아침밥" data-place="meal" hidden>
    <span class="filmLine">세배를 마친 뒤, 뜨끈한 <b>떡국</b>을 한 숟갈 떴다.</span>
    <span class="filmLine" data-start="5.125" hidden>“다온아, 떡국 몇 그릇 먹었니?”</span>
-   <span class="filmLine" hidden>아하, 내가 몇 살인지 물으시는 거구나!</span>
+   <span class="filmLine" hidden>설마다 한 살 더 먹으니, 내 나이를 물으신 거구나!</span>
   </p>
   <p data-time="정월 초하루|새해 인사" data-place="blessings" hidden>
-   <span class="filmLine">아침을 먹고 나니 이웃 어른이 <b>덕담</b>을 건네신다.</span>
+   <span class="filmLine">아침을 먹고 밖에 나가니 이웃 어른이 부르신다.</span>
    <span class="filmLine" data-start="4.2500" hidden>“다온아, 올해는 키가 한 뼘이나 컸다지?”</span>
-   <span class="filmLine" data-start="7.5417" hidden>내가 쑥쑥 자라라고 벌써 큰 것처럼 말씀해 주셨다.</span>
+   <span class="filmLine" data-start="7.5417" hidden>쑥쑥 자라라는 <b>덕담</b>을 벌써 큰 것처럼 해 주셨다.</span>
   </p>
   <p data-time="정월 초하루|한낮" data-place="seesaw" hidden>
    <span class="filmLine">한낮이 되자 마당에서 웃음소리가 터졌다.</span>
@@ -4269,18 +4323,18 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     <div data-chapter="daylight" hidden>
      <small>음력 11월 · 양력 12월 22일 무렵</small>
      <h2>동지</h2>
-     <p><b>동지</b>는 일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요.</p>
+     <p>일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요.<br>한 해가 저물자 다온이는 벌써 설날이 기다려져요.</p>
      <ul>
-      <li>새해 달력인 <b>책력</b>을 주고받았어요.</li>
-      <li>팥죽을 쑤어 이웃과 나눠 먹었어요.</li>
+      <li>“설날은 언제일까?” 새 달력에서 찾아봐요.</li>
+      <li>저녁엔 따뜻한 팥죽을 이웃과 나눠요.</li>
      </ul>
     </div>
     <div data-chapter="flying" hidden>
      <small>음력 12월</small>
      <h2>섣달</h2>
-     <p>섣달은 한 해의 마지막 달이에요.<br>사람들은 새해 첫날인 설을 준비했어요.</p>
+     <p>동지가 지나고 한 해의 마지막 달이 왔어요.<br>다온이네도 설 준비로 바빠졌어요.</p>
      <ul>
-      <li>섣달부터 연을 날리기 시작했어요.</li>
+      <li>바람이 부는 날에는 친구들과 연을 날렸어요.</li>
       <li>설날에 입을 새 옷인 <b>설빔</b>을 마련했어요.</li>
       <li>장에서 재료를 사서 만두와 떡을 만들었어요.</li>
      </ul>
@@ -4309,7 +4363,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      <h2>조선 후기의 연말과 새해</h2>
      <p>이웃과 한 해를 마무리하고 서로의 새해 복을 비는 시간이었어요.</p>
      <ul>
-      <li><b>동지</b>에는 팥죽을 이웃과 나눴어요.</li>
+      <li><b>동지</b> 무렵에는 새 달력을 주고받고 팥죽을 나눴어요.</li>
       <li><b>섣달</b>에는 설 음식을 만들고 <b>그믐</b>에는 묵은세배를 드렸어요.</li>
       <li><b>정월</b>에는 덕담을 주고받고 첫 보름달에 소원을 빌었어요.</li>
      </ul>
@@ -4391,7 +4445,7 @@ document.addEventListener('click',window.openingClick);
    <h2 id="lunarTitle"></h2>
    <div class="lmText">
     <p>새해에 중요한 날과 농사철을 미리 살필 수 있도록 달력을 선물했어요. 멀리 사는 친척에게 안부도 전했지요.</p>
-    <p>동지 무렵에는 새해 달력을 책으로 엮은 <b>책력</b>을 주고받았어요. 거기에 적힌 절기를 보고 씨 뿌릴 때를 가늠했지요.</p>
+    <p>동지 무렵에는 새해 달력을 책으로 엮은 <b>책력</b>을 주고받았어요. 책력에는 계절이 바뀌는 때를 알려 주는 <b>절기</b>도 적혀 있어요. 그걸 보고 언제 씨를 뿌릴지 생각했지요.</p>
    </div>
    <div class="lmDetail" hidden>
     <p>첫 달인 <b>정월</b>은 왼쪽 장 맨 오른쪽에 있어요. 달 이름을 오른쪽부터 읽어 보세요.</p>
@@ -4801,6 +4855,81 @@ function drawSelection(t,{x,y,px,a,r,rotate,resize}){
  grip(rotate,'M4 0A4.4 4.4 0 1 1 2.9 -3L4 -2M4 -6V-2H0',0);
  grip(resize,'M-4 -4L4 4M-4 0V-4H0M4 0V4H0',a)
 }
+
+// Meaning depends on the work. Keep observations and composition prompts distinct.
+const motifNote=(()=>{
+ const references={
+  "butterWish": "https://www.culture.go.kr/portal/cltKnw/trdPttAppl/prdDsignView.do?menuNo=200063&seq=3408",
+  "ten": "https://modu.museum.go.kr/explore/video/20264",
+  "stripes": "https://www.culture.go.kr/portal/cltKnw/dsignPtt/userView.do?did=68989&menuNo=200057&seq=9331",
+  "fruit": "https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?did=13354&gubun=&menuNo=200058",
+  "pomegranate": "https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?did=13828&gubun=&menuNo=200058",
+  "berry": "https://culture.go.kr/portal/cltKnw/applDsign/userView.do?menuNo=200060&seq=1002062",
+  "flower": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=608&schM=view&searchId=search",
+  "lotus2": "https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?did=14628&gubun=&menuNo=200058",
+  "scholar": "https://encykorea.aks.ac.kr/Article/E0025395",
+  "luck": "https://culture.go.kr/portal/cltKnw/usePtt/view.do?did=4928&gubun=&menuNo=200059",
+  "swallow": "https://folkency.nfm.go.kr/topic/detail/4837",
+  "butter": "https://culture.go.kr/portal/cltKnw/usePtt/view.do?did=110982&gubun=&menuNo=200058",
+  "birds": "https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?did=30532&gubun=&menuNo=200059",
+  "fish": "https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?did=6738&gubun=&menuNo=200058",
+  "dragonfly": "https://folkency.nfm.go.kr/topic/detail/6592",
+  "grains": "https://folkency.nfm.go.kr/topic/detail/3113",
+  "persi": "https://encykorea.aks.ac.kr/Article/E0000705",
+  "maple": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=604&schM=view&searchId=search",
+  "rabbit": "https://folkency.nfm.go.kr/topic/detail/9782",
+  "winter": "https://encykorea.aks.ac.kr/Article/E0029038",
+  "pouch": "https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?did=110459&gubun=&menuNo=200058"
+};
+ const symbols={
+  호랑이:['나쁜 기운을 막아요','용맹한 호랑이가 나쁜 기운을 물리쳐 주길 바라며 그렸어요.','stripes'],
+  까치:['반가운 소식','까치가 울면 반가운 소식이 온다고 여겼어요.','luck'],
+  모란:['부귀','크고 화려한 꽃처럼 살림이 넉넉하고 귀하게 살기를 빌었어요.','flower'],
+  학:['건강하게 오래오래','십장생 그림에서는 학을 그려 오래 살기를 빌었어요.','ten'],
+  소나무:['오래 사는 삶','사철 푸른 소나무는 오래 살기를 비는 십장생의 하나예요.','ten'],
+  구름:['장수','학과 구름이 어우러진 십장생 그림에는 오래 살라는 바람이 담겨요.','ten'],
+  닭:['새 아침','새벽을 알리는 닭이 어둠을 몰아내고 밝은 기운을 불러온다고 여겼어요.','birds'],
+  매화:['굳은 마음','추위를 견디며 피는 매화를 보며 어려움에도 뜻을 지키는 사람을 떠올렸어요.','scholar'],
+  나비:['다정한 사이','꽃 사이를 함께 나는 두 나비에 부부가 사이좋게 지내길 바라는 뜻을 담기도 했어요.','butter'],
+  해:['장수','십장생 그림에는 날마다 떠오르는 해를 그려 오래 살기를 빌었어요.','ten'],
+  사슴:['오래 사는 삶','사슴은 건강하게 오래 살기를 빌며 그린 십장생의 하나예요.','ten'],
+  토끼:['달 속의 토끼','옛이야기에는 달에서 토끼가 오래 살게 해 주는 약을 찧는 모습이 나와요.','rabbit'],
+  잉어:['어려움을 넘어 꿈을 이뤄요','거센 물살을 거슬러 오른 잉어가 용이 된다는 이야기가 있어요. 그래서 잉어를 그려 시험에 붙기를 빌기도 했어요.','fish'],
+  거북:['장수','거북은 예부터 오래 사는 동물로 여겨 십장생 그림에도 등장해요.','ten'],
+  대나무:['곧은 마음','겨울에도 푸르고 곧게 자라는 대나무에 뜻을 굽히지 않는 마음을 담았어요.','scholar'],
+  연꽃:['화목한 가족','한 뿌리에서 꽃과 잎이 함께 자라는 모습에 가족이 사이좋게 지내길 바라는 뜻을 담기도 했어요.','lotus2'],
+  국화:['변함없는 마음','늦가을 추위에도 꽃을 피우는 국화를 보며 꿋꿋한 선비를 떠올렸어요.','scholar'],
+  난초:['고운 마음','은은한 향기를 내는 난초를 훌륭한 인품을 지닌 사람에 빗대었어요.','scholar'],
+  복숭아:['장수','먹으면 오래 산다는 전설 속 복숭아처럼 오래오래 살기를 빌었어요.','fruit'],
+  석류:['많은 자손','열매 속에 씨가 빼곡한 모습을 보고 자손이 많아지기를 빌었어요.','pomegranate'],
+  포도:['집안이 번성해요','한 송이에 알이 가득 맺히듯 자손이 많아지기를 바라며 그렸어요.','berry'],
+  제비:['반가운 봄','따뜻한 곳에서 돌아오는 제비를 봄이 왔다는 반가운 소식으로 여겼어요.','swallow'],
+  바위:['장수','오랜 세월 자리를 지키는 바위도 오래 살기를 비는 십장생에 들어가요.','ten'],
+  설송:['굳센 마음','눈 속에서도 푸른 소나무에 어려울 때도 뜻을 지키는 선비의 마음을 담았어요.','winter'],
+  박쥐:['복을 불러요','박쥐를 한자로 읽으면 ‘편복’이에요. 끝소리가 행복의 ‘복’과 같아 복을 빌 때 썼어요.','pouch']
+ };
+ const scenery={
+  '벼 이삭':['가을걷이','알이 차서 고개를 숙인 벼 이삭으로 곡식을 거둘 때가 왔음을 나타내 보세요.','grains'],
+  단풍:['가을 산','짙고 옅은 잎을 섞어 가을이 깊어 가는 모습을 그려 보세요.','maple'],
+  잠자리:['풀과 벌레','풀과 작은 벌레를 그린 그림을 초충도라고 해요. 잠자리가 내려앉을 곳을 찾아보세요.','dragonfly'],
+  산수:['산과 물','가까운 산은 진하게, 먼 산은 옅게 놓아 깊은 골짜기를 만들어 보세요.','maple'],
+  파도:['물의 움직임','십장생 그림에 나오는 물도 오래 살기를 바라는 뜻을 담아요. 파도를 이어 물결을 만들어 보세요.','ten'],
+  감:['가을 열매','가을 가지 끝에 둥근 감을 어디에 달아 볼까요?','persi'],
+  눈꽃:['겨울 풍경','눈송이 크기를 다르게 놓아 가까운 눈과 먼 눈을 표현해 보세요.'],
+  빗방울:['빗속의 풍경','빗줄기를 한쪽으로 기울여 바람이 부는 방향을 보여 주세요.']
+ };
+ const pouchNames={'포도덩굴':'포도','구름 직물':'구름'};
+ return (name,bag=false)=>{
+  const key=pouchNames[name]||name;
+  const row=bag&&key==='나비'?['소원 성취','봄에 꽃을 찾아오는 나비에 바라던 일이 이루어지기를 비는 뜻도 담았어요.','butterWish']:symbols[key]||scenery[key];
+  if(!row&&!bag)return '';
+  const [title,words,ref]=row||[name,motifInfo[name][0]];
+  const url=({덩굴:'https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?menuNo=200058&did=76222'})[name]||references[ref]||(bag&&motifInfo[name]?'https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?menuNo=200058&did='+motifInfo[name][1]:'');
+  const source=!url?'':url.includes('museum.go.kr')?'국립중앙박물관':url.includes('culture.go.kr')?'문화포털':url.includes('nfm.go.kr')?'국립민속박물관':'한국민족문화대백과사전';
+  return '<span class="motifNote"><b>'+(scenery[key]?'그림 속 ':'')+name+(title===name?'':' · '+title)+'</b> '+words+
+   (url?' <a href="'+url+'" target="_blank" rel="noopener" aria-label="'+name+' 자료 새 창으로 보기 · '+source+'">'+source+' ↗</a>':'')+'</span>'
+ }
+})();
 
 
 const $=id=>document.getElementById(id), c=$('canvas'),x=c.getContext('2d');const collectionURL=id=>'https://www.gogung.go.kr/gogung/pgm/psgudMng/view.do?menuNo=800065&psgudSn='+id;
@@ -5454,10 +5583,14 @@ function sync(){
  $('cloudType').hidden=!isCloud();
  $('singleCloud').setAttribute('aria-pressed',!dense);$('fabricCloud').setAttribute('aria-pressed',dense);
  Object.keys(buttons).forEach(n=>{buttons[n].classList.toggle('sel',n===motif);buttons[n].setAttribute('aria-pressed',String(n===motif))});
- const roundNote=!earShape&&{학:'사진 속 두 학은 서로 목을 감고 있어요. 우리 도안으로도 두 마리를 나란히 놓아 볼까요?',구름:'학의 날개 위아래로 금빛 구름을 수놓았어요. 학과 구름에는 오래 살기를 바라는 뜻이 있어요.'}[motif];
- const meaning=roundNote||observedPrints[motif]?.[4]||motifInfo[isCloud()&&dense?'구름 직물':motif][0];
+ const roundNote=!earShape&&['학','구름'].includes(motif);
+ const meaning=motifNote(isCloud()&&dense?'구름 직물':motif,true);
  $('motifSource').textContent=observedPrints[motif]||roundNote?motif+' 확대해서 보기':'이 무늬가 쓰인 유물 보기';
- if($('motifMeaning').textContent!==meaning)$('motifMeaning').textContent=meaning;
+ if($('motifMeaning').dataset.selection!==motif+'|'+dense){
+  $('motifMeaning').dataset.selection=motif+'|'+dense;
+  $('motifMeaning').innerHTML=meaning
+ }
+ placeMotifExplanation();
  $('angleValue').textContent=$('stampAngle').value+'°';
  $('sizeValue').textContent=Math.round(100*$('stampSize').value/438)+'%';
  $('stampSize').setAttribute('aria-valuetext','주머니 폭의 '+$('sizeValue').textContent);
@@ -5472,6 +5605,11 @@ function sync(){
  if(placing&&suggested&&!c.matches(':focus-visible'))$('patternHint').textContent='흐린 무늬는 미리보기예요. ‘'+suggested.label+'’를 눌러 보세요.';
  draw()
 }
+function placeMotifExplanation(){
+ const group=$('morePouchTools').open&&!shapeFirst[earShape].includes(motif)?$('otherMotifs'):$('observedMotifs');
+ if(group.nextElementSibling!==$('motifMeaning'))group.after($('motifMeaning'),$('motifSource'))
+}
+$('morePouchTools').addEventListener('toggle',placeMotifExplanation);
 function choose(n){
  if(mode==='repeat')remember();
  active=-1;motif=n;suggested=null;
@@ -5480,7 +5618,11 @@ function choose(n){
 }
 Array.from(new Set([...options,...Object.keys(observedPrints)])).forEach(n=>{
  let b=document.createElement('button');buttons[n]=b;b.innerHTML='<img alt=""><span>'+n+'</span>';
- b.onclick=()=>choose(n)
+ b.setAttribute('aria-controls','motifMeaning');
+ b.onclick=()=>{
+  choose(n);
+  $('motifMeaning').scrollIntoView({block:'nearest',behavior:reduced()?'instant':'smooth'})
+ }
 });
 syncForm();loadFoil();$('ink').value='#ffdb83';$('bagcolor').value=fill;
 function edit(m){
@@ -6093,6 +6235,25 @@ for(const [name,...forms] of inkSubjects){
 }
 const subjectId=n=>inkFrames.get(n)?.base??n;
 
+// Calendar IDs 0–8 still use the original wash cutouts (including rain and snow).
+// The other forms share the card atlas. Store their card IDs above the old range.
+const calendarWash=[12,13,null,15,16,null,18,19,20];
+function calendarId(n){
+ const old=calendarWash.indexOf(n);
+ return old<0?100+n:old
+}
+const calendarFrames=new Map();
+for(const [n,entry] of inkFrames){
+ calendarFrames.set(calendarId(n),{
+  name:entry.name,label:entry.label,slot:entry.slot,base:calendarId(entry.base),
+  forms:entry.forms.map(([id,label])=>[calendarId(id),label])
+ })
+}
+for(const [id,name] of [[2,'빗방울'],[5,'눈꽃']]){
+ calendarFrames.set(id,{name,base:id,forms:[[id,name]]})
+}
+const activeInk=n=>(unit===2?calendarFrames:inkFrames).get(n);
+
 const id=x=>document.getElementById(x),root=id('course'),els=(s,e=document)=>Array.from(e.querySelectorAll(s)),find=(s,e=document)=>e.querySelector(s),bind=(s,fn,e=document)=>els(s,e).forEach(b=>b.onclick=()=>fn(b)),safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const back='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>',next='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
 const arrow=(key,text,svg=next)=>'<button class="arrow" id="'+key+'" aria-label="'+text+'">'+svg+'</button>';
@@ -6100,10 +6261,9 @@ const lensMark='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="
 const firstTotal=5;
 const art=new Image(),seasonArt=new Image(),inkSheet='pictures/ink-wash.png';
 function prepareArtwork(n){
- if(n===1){
-  if(!art.src)art.src='pictures/ink-forms.png';
-  letterReady()
- }else if(n===2&&!seasonArt.src)seasonArt.src=inkSheet
+ if((n===1||n===2)&&!art.src)art.src='pictures/ink-forms.png';
+ if(n===1)letterReady();
+ else if(n===2&&!seasonArt.src)seasonArt.src=inkSheet
 }
 const availableArt=()=>unit===2?seasonArt:art;
 const seasonNames=['매화','나비','빗방울','해','벼 이삭','눈꽃','산수','설송','단풍'];
@@ -6339,7 +6499,8 @@ function zoom(src,caption,focus){
 }
 function token(n){return '<canvas width="230" height="230" data-sprite="'+n+'" aria-hidden="true"></canvas>'}
 
-const motifName=n=>unit===2?seasonNames[n]:inkFrames.get(n)?.name;
+const motifName=n=>activeInk(n)?.name;
+const artworkSheets=()=>unit===2?[seasonArt,art]:[art];
 // Painted motifs have irregular edges. Keep the tips of the brush and the white space around each subject.
 const washBounds=[
  [21,28,276,286],[329,33,290,278],[626,28,303,286],[940,22,301,292],
@@ -6348,10 +6509,10 @@ const washBounds=[
  [0,988,320,247],[321,940,303,306],[628,941,291,290],[937,949,307,285]
 ];
 function iconInk(t,n,x,y,w){
- const sheet=availableArt();
+ const sheet=unit===2&&n<calendarWash.length?seasonArt:art;
  if(!sheet.naturalWidth)return;
  if(sheet===art){
-  const {slot}=inkFrames.get(n),side=sheet.naturalWidth/8;
+  const {slot}=activeInk(n),side=sheet.naturalWidth/8;
   t.drawImage(sheet,slot%8*side,Math.floor(slot/8)*side,side,side,x,y,w,w);
   return
  }
@@ -6361,7 +6522,7 @@ function iconInk(t,n,x,y,w){
 }
 function tokens(scope=root){
  if(!(scope instanceof Element))scope=root;
- const sheet=availableArt();if(!sheet.complete){sheet.addEventListener('load',tokens,{once:true});return}
+ for(const sheet of artworkSheets())if(!sheet.complete)sheet.addEventListener('load',tokens,{once:true});
  els('canvas[data-sprite]',scope).forEach(c=>{const t=c.getContext('2d');t.clearRect(0,0,c.width,c.height);iconInk(t,+c.dataset.sprite,0,0,c.width)})
 }
 function quiz(){
@@ -6883,34 +7044,34 @@ function photoFocus(scope,key){
 }
 
 // Generated from the same 24 fps schedule as the films.
-const exposureSheets={"yearpath":[[0,"","",0,0,[]],[38,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[38,0],[59,1],[74,2],[92,3],[105,4],[122,5]]],[137,"","",0,0,[]],[200,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[200,5]]]],
+const exposureSheets={"yearpath":[[0,"","",0,0,[]],[38,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",10,14,[[38,0],[39,1],[40,2],[41,3],[42,4],[43,5],[44,6],[45,7],[46,8],[47,9],[48,10],[49,11],[50,12],[51,13],[52,14],[53,15],[54,16],[55,17],[56,18],[57,19],[58,20],[59,21],[60,22],[61,23],[62,24],[63,25],[64,26],[65,27],[66,28],[67,29],[68,30],[69,31],[70,32],[71,33],[72,34],[73,35],[74,36],[75,37],[76,38],[77,39],[78,40],[79,41],[80,42],[81,43],[82,44],[83,45],[84,46],[85,47],[86,48],[87,49],[88,50],[89,51],[90,52],[91,53],[92,54],[93,55],[94,56],[95,57],[96,58],[97,59],[98,60],[99,61],[100,62],[101,63],[102,64],[103,65],[104,66],[105,67],[106,68],[107,69],[108,70],[109,71],[110,72],[111,73],[112,74],[113,75],[114,76],[115,77],[116,78],[117,79],[118,80],[119,81],[120,82],[121,83],[122,84],[123,85],[124,86],[125,87],[126,88],[127,89],[128,90],[129,91],[130,92],[131,93],[132,94],[133,95],[134,96],[135,97],[136,98],[137,99],[138,100],[139,101],[140,102],[141,103],[142,104],[143,105],[144,106],[145,107],[146,108],[147,109],[148,110],[149,111],[150,112],[151,113],[152,114],[153,115],[154,116],[155,117],[156,118],[157,119],[158,120],[159,121],[160,122],[161,123],[162,124],[163,125],[164,126],[165,127],[166,128],[167,129],[168,130],[169,131],[170,132],[171,133],[172,134],[173,135],[174,136],[175,137],[176,138],[177,139]]],[178,"pictures/plate-month.jpg","pictures/matte-month.png",7,11,[[178,0],[179,1],[180,2],[181,3],[182,4],[183,5],[184,6],[185,7],[186,8],[187,9],[188,10],[189,11],[190,12],[191,13],[192,14],[193,15],[194,16],[195,17],[196,18],[197,19],[198,20],[199,21],[200,22],[201,23],[202,24],[203,25],[204,26],[205,27],[206,28],[207,29],[208,30],[209,31],[210,32],[211,33],[212,34],[213,35],[214,36],[215,37],[216,38],[217,39],[218,40],[219,41],[220,42],[221,43],[222,44],[223,45],[224,46],[225,47],[226,48],[227,49],[228,50],[229,51],[230,52],[231,53],[232,54],[233,55],[234,56],[235,57],[236,58],[237,59],[238,60],[239,61],[240,62],[241,63],[242,64],[243,65],[244,66],[245,67],[246,68],[247,69],[248,70],[249,71],[250,72]]]],
 "daylight":[[0,"pictures/plate-daylight.jpg","pictures/matte-daylight.png",12,11,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120]]]],
-"solstice":[[0,"pictures/plate-solstice.jpg","pictures/matte-solstice.png",2,3,[[0,0],[29,1],[46,2],[71,3],[87,4]]],[102,"pictures/plate-porridge.jpg","pictures/matte-porridge.png",3,1,[[102,0],[124,1],[139,2]]],[185,"pictures/plate-solstice.jpg","pictures/matte-solstice.png",2,3,[[185,5]]]],
-"supper":[[0,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[0,0],[25,1],[42,2],[58,3],[74,4]]],[90,"","",0,0,[]],[154,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[154,4],[166,5],[181,4],[194,3],[208,2],[220,3],[231,4],[241,5]]]],
+"solstice":[[0,"pictures/plate-solstice.jpg","pictures/matte-dip.png",11,10,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101]]],[102,"pictures/plate-porridge.jpg","pictures/matte-pour.png",2,1,[[102,0],[103,1],[104,0],[105,1],[106,0],[107,1],[108,0],[109,1],[110,0],[111,1],[112,0],[113,1],[114,0],[115,1],[116,0],[117,1],[118,0],[119,1],[120,0],[121,1],[122,0],[123,1],[124,0],[125,1],[126,0],[127,1],[128,0],[129,1],[130,0],[131,1],[132,0],[133,1],[134,0],[135,1],[136,0],[137,1],[138,0],[139,1],[140,0],[141,1],[142,0],[143,1],[144,0],[145,1],[146,0],[147,1],[148,0],[149,1],[150,0],[151,1],[152,0],[153,1],[154,0],[155,1],[156,0],[157,1],[158,0],[159,1],[160,0],[161,1],[162,0],[163,1],[164,0],[165,1],[166,0],[167,1],[168,0],[169,1],[170,0],[171,1],[172,0],[173,1],[174,0],[175,1],[176,0],[177,1],[178,0],[179,1],[180,0],[181,1],[182,0],[183,1],[184,0]]],[185,"pictures/plate-solstice.jpg","pictures/matte-offer.png",2,1,[[185,0],[186,1],[187,0],[188,1],[189,0],[190,1],[191,0],[192,1],[193,0],[194,1],[195,0],[196,1],[197,0],[198,1],[199,0],[200,1],[201,0],[202,1],[203,0],[204,1],[205,0],[206,1],[207,0],[208,1],[209,0],[210,1],[211,0],[212,1],[213,0],[214,1],[215,0],[216,1],[217,0],[218,1],[219,0],[220,1],[221,0],[222,1],[223,0],[224,1],[225,0],[226,1],[227,0],[228,1],[229,0],[230,1],[231,0],[232,1],[233,0],[234,1],[235,0],[236,1],[237,0],[238,1],[239,0],[240,1],[241,0],[242,1],[243,0],[244,1],[245,0],[246,1],[247,0],[248,1],[249,0],[250,1],[251,0]]]],
+"supper":[[0,"pictures/plate-supper.jpg","pictures/matte-warm.png",2,1,[[0,0],[1,1],[2,0],[3,1],[4,0],[5,1],[6,0],[7,1],[8,0],[9,1],[10,0],[11,1],[12,0],[13,1],[14,0],[15,1],[16,0],[17,1],[18,0],[19,1],[20,0],[21,1],[22,0],[23,1],[24,0],[25,1],[26,0],[27,1],[28,0],[29,1],[30,0],[31,1],[32,0],[33,1],[34,0],[35,1],[36,0],[37,1],[38,0],[39,1],[40,0],[41,1],[42,0],[43,1],[44,0],[45,1],[46,0],[47,1],[48,0],[49,1],[50,0],[51,1],[52,0],[53,1],[54,0],[55,1],[56,0],[57,1],[58,0],[59,1],[60,0],[61,1],[62,0],[63,1],[64,0],[65,1],[66,0],[67,1],[68,0],[69,1],[70,0],[71,1],[72,0],[73,1],[74,0],[75,1],[76,0],[77,1],[78,0],[79,1],[80,0],[81,1],[82,0],[83,1],[84,0],[85,1],[86,0],[87,1],[88,0],[89,1]]],[90,"","",0,0,[]],[154,"pictures/plate-supper.jpg","pictures/matte-warm.png",2,1,[[154,0],[155,1],[156,0],[157,1],[158,0],[159,1],[160,0],[161,1],[162,0],[163,1],[164,0],[165,1],[166,0],[167,1],[168,0],[169,1],[170,0],[171,1],[172,0],[173,1],[174,0],[175,1],[176,0],[177,1],[178,0],[179,1],[180,0],[181,1],[182,0],[183,1],[184,0],[185,1],[186,0],[187,1],[188,0],[189,1],[190,0],[191,1],[192,0],[193,1],[194,0],[195,1],[196,0],[197,1],[198,0],[199,1],[200,0],[201,1],[202,0],[203,1],[204,0],[205,1],[206,0],[207,1],[208,0],[209,1],[210,0],[211,1],[212,0],[213,1],[214,0],[215,1],[216,0],[217,1],[218,0],[219,1],[220,0],[221,1],[222,0],[223,1],[224,0],[225,1],[226,0],[227,1],[228,0],[229,1],[230,0],[231,1],[232,0],[233,1],[234,0],[235,1],[236,0],[237,1],[238,0],[239,1],[240,0],[241,1],[242,0],[243,1],[244,0],[245,1],[246,0],[247,1],[248,0],[249,1],[250,0],[251,1],[252,0],[253,1],[254,0],[255,1],[256,0],[257,1],[258,0],[259,1],[260,0],[261,1]]]],
 "neighbour":[[0,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",10,16,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85]]],[86,"","",0,0,[]],[138,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",10,16,[[138,86],[139,87],[140,88],[141,89],[142,90],[143,91],[144,92],[145,93],[146,94],[147,95],[148,96],[149,97],[150,98],[151,99],[152,100],[153,101],[154,102],[155,103],[156,104],[157,105],[158,106],[159,107],[160,108],[161,109],[162,110],[163,111],[164,112],[165,113],[166,114],[167,115],[168,116],[169,117],[170,118],[171,119],[172,120],[173,121],[174,122],[175,123],[176,124],[177,125],[178,126],[179,127],[180,128],[181,129],[182,130],[183,131],[184,132],[185,133],[186,134],[187,135],[188,136],[189,137],[190,138],[191,139],[192,140],[193,141],[194,142],[195,143],[196,144],[197,145],[198,146],[199,147],[200,148],[201,149],[202,150],[203,151]]]],
 "flying":[[0,"pictures/plate-flying.jpg","pictures/matte-flying.png",12,18,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135],[136,136],[137,137],[138,138],[139,139],[140,140],[141,141],[142,142],[143,143],[144,144],[145,145],[146,146],[147,147],[148,148],[149,149],[150,150],[151,151],[152,152],[153,153],[154,154],[155,155],[156,156],[157,157],[158,158],[159,159],[160,160],[161,161],[162,162],[163,163],[164,164],[165,165],[166,166],[167,167],[168,168],[169,169],[170,170],[171,171],[172,172],[173,173],[174,174],[175,175],[176,176],[177,177],[178,178],[179,179],[180,180],[181,181],[182,182],[183,183],[184,184],[185,185],[186,186],[187,187],[188,188],[189,189],[190,190],[191,191],[192,192],[193,193],[194,194],[195,195],[196,196],[197,197],[198,198],[199,199],[200,200],[201,201],[202,202],[203,203],[204,204],[205,205],[206,206],[207,207],[208,208]]]],
-"sewing":[[0,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[0,0],[28,1],[41,2]]],[86,"","",0,0,[]],[152,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[152,2],[173,3]]]],
-"market":[[0,"","",0,0,[]],[51,"pictures/plate-market.jpg","pictures/matte-market.png",2,3,[[51,0],[82,1],[96,2],[114,3],[133,5]]]],
-"dumplings":[[0,"pictures/plate-dumplings.jpg","pictures/matte-dumplings.png",2,3,[[0,0],[54,1],[74,2],[85,3]]],[96,"","",0,0,[]],[160,"pictures/plate-dumplings.jpg","pictures/matte-dumplings.png",2,3,[[160,3],[179,4],[198,5]]]],
-"pounding":[[0,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",3,4,[[0,0],[11,6],[16,5],[21,10],[26,3],[31,9],[42,3],[46,10],[49,5],[51,6],[53,11],[55,4],[65,11],[69,0]]],[73,"pictures/plate-rice.jpg","pictures/matte-rice.png",3,1,[[73,0],[88,1],[93,2],[104,1],[110,0]]],[118,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",3,4,[[118,0],[122,6],[127,5],[132,10],[137,3],[142,9],[149,3],[153,10],[156,5],[158,6],[160,11],[162,4],[169,11],[173,0]]]],
+"sewing":[[0,"pictures/plate-sewing.jpg","pictures/matte-sewing-flow0.png",1,1,[[0,0]],true],[86,"","",0,0,[]],[152,"pictures/plate-sewing.jpg","pictures/matte-sewing-flow2.png",1,1,[[152,0]],true]],
+"market":[[0,"pictures/plate-bugeo.jpg","pictures/matte-market.png",16,12,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50]]],[51,"pictures/plate-market.jpg","pictures/matte-market.png",16,12,[[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135],[136,136],[137,137],[138,138],[139,139],[140,140],[141,141],[142,142],[143,143],[144,144],[145,145],[146,146],[147,147],[148,148],[149,149],[150,150],[151,151],[152,152],[153,153],[154,154],[155,155],[156,156],[157,157],[158,158],[159,159],[160,160],[161,161],[162,162],[163,163],[164,164],[165,165],[166,166],[167,167],[168,168],[169,169],[170,170],[171,171],[172,172],[173,173],[174,174],[175,175],[176,176]]]],
+"dumplings":[[0,"pictures/plate-dumplings.jpg","pictures/matte-dumplings-flow0.png",1,1,[[0,0]],true],[96,"","",0,0,[]],[160,"pictures/plate-dumplings.jpg","pictures/matte-dumplings-flow2.png",1,1,[[160,0]],true]],
+"pounding":[[0,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",16,12,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72]]],[73,"pictures/plate-rice.jpg","pictures/matte-pounding.png",16,12,[[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117]]],[118,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",16,12,[[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135],[136,136],[137,137],[138,138],[139,139],[140,140],[141,141],[142,142],[143,143],[144,144],[145,145],[146,146],[147,147],[148,148],[149,149],[150,150],[151,151],[152,152],[153,153],[154,154],[155,155],[156,156],[157,157],[158,158],[159,159],[160,160],[161,161],[162,162],[163,163],[164,164],[165,165],[166,166],[167,167],[168,168],[169,169],[170,170],[171,171],[172,172],[173,173],[174,174],[175,175],[176,176]]]],
 "moon":[[0,"pictures/plate-moon.jpg","pictures/matte-moon.png",12,12,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135]]]],
-"lane":[[0,"","",0,0,[]],[71,"pictures/plate-lane.jpg","pictures/matte-lane.png",2,3,[[71,0],[97,1],[113,2],[128,3],[143,4],[159,5]]]],
-"room":[[0,"pictures/plate-room.jpg","pictures/matte-room.png",2,3,[[0,0],[43,1],[62,2],[78,3]]],[114,"","",0,0,[]],[171,"pictures/plate-room.jpg","pictures/matte-room.png",2,3,[[171,3],[188,4],[205,1],[218,5]]]],
-"vigil":[[0,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[0,0],[33,1],[47,2],[71,1]]],[84,"","",0,0,[]],[148,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[148,3],[165,4],[191,3],[204,1],[220,0],[235,5]]]],
-"mat":[[0,"pictures/plate-mat.jpg","pictures/matte-mat.png",2,3,[[0,0],[46,1],[58,2],[68,3],[77,4]]],[93,"","",0,0,[]],[163,"pictures/plate-mat.jpg","pictures/matte-mat.png",2,3,[[163,4],[183,5]]]],
-"prank":[[0,"pictures/plate-prank.jpg","pictures/matte-prank.png",2,3,[[0,0],[60,1],[88,2]]],[104,"pictures/plate-powder.jpg","pictures/matte-powder.png",3,1,[[104,0],[122,1],[159,2]]],[181,"pictures/plate-prank.jpg","pictures/matte-prank.png",2,3,[[181,4],[207,5]]]],
-"sunrise":[[0,"pictures/plate-sunrise.jpg","pictures/matte-sunrise.png",2,3,[[0,1],[29,2],[43,3],[61,4],[74,5]]],[96,"","",0,0,[]],[131,"pictures/plate-sebae.jpg","pictures/matte-sebae.png",2,3,[[131,0],[151,1],[165,2],[177,3],[219,4],[232,1],[242,5]]]],
-"meal":[[0,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[0,0],[29,1],[46,2],[62,3]]],[69,"","",0,0,[]],[123,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[123,4],[150,5]]]],
+"lane":[[0,"pictures/plate-lamps.jpg","pictures/matte-lane.png",16,12,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70]]],[71,"pictures/plate-lane.jpg","pictures/matte-lane.png",16,12,[[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135],[136,136],[137,137],[138,138],[139,139],[140,140],[141,141],[142,142],[143,143],[144,144],[145,145],[146,146],[147,147],[148,148],[149,149],[150,150],[151,151],[152,152],[153,153],[154,154],[155,155],[156,156],[157,157],[158,158],[159,159],[160,160],[161,161],[162,162],[163,163],[164,164],[165,165],[166,166],[167,167],[168,168],[169,169],[170,170],[171,171],[172,172],[173,173],[174,174],[175,175],[176,176],[177,177],[178,178],[179,179],[180,180],[181,181],[182,182],[183,183],[184,184],[185,185],[186,186],[187,187],[188,188],[189,189],[190,190]]]],
+"room":[[0,"pictures/plate-room-bow.jpg","pictures/matte-room-bow.png",11,17,[[0,0],[28,1],[29,2],[30,3],[31,4],[32,5],[33,6],[34,7],[35,8],[36,9],[37,10],[38,11],[39,12],[40,13],[41,14],[42,15],[43,16],[44,17],[45,18],[46,19],[47,20],[48,21],[49,22],[50,23],[51,24],[52,25],[53,26],[54,27],[55,28],[56,29],[57,30],[58,31],[59,32],[60,33],[61,34],[62,35],[63,36],[64,37],[65,38],[66,39],[67,40],[68,41],[69,42],[70,43],[71,44],[72,45],[73,46],[74,47],[75,48],[76,49],[77,50],[78,51],[79,52],[80,53],[81,54],[82,55],[83,56],[84,57],[85,58],[86,59],[87,60],[88,61],[89,62],[90,63],[91,64],[92,65],[93,66],[94,67],[95,68],[96,69],[97,70],[98,71],[99,72],[100,73],[101,74],[102,75],[103,76],[104,77],[105,78],[106,79],[107,80],[108,81],[109,82],[110,83],[111,84],[112,85],[113,86],[114,87],[115,88],[116,89],[117,90],[118,91],[119,92],[120,93],[121,94],[122,95],[123,96],[124,97],[125,98],[126,99],[127,100],[128,101],[129,102],[130,103],[131,104],[132,105],[133,106],[134,107],[135,108],[136,109],[137,110],[138,111],[139,112],[140,113],[141,114],[142,115],[143,116],[144,117],[145,118],[146,119],[147,120],[148,121],[149,122],[150,123],[151,124],[152,125],[153,126],[154,127],[155,128],[156,129],[157,130],[158,131],[159,132],[160,133],[161,134],[162,135],[163,136],[164,137],[165,138],[166,96],[173,139],[174,140],[175,141],[176,142],[177,143],[178,144],[179,145],[180,146],[181,147],[182,148],[183,149],[184,150],[185,151],[186,152],[187,153],[188,154],[189,155],[190,156],[191,157],[192,158],[193,159],[194,160],[195,161],[196,162],[197,163],[198,164],[199,165],[200,166],[201,167],[202,168],[203,169],[204,170],[205,171],[206,172],[207,173],[208,174],[209,175],[210,176],[211,177],[212,178],[213,179],[214,180],[215,181],[216,182],[217,183],[218,184],[219,185],[220,0]]]],
+"vigil":[[0,"pictures/plate-vigil.jpg","pictures/matte-vigil-flow0.png",1,1,[[0,0]],true],[84,"","",0,0,[]],[148,"pictures/plate-vigil.jpg","pictures/matte-vigil-flow2.png",1,1,[[148,0]],true]],
+"mat":[[0,"pictures/plate-mat.jpg","pictures/matte-mat-flow0.png",1,1,[[0,0]],true],[93,"","",0,0,[]],[163,"pictures/plate-mat.jpg","pictures/matte-mat-flow2.png",1,1,[[163,0]],true]],
+"prank":[[0,"pictures/plate-prank.jpg","pictures/matte-prank-flow0.png",1,1,[[0,0]],true],[104,"pictures/plate-powder.jpg","pictures/matte-powder.png",3,1,[[104,0],[122,1],[159,2]]],[181,"pictures/plate-prank.jpg","pictures/matte-prank-flow2.png",1,1,[[181,0]],true]],
+"sunrise":[[0,"pictures/plate-sunrise.jpg","pictures/matte-sunrise.png",2,3,[[0,1],[29,2],[43,3],[61,4],[74,5]]],[96,"","",0,0,[]],[131,"pictures/plate-sebae-bow.jpg","pictures/matte-sebae-bow.png",8,14,[[131,0],[140,1],[141,2],[142,3],[143,4],[144,5],[145,6],[146,7],[147,8],[148,9],[149,10],[150,11],[151,12],[152,13],[153,14],[154,15],[155,16],[156,17],[157,18],[158,19],[159,20],[160,21],[161,22],[162,23],[163,24],[164,25],[165,26],[166,27],[167,28],[168,29],[169,30],[170,31],[171,32],[172,33],[173,34],[174,35],[175,36],[176,37],[177,38],[178,39],[179,40],[180,41],[181,42],[182,43],[183,44],[184,45],[185,46],[186,47],[187,48],[188,49],[189,50],[190,51],[191,52],[192,53],[193,54],[194,55],[195,56],[196,57],[197,58],[198,59],[199,60],[200,61],[201,62],[202,63],[203,64],[204,65],[205,66],[206,67],[207,68],[208,69],[209,70],[210,71],[211,72],[212,73],[213,74],[214,75],[215,76],[216,77],[217,78],[218,79],[219,80],[220,81],[221,82],[222,83],[223,84],[224,85],[225,86],[226,87],[227,88],[228,89],[229,90],[230,91],[231,92],[232,93],[233,94],[234,95],[235,96],[236,97],[237,98],[238,99],[239,100],[240,101],[241,102],[242,103],[243,104],[244,0]]]],
+"meal":[[0,"pictures/plate-meal.jpg","pictures/matte-meal-flow0.png",1,1,[[0,0]],true],[69,"","",0,0,[]],[123,"pictures/plate-meal.jpg","pictures/matte-meal-flow2.png",1,1,[[123,0]],true]],
 "blessings":[[0,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[0,0],[30,1],[50,2]]],[102,"pictures/plate-wish.jpg","pictures/matte-wish.png",3,1,[[102,0],[123,1],[150,2]]],[181,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[181,4],[213,5]]]],
-"seesaw":[[0,"pictures/plate-seesaw.jpg","pictures/matte-seesaw.png",2,3,[[0,0],[21,1],[32,2],[38,3],[50,4],[56,5],[67,4],[73,3],[85,2],[91,1],[102,2],[108,3],[120,4],[126,5],[137,4],[143,3],[155,2],[161,1],[173,2],[181,3],[194,4],[201,5],[214,4],[221,3],[234,2],[241,0]]]],
+"seesaw":[[0,"pictures/plate-seesaw.jpg","pictures/matte-seesaw.png",16,17,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135],[136,136],[137,137],[138,138],[139,139],[140,140],[141,141],[142,142],[143,143],[144,144],[145,145],[146,146],[147,147],[148,148],[149,149],[150,150],[151,151],[152,152],[153,153],[154,154],[155,155],[156,156],[157,157],[158,158],[159,159],[160,160],[161,161],[162,162],[163,163],[164,164],[165,165],[166,166],[167,167],[168,168],[169,169],[170,170],[171,171],[172,172],[173,173],[174,174],[175,175],[176,176],[177,177],[178,178],[179,179],[180,180],[181,181],[182,182],[183,183],[184,184],[185,185],[186,186],[187,187],[188,188],[189,189],[190,190],[191,191],[192,192],[193,193],[194,194],[195,195],[196,196],[197,197],[198,198],[199,199],[200,200],[201,201],[202,202],[203,203],[204,204],[205,205],[206,206],[207,207],[208,208],[209,209],[210,210],[211,211],[212,212],[213,213],[214,214],[215,215],[216,216],[217,217],[218,218],[219,219],[220,220],[221,221],[222,222],[223,223],[224,224],[225,225],[226,226],[227,227],[228,228],[229,229],[230,230],[231,231],[232,232],[233,233],[234,234],[235,235],[236,236],[237,237],[238,238],[239,239],[240,240],[241,241],[242,242],[243,243],[244,244],[245,245],[246,246],[247,247],[248,248],[249,249],[250,250],[251,251],[252,252],[253,253],[254,254],[255,255],[256,256],[257,257],[258,258],[259,259],[260,260],[261,261],[262,262],[263,263]]]],
 "fullmoon":[[0,"pictures/plate-waxing.jpg","pictures/matte-waxing.png",10,8,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77]]],[96,"","",0,0,[]],[159,"pictures/plate-fullmoon.jpg","pictures/matte-fullmoon.png",2,3,[[159,0],[185,1],[199,2],[222,1],[234,3],[249,4],[264,5]]]],
-"greeting":[[0,"pictures/plate-greeting.jpg","pictures/matte-greeting.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
-"paint1":[[0,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",2,3,[[0,1]]],[40,"pictures/plate-ink.jpg","pictures/matte-ink.png",3,1,[[40,0],[58,1],[81,2]]],[103,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",2,3,[[103,3],[129,5]]]],
-"paint2":[[0,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",2,3,[[0,0],[28,1]]],[51,"pictures/plate-scroll.jpg","pictures/matte-scroll.png",3,1,[[51,0],[68,1],[91,2]]],[109,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",2,3,[[109,3],[123,4],[144,5]]]],
-"book1":[[0,"","",0,0,[]],[36,"pictures/plate-book1.jpg","pictures/matte-book1.png",2,3,[[36,0],[63,1],[78,2],[95,3],[113,4],[130,5]]]],
-"book2":[[0,"pictures/plate-book2.jpg","pictures/matte-book2.png",2,3,[[0,0],[28,1],[45,2]]],[65,"pictures/plate-letter.jpg","pictures/matte-letter.png",3,1,[[65,0],[80,1],[104,2]]],[126,"pictures/plate-book2.jpg","pictures/matte-book2.png",2,3,[[126,4],[141,5]]]],
-"purse1":[[0,"","",0,0,[]],[45,"pictures/plate-purse1.jpg","pictures/matte-purse1.png",2,3,[[45,0],[64,1],[84,2],[108,4],[127,5]]]],
-"purse2":[[0,"pictures/plate-purse2.jpg","pictures/matte-purse2.png",2,3,[[0,0],[23,1],[42,2]]],[65,"pictures/plate-knots.jpg","pictures/matte-knots.png",3,1,[[65,0],[80,1],[102,2]]],[125,"pictures/plate-purse2.jpg","pictures/matte-purse2.png",2,3,[[125,4],[144,5]]]]};
+"greeting":[[0,"pictures/plate-greeting.jpg","pictures/matte-greeting.png",16,9,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130]]]],
+"paint1":[[0,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",5,8,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39]]],[40,"pictures/plate-ink.jpg","pictures/matte-ink.png",7,9,[[40,0],[41,1],[42,2],[43,3],[44,4],[45,5],[46,6],[47,7],[48,8],[49,9],[50,10],[51,11],[52,12],[53,13],[54,14],[55,15],[56,16],[57,17],[58,18],[59,19],[60,20],[61,21],[62,22],[63,23],[64,24],[65,25],[66,26],[67,27],[68,28],[69,29],[70,30],[71,31],[72,32],[73,33],[74,34],[75,35],[76,36],[77,37],[78,38],[79,39],[80,40],[81,41],[82,42],[83,43],[84,44],[85,45],[86,46],[87,47],[88,48],[89,49],[90,50],[91,51],[92,52],[93,53],[94,54],[95,55],[96,56],[97,57],[98,58],[99,59],[100,60],[101,61],[102,62]]],[103,"pictures/plate-paint1.jpg","pictures/matte-pine.png",7,10,[[103,0],[104,1],[105,2],[106,3],[107,4],[108,5],[109,6],[110,7],[111,8],[112,9],[113,10],[114,11],[115,12],[116,13],[117,14],[118,15],[119,16],[120,17],[121,18],[122,19],[123,20],[124,21],[125,22],[126,23],[127,24],[128,25],[129,26],[130,27],[131,28],[132,29],[133,30],[134,31],[135,32],[136,33],[137,34],[138,35],[139,36],[140,37],[141,38],[142,39],[143,40],[144,41],[145,42],[146,43],[147,44],[148,45],[149,46],[150,47],[151,48],[152,49],[153,50],[154,51],[155,52],[156,53],[157,54],[158,55],[159,56],[160,57],[161,58],[162,59],[163,60],[164,61],[165,62],[166,63],[167,64],[168,65],[169,66]]]],
+"paint2":[[0,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",6,9,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50]]],[51,"pictures/plate-scroll.jpg","pictures/matte-scroll.png",6,10,[[51,0],[52,1],[53,2],[54,3],[55,4],[56,5],[57,6],[58,7],[59,8],[60,9],[61,10],[62,11],[63,12],[64,13],[65,14],[66,15],[67,16],[68,17],[69,18],[70,19],[71,20],[72,21],[73,22],[74,23],[75,24],[76,25],[77,26],[78,27],[79,28],[80,29],[81,30],[82,31],[83,32],[84,33],[85,34],[86,35],[87,36],[88,37],[89,38],[90,39],[91,40],[92,41],[93,42],[94,43],[95,44],[96,45],[97,46],[98,47],[99,48],[100,49],[101,50],[102,51],[103,52],[104,53],[105,54],[106,55],[107,56],[108,57]]],[109,"pictures/plate-paint2.jpg","pictures/matte-received.png",7,10,[[109,0],[110,1],[111,2],[112,3],[113,4],[114,5],[115,6],[116,7],[117,8],[118,9],[119,10],[120,11],[121,12],[122,13],[123,14],[124,15],[125,16],[126,17],[127,18],[128,19],[129,20],[130,21],[131,22],[132,23],[133,24],[134,25],[135,26],[136,27],[137,28],[138,29],[139,30],[140,31],[141,32],[142,33],[143,34],[144,35],[145,36],[146,37],[147,38],[148,39],[149,40],[150,41],[151,42],[152,43],[153,44],[154,45],[155,46],[156,47],[157,48],[158,49],[159,50],[160,51],[161,52],[162,53],[163,54],[164,55],[165,56],[166,57],[167,58],[168,59],[169,60],[170,61],[171,62],[172,63],[173,64],[174,65],[175,66],[176,67],[177,68],[178,69]]]],
+"book1":[[0,"","",0,0,[]],[36,"pictures/plate-book1.jpg","pictures/matte-book1.png",9,15,[[36,0],[37,1],[38,2],[39,3],[40,4],[41,5],[42,6],[43,7],[44,8],[45,9],[46,10],[47,11],[48,12],[49,13],[50,14],[51,15],[52,16],[53,17],[54,18],[55,19],[56,20],[57,21],[58,22],[59,23],[60,24],[61,25],[62,26],[63,27],[64,28],[65,29],[66,30],[67,31],[68,32],[69,33],[70,34],[71,35],[72,36],[73,37],[74,38],[75,39],[76,40],[77,41],[78,42],[79,43],[80,44],[81,45],[82,46],[83,47],[84,48],[85,49],[86,50],[87,51],[88,52],[89,53],[90,54],[91,55],[92,56],[93,57],[94,58],[95,59],[96,60],[97,61],[98,62],[99,63],[100,64],[101,65],[102,66],[103,67],[104,68],[105,69],[106,70],[107,71],[108,72],[109,73],[110,74],[111,75],[112,76],[113,77],[114,78],[115,79],[116,80],[117,81],[118,82],[119,83],[120,84],[121,85],[122,86],[123,87],[124,88],[125,89],[126,90],[127,91],[128,92],[129,93],[130,94],[131,95],[132,96],[133,97],[134,98],[135,99],[136,100],[137,101],[138,102],[139,103],[140,104],[141,105],[142,106],[143,107],[144,108],[145,109],[146,110],[147,111],[148,112],[149,113],[150,114],[151,115],[152,116],[153,117],[154,118],[155,119],[156,120],[157,121],[158,122],[159,123],[160,124],[161,125],[162,126],[163,127],[164,128],[165,129],[166,130],[167,131],[168,132]]]],
+"book2":[[0,"pictures/plate-book2.jpg","pictures/matte-book2.png",7,10,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64]]],[65,"pictures/plate-letter.jpg","pictures/matte-letter.png",7,9,[[65,0],[66,1],[67,2],[68,3],[69,4],[70,5],[71,6],[72,7],[73,8],[74,9],[75,10],[76,11],[77,12],[78,13],[79,14],[80,15],[81,16],[82,17],[83,18],[84,19],[85,20],[86,21],[87,22],[88,23],[89,24],[90,25],[91,26],[92,27],[93,28],[94,29],[95,30],[96,31],[97,32],[98,33],[99,34],[100,35],[101,36],[102,37],[103,38],[104,39],[105,40],[106,41],[107,42],[108,43],[109,44],[110,45],[111,46],[112,47],[113,48],[114,49],[115,50],[116,51],[117,52],[118,53],[119,54],[120,55],[121,56],[122,57],[123,58],[124,59],[125,60]]],[126,"pictures/plate-book2.jpg","pictures/matte-answer.png",6,9,[[126,0],[127,1],[128,2],[129,3],[130,4],[131,5],[132,6],[133,7],[134,8],[135,9],[136,10],[137,11],[138,12],[139,13],[140,14],[141,15],[142,16],[143,17],[144,18],[145,19],[146,20],[147,21],[148,22],[149,23],[150,24],[151,25],[152,26],[153,27],[154,28],[155,29],[156,30],[157,31],[158,32],[159,33],[160,34],[161,35],[162,36],[163,37],[164,38],[165,39],[166,40],[167,41],[168,42],[169,43],[170,44],[171,45],[172,46],[173,47],[174,48],[175,49],[176,50],[177,51],[178,52]]]],
+"purse1":[[0,"pictures/plate-grain.jpg","pictures/matte-grain.png",6,8,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44]]],[45,"pictures/plate-purse1.jpg","pictures/matte-purse1.png",7,10,[[45,0],[46,1],[47,2],[48,3],[49,4],[50,5],[51,6],[52,7],[53,8],[54,9],[55,10],[56,11],[57,12],[58,13],[59,14],[60,15],[61,16],[62,17],[63,18],[64,19],[65,20],[66,21],[67,22],[68,23],[69,24],[70,25],[71,26],[72,27],[73,28],[74,29],[75,30],[76,31],[77,32],[78,33],[79,34],[80,35],[81,36],[82,37],[83,38],[84,39],[85,40],[86,41],[87,42],[88,43],[89,44],[90,45],[91,46],[92,47],[93,48],[94,49],[95,50],[96,51],[97,52],[98,53],[99,54],[100,55],[101,56],[102,57],[103,58],[104,59],[105,60],[106,61],[107,62],[108,63],[109,64],[110,65]]],[111,"pictures/plate-purse1.jpg","pictures/matte-tightened.png",6,10,[[111,0],[112,1],[113,2],[114,3],[115,4],[116,5],[117,6],[118,7],[119,8],[120,9],[121,10],[122,11],[123,12],[124,13],[125,14],[126,15],[127,16],[128,17],[129,18],[130,19],[131,20],[132,21],[133,22],[134,23],[135,24],[136,25],[137,26],[138,27],[139,28],[140,29],[141,30],[142,31],[143,32],[144,33],[145,34],[146,35],[147,36],[148,37],[149,38],[150,39],[151,40],[152,41],[153,42],[154,43],[155,44],[156,45],[157,46],[158,47],[159,48],[160,49],[161,50],[162,51],[163,52],[164,53],[165,54],[166,55],[167,56],[168,57],[169,58]]]],
+"purse2":[[0,"pictures/plate-purse2.jpg","pictures/matte-purse2.png",7,10,[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64]]],[65,"pictures/plate-knots.jpg","pictures/matte-knots.png",7,9,[[65,0],[66,1],[67,2],[68,3],[69,4],[70,5],[71,6],[72,7],[73,8],[74,9],[75,10],[76,11],[77,12],[78,13],[79,14],[80,15],[81,16],[82,17],[83,18],[84,19],[85,20],[86,21],[87,22],[88,23],[89,24],[90,25],[91,26],[92,27],[93,28],[94,29],[95,30],[96,31],[97,32],[98,33],[99,34],[100,35],[101,36],[102,37],[103,38],[104,39],[105,40],[106,41],[107,42],[108,43],[109,44],[110,45],[111,46],[112,47],[113,48],[114,49],[115,50],[116,51],[117,52],[118,53],[119,54],[120,55],[121,56],[122,57],[123,58],[124,59]]],[125,"pictures/plate-purse2.jpg","pictures/matte-dressed.png",6,10,[[125,0],[126,1],[127,2],[128,3],[129,4],[130,5],[131,6],[132,7],[133,8],[134,9],[135,10],[136,11],[137,12],[138,13],[139,14],[140,15],[141,16],[142,17],[143,18],[144,19],[145,20],[146,21],[147,22],[148,23],[149,24],[150,25],[151,26],[152,27],[153,28],[154,29],[155,30],[156,31],[157,32],[158,33],[159,34],[160,35],[161,36],[162,37],[163,38],[164,39],[165,40],[166,41],[167,42],[168,43],[169,44],[170,45],[171,46],[172,47],[173,48],[174,49],[175,50],[176,51],[177,52],[178,53],[179,54],[180,55]]]]};
 
 // The complete film is both the playback clock and the fallback for missing layers.
 const winterFilms={
@@ -6944,7 +7105,7 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
-const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=11':path;
+const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=12':path;
 for(const key of Object.keys(winterFilms))winterFilms[key]=winterFilms[key].map(filmAsset);
 
 // A Photoshop cutout is needed only in views with seated or watching figures.
@@ -6971,13 +7132,16 @@ function layerFilm(video,key){
  plate.className='filmPlate';cel.className='filmCel';
  stack.append(plate,cel);video.after(stack);
  let resting;
+ // Crop to the native tile first. Scaling a sub-rectangle of the full atlas
+ // can sample the adjacent pose along its top, bottom or sides.
+ const tile=document.createElement('canvas'),alpha=tile.getContext('2d');
  const paper=plate.getContext('2d'),ink=cel.getContext('2d');
- if(!paper||!ink){stack.remove();return}
+ if(!paper||!ink||!alpha){stack.remove();return}
  const events=new AbortController();
  const listen=(el,event,fn)=>el.addEventListener(event,fn,{signal:events.signal});
- const sections=sheets.map(([start,background,mask,cols,rows,poses])=>({start,background,mask,cols,rows,poses}));
+ const sections=sheets.map(([start,background,mask,cols,rows,poses,continuous])=>({start,background,mask,cols,rows,poses,continuous}));
  const hasFrameClock=typeof video.requestVideoFrameCallback==='function';
- let current,pose,request,observer;
+ let current,pose,request,observer,lastTick;
  function cancel(){
   if(request==null)return;
   if(hasFrameClock)video.cancelVideoFrameCallback(request);
@@ -6986,7 +7150,7 @@ function layerFilm(video,key){
  }
  function dispose(){
   cancel();events.abort();observer?.disconnect();stack.remove();
-  plate.width=cel.width=0;
+  plate.width=cel.width=tile.width=0;
   if(resting)resting.width=0;
   video.disposeLayers=null
  }
@@ -7001,7 +7165,7 @@ function layerFilm(video,key){
   if(events.signal.aborted)return;
   if(!video.isConnected||video.poster||video.error||!motion()){dispose();return}
   if(video.seeking||video.readyState<2){stack.hidden=true;return}
-  const tick=Math.floor(time*24+.0001);
+  const tick=Math.floor(time*24+.001);
   video.locateAt?.(tick);
   const section=sections.reduce((last,s)=>s.start<=tick?s:last,null);
   // An unmasked detail shot or a late image leaves the movie unobstructed.
@@ -7009,7 +7173,12 @@ function layerFilm(video,key){
   const {base,atlas,cols,rows,poses}=section;
   const index=poses.reduce((last,[start,n])=>start<=tick?n:last,-1);
   if(index<0||index>=cols*rows){stack.hidden=true;return}
-  if(section===current&&index===pose&&!stack.hidden)return;
+  if(section===current&&index===pose&&!stack.hidden&&(!section.continuous||tick===lastTick))return;
+  // On a shot boundary the video element and its media clock can be a
+  // frame apart. The encoded frame already contains the complete drawing.
+  if(sections.some(s=>s.start>0&&Math.abs(s.start-tick)<=1)){
+   stack.hidden=true;return
+  }
   const w=video.videoWidth,h=video.videoHeight;
   if(!w||!h)return;
   try{
@@ -7031,8 +7200,11 @@ function layerFilm(video,key){
    ink.globalCompositeOperation='copy';
    ink.drawImage(video,0,0,w,h);
    ink.globalCompositeOperation='destination-in';
-   ink.drawImage(atlas,index%cols*sw,Math.floor(index/cols)*sh,sw,sh,0,0,w,h);
-   pose=index;stack.dataset.pose=index;stack.hidden=false
+   if(tile.width!==sw||tile.height!==sh){tile.width=sw;tile.height=sh}
+   alpha.globalCompositeOperation='copy';
+   alpha.drawImage(atlas,index%cols*sw,Math.floor(index/cols)*sh,sw,sh,0,0,sw,sh);
+   ink.drawImage(tile,0,0,w,h);
+   pose=index;lastTick=tick;stack.dataset.pose=index;stack.hidden=false
   }catch{dispose()}
  }
  function watch(){
@@ -7045,7 +7217,7 @@ function layerFilm(video,key){
  for(const event of ['loadeddata','playing','seeked'])listen(video,event,refresh);
  for(const event of ['pause','ended'])listen(video,event,()=>{cancel();draw(video.currentTime)});
  for(const event of ['framestill','error'])listen(video,event,dispose);
- for(const canvas of [plate,cel])listen(canvas,'contextlost',dispose);
+ for(const canvas of [plate,cel,tile])listen(canvas,'contextlost',dispose);
  for(const section of sections){
   if(!section.background||!section.mask)continue;
   const base=section.base=new Image(),atlas=section.atlas=new Image();
@@ -7065,19 +7237,19 @@ function layerFilm(video,key){
 // Each tuple contains a frame number and two percentages on the full drawing.
 const cueMarks={
  sunrise:[[0,62,56],[96,43,50],[131,32,62],[151,35,65],[165,39,69],[177,43,72],[219,38,66],[232,35,65],[242,32,62]],
- room:[[0,33,65],[43,36,67],[62,39,69],[78,43,72],[114,47,69],[171,43,72],[188,38,66],[205,36,67],[218,33,65]],
+ room:[[0,33,65],[43,36,67],[62,39,69],[78,43,72],[114,43,72],[171,43,72],[188,38,66],[205,36,67],[218,33,65]],
  fullmoon:[[0,67,29],[18,66,29],[32,64,29],[51,62,29],[64,61,29],[96,74,28],[159,60.2,17.4]],
  daylight:[[0,45.21,30.44],[12,45.21,32.02],[18,45.21,33.82],[24,45.21,35.74],[30,45.21,37.43],[36,45.21,39.23],[42,45.21,41.04],[48,45.21,42.84],[54,45.21,44.64],[60,45.21,46.56],[66,45.21,48.48],[72,45.21,50.39],[78,45.21,52.31],[84,45.21,54.23],[90,45.21,56.03],[96,45.21,57.72],[102,45.21,57.72],[108,45.21,57.72],[114,45.21,57.72],[120,45.21,57.72]],
  neighbour:[[0,46.05,63.47],[54,49.21,64.6],[86,49,48],[138,53.83,63.36],[165,55.52,62.01]],
  flying:[[0,43.8,33.48],[17,44.93,31.23],[26,46.28,28.64],[35,48.25,26.04],[45,50.17,23.56],[55,51.52,21.65],[63,53.1,19.73],[72,54.62,18.15],[83,55.81,16.91],[95,56.76,16.35],[109,56.99,17.14],[123,56.48,18.38],[136,55.58,19.28],[150,54.51,19.62],[163,53.27,18.94],[178,52.2,17.47],[192,51.47,16.01],[208,51.13,15.22]],
- sewing:[[0,56,64],[28,56,56],[41,56,46],[86,57,53],[152,56,46],[173,43,53]],
- lane:[[0,36,70],[71,36,72],[97,40,72],[113,44,72],[128,49,72],[143,53,72],[159,55,72]],
- market:[[0,60,55],[51,46,66],[82,46,55],[96,48,42]],
- yearpath:[[0,49,54],[38,57,65],[137,58,59],[200,57,65]],
+ sewing:[[0,56,64],[28,56,56],[41,56,46],[86,57,53],[152,56,46],[173,43,53],[188,35,55]],
+ lane:[[0,44.6,72.6],[5,42.7,72],[10,41.3,72.2],[15,40.5,72.8],[20,40.1,72.1],[25,39.3,71.8],[30,38,72.3],[35,36.1,72.1],[40,34.4,71.9],[45,33.4,72.7],[50,32.9,72.7],[55,32.3,72],[60,31.3,72.4],[65,29.9,72.5],[70,29.4,72.5],[71,35.2,71.8],[75,36,72.1],[80,37.2,72.4],[85,38.5,71.8],[90,39.7,71.8],[95,40.6,72.5],[100,41.2,72.2],[105,41.8,71.7],[110,42.8,72.2],[115,44.1,72.3],[120,45.4,71.8],[125,46.5,72.1],[130,47.3,72.6],[135,47.9,72.1],[140,48.6,71.7],[145,49.7,72.2],[150,51,72.1],[155,52.3,71.7],[160,53.3,72.3],[165,53.9,72.7],[170,54.2,72.2],[175,54.6,72.4],[180,54.8,72.5],[185,54.8,72.5],[190,54.8,72.4]],
+ market:[[0,56.4,70],[6,56.4,70.4],[12,56.6,70.6],[18,56.8,70.5],[24,57.2,70.2],[30,57.5,69.8],[36,57.5,69.5],[42,57.4,68.8],[48,56.9,67.8],[50,56.6,67.4],[51,48,55.9],[54,47.6,55.4],[60,46.8,54.1],[66,46.2,52.5],[72,46.3,50.8],[78,46.9,48.9],[84,47.6,46.9],[90,48.1,45.2],[96,48.3,44],[102,48.3,43.4],[108,48.3,43.3],[114,48.2,43.5],[120,48.2,43.7],[126,48.3,43.6],[132,48.4,43.4],[138,48.4,43.2],[144,48.3,42.9],[150,48.1,42.8],[156,47.7,43],[162,47.2,43.3],[168,46.9,43.5],[174,46.8,43.7],[176,46.8,43.7]],
+ yearpath:[[0,49,54],[38,55,65],[178,58,50]],
  supper:[[0,50,57],[90,48,57],[154,50,57]],
  dumplings:[[0,51,71],[96,74,67],[160,51,71]],
  vigil:[[0,57,68],[84,23,39],[148,57,68]],
- mat:[[0,48.5,53],[93,50,55],[163,48.5,68]],
+ mat:[[0,70,54],[44,70,54],[54,60,58],[64,54,46],[77,48.5,78],[92,48.5,78],[93,50,55],[163,48.5,78]],
  meal:[[0,43.5,60],[69,48,47],[123,43.5,60]],
  blessings:[[0,51,43],[102,49,49],[181,51,43]],
  solstice:[[0,51,56],[102,49,59],[185,51,56]],
@@ -7099,7 +7271,7 @@ function insertFilm(holder,key){
    const still=video.poster||video.error||!motion();
    const tick=still?({"room":78,"sunrise":177}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
    const point=points.reduce((last,p)=>p[0]<=tick?p:last,points[0]);
-   const moving=!still&&(key==='daylight'||key==='flying');
+   const moving=!still&&['daylight','flying','lane','market','mat'].includes(key);
    if(point===lastPoint&&!moving)return;
    lastPoint=point;
    if(key==='sunrise')holder.closest('.eveShot')?.classList.toggle('snowyYard',tick<96);
@@ -7403,7 +7575,7 @@ objectButtons.forEach(b=>b.onclick=()=>inspectScene(b.dataset.relic));
 id('backToDumpling').onclick=()=>inspectScene('dumplings');
 // Percentages refer to the whole artwork. The same frames are used in portrait.
 const storyTargets={
- yearpath:['동지에 책력을 선물한 까닭',57,65,21,14],
+ yearpath:['동지에 새 달력을 선물한 까닭',57,65,21,14],
  daylight:['동지와 동짓달의 뜻 알아보기',50,39,10,15],
  solstice:['팥죽과 작은설',51,56,19,12],
  supper:['새알심과 동짓날 팥죽',50,57,26,15],
@@ -7535,9 +7707,9 @@ const seasonNotes={
 };
 const seasonClips=els('.seasonDates video',periodIntro);
 const calendarQuestions={
- daylight:'먼저, 동지를 맞은 조선 사람들의 하루를 보러 갈까요?',
- flying:'다온이네는 설을 어떻게 준비했을까요?',
- moon:'한 해의 마지막 밤, 다온이네 집에 가 볼까요?',
+ daylight:'먼저 다온이네 동짓날을 함께 보낼까요?',
+ flying:'설을 기다리며 다온이는 무얼 할까요?',
+ moon:'한 해의 마지막 날, 다온이는 어디로 갈까요?',
  sunrise:'새해 첫날, 다온이는 누구에게 세배할까요?',
  summary:'새해 선물 고르기'
 };
@@ -8802,6 +8974,27 @@ const monthScenes=[
  ['겨울밤','#ebf1f6',[[5,.293,.694,.17],[5,.381,.355,.252],[7,.695,.515,.397]]]
 ];
 const seasonalKit=m=>monthScenes[m-1];
+// Include the subjects of the editable monthly arrangement. Each page starts
+// with six suggestions. The controls below still offer every other subject.
+const monthSuggestions=[
+ [0,6,7,calendarId(3),calendarId(1),3], // 표지
+ [5,calendarId(3),calendarId(22)],
+ [calendarId(1),calendarId(22),7,3],
+ [calendarId(33),2],
+ [0,1,calendarId(33),calendarId(28)],
+ [calendarId(2),calendarId(33),3,calendarId(28)],
+ [calendarId(26),calendarId(23),calendarId(25)],
+ [calendarId(26),calendarId(34),calendarId(23),calendarId(36)],
+ [calendarId(34),calendarId(31),3],
+ [calendarId(34),calendarId(31),calendarId(22),6],
+ [calendarId(32),calendarId(27),calendarId(30),4],
+ [calendarId(32),calendarId(1),6],
+ [6,calendarId(21),calendarId(3),calendarId(22)]
+];
+function monthMotifs(m){
+ const layout=m?seasonalKit(m)[2].map(([n])=>n):[];
+ return [...new Set([...layout,...monthSuggestions[m]])]
+}
 
 function outlook(m){
  if(m>3)return '';
@@ -9190,7 +9383,7 @@ function planYear(){
   const text=['2027년 '+m+'월 '+day+'일 '+'일월화수목금토'[weekday(m,day)]+'요일',...labels].join(' · ');
   zoom(copy.toDataURL(),text,{boxes:[dateBox(m,day)],scale:3.5})
  });
- if(!seasonArt.complete)seasonArt.addEventListener('load',()=>{if(preview.isConnected)draw()},{once:true});
+ for(const image of artworkSheets())if(!image.complete)image.addEventListener('load',()=>{if(preview.isConnected)draw()},{once:true});
  bind('[data-look]',b=>{
   p.look=+b.dataset.look;p.guideTerm=p.look;p.day=days[p.look];p.promptIndex=0;
   find('label[for="prediction"]').textContent=openQuestion(m,p);
@@ -9424,7 +9617,7 @@ function layerPicker(p,update,cancel){
   const items=[];
   for(let i=p.els.length-1;i>=0;i--){
    const e=p.els[i];
-   if(!e.pts)items.push({i,name:unit===1?motifName(e.n)+' · '+inkFrames.get(e.n).label:motifName(e.n)})
+   if(!e.pts)items.push({i,name:[motifName(e.n),activeInk(e.n)?.label].filter(Boolean).join(' · ')})
   }
   area.hidden=!items.length;
   const signature=items.map(({i,name})=>i+name).join(',');
@@ -9482,20 +9675,21 @@ function maker(){
  function showForms(n){
   const panel=id('inkForms');
   if(!panel)return;
-  const current=!S.tool&&inkFrames.get(n);
+  const current=!S.tool&&activeInk(n);
   panel.hidden=!current;
   if(!current)return;
   const {base,name,forms}=current;
   if(panel.dataset.subject!==String(base)){
    panel.dataset.subject=base;
-   const first=find('[data-add="'+base+'"]',root)?.closest('.controls > .artFirst');
+   const first=card&&find('[data-add="'+base+'"]',root)?.closest('.controls > .artFirst');
    (first||find('.cardPalette',root)).after(panel);
-   panel.innerHTML='<strong>'+name+' 모양 바꾸기</strong>'+
+   const options=forms.length>1?'<strong>'+name+' 모양 바꾸기</strong>'+
     '<div role="group" aria-label="'+name+' 모양" style="--across:'+Math.min(4,forms.length)+'">'+
-    forms.map(([value,label])=>'<button type="button" data-shape="'+value+'">'+token(value)+'<span>'+label+'</span></button>').join('')+'</div>';
+    forms.map(([value,label])=>'<button type="button" data-shape="'+value+'">'+token(value)+'<span>'+label+'</span></button>').join('')+'</div>':'';
+   panel.innerHTML=options+(typeof motifNote==='function'?motifNote(name):'');
    bind('[data-shape]',button=>{
     const selected=p.els[p.selected],shape=+button.dataset.shape;
-    if(!selected||subjectId(selected.n)!==base||selected.n===shape)return;
+    if(!selected||activeInk(selected.n)?.base!==base||selected.n===shape)return;
     cancelDemo?.();
     storePoint(p);
     p.els[p.selected]={...selected,n:shape};
@@ -9507,9 +9701,9 @@ function maker(){
  }
  function update(){
   const e=p.els[p.selected],n=e?.n;
-  if(id('whyInk'))id('whyInk').textContent=card&&S.tool===1?'먹의 진하기와 붓의 굵기를 골라 보세요.':n!=null?(card?cardHint(n):artQuestions[n]):card?'소재를 눌러 그림에 넣어 보세요.':m?'내가 떠올린 풍경을 자유롭게 그려 보세요.':'받을 사람을 떠올리며 표지를 그려 보세요.';
-  els('[data-add]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.add===(card?subjectId(n):n)));
-  if(card)showForms(n);
+  if(id('whyInk'))id('whyInk').textContent=card&&S.tool===1?'먹의 진하기와 붓의 굵기를 골라 보세요.':n!=null?(card?cardHint(n):artQuestions[activeInk(n)?.base]||'그림을 어디에 놓으면 계절이 잘 드러날까요?'):card?'소재를 눌러 그림에 넣어 보세요.':m?'내가 떠올린 풍경을 자유롭게 그려 보세요.':'받을 사람을 떠올리며 표지를 그려 보세요.';
+  els('[data-add]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.add===activeInk(n)?.base));
+  showForms(n);
   refreshLayers?.();
   if(id('undoWork')){
    updateHistory();
@@ -9594,7 +9788,7 @@ function maker(){
  }
  const refreshLayers=layerPicker(p,update,()=>cancelDemo?.());
  tokens();update();
- const image=availableArt();if(!image.complete)image.addEventListener('load',()=>{if(c.isConnected)draw()},{once:true});
+ for(const image of artworkSheets())if(!image.complete)image.addEventListener('load',()=>{if(c.isConnected)draw()},{once:true});
 
  function action(key){
   cancelDemo?.();
@@ -9620,7 +9814,8 @@ function maker(){
  for(const [key] of editActions)ev(key,()=>action(key));
  bind('[data-add]',b=>{
   stamp(+b.dataset.add);
-  if(card)id('inkForms').scrollIntoView({block:'nearest',behavior:'instant'})
+  const panel=id('inkForms');
+  if(panel?.childElementCount)panel.scrollIntoView({block:'nearest',behavior:'instant'})
  });
  bind('[data-art-group]',b=>{
   S.artGroup=b.dataset.artGroup;
@@ -9833,7 +10028,7 @@ function maker(){
    const message=id('message'),lesson=unit;
    message.textContent='';
    try{
-    await Promise.all([card?letterReady():yearFiles(),image.decode()]);
+    await Promise.all([card?letterReady():yearFiles(),...artworkSheets().map(image=>image.decode())]);
     if(!c.isConnected||lesson!==unit)return;
     renderPaper(c,p,m);await fn()
    }catch{message.textContent='그림을 준비하지 못했어요. 잠시 후 다시 눌러 주세요.'}
@@ -9882,36 +10077,39 @@ function maker(){
  if(S.step<5)S.step++;S.tool=0;body()})
 }
 function palette(){
- if(unit===2){
-  const m=S.month;
-  const primary=m?[...new Set(seasonalKit(m)[2].map(e=>e[0]))]:[0,6,7];
-  const buttons=items=>items.map(i=>'<button data-add="'+i+'">'+token(i)+seasonNames[i]+'</button>').join('');
-  const extra=seasonNames.map((v,i)=>i).filter(i=>!primary.includes(i));
-  return '<div class="gallery seasonsArt calendarFirst" style="--total:'+primary.length+'">'+buttons(primary)+'</div>'+
-   '<details class="moreArt"><summary>다른 계절의 소재도 보기</summary><div class="gallery seasonsArt">'+buttons(extra)+'</div><div id="extraLayouts"></div></details>'
- }
+ const calendar=unit===2;
  const item=i=>{
-  const {name,forms}=inkFrames.get(i);
-  return '<button type="button" data-add="'+i+'" aria-controls="inkForms" aria-label="'+name+' 넣기, 모양 '+forms.length+'가지">'+token(i)+'<span>'+name+' <small>'+forms.length+'</small></span></button>'
+  const {name,forms}=activeInk(i),count=forms.length;
+  return '<button type="button" data-add="'+i+'" aria-controls="inkForms" aria-label="'+name+' 넣기, 모양 '+count+'가지">'+token(i)+'<span>'+name+(count>1?' <small>'+count+'</small>':'')+'</span></button>'
  };
  const groups=[
   ['plants','꽃과 나무',[2,12,26,27,28,25,19]],
   ['animals','동물',[3,21,22,23,24,6,33,34,13]],
   ['fruit','열매와 잎',[29,30,31,32,16,20]],
-  ['nature','풍경',[18,35,36,15,5]],
-  ['layouts','함께 놓기']
+  ['nature','풍경',[18,35,36,15,5]]
  ];
- const active=S.artGroup||groups[0][0];
+ if(calendar){
+  groups[0][2].push(4);
+  groups[1][2].unshift(0,1);
+  for(const group of groups)group[2]=group[2].map(calendarId);
+  groups[3][2].push(2,5);
+  groups.unshift(['month',S.month?'이달 추천':'표지 추천',monthMotifs(S.month)])
+ }else groups.push(['layouts','함께 놓기']);
+ const active=calendar?'month':S.artGroup||groups[0][0];
+ const tabs='<div class="artGroups" role="group" aria-label="그림 종류">'+groups.map(([key,label])=>
+  '<button type="button" data-art-group="'+key+'" aria-controls="palette-'+key+'" aria-pressed="'+(active===key)+'">'+label+'</button>'
+ ).join('')+'</div>';
+ const panels=groups.map(([key,label,items])=>'<div id="palette-'+key+'"'+(active===key?'':' hidden')+'>'+
+  (items?'<div class="gallery '+(calendar?'seasonsArt':'artFirst')+'" role="group" aria-label="'+label+'">'+items.map(item).join('')+'</div>':
+   '<p class="hint">놓은 소재를 바꿔요. 붓으로 그린 선은 남아요.</p><div id="extraLayouts"></div>')+'</div>'
+ ).join('');
+ const forms='<section id="inkForms" hidden></section>';
+ if(calendar)return '<div class="cardPalette calendarPalette"><p class="inkOrigin">소재 '+(inkSubjects.length+2)+'종 · 모양 '+calendarFrames.size+'가지</p>'+
+  tabs+panels+'</div>'+forms+(S.month?'<details class="moreArt"><summary>다른 계절의 배치 보기</summary><div id="extraLayouts"></div></details>':'');
  return '<div class="gallery artFirst">'+tigerDetails.map(([n])=>item(n)).join('')+'</div>'+
   '<details class="moreArt cardPalette" open><summary>다른 소재도 넣기</summary>'+
   '<p class="inkOrigin">조선 그림에 나오는 소재를 새로 그렸어요. 숫자는 모양의 수예요.</p>'+
-  '<div class="artGroups" role="group" aria-label="그림 종류">'+groups.map(([key,label])=>
-   '<button type="button" data-art-group="'+key+'" aria-controls="palette-'+key+'" aria-pressed="'+(active===key)+'">'+label+'</button>'
-  ).join('')+'</div>'+
-  groups.map(([key,label,items])=>'<div id="palette-'+key+'"'+(active===key?'':' hidden')+'>'+
-   (items?'<div class="gallery artFirst" role="group" aria-label="'+label+'">'+items.map(item).join('')+'</div>':
-    '<p class="hint">놓은 소재를 바꿔요. 붓으로 그린 선은 남아요.</p><div id="extraLayouts"></div>')+'</div>'
-  ).join('')+'</details><section id="inkForms" hidden></section>'
+  tabs+panels+'</details>'+forms
 }
 function slider(k,t,a,b,v){return '<div class="slider"><label for="'+k+'">'+t+'</label><input id="'+k+'" type="range" min="'+a+'" max="'+b+'" value="'+v+'"><output id="'+k+'Out">'+v+(k==='rotateObj'?'°':k==='thick'?'':'%')+'</output></div>'}
 function range(k,fn,suffix='%'){id(k).oninput=e=>{fn(+e.target.value);id(k+'Out').textContent=e.target.value+suffix}}
@@ -10880,7 +11078,7 @@ function giftSequence(n){
  const diary='자료에서 《묵재일기》 대목 읽기';
  const pouch='https://folkency.nfm.go.kr/topic/detail/4023';
  if(n===1)return [
-  ['paint','1561년 섣달 열하루','열 살 숙길이가 글공부를 마치고 세화를 따라 그려요. 세화는 새해에 복을 빌며 주고받던 그림이에요.','닷새 뒤에는 누가 붓을 들었을까요?',diaryPage(20),diary,
+  ['paint','1561년 섣달 열하루','열 살 숙길이가 새해에 복을 비는 그림을 따라 그려요. 이렇게 새해에 주고받는 그림을 세화라고 해요.','닷새 뒤에는 누가 붓을 들었을까요?',diaryPage(20),diary,
    snow(74.5,0,17,50)+glow(88,66)],
   ['paint lower','닷새 뒤, 섣달 열엿새','이번에는 할아버지 이문건이 세화를 그렸어요. 손자 숙길이에게 건네줄 한 장이지요.','내가 숙길이라면 이 그림을 어디에 걸어 두고 싶을까요?',diaryPage(23),diary,
    snow(10,1,78,21)+'<i class="paperGleam"></i>'],
@@ -10888,7 +11086,7 @@ function giftSequence(n){
   ['basket','정조가 보낸 세의','종이에는 설 선물인 세의를 적었어요. 쌀 한 섬, 솜 다섯 근, 돈 백 냥도 있네요.','내가 솜을 선물 받았다면 무엇을 만들었을까요?',story[1][6],'정조의 선물 목록 읽기','<div class="presents">'+[9,12,13].map(i=>'<figure>'+giftIcon(i)+'<figcaption>'+letterGifts[i].name+'</figcaption></figure>').join('')+'</div>']
  ];
  if(n===2)return [
-  ['book','1865년 동짓달','남흥수가 사돈 김진명에게 새해 달력인 책력을 보냈어요. 절기를 보고 농사일을 미리 준비할 수 있는 선물이지요.','책력을 받은 김진명은 답장에 뭐라고 썼을까요?',kimLetter,'한국국학진흥원에서 편지 읽기',snow(9,0,24,49)+glow(90,65)],
+  ['book','1865년 동짓달','새해에는 언제쯤 씨를 뿌리면 좋을까요? 남흥수는 농사철을 가늠할 수 있는 새 달력인 책력을 김진명에게 보냈어요.','책력을 받은 김진명은 답장에 뭐라고 썼을까요?',kimLetter,'한국국학진흥원에서 편지 읽기',snow(9,0,24,49)+glow(90,65)],
   ['book lower','음력 11월 27일','김진명은 사돈댁 식구들의 안부를 물었어요. 새 책력을 보내 주어 고맙다는 말도 덧붙였지요.','내가 책력을 받았다면 어떤 날부터 찾아볼까요?',kimLetter,'김진명의 편지 읽기',snow(8,0,24,44)+glow(73,47)]
  ];
  return [
@@ -10959,11 +11157,10 @@ function poster(){
  clearGift();storyIndex=-1;storybook.classList.remove('giftBreak');
  const cover=unit===3?find('#intro .winter'):find('.season',root);
  const image=find('img',cover),question=find('h1',cover);
- storybook.innerHTML='<div class="giftPoster poster'+unit+'"><div class="posterScene"><img alt="" decoding="sync"></div><div class="snow" aria-hidden="true"></div><h1 id="storyTag"></h1></div>'+
-  giftControls+'<button class="readStep" id="nextGift">이야기 시작</button>';
+ storybook.innerHTML='<div class="giftPoster poster'+unit+'"><div class="posterScene"><img alt="" decoding="sync"></div><div class="snow" aria-hidden="true"></div><div class="posterText"><h1 id="storyTag"></h1><button class="readStep" id="nextGift">이야기 시작</button></div></div>'+giftControls;
  const pic=find('img',storybook);
  pic.alt=image.alt;pic.src=image.src;
- id('storyTag').innerHTML=question.innerHTML.replace(/<br\s*\/?>/g,' <br>');
+ id('storyTag').textContent=question.innerHTML.replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
  flakes(find('.snow',storybook));presentGift();
  giftBreak('이야기 시작')
 }
