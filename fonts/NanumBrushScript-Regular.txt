@@ -1,3 +1,7 @@
+나눔손글씨 붓 · Nanum Brush Script
+https://github.com/google/fonts/tree/main/ofl/nanumbrushscript
+한글 책력의 화면과 인쇄에 쓰는 WOFF2 글꼴입니다.
+
 Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),
 with Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver 
 NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver

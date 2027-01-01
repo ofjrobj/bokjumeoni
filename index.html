@@ -1093,6 +1093,10 @@ body{overflow-x:clip}
 
 @font-face{font-family:HyeanGungseo;src:url("fonts/HyeanGungseo-Regular.woff2") format("woff2");font-display:swap}
 @font-face{font-family:EBSHunmin;src:url("fonts/EBSHunminR.ttf") format("truetype");font-display:swap}
+@font-face{font-family:GowunBatang;src:url("fonts/GowunBatang-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:NanumBrushScript;src:url("fonts/NanumBrushScript-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:YeonSung;src:url("fonts/YeonSung-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Gaegu;src:url("fonts/Gaegu-Regular.woff2") format("woff2");font-display:swap}
 .giftTable{display:grid;grid-template-columns:max-content 1fr;gap:.35em 1.05em;margin:1em 0;color:#304e73;font-size:clamp(15px,1.15vw,19px);line-height:1.58;word-break:keep-all}
 .giftTable dt{font-weight:700;color:#113e73}
 .giftTable dd{margin:0}
@@ -1200,9 +1204,10 @@ body{overflow-x:clip}
 #course .yearDesk .operation{text-align:center}
 #course .yearDesk .sheet .paperNote{max-width:29em}
 #course .phase3 .paper{cursor:pointer;touch-action:pan-y}
-#course .scriptChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:15px 0 12px}
-#course .scriptChoices button{min-height:50px;line-height:1.32;font-size:clamp(16px,1.5vw,21px);padding:1px 3px;color:#163e63;border-radius:12px;background:transparent;font-weight:400;word-break:keep-all}
-#course .scriptChoices button[aria-pressed=true]{background:#e4f4f7;box-shadow:inset 0 0 0 1.5px #7dbac4}
+#course .scriptChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(0px,130px,50% - 1px),1fr));gap:1px;margin:14px 0 8px;border-block:1px solid #cadbdd;container-type:inline-size;max-width:510px}
+#course .scriptChoices button{min-height:46px;line-height:1.3;font-size:clamp(16px,4.6cqi,19px);padding:3px 2px;color:#163e63;border-radius:0;background:transparent;font-weight:400;word-break:keep-all}
+#course .scriptChoices button[data-pen="3"]{font-size:clamp(20px,5.3cqi,24px)}
+#course .scriptChoices button[aria-pressed=true]{background:#e4f4f7;box-shadow:inset 0 -2px #155b61}
 .eventLine #dayPick{min-width:104px;min-height:48px}
 .eventLine input{flex:1}
 #course .inkChoice{flex-wrap:wrap;gap:6px}
@@ -1426,7 +1431,7 @@ body{overflow-x:clip}
 @media(max-width:360px){#giftSelect .giftTray{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 
-.sceneTile{display:block;aspect-ratio:1;border-radius:10%;background:#d5edf0 url("pictures/scene-book.jpg") var(--x) var(--y)/400% 400% no-repeat}
+.sceneTile{display:block;aspect-ratio:1;border-radius:10%;background:#d5edf0 url("pictures/scene-book.jpg?cut=23") var(--x) var(--y)/400% 400% no-repeat}
 #course .middle>.sceneTile{width:min(53vw,31svh,238px)}
 #course .middle:has(>.sceneTile) .answers,#course .middle:has(.quizZoom) .answers{max-width:650px}
 #course .middle:has(.quizZoom) .answers button,#course .middle:has(>.sceneTile) .answers button{min-height:58px;padding-block:10px;font-size:clamp(15px,1.6vw,21px)}
@@ -1897,6 +1902,145 @@ body{overflow-x:clip}
  #course .calendarPalette #palette-month .seasonsArt{grid-template-columns:repeat(6,minmax(0,1fr))}
  #course .calendarPalette #palette-animals .seasonsArt{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+
+/* The work fills the space left by the course heading and tool bar.
+   A single settings panel can be opened, collapsed and independently scrolled. */
+@media screen{
+ #storyBody #piece:has(.yearStudio){min-height:0}
+ #course #piece .desk.yearStudio{
+  --rail:66px;--panel:0px;--desk-offset:0px;--edge:#d6e0e4;--ink:#17374a;--leaf:#125d60;
+  width:100%;max-width:none;margin:0;padding:0;min-height:0;height:calc(100dvh - var(--lesson-header));
+  display:grid;grid-template-columns:minmax(0,1fr) var(--rail) var(--panel);grid-template-rows:auto minmax(0,1fr);
+  grid-template-areas:"bar bar bar" "page rail settings";align-items:stretch;gap:0;background:#edf2f2;color:var(--ink)
+ }
+ #course #piece .yearStudio.toolOpen{--panel:clamp(312px,29vw,404px)}
+ #course #piece .yearStudio .controls{display:contents}
+ #course #piece .yearStudio :is(.forecastScene,.sheet){
+  grid-area:page;position:relative;top:auto;max-height:none;min-height:0;height:auto;max-width:none;width:auto;
+  margin:0;padding:clamp(10px,2vmin,26px);display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);align-self:stretch;place-items:center;gap:0;z-index:0;
+  background:none;backdrop-filter:none;container-type:size
+ }
+ #course #piece .yearStudio #workArea:not(.drawingOnly){width:100%;margin:0;place-items:center}
+ #course #piece .yearStudio :is(#zoomPreview,.sheet>#pageArt,#workArea:not(.drawingOnly) #pageArt){
+  display:block;margin:0;padding:0;max-height:none;width:min(100cqw,72.41cqh);height:auto;max-width:none;
+  aspect-ratio:126/174;box-shadow:0 1px 4px #19344d26,0 8px 24px #18314918
+ }
+ #course #piece .yearStudio #workArea.drawingOnly{
+  width:min(100cqw,calc(72.41cqh / var(--depth)));max-width:none;
+  box-shadow:0 1px 4px #19344d26,0 8px 24px #18314918
+ }
+ #course #piece .yearStudio #zoomPreview #pagePreview{display:block;margin:0;width:100%;height:auto;box-shadow:none}
+ #course #piece .yearStudio #under{
+   position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);display:block
+ }
+ #course #piece .yearStudio :is(.yearPanel,.yearPanelBody)[hidden]{display:none}
+ #course .yearBar,#course .yearRail,#course .yearPanel{background:white}
+ #course .yearBar{grid-area:bar;display:flex;gap:12px;align-items:center;padding:5px 14px;border-block:1px solid var(--edge);z-index:4}
+ #course #piece .yearBar>.stepfoot{width:auto;display:flex;gap:10px;margin:0 0 0 auto;font-size:14px;white-space:nowrap}
+ #course #piece .yearBar>.stepfoot button,#course #piece .yearBar #sizeWork{border-radius:3px;min-height:40px;height:40px;padding:0 14px;font-size:15px}
+ #course #piece .yearBar>.stepfoot #prior{padding:0;width:40px;background:transparent}
+ #course #piece .yearBar>.stepfoot #following{background:#145f62;color:white}
+ #course #piece .yearBar #sizeWork{background:#eef3f3;color:#174952}
+ #course #piece .yearBar .yearHistory{display:flex;flex:none;background:none;margin:0;padding:0;border-left:1px solid var(--edge);border-radius:0}
+ #course #piece .yearHistory button{width:40px;min-height:40px}
+ #course #piece .yearBar .monthPick{margin:0;position:relative}
+ #course #piece .yearBar .monthPick summary{min-height:40px;line-height:40px;font-size:16px;white-space:nowrap;padding-inline:4px}
+ #course #piece .yearBar .monthGrid{
+  position:absolute;top:calc(100% + 5px);left:0;width:min(370px,92vw);background:white;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0;padding:10px;box-shadow:0 7px 24px #0b2f4b28;border:1px solid var(--edge)
+ }
+ #course #piece .yearBar .monthGrid button{border-radius:3px;min-height:39px}
+ #course #piece .yearBar .monthGrid button:first-child{grid-row:span 4}
+ #course #piece .yearBar .planMonth{width:auto;display:flex;margin:0;align-items:center;gap:9px}
+ #course #piece .planMonth label{margin:0}
+ #course #piece .yearBar #planPick{width:86px;border-radius:3px;margin:0;min-height:40px;padding-inline:9px}
+ #course #piece .yearRail{grid-area:rail;display:flex;flex-direction:column;border-left:1px solid var(--edge);overflow-y:auto;z-index:2}
+ #course #piece .yearRail button{
+  display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;min-height:62px;
+  padding:0;font-size:13px;font-weight:600;line-height:1.2;border-radius:0;background:white;color:#32566b
+ }
+ #course #piece .yearRail button:is(:hover,:focus-visible){background:#f1f5f5}
+ #course #piece .yearRail button[aria-expanded=true]{box-shadow:inset 3px 0 var(--leaf);background:#e6f3f1;color:#074f54}
+ #course #piece .yearRail button[aria-pressed=true]:not([aria-expanded=true]){color:var(--leaf);background:#f1f7f5}
+ #course #piece .yearRail button:focus-visible{outline-offset:-4px}
+ #course .yearRail svg,#course .yearPanelHead svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+ #course .yearPanel{grid-area:settings;border-left:1px solid var(--edge);display:flex;min-width:0;flex-direction:column;min-height:0}
+ #course .yearPanelHead{display:flex;align-items:center;justify-content:space-between;padding:2px 5px 2px 17px;border-bottom:1px solid var(--edge)}
+ #course .yearPanelHead strong{font-size:16px;line-height:1.4}
+ #course .yearPanelHead button{display:grid;place-items:center;background:none;color:#31556a;width:40px;min-height:40px;padding:0}
+ #course .yearPanelBody{overflow:auto;overscroll-behavior:contain;min-height:0;padding:14px 16px 22px;scroll-padding-block:8px}
+ #course #piece .yearPanelBody :is(select,textarea,input[type=text],button:not(.swatches button)){border-radius:3px}
+ #course #piece .yearPanelBody :is(input,textarea,button,select,summary){scroll-margin-block:5px}
+ #course #piece .yearPanelBody p{font-size:15px;line-height:1.65}
+ #course #piece .yearPanelBody #lookDate{color:#124c51;margin-top:12px}
+ #course #piece .yearPanelBody .monthFacts{border-top:1px solid var(--edge);padding-top:12px;font-size:14px}
+ #course #piece .yearPanelBody :is(.localWeather,#seasonGuide){margin:0}
+ #course #piece .yearPanelBody :is(.localWeather,#seasonGuide)>summary{display:none}
+ #course #piece .yearPanelBody .artActions{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #course #piece .yearPanelBody .calendarPalette .seasonsArt{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #course #piece .yearPanelBody .calendarPalette .artGroups button{font-size:13px;padding-inline:2px}
+ #course #piece .yearPanelBody .kitIntro{display:none}
+ #course #piece .yearPanelBody .artActions button{min-width:0}
+ #course #piece .yearPanelBody .yearReadingRow{display:grid;gap:6px}
+ #course #piece .yearPanelBody .slider{grid-template-columns:56px minmax(0,1fr) 45px}
+ #course #piece .yearPanelBody .swatches{flex-wrap:wrap}
+}
+@media screen and (min-width:541px) and (max-width:820px){
+ #course #piece .desk.yearStudio{--rail:56px}
+ #course #piece .yearStudio.toolOpen{--panel:clamp(259px,42vw,310px)}
+ #course .yearPanelBody{padding-inline:10px}
+}
+@media screen and (max-width:680px){
+ #course #piece .yearBar{padding-inline:7px;gap:5px}
+ #course #piece .yearBar .monthPick summary{font-size:14px}
+ #course #piece .yearBar .yearHistory{border-left:none;gap:0}
+ #course #piece .yearBar .yearHistory button{width:34px;padding:0}
+ #course #piece .yearBar>.stepfoot{gap:4px}
+ #course #piece .yearBar>.stepfoot span{display:none}
+ #course #piece .yearBar>.stepfoot button,#course #piece .yearBar #sizeWork{font-size:14px;padding-inline:8px}
+ #course #piece .yearBar>.stepfoot #prior{width:34px}
+ #course #piece .yearPanelBody p{font-size:14px}
+}
+@media screen and (max-width:540px){
+ #course #piece .desk.yearStudio{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) var(--panel) auto;grid-template-areas:"bar" "page" "settings" "rail"}
+ #course #piece .yearStudio.toolOpen{--panel:min(36dvh,300px)}
+ #course #piece .yearRail{flex-direction:row;justify-content:stretch;border:0;border-top:1px solid var(--edge);padding-bottom:env(safe-area-inset-bottom)}
+ #course #piece .yearRail button{flex:1;min-height:57px;gap:4px}
+ #course #piece .yearRail button[aria-expanded=true]{box-shadow:inset 0 3px var(--leaf)}
+ #course #piece .yearPanel{border:0;border-top:1px solid var(--edge)}
+ #course #piece .yearPanelBody{padding:10px 12px 18px}
+ #course #piece .yearPanelBody .calendarPalette .seasonsArt{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media screen and (max-width:369px){
+ #course #piece .yearBar{gap:1px;padding-inline:3px}
+ #course #piece .yearBar .monthPick summary{font-size:13px;padding-inline:0}
+ #course #piece .yearBar>.stepfoot button,#course #piece .yearBar #sizeWork{font-size:13px;padding-inline:5px}
+ #course #piece .yearBar .yearHistory button{width:30px}
+}
+@media screen and (max-height:460px){
+ #course #piece .yearRail button{min-height:48px;gap:2px}
+}
+
+
+@media screen and (min-width:541px) and (max-width:820px) and (min-height:500px){
+ /* The drawing strip is landscape. A bottom drawer leaves it twice as wide
+    as an adjacent column on compact windows. */
+ #course #piece .yearStudio.phase2:has(.drawingOnly){
+  grid-template-columns:minmax(0,1fr) var(--rail);grid-template-rows:auto minmax(0,1fr) 0;
+  grid-template-areas:"bar bar" "page rail" "settings rail"
+ }
+ #course #piece .yearStudio.phase2.toolOpen:has(.drawingOnly){grid-template-rows:auto minmax(0,1fr) min(35dvh,262px)}
+ #course #piece .yearStudio.phase2:has(.drawingOnly) .yearPanel{border-top:1px solid var(--edge);border-left:0}
+ #course #piece .yearStudio.phase2:has(.drawingOnly) .yearPanelBody{padding:5px 12px 15px}
+ #course #piece .yearStudio.phase2:has(.drawingOnly) .calendarPalette .seasonsArt{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #course #piece .yearStudio.phase2:has(.drawingOnly) #year-paint{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);align-content:start;gap:8px}
+ #course #piece .yearStudio.phase2:has(.drawingOnly) #year-paint[hidden]{display:none}
+ #course #piece .yearStudio.phase2:has(.drawingOnly) #year-paint > :not(#kitArea,.calendarPalette){grid-column:1/-1}
+ #course #piece .yearStudio.phase2:has(.drawingOnly) #year-paint .inkOrigin{display:none}
+ #course #piece .yearStudio.phase2:has(.drawingOnly) .kitChoices button{flex-direction:column;min-height:96px;font-size:13px;line-height:1.4}
+}
+
 
 /* Shared camera stage. The painting, near branches, falling snow and actors
    have different distances and speeds. Captions stay fixed to the viewport. */
@@ -2530,7 +2674,7 @@ body{overflow-x:clip}
 #lunarPhoto img{display:block;width:100%;height:auto}
 #lunarPhoto[hidden],.lmBook [hidden]{display:none!important}
 #lunarStory .lmBook{margin:0;min-width:0}
-#lunarPhoto .lmFocus{position:absolute;left:37.1%;top:20.5%;width:3.6%;height:8.4%;border:2px solid #ae4623;border-radius:4px;box-shadow:0 0 0 1px #fff7db,0 0 0 70vmax #37230718}
+#lunarStory #lunarPhoto .lmFocus{opacity:1;position:absolute;left:37.1%;top:20.5%;width:3.6%;height:8.4%;border:2px solid #ae4623;border-radius:4px;box-shadow:0 0 0 1px #fff7db,0 0 0 70vmax #37230718}
 .lmFocus span{position:absolute;top:50%;left:calc(100% + 10px);translate:0 -50%;background:#913b1b;color:#fff;white-space:nowrap;border-radius:6px;padding:.28em .6em;font-weight:650;font-size:clamp(13px,1.02vw,17px)}
 .lmFocus span:before{content:"";position:absolute;right:99%;top:50%;translate:0 -50%;border:6px solid transparent;border-right-color:#913b1b}
 #recordLeaf #lunarSource{display:block;margin-top:.85em}
@@ -2559,8 +2703,12 @@ body{overflow-x:clip}
 #lunarStory .lmGift{background:var(--gift-picture) center /cover no-repeat;aspect-ratio:1.79;border-radius:9px}
 #lunarStory .lmOriginal{animation:captionArrive .35s both}
 #lunarStory #monthCloseup{display:flex;align-items:center;gap:1em;text-align:left;color:#153b50;line-height:1.6;padding:0;margin:1em 0;background:none;font-size:1em;border-radius:0;cursor:zoom-in}
-#lunarStory .lmSample{width:3.1em;aspect-ratio:30/51;background:url('pictures/book.jpg') 38.34% 22%/2230% auto;box-shadow:0 1px 6px #63371924;border-radius:3px;flex:none}
-#lunarStory #monthCloseup b{color:#135f62}
+
+#lmNames{display:flex;flex-direction:row-reverse;gap:4px;margin:.75em 0}
+#lmNames button{display:grid;flex:1;gap:3px;min-width:0;padding:6px 0;border:0;border-bottom:2px solid #cfdada;color:#455968;background:transparent;border-radius:0;font-size:clamp(14px,.9em,18px)}
+#lmNames button span{font-family:serif;font-size:1.1em}
+#lmNames button[aria-pressed=true]{color:#105d60;background:#e6f3f0;border-color:#105d60;font-weight:700}
+#lunarStory .lmDetail #monthCloseup{color:#135f62;font-size:.88em;font-weight:650;text-decoration:underline;text-underline-offset:5px;min-height:42px;margin:.2em 0 .7em}
 #lunarStory:not([data-month="3"]) #lunarCompare{margin:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:7px 0;color:#205363}
 #lunarStory[data-month="2"] #lunarPage{margin-top:0}
 #lunarStory[data-month="3"] #lunarCaption{text-align:center}
@@ -3502,7 +3650,7 @@ body{overflow-x:clip}
 #welcome.opening .eveShot.hamlet .eveView,
 #giftPrelude[open] .giftStage:not(.note,.basket) .giftPlate{
  position:absolute;inset:50% auto auto var(--focal);translate:calc(0% - var(--focal)) -50%;margin:0;
- width:max(100%,min(var(--limit),calc(100dvh * var(--ratio))));height:auto;
+ width:max(103.8%,min(var(--limit),calc(100dvh * var(--ratio))));height:auto;
  min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:var(--ratio);
  mask:none;animation:none;transform:none;scale:none;filter:none
 }
@@ -3517,12 +3665,6 @@ body{overflow-x:clip}
 #welcome .eveShot:is(.solstice,.supper,.sewing,.dumplings,.room,.mat,.sunrise,.prank,.meal){
  --sky:#624033;--ground:#a16d4c
 }
-#welcome .eveShot.sunrise[data-film]::before{
- content:'';display:block;position:absolute;inset:0;pointer-events:none;opacity:0;
- background:linear-gradient(#aac9ec 0 38%,#dfebfd 62% 100%)
-}
-#welcome .eveShot.sunrise.snowyYard[data-film]::before{opacity:1}
-@media(prefers-reduced-motion:reduce){#welcome .eveShot.sunrise[data-film]::before{transition:none}}
 #welcome .eveShot.purse2{--sky:#b9dfef;--ground:#c3a693}
 #welcome .eveShot.paint1{--sky:#38646a;--ground:#8aacae}
 #welcome .eveShot:is(.mat,.vigil){--sky:#101f3a;--ground:#513633}
@@ -4122,11 +4264,10 @@ body{overflow-x:clip}
  justify-content:center;padding:0 0 env(safe-area-inset-bottom)
 }
 #welcome.opening[data-scene=hamlet] #startStory span{
- top:20%;font-size:clamp(13px,1.15vw,18px)
+ top:20%;font-size:clamp(14px,1.15vw,18px);color:#102e50;font-weight:650;
+ text-shadow:0 0 3px #fff,0 0 10px #fff,0 1px 2px #fff
 }
-#welcome.opening[data-scene=hamlet] #startStory span::before{
- background:#0a2549b8;border-radius:0
-}
+#welcome.opening[data-scene=hamlet] #startStory span::before{content:none}
 #welcome.opening[data-scene=hamlet]:has(.running[data-film]) .eveControls{
  background:#f7fbffcf;color:#173757;border-radius:2px
 }
@@ -4195,6 +4336,77 @@ body{overflow-x:clip}
 #giftPrelude[open]:has(video[data-finishing]) #nextGift.readStep::after{
  border-color:#ffd993;border-width:2px 2px 0 0;box-shadow:4px -4px 0 -2px #112841,6px -6px 0 -2px #ffd993
 }
+
+/* The last spread can be read at once and stays available for discussion. */
+#welcome #periodIntro[data-period=summary] .periodLayout{
+ width:min(92%,1360px);grid-template-columns:1fr 1.03fr;gap:clamp(24px,4vw,76px);
+ padding-block:max(76px,9dvh) max(30px,5dvh);font-size:clamp(16px,min(1.42vw,2.5dvh),23px)
+}
+#periodIntro[data-period=summary] figure{height:auto;aspect-ratio:auto;overflow:visible}
+#periodIntro[data-period=summary] figure :is(img,video){height:auto;aspect-ratio:1920/866;display:block;border-radius:12px}
+#periodIntro[data-period=summary] figure:has(video) img{display:none}
+#periodIntro[data-period=summary] figcaption{margin:1.15em auto 0;text-align:center;line-height:1.7;color:#e3eff4}
+#periodIntro figcaption b{color:#ffdd9e}
+#welcome #periodIntro .periodLayout h2{display:block;max-width:none;font-size:clamp(25px,2em,43px);margin:0 0 .52em}
+.winterReview{list-style:none;padding:0;margin:0;line-height:1.5}
+.winterReview li{display:flex;align-items:baseline;gap:.55em;border-top:1px solid #bfddf230;padding:.62em 0}
+.winterReview li+li{margin:0}
+.winterReview time{width:4.45em;flex-shrink:0;color:#ffda9b;font-size:.9em;font-weight:650}
+.winterReview span{display:block;color:#e2ebf8;font-size:.95em}
+#welcome #periodIntro .winterReview b{font-size:1.16em;color:#b5e8e3}
+#periodIntro #enterPeriod{border-radius:7px}
+@media(max-width:850px),(max-aspect-ratio:4/5){
+ #welcome #periodIntro[data-period=summary] .periodLayout{grid-template-columns:1fr;width:min(89%,540px);gap:1.4em;padding-block:max(66px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom))}
+ #periodIntro[data-period=summary] figcaption{font-size:.93em;margin-top:.85em}
+ #periodIntro #enterPeriod{width:100%}
+}
+#giftPrelude[open] .giftPoster{cursor:pointer}
+#giftPrelude[open].giftBreak .giftPoster .posterText #nextGift{
+ background:transparent;color:#244e65;padding:0;box-shadow:none;border:0;cursor:pointer;
+ font-size:clamp(15px,min(1.38vw,2.5dvh),22px);line-height:1.5;font-weight:520;text-align:inherit;
+ min-height:44px;outline-offset:5px
+}
+#giftPrelude[open] .giftPoster .posterText{gap:clamp(8px,1.5dvh,22px)}
+@media(prefers-reduced-motion:no-preference){
+ #giftPrelude[open].giftBreak .giftPoster #nextGift:not(:hover,:focus-visible){animation:coverHint 7s ease-in-out 1.8s both}
+ @keyframes coverHint{0%,50%{opacity:1}25%{opacity:.54}80%,100%{opacity:0}}
+}
+@media(max-aspect-ratio:6/5){
+ #giftPrelude[open] .giftPoster .posterScene{
+  left:auto;right:0;translate:none;bottom:0;width:min(162vw,126dvh);min-width:100%;
+  aspect-ratio:1254/596;mask-image:linear-gradient(transparent,black 13%)
+ }
+ #giftPrelude[open] .giftPoster .posterText{
+  top:max(50px,env(safe-area-inset-top));height:calc(100dvh - min(77vw,59.9dvh) - max(50px,env(safe-area-inset-top)));
+  text-align:center
+ }
+ #giftPrelude[open] .giftPoster .posterText #storyTag{font-size:clamp(22px,min(7vw,5.5dvh),46px)}
+ #giftPrelude[open].giftBreak .giftPoster .posterText #nextGift{font-size:clamp(14px,2.1dvh,18px)}
+}
+
+/* Keep the four gifts together in a short, narrow reading window. */
+@media(max-width:850px) and (max-height:795px){
+ #welcome #periodIntro[data-period=summary] .periodLayout{
+  width:min(92%,570px);gap:12px;padding-block:max(57px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom));font-size:15px
+ }
+ #periodIntro[data-period=summary] figure :is(img,video){width:min(100%,49dvh);margin:auto}
+ #periodIntro[data-period=summary] figcaption{line-height:1.5;margin-top:8px}
+ #welcome #periodIntro .periodLayout h2{font-size:24px;margin-bottom:.35em}
+ #periodIntro .winterReview li{padding:.42em 0}
+ #periodIntro[data-period=summary] #enterPeriod{margin-top:.5em;min-height:44px}
+}
+@media(min-width:455px) and (max-width:850px) and (max-height:690px){
+ #periodIntro[data-period=summary] figure{display:grid;grid-template-columns:41% 1fr;align-items:center;gap:14px}
+ #periodIntro[data-period=summary] figcaption{margin-top:0;text-align:left;font-size:14px}
+ #periodIntro .winterReview li>div{flex:1;display:grid;grid-template-columns:5.2em 1fr;align-items:baseline}
+ #periodIntro .winterReview time{width:4em}
+ #periodIntro[data-period=summary] .winterReview li b{font-size:1.04em}
+}
+@media(max-width:454px) and (max-height:650px){
+ #periodIntro[data-period=summary] figure :is(img,video){width:min(100%,32dvh)}
+ #welcome #periodIntro[data-period=summary] .periodLayout{font-size:14px;gap:8px}
+ #periodIntro .winterReview li{padding:.27em 0}
+}
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -4257,19 +4469,20 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <div id="narration" aria-live="polite" aria-atomic="true">
   <h1 id="openingTitle" data-place="hamlet" data-time="">조선의 연말은 어떤 모습이었을까?<small>동지부터 설을 지나 정월대보름까지</small></h1>
   <p data-time="양력 12월 22일 무렵|동지" data-place="daylight" hidden>
-   <span class="filmLine">먼저 <b>동지</b>를 맞은 조선 사람들의 하루를 살펴볼까요?</span>
+   <span class="filmLine">크리스마스에 선물을 주고받기도 하지요.
+조선의 연말에는 어떤 선물을 주고받았을까요?</span>
    <span class="filmLine" hidden>동지는 일 년 중 밤이 가장 긴 날이에요.
 이날이 지나면 낮이 조금씩 길어져요.</span>
   </p>
   <p data-time="동지 무렵|새해 달력" data-place="yearpath" hidden>
-   <span class="filmLine">동지에는 새해 달력을 선물했어요.
+   <span class="filmLine">동지 무렵에는 새해 달력을 선물했어요.
 책처럼 엮은 달력을 <b>책력</b>이라고 해요.</span>
-   <span class="filmLine" hidden>동지에 책력을 나누는 풍습을 <b>동지책력</b>이라고 해요.
+   <span class="filmLine" hidden>이때 나누던 새해 달력을 <b>동지책력</b>이라고 해요.
 사람들은 책력을 펴서 씨 뿌릴 때를 살폈어요.</span>
   </p>
   <p data-time="동짓날|새알심" data-place="supper" hidden>
-   <span class="filmLine">동짓날에는 팥죽에 넣을 떡도 빚었어요.
-찹쌀 반죽을 두 손으로 동글동글 굴렸어요.</span>
+   <span class="filmLine">동지에는 팥죽을 나눠 먹기도 했어요.
+팥죽에 넣을 찹쌀 반죽을 동글동글 굴렸어요.</span>
    <span class="filmLine" hidden>작은 새알을 닮아서 <b>새알심</b>이라고 불렀어요.</span>
   </p>
   <p data-time="동짓날|팥죽" data-place="solstice" hidden>
@@ -4281,7 +4494,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="동지가 지난 뒤|납일" data-place="napil" hidden>
    <span class="filmLine">동지 뒤에는 <b>납일</b>이 있었어요.
-이날은 나라에서 큰 제사를 지냈어요.</span>
+나라에서는 한 해 농사가 어땠는지 알리는 제사를 지냈어요.</span>
   </p>
   <p data-time="음력 12월|섣달" data-place="flying" hidden>
    <span class="filmLine">한 해의 마지막 달을 <b>섣달</b>이라고 해요.
@@ -4328,7 +4541,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="섣달그믐|궁궐의 나례" data-place="narye" hidden>
    <span class="filmLine">그믐밤에 궁궐에서는 어떤 일이 있었을까요?</span>
-   <span class="filmLine" hidden>조선 전기에는 궁궐에서 <b>나례</b>를 치렀어요.
+   <span class="filmLine" hidden>궁궐에서는 <b>나례</b>를 치렀어요.
 탈을 쓰고 북을 울려 나쁜 기운을 쫓는 의식이에요.</span>
   </p>
   <p data-time="섣달그믐|수세" data-place="vigil" hidden>
@@ -4374,17 +4587,18 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <section id="periodIntro" tabindex="-1" hidden>
   <div class="periodLayout">
    <figure>
-    <img class="summaryScene" alt="">
+    <img class="summaryScene" alt="눈 내린 대문 앞에서 두 사람이 보자기에 싼 선물을 건네는 모습">
+    <figcaption>섣달그믐에는 어른들께 <b>묵은세배</b>를 했어요.<br>설날에는 <b>세배</b>를 하고 떡국을 먹었어요.</figcaption>
    </figure>
    <div>
     <div data-chapter="summary" hidden>
-     <h2>조선의 연말에는 어떤 선물을 주고받았을까요?</h2>
-     <ul>
-      <li>새 달력을 나누는 풍습, <b>동지책력</b></li>
-      <li>설 준비에 보태라고 보낸 선물, <b>세의</b></li>
-      <li>새해에 복을 비는 그림, <b>세화</b></li>
-     </ul>
-     <p>새해가 된 뒤, 정초에는 복을 빌며 <b>복주머니</b>를 선물했어요.</p>
+     <h2>조선의 연말과 새해</h2>
+     <ol class="winterReview">
+      <li><time>동지</time><div><b>동지책력</b><span>팥죽을 나누고 새해 달력을 선물했어요.</span></div></li>
+      <li><time>세밑</time><div><b>세의</b><span>설 준비에 보태라고 쌀이나 생선을 보냈어요.</span></div></li>
+      <li><time>설 무렵</time><div><b>세화</b><span>새해에 복을 비는 그림을 주고받았어요.</span></div></li>
+      <li><time>정초</time><div><b>복주머니</b><span>아이의 복을 빌며 주머니를 달아 주었어요.</span></div></li>
+     </ol>
     </div>
     <button id="enterPeriod" type="button"></button>
    </div>
@@ -4464,15 +4678,14 @@ document.addEventListener('click',window.openingClick);
   <div class="lmReading">
    <h2 id="lunarTitle"></h2>
    <div class="lmText">
-    <p>새해에 중요한 날과 농사철을 미리 살필 수 있도록 달력을 선물했어요. 멀리 사는 친척에게 안부도 전했지요.</p>
-    <p>책처럼 엮은 달력을 <b>책력</b>이라고 해요. 동지에 새해 책력을 선물하는 풍습이 바로 <b>동지책력</b>이에요. 책력에는 계절이 바뀌는 때를 알려 주는 <b>절기</b>도 적혀 있어요.</p>
+    <p>조선에서는 책으로 엮은 달력을 <b>책력</b>이라고 했어요.<br>동지 무렵에는 새해 책력을 선물했어요.</p>
+    <p>책력에는 날짜와 <b>절기</b>가 적혀 있었어요.<br>농사지을 때를 미리 살필 수 있었지요.</p>
    </div>
    <div class="lmDetail" hidden>
-    <p>첫 달인 <b>정월</b>은 왼쪽 장 맨 오른쪽에 있어요. 달 이름을 오른쪽부터 읽어 보세요.</p>
-    <button id="monthCloseup" type="button" aria-label="정월이 적힌 부분 확대" aria-haspopup="dialog">
-     <span class="lmSample" aria-hidden="true"></span>
-     <span><b>정월</b>을 크게 볼까요?<br>정월 초하루가 설날이에요.</span>
-    </button>
+    <p>왼쪽 장에 달 이름이 적혀 있어요.<br>오른쪽부터 한 칸씩 눌러 보세요.</p>
+    <div id="lmNames" role="group" aria-label="오른쪽부터 읽는 달 이름"></div>
+    <p id="lmMeaning" aria-live="polite"></p>
+    <button id="monthCloseup" type="button" aria-haspopup="dialog"></button>
    </div>
    <table class="lmDates" aria-label="2027년 양력 새해와 설날의 양력·음력 날짜">
     <thead><tr><td></td><th scope="col">양력 새해</th><th scope="col">음력 설날</th></tr></thead>
@@ -6730,12 +6943,41 @@ function showLunarStory(page,title,source,url,dates=false){
  const photo=id('lunarPhoto'),credit='《시헌서》 · 국립중앙박물관 신수15194';
  const extra=dates?null:addDongjiStories(stage);
  let returnMode=1;
- const detail=()=>zoom(find('img',photo).src,'정월 · 음력 첫 달 | '+credit,{boxes:[[.371,.206,.036,.081]],scale:3.8,label:'정월'});
+ const names=id('lmNames'),closeup=id('monthCloseup'),focus=find('.lmFocus',photo);
+ const meanings=[
+  '정월은 음력의 첫 달이에요.<br>정월 초하루가 설날이에요.',
+  '이월은 음력 두 번째 달이에요.<br>그런데 옆에 이월이 한 번 더 보이네요.',
+  '윤이월은 이월 뒤에 한 번 더 든 달이에요.<br>계절에 맞추려고 한 달을 더 넣었어요.',
+  '삼월은 봄의 마지막 달이에요.<br>이 책력에서는 윤이월 다음에 와요.',
+  '사월은 여름이 시작되는 달이에요.<br>윤이월이 있어서 다섯째 칸에 있어요.'
+ ];
+ let selected=0;
+ function selectMonth(i){
+  selected=i;
+  const name=moonMonths[i][0];
+  Array.from(names.children).forEach((button,j)=>button.setAttribute('aria-pressed',j===i));
+  focus.style.left=((moonColumns[i]-11)/669*100)+'%';
+  focus.style.width=(22/669*100)+'%';
+  focus.style.height=(i===2?10:8)+'%';
+  focus.firstElementChild.textContent=name;
+  id('lmMeaning').innerHTML=meanings[i];
+  closeup.textContent=name+' 크게 보기';
+  photo.setAttribute('aria-label',name+' 부분 확대')
+ }
+ moonMonths.forEach(([name],i)=>{
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.innerHTML='<span>'+monthHanja[i]+'</span>'+name;
+  btn.onclick=()=>selectMonth(i);
+  names.append(btn)
+ });
+ selectMonth(0);
  photo.onclick=e=>{
   const i=touchedMonth(e);
-  if(i>0)revisitMoonColumn(i);else detail()
+  if(i>=0)selectMonth(i);
+  revisitMoonColumn(selected)
  };
- id('monthCloseup').onclick=detail;
+ closeup.onclick=()=>revisitMoonColumn(selected);
  id('lunarZoom').onclick=()=>zoom(find('img',photo).src,credit);
  function view(mode){
   const book=mode===2,modern=mode===3;
@@ -6747,7 +6989,7 @@ function showLunarStory(page,title,source,url,dates=false){
   find('.lmOriginal',stage).hidden=!book;
   find('.lmText',stage).hidden=mode!==1;
   find('.lmDetail',stage).hidden=!book;
-  id('lunarTitle').textContent=modern?'2027년 설날은 언제일까요?':book?'책력의 첫 달을 찾아볼까요?':title;
+  id('lunarTitle').textContent=modern?'2027년 설날은 언제일까요?':book?'책력에 뭐라고 적혀 있을까요?':title;
   turn.textContent=book?'책력 덮기':'옛 책력 펼쳐 보기';
   turn.setAttribute('aria-expanded',String(book));
   compare.hidden=false;
@@ -7125,7 +7367,7 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
-const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=22':path;
+const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=23':path;
 for(const key of Object.keys(winterFilms))winterFilms[key]=winterFilms[key].map(filmAsset);
 
 // Align the object lookup with the displayed frame. Never mask or redraw the film.
@@ -7153,17 +7395,18 @@ function trackFilm(video){
 const cueMarks={
  napil:[[0,58,45],[38,59,52],[55,59,63],[109,59,52],[126,58,45]],
  narye:[[0,41,40],[36,42,39],[48,43,37],[68,42,39],[76,41,40],[104,42,39],[116,43,37],[136,42,39],[144,41,40]],
- sunrise:[[0,62,56],[96,32,68],[111,33,70],[128,40,75],[144,42,77],[180,41,76],[196,35,70],[211,32,68]],
- room:[[0,32,68],[49,33,70],[64,38,73],[90,42,77],[175,42,77],[193,38,73],[211,34,70],[221,32,68]],
+ sunrise:[[0,33,70],[77,35,76],[88,39,84],[112,43,85],[182,39,84],[205,34,75],[225,33,70]],
+ room:[[0,33,70],[40,34,74],[54,38,81],[74,43,86],[186,38,81],[205,34,74],[220,33,70]],
  fullmoon:[[0,60.2,16.3]],
  daylight:[[0,45.21,30.44],[12,45.21,32.02],[18,45.21,33.82],[24,45.21,35.74],[30,45.21,37.43],[36,45.21,39.23],[42,45.21,41.04],[48,45.21,42.84],[54,45.21,44.64],[60,45.21,46.56],[66,45.21,48.48],[72,45.21,50.39],[78,45.21,52.31],[84,45.21,54.23],[90,45.21,56.03],[96,45.21,57.72],[102,45.21,57.72],[108,45.21,57.72],[114,45.21,57.72],[120,45.21,57.72]],
  neighbour:[[0,45.44,65.01],[8,45.51,65.12],[16,45.69,65.41],[24,45.92,65.8],[32,46.16,66.22],[40,46.37,66.59],[48,46.5,66.83],[53,46.53,66.88],[54,48.43,66.99],[56,48.44,66.99],[64,48.47,67.03],[72,48.55,67.11],[80,48.66,67.21],[88,48.79,67.29],[96,48.93,67.32],[104,49.07,67.28],[112,49.19,67.2],[120,49.3,67.1],[128,49.37,67.02],[136,49.41,66.99],[137,49.41,66.99],[138,52.95,67.61],[144,53.17,67.16],[152,53.87,65.77],[160,54.53,64.57],[164,54.64,64.38],[165,56.36,62.4],[168,56.35,62.41],[176,56.28,62.52],[184,56.18,62.67],[192,56.11,62.79],[200,56.1,62.8],[208,56.12,62.77],[216,56.15,62.72],[220,56.16,62.71]],
  flying:[[0,43.8,33.48],[17,44.93,31.23],[26,46.28,28.64],[35,48.25,26.04],[45,50.17,23.56],[55,51.52,21.65],[63,53.1,19.73],[72,54.62,18.15],[83,55.81,16.91],[95,56.76,16.35],[109,56.99,17.14],[123,56.48,18.38],[136,55.58,19.28],[150,54.51,19.62],[163,53.27,18.94],[178,52.2,17.47],[192,51.47,16.01],[208,51.13,15.22]],
  sewing:[[0,56,60],[72,56,53],[86,55,46],[178,56,53],[192,56,60]],
  lane:[[0,26,69],[190,56,69]],
- market:[[0,50.08,65.91],[26,48.92,63.28],[51,47.5,56.3],[79,47.9,44.3],[106,48.6,42.1],[138,47.2,42.1],[180,42,64],[214,48,64],[237,51,65],[272,64,63]],
- yearpath:[[0,53,58],[42,49,58],[94,58,65],[157,57,64],[173,57,61],[186,61,59],[195,58,61],[209,58,64],[225,58,65]],
- supper:[[0,57,75],[76,29,40],[107,28,35],[128,35,44],[149,39,73]],
+ market:[[0,50.08,65.91],[26,48.92,63.28],[51,47.5,56.3],[79,47.9,44.3],[106,48.6,42.1],[138,47.2,42.1],[180,40,55],[207,44,55],[222,47,56],[234,48,57],[244,49,57],[263,52,57],[277,54,57],[291,58,57]],
+ yearpath:[[0,62,51],[28,51,53],[40,48,56],[80,33,55],[111,59,49],[183,59,44],[204,59,49]],
+ purse2:[[0,48,59],[38,55,49],[60,55,53],[80,57,51],[111,58,50],[138,58,51]],
+ supper:[[0,57,75],[94,29,40],[124,32,40],[166,39,67],[220,58,72]],
  dumplings:[[0,42,59],[52,45,45],[82,45,39],[111,39,50],[151,44,55],[164,49,68],[183,50,69]],
  vigil:[[0,57,68]],
  mat:[[0,70,54],[55,68,57],[70,60,60],[77,60,56],[84,58,51],[94,54,46],[101,53,56],[111,49,77],[127,48.5,78]],
@@ -7183,18 +7426,17 @@ function insertFilm(holder,key){
  video.setAttribute('muted','');
  // Only a full seesaw cycle returns to its exact starting pose.
  video.loop=key==='seesaw'&&!storyAuto;
- const points=cueMarks[key];
- if(points){
-  const target=find('.storySpot,.findObject',holder);
+ // Some films also play in the lesson introduction, without a museum hotspot.
+ const points=cueMarks[key],target=points&&find('.storySpot,.findObject',holder);
+ if(target){
   let lastPoint;
   const locate=at=>{
    const still=video.poster||video.error||!filmMotion();
-   const tick=still?({"napil":70,"narye":40,"room":96,"sunrise":142,"pounding":0,"supper":20,"market":130,"yearpath":233,"lane":133,"mat":165,"dumplings":0,"solstice":47,"sewing":95,"meal":0}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
+   const tick=still?({"napil":70,"narye":40,"room":96,"sunrise":142,"pounding":0,"supper":20,"market":130,"yearpath":248,"lane":133,"mat":165,"dumplings":0,"solstice":47,"sewing":95,"meal":0}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
    const point=points.reduce((last,p)=>p[0]<=tick?p:last,points[0]);
    const moving=!still&&['daylight','flying','lane','mat','neighbour'].includes(key);
    if(point===lastPoint&&!moving)return;
    lastPoint=point;
-   if(key==='sunrise')holder.closest('.eveShot')?.classList.toggle('snowyYard',tick<96);
    if(key==='market'){
     const gift=tick>=180;
     target.dataset.gift=String(gift);
@@ -7286,15 +7528,16 @@ function stopFilm(){
  removeFilm(playingScene);
  playingScene=null
 }
-// Match the direction of the gaze across a cut. The values describe the
-// subject's position in the complete painting, not a moving body part.
-const cameraTargets={
- hamlet:[51,55],napil:[57,54],narye:[48,56],
- daylight:[46,54],yearpath:[52,64],supper:[54,71],solstice:[52,60],neighbour:[49,62],
- flying:[51,23],sewing:[55,47],market:[48,58],dumplings:[45,56],pounding:[52,65],
- paint1:[50,73],moon:[49,23],lane:[38,64],room:[41,66],vigil:[57,68],mat:[51,69],
- prank:[36,45],sunrise:[43,61],meal:[47,67],purse2:[55,53],blessings:[51,49],
- seesaw:[50,72],fullmoon:[60,17],book1:[56,63],book2:[51,73],paint2:[49,56],purse1:[53,53]
+// Each move is a fraction of the visible stage, never a change of scale.
+// A few changes of place turn a paper leaf. Closer shots meet on the same object.
+const sightLines={
+ 'hamlet-daylight':[.18,1,760], 'daylight-yearpath':[-1,.25,680],
+ 'yearpath-supper':[.32,-1,610], 'solstice-neighbour':[1,.18,660],
+ 'napil-flying':[.2,1,810], 'flying-sewing':[-.82,-.55,750],
+ 'market-dumplings':[.85,-.4,630], 'paint1-moon':[-.38,.95,800],
+ 'lane-room':[-1,.18,790], 'narye-vigil':[.7,-.45,760],
+ 'vigil-mat':[.2,-.92,670], 'meal-purse2':[-.9,.23,690],
+ 'seesaw-fullmoon':[-.28,1,830],'book1-book2':[-.72,-.48,750]
 };
 function changeView(previous,video,dispose,mode=''){
  const controller=new AbortController();
@@ -7320,28 +7563,42 @@ function changeView(previous,video,dispose,mode=''){
   const leaving=find('video',previous)||find('.eveView,.posterScene,.openLetter,.presents',previous);
   const from=leaving?.dataset.key,to=video?.dataset.key;
   if(!leaving){openView();return}
-  // Sight lines in the paintings: right eave, kitchen window, lit gate,
-  // open room, then the moon. Never move a seam across a person or text.
-  const sight={
-   'hamlet-daylight':[51,26], 'neighbour-napil':[63,40], 'napil-flying':[54,21],
-   'room-narye':[56,49], 'narye-vigil':[76,38], 'daylight-yearpath':[86,45], 'solstice-neighbour':[12,48],
-   'flying-sewing':[81,44], 'lane-room':[55,60], 'vigil-mat':[74,56],
-   'meal-purse2':[83,40], 'paint1-moon':[84,32], 'seesaw-fullmoon':[53,15]
-  }[from+'-'+to]||cameraTargets[from]||[50,54];
-  const [x,y]=sight;
-  const [nx,ny]=cameraTargets[to]||[50,54];
-  // Move the whole camera by at most 1% in either axis. Use the same
-  // direction after the cut so the eye can keep following the object.
-  const delta=v=>Math.max(-1,Math.min(1,v*.03));
-  const dx=mode?0:delta(50-x+(nx-x)*.48);
-  const dy=mode?(mode==='page'?-.72:.72):delta(50-y+(ny-y)*.48);
-  const view=t=>({transformOrigin:'center',transform:
-   'translate('+dx*t+'%,'+dy*t+'%) scale('+(t?1.022:1)+')'});
-  movement=leaving.animate([view(0),view(1)],{duration:mode?460:560,easing:'ease-in',fill:'forwards'});
+  const pair=from+'-'+to,reverse=to+'-'+from;
+  const path=sightLines[pair]||sightLines[reverse];
+  const way=sightLines[reverse]?-1:1;
+  const turn=['neighbour-napil','room-narye','prank-sunrise'].some(p=>p===pair||p===reverse);
+  const pan=(film,entering)=>{
+   const holder=film?.closest('.filmFrame,.giftPlate');
+   if(!path||!holder)return;
+   const [x,y,duration]=path,dir=(entering?-1:1)*way;
+   const rect=holder.getBoundingClientRect(),bounds=holder.parentNode.getBoundingClientRect();
+   const dx=dir*x*Math.min(innerWidth*.022,Math.max(0,(dir*x>0?bounds.left-rect.left:rect.right-bounds.right)-1));
+   // A letterboxed painting already blends into the stage along the top/bottom.
+   const gap=dir*y>0?bounds.top-rect.top:rect.bottom-bounds.bottom;
+   const freeY=Math.max(0,Math.abs(gap)-2);
+   const dy=dir*y*Math.min(innerHeight*.023,rect.height*.036,freeY);
+   const at=(a,b)=>({transform:'translate3d('+dx*a+'px,'+dy*b+'px,0)'});
+   const steps=[at(0,0),{...at(.32,.17),offset:.52},at(1,1)];
+   return holder.animate(steps,{direction:entering?'reverse':'normal',duration:duration*(entering?1.17:1),
+      easing:'cubic-bezier(.32,0,.54,.78)',fill:entering?'none':'forwards'})
+  };
+  if(turn){
+   const back=!['neighbour-napil','room-narye','prank-sunrise'].includes(pair);
+   movement=previous.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:back?'inset(0 0 0 100%)':'inset(0 100% 0 0)'}],
+    {duration:1020,easing:'cubic-bezier(.58,.04,.19,1)',fill:'forwards'})
+  }else{
+   movement=pan(leaving,false);
+   if(!movement){
+    // Hold the prior painting while the next still is decoded. No flashing or zoom.
+    const id=setTimeout(openView,mode?430:275);
+    controller.signal.addEventListener('abort',()=>clearTimeout(id),{once:true});
+    return
+   }
+  }
   movement.onfinish=()=>{
    if(controller.signal.aborted)return;
    openView();
-   if(incoming?.isConnected&&motion())incoming.animate([view(-1),view(0)],{duration:740,easing:'ease-out'})
+   if(incoming?.isConnected&&motion())pan(incoming,true)
   }
  };
  function ready(){
@@ -7534,7 +7791,6 @@ function syncStory(){
  scheduleChoice();
  syncFilm(frozen||!telling());
  syncSnow();
- syncCalendar();
  villageReel.hold(frozen||waitingForChoice||!telling());
  // The music clock is independent of captions and picture playback.
  if(!playMusic||document.hidden||!telling()){stopMusic();return}
@@ -7575,7 +7831,7 @@ artifact.addEventListener('close',()=>{if(telling())syncStory()});
 artifact.addEventListener('click',e=>{if(e.target===artifact)artifact.close()});
 // The explanation comes first. Printed sources are optional.
 const winterPages={
- napil:{title:'납일은 어떻게 정했을까요?',words:'옛 달력에는 날마다 동물 이름이 붙어 있었어요. 동지 뒤에 세 번째로 오는 양의 날이 납일이었어요. 이날 나라에서는 종묘와 사직에 제사를 지냈어요.',source:'한국민족문화대백과사전 〈납일〉',url:'https://encykorea.aks.ac.kr/Article/E0012335'},
+ napil:{title:'납일은 어떻게 정했을까요?',words:'조선에서는 동지 뒤 세 번째 양의 날을 납일로 정했어요. 이날 나라에서는 종묘와 사직에 제사를 지냈어요.',source:'한국민족문화대백과사전 〈납일〉',url:'https://encykorea.aks.ac.kr/Article/E0012335'},
  narye:{title:'궁궐에서 왜 탈을 썼을까요?',words:'사람들은 무서운 탈을 쓰고 북을 울리면 병을 옮기는 귀신이 달아난다고 믿었어요.',source:'한국민족문화대백과사전 〈나례〉',url:'https://encykorea.aks.ac.kr/Article/E0011325'},
  paint1:{title:"세화에 무엇을 그렸을까요?",words:"나쁜 기운을 막아 달라고 호랑이를 그리기도 했어요. 설 무렵에는 이런 그림을 선물했어요.",source:"국립민속박물관 〈세화〉",url:"https://folkency.nfm.go.kr/topic/detail/4287"},
  purse2:{title:"주머니에 어떤 소원을 수놓았을까요?",words:"오래오래 건강하게 살기를 바랐어요. 금실로 수놓은 학 두 마리를 찾아보세요.",source:"국립민속박물관 〈복주머니〉",url:"https://folkency.nfm.go.kr/topic/detail/4023"},
@@ -7596,7 +7852,7 @@ const winterPages={
  lane:{title:"섣달그믐 저녁에는 누구를 찾아갔을까요?",words:"한 해의 마지막 인사를 드리러 친척 어른들 댁에 갔어요. 등불을 들고 밤늦게까지 인사를 다니기도 했어요."},
  room:{title:"설 전날에도 세배를 했을까요?",words:"네, 설 전날 저녁에는 묵은세배를 드렸어요. 친척 어른들을 찾아뵙고 한 해의 마지막 인사로 올리는 절이에요."},
  vigil:{title:"그믐밤에 왜 불을 밝혔을까요?",words:"온 가족이 잠들지 않고 새해를 맞으려고 방과 부엌에 등불을 켰어요. 이렇게 밤을 지새우는 풍습이 수세예요."},
- prank:{title:"잠든 아이의 눈썹이 왜 하얘졌을까요?",words:"친구들이 몰래 눈썹에 흰 가루를 묻혔거든요. 그믐밤에 자면 눈썹이 하얗게 센다는 말에서 나온 장난이에요."},
+ prank:{title:"잠든 아이의 눈썹이 왜 하얘졌을까요?",words:"다른 아이들이 잠든 아이의 눈썹에 흰 가루를 묻히기도 했어요. 그믐밤에 자면 눈썹이 하얗게 센다는 말에서 나온 장난이에요."},
  mat:{title:"그믐밤 윷놀이에 말을 몇 개 썼을까요?",words:"두 사람이 마주 앉아 말을 네 개씩 놓고 윷놀이를 했어요. ‘말’은 윷판 위에서 옮기는 작은 표시예요."},
  sunrise:{title:"새해 첫날에는 누구를 찾아갔을까요?",words:"먼저 집안 어른께 세배를 드렸어요. 아침을 먹고 나면 친척과 이웃 어른들도 찾아뵈었지요."},
  meal:{title:"떡국과 나이는 무슨 사이일까요?",words:"설날에 떡국을 먹으면 한 살 더 먹는다고 여겼어요. 그래서 “떡국 몇 그릇 먹었니?”는 “몇 살이니?”라는 뜻으로도 썼지요."},
@@ -7800,38 +8056,11 @@ replayShot.onclick=()=>{
  playIllustrations=true;paused=false;playingScene.retryFilm();syncStory();
  villageHome.focus({preventScroll:true});replayShot.hidden=true
 };
-let readingLines=[];
-function syncCalendar(){
- for(const animation of readingLines){
-  if(paused||document.hidden||find('.eveShot.outgoing',villageHome))animation.pause();
-  else if(animation.playState==='paused')animation.play()
- }
-}
-function finishReading(){
- for(const animation of readingLines)animation.cancel();
- readingLines=[];
- delete periodIntro.dataset.revealing;
- scheduleChoice()
-}
-function revealReading(page){
- if(!motion()||!page.animate)return;
- // Reserve each line's space so the illustration and already visible lines stay still.
- let delay=0;
- periodIntro.dataset.revealing='';
- for(const line of [...els('small,h2,p,li',page),enterPeriod]){
-  readingLines.push(line.animate([{visibility:'hidden'},{visibility:'visible'}],{duration:1,delay,fill:'backwards'}));
-  delay+=line.matches('small')?640:line.matches('h2')?1250:2100
- }
- const last=readingLines.at(-1);
- last.onfinish=()=>{if(readingLines.at(-1)===last)finishReading()}
-}
 periodIntro.onclick=e=>{
  // A page tap can open the film. Keep that tap off its first line.
  e.stopPropagation();
  if(!dragged&&!e.target.closest('button')&&window.getSelection().isCollapsed)playNext()
 };
-enterPeriod.onfocus=finishReading;
-function resetCalendar(){finishReading()}
 let endPageTurn;
 function showGiftSummary(){
  const page=find('[data-chapter="summary"]',periodIntro);
@@ -7862,9 +8091,9 @@ function showGiftSummary(){
  periodIntro.setAttribute('aria-labelledby',title.id);
  periodIntro.dataset.period=scene;
  const cover=find('figure',periodIntro);
- resetCalendar();
+ clearTimeout(choiceTimer);
  find('.summaryScene',cover).src=winterFilms.greeting[1];
- enterPeriod.textContent='새해 선물 고르기';
+ enterPeriod.textContent='만들 선물 고르기';
  periodIntro.hidden=false;periodIntro.scrollTop=0;
  // The recap exchange, like a regular shot, starts after the old picture leaves.
  if(filmMotion())playingScene=insertFilm(cover,'greeting');
@@ -7872,10 +8101,10 @@ function showGiftSummary(){
   endPageTurn=changeView(oldShot,playingScene,()=>{
    oldShot.classList.remove('outgoing');
    if(oldFilm)removeFilm(oldFilm);
-   endPageTurn=null;syncCalendar()
+   endPageTurn=null
   },'cover')
  }
- revealReading(page);
+
  periodIntro.focus({preventScroll:true});syncStory();
 }
 enterPeriod.onclick=()=>{if(!periodIntro.hidden)playNext()};
@@ -7883,10 +8112,10 @@ const startStory=id('startStory'),boundary=id('storyBoundary');
 let waitingForChoice=false;
 function scheduleChoice(){
  clearTimeout(choiceTimer);
- if(!storyAuto||!waitingForChoice||!telling()||paused||document.hidden||readingLines.length||artifact.open||id('lens').open)return;
+ if(!storyAuto||!waitingForChoice||!telling()||paused||document.hidden||artifact.open||id('lens').open)return;
  // The start button can always open the lesson immediately. Auto lets the villagers finish their walk.
  if(!storyStep&&playingScene&&!playingScene.ended&&!playingScene.poster&&!playingScene.error)return;
- choiceTimer=setTimeout(playNext,periodIntro.hidden?650:9500)
+ choiceTimer=setTimeout(playNext,periodIntro.hidden?650:23500)
 }
 function setBoundary(wait){
  waitingForChoice=wait;lookingAtObject=false;replayShot.hidden=true;
@@ -7901,7 +8130,6 @@ function setBoundary(wait){
 }
 function playNext(){
  if(!periodIntro.hidden){
-  if(readingLines.length){finishReading();return}
   finishVillage();return
  }
  if(waitingForChoice)showMoment(storyStep+1)
@@ -7913,7 +8141,7 @@ function completeScene(){
 function finishVillage(remember=true){
  endPageTurn?.();
  storyAuto=paused=false;clearTimeout(choiceTimer);villageReel.auto(false);
- resetCalendar();periodIntro.hidden=true;
+ periodIntro.hidden=true;
  setBoundary(false);
  const redirect=villageHome.contains(document.activeElement);
  villageReel.clear();stopMusic();stopFilm();
@@ -7939,7 +8167,7 @@ function showMoment(index,fromEnd=false){
  const cue=openingLines[index],scene=cue.dataset.place;
  endPageTurn?.();
  const fromPage=!periodIntro.hidden&&motion();
- resetCalendar();periodIntro.hidden=true;
+ clearTimeout(choiceTimer);periodIntro.hidden=true;
  const fromChoice=waitingForChoice;setBoundary(false);storyStep=index;
  const previous=villageHome.dataset.scene;
  if(!index||scene!==previous){
@@ -8716,6 +8944,7 @@ const seasonTest=[
 const almanacUrl='https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027';
 const kimLetter='https://yn.ugyo.net/dir/list?uci=KSAC%2BK08%2BKSM-XF.1865.4717-20160630.071425701536';
 // The first five columns on the left page of this particular almanac run right to left.
+const monthHanja=['正月','二月','閏二月','三月','四月'];
 const moonMonths=[
  ['정월','설날은 언제일까요?','음력 1월 1일이에요. 정월 초하루라고도 해요.'],
  ['이월','이월이 지나면 바로 삼월일까요?','이 책력에는 이월 다음에 윤이월이 와요.'],
@@ -8734,7 +8963,7 @@ function touchedMonth(e){
 function revisitMoonColumn(chosen){
  const i=Number.isInteger(chosen)?chosen:S.moonColumn??0,name=moonMonths[i][0];
  zoom(book,'《시헌서》 · 오른쪽부터 정월, 이월, 윤이월, 삼월, 사월이에요. 국립중앙박물관 신수15194',
-  {boxes:[[(moonColumns[i]-10)/669,106/515,20/669,(i===2?50:37)/515]],scale:3.5,label:name})
+  {boxes:[[(moonColumns[i]-10)/669,106/515,20/669,(i===2?50:37)/515]],scale:3.5,label:monthHanja[i]+' · '+name})
 }
 function oldBookFigure(){
  const choices=moonMonths.map(([name],j)=>'<button type="button" data-lunar="'+j+'" aria-controls="moonReading" aria-pressed="false"><span>'+name+'</span></button>').join('');
@@ -8780,7 +9009,7 @@ function bindOldBook(){
    el.setAttribute('aria-pressed',el===btn);
    ink.children[i]?.classList.toggle('chosen',el===btn)
   });
-  reading.innerHTML='<strong>'+name+' · '+question+'</strong><p>'+text+'</p>';
+  reading.innerHTML='<strong>'+monthHanja[S.moonColumn]+'('+name+') · '+question+'</strong><p>'+text+'</p>';
   animate(reading,[{opacity:.6,translate:'0 5px'},{opacity:1,translate:'0'}],220)
  }
  bind('[data-lunar]',btn=>{
@@ -8965,10 +9194,15 @@ const climateData={"서울":[[-1.9,16.8],[0.7,28.2],[6.1,36.9],[12.6,72.9],[18.2
 
 const fontsForYear=[
  ['HyeanGungseo','혜안 궁서','조선 궁궐에서 반듯하게 쓴 궁체 정자의 붓결을 살린 글꼴이에요.'],
- ['EBSHunmin','EBS 훈민정음','《훈민정음》 해례본의 나무판에 새긴 글자처럼 획이 곧고 굵기가 고른 글꼴이에요.']
+ ['EBSHunmin','EBS 훈민정음','《훈민정음》 해례본의 나무판에 새긴 글자처럼 획이 곧고 굵기가 고른 글꼴이에요.'],
+ ['GowunBatang','고운바탕','가로획은 가늘고 세로획은 도톰해요.'],
+ ['NanumBrushScript','나눔손글씨 붓','붓을 눌렀다 떼듯이 획의 굵기가 달라져요.'],
+ ['YeonSung','연성체','글자를 한 자씩 또박또박 써 내려간 느낌이에요.'],
+ ['Gaegu','개구체','글자마다 크기와 기울기가 조금씩 달라요.']
 ];
-const calendarFace=()=>fontsForYear[states[2].fontChoice||0][0];
-const printStyle=size=>'400 '+size+'px "'+calendarFace()+'","EBSHunmin",Batang,serif';
+const yearFontIndex=()=>fontsForYear[states[2].fontChoice]?states[2].fontChoice:0;
+const calendarFace=()=>fontsForYear[yearFontIndex()][0];
+const printStyle=size=>'400 '+size+'px "'+calendarFace()+'","GowunBatang",Batang,serif';
 const yearMonth=m=>'이천이십칠 년'+(m?' '+['','일월','이월','삼월','사월','오월','유월','칠월','팔월','구월','시월','십일월','십이월'][m]:'');
 const readDay=d=>(d>=30?'삼십':d>=20?'이십':d>=10?'십':'')+['','일','이','삼','사','오','육','칠','팔','구'][d%10];
 function calendarName(m){
@@ -9130,12 +9364,12 @@ function climateLab(m,p){
  <textarea id="basis" rows="2" maxlength="110" aria-label="내가 찾은 단서" placeholder="어떤 자료나 경험에서 떠올렸나요?">${safe(p.reason||'')}</textarea></details>`
 }
 function fontSelector(){
- return `<div class="scriptChoices" role="group" aria-label="책력 전체에 쓸 글꼴">${fontsForYear.map(([font,name],n)=>`<button style="font-family:'${font}',serif" data-pen="${n}" aria-pressed="${n===(S.fontChoice||0)}">${name}</button>`).join('')}</div>`
+ return `<div class="scriptChoices" role="group" aria-label="책력 전체에 쓸 글꼴">${fontsForYear.map(([font,name],n)=>`<button type="button" style="font-family:'${font}',GowunBatang,serif" data-pen="${n}" aria-pressed="${n===yearFontIndex()}">${name}</button>`).join('')}</div>`
 }
 function yearFiles(){
  if(!document.fonts)return Promise.resolve();
  // The active face may only be used inside the canvas. Wait for it explicitly.
- return Promise.allSettled([calendarFace(),'EBSHunmin'].map(f=>document.fonts.load('400 46px "'+f+'"','한글 2027년')));
+ return document.fonts.load(printStyle(46),'한글 2027년').then(()=>document.fonts.load('400 46px GowunBatang','한글'));
 }
 function writing(m,p){
  if(m)p.day??=days[termFocus(m,p)];
@@ -9144,7 +9378,7 @@ function writing(m,p){
  ${m?`<textarea id="words" rows="2" maxlength="46" placeholder="내가 떠올린 이달의 풍경">${safe(p.msg)}</textarea>`:`<input type="text" id="words" maxlength="24" value="${safe(p.msg)}" placeholder="이 책력을 누가 펼쳐 볼까요?">`}
  ${m?`<label for="dayWords">기억하고 싶은 날</label><div class="eventLine"><select id="dayPick" aria-label="기록할 날짜">${Array.from({length:monthLength(m)},(_,i)=>`<option value="${i+1}" ${p.day===i+1?'selected':''}>${i+1}일 ${'일월화수목금토'[weekday(m,i+1)]}${p.notes?.[i+1]?' •':''}</option>`).join('')}</select>
  <input type="text" id="dayWords" maxlength="9" value="${safe(p.notes?.[p.day||1]||'')}" placeholder="계획이나 기념일"></div><div id="dayShortcuts" role="group" aria-label="절기와 기념일 바로 선택"></div>`:`<label for="greeting">첫 장에 전할 인사</label><input type="text" id="greeting" maxlength="34" placeholder="책력을 받을 사람에게" value="${safe(p.greeting||'')}">`}
- ${fontSelector()}<p id="fontOrigin" aria-live="polite">${fontsForYear[S.fontChoice||0][2]}</p>
+ ${fontSelector()}<p id="fontOrigin" aria-live="polite">${fontsForYear[yearFontIndex()][2]}</p>
  <div class="inkChoice"><div id="typeColors"></div><button id="dayMode" class="tool" aria-label="날짜 한글과 숫자 전환">${S.digits?'한글로 보기':'숫자로 보기'}</button></div>
  ${slider('letter','글 크기',70,135,Math.round(p.letter*100))}`
 }
@@ -9205,7 +9439,7 @@ function bindYear(c,p,m,draw){
    find('.kitIntro strong',id('kitArea')).textContent=m+'월 풍경에 어울리는 소재';
   }
   function show(){
-   const zoom=m?(S.zoomDrawing??window.innerWidth<=760):(S.zoomCover??false);
+   const zoom=m?(S.zoomDrawing??matchMedia('(orientation:landscape)').matches):(S.zoomCover??false);
    crop.classList.toggle('drawingOnly',zoom);
    toggle.textContent=zoom?'전체 보기':'그림 크게';
    toggle.setAttribute('aria-pressed',String(zoom));
@@ -9247,7 +9481,7 @@ function bindYear(c,p,m,draw){
    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
    const day=dayAtPoint(m,x,y);
    if(!day)return;
-   chooseDay(day);entry.focus()
+   chooseDay(day);c.closest('.desk').showYearEntry?.();entry.focus()
   }
  }
 }
@@ -9271,7 +9505,7 @@ function yearPalette(paper){
   {ink:'#272c2c',red:'#a53427',blue:'#1e4761',green:'#045648',rule:'#62472d',dark}
 }
 function yearPress(t,palette){
- // Measure glyph ink rather than the font box. The two Korean typefaces
+ // Measure glyph ink rather than the font box. Korean typefaces
  // have different baselines, especially when mixing digits and Hangul.
  function type(value,x,y,size,width,color=palette.ink){
   t.textAlign='center';t.textBaseline='alphabetic';t.fillStyle=color;
@@ -9483,13 +9717,150 @@ function planYear(){
  });
  bind('[data-month]',b=>{S.prefs.weather=true;S.month=S.lastMonth=+b.dataset.month;planYear();find('[data-month][aria-pressed=true]').focus({preventScroll:true})});
  bindYear(preview,p,m,draw);
+ yearStudio(m);
  ev('prior',()=>{
   S.step=0;
   if(S.fromStudy){S.mode='study';S.chapter=2}
   body()
  });
- ev('following',()=>{S.lastMonth=m;S.step=2;S.tool=1;body()})
+ ev('following',()=>{S.lastMonth=m;S.step=2;S.tool=0;body()})
 }
+
+// Keep the page, month switcher and navigation in place while exchanging tools.
+// Move the bound controls rather than cloning them, so input, history and ink
+// operations always target the same canvas, even during a month change.
+function yearStudio(m,setMode){
+ const desk=find('.desk',id('piece')),tools=find('.controls',desk),step=S.step;
+ const stage=find('.sheet,.forecastScene',desk);
+ const bar=document.createElement('div'),rail=document.createElement('div'),dock=document.createElement('aside');
+ desk.classList.add('yearStudio');
+ bar.className='yearBar';rail.className='yearRail';dock.className='yearPanel';
+ rail.setAttribute('role','group');rail.setAttribute('aria-label','책력 도구');
+ dock.id='yearPanel';dock.setAttribute('aria-label','도구 설정');
+ const head=find('h2',tools),nav=find('.stepfoot',tools);
+ const title=head.textContent;head.remove();
+ desk.setAttribute('aria-label',title);
+ const month=find('.planMonth,.monthPick',tools);
+ if(step===1){
+  find('label',month).textContent='2027년';
+  id('planPick').setAttribute('aria-label','꾸밀 달');
+  const zoom=id('zoomPreview');
+  zoom.setAttribute('aria-label',m+'월 날짜를 눌러 크게 보기');zoom.title='날짜를 눌러 크게 보기';
+  zoom.lastChild.remove()
+ }else{
+  find('summary',month).textContent=m?'2027년 '+m+'월':'표지';
+  find('summary',month).setAttribute('aria-label',pageLabel(m)+' · 다른 쪽 고르기');
+  month.addEventListener('focusout',e=>{if(e.relatedTarget&&!month.contains(e.relatedTarget))month.open=false});
+  desk.addEventListener('pointerdown',e=>{if(!month.contains(e.target))month.open=false})
+ }
+ const next=id('following');
+ next.textContent=['','그림 꾸미기','글쓰기','책력 펼치기'][step];next.className='go';
+ bar.append(month);
+ if(step===2){
+  const history=document.createElement('div');history.className='yearHistory artActions';
+  history.append(id('undoWork'),id('redoWork'));bar.append(history,id('sizeWork'))
+ }
+ bar.append(nav);
+ const icons={
+  dates:'M4 5h16v15H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
+  weather:'M6 17a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6ZM8 20v1m5-1v1',
+  note:'M4 4h9m7 9v7H4V4m5 11 1-4 8-8 3 3-8 8-4 1z',
+  reading:'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14',
+  paint:'M4 4h16v16H4zM5 16l5-5 3 3 2-2 5 5M15 8h1',
+  brush:'M9 14 18 4q3-3 3 0l-8 11zM9 14c-5 0-3 5-6 6 7 1 10-2 10-5',
+  paper:'M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5',
+  move:'M3 12h18M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4m10-8 4 4-4 4',
+  type:'M4 8V5h16v3M12 5v14M8 19h8',
+  palette:'M20 12a8 8 0 1 0-9 8c3 0 1-4 4-5 2-1 5 1 5-3ZM7 12h.5M10 8h.5M15 8h.5'
+ };
+ const groups=step===1?[
+  ['dates','절기','이달의 절기',['.choicesRow','#lookDate','.monthFacts','.graphNote']],
+  ['weather','날씨','우리 고장 날씨',['.localWeather']],
+  ['note','한마디','그림으로 담을 생각',['.yourPrompt','#prediction','.reflection']],
+  ['reading','읽기','책력 읽는 법',['.yearReading']]
+ ]:step===2?[
+  ['paint','소재',m?m+'월의 그림 소재':'표지 그림 소재',['#kitArea','.calendarPalette','#inkForms','.moreArt','#whyInk']],
+  ['move','옮기기','놓은 그림 편집',['#layers','.artActions']],
+  ['brush','붓','붓으로 그리기',[]],
+  ['paper','한지','한지 고르기',['.bindingColors']],
+  ['reading','힌트',m?'이달의 절기':'옛 책력',['#seasonGuide']]
+ ]:[
+  ['note','글쓰기',m?'한마디와 기념일':'표지에 쓸 글',['label[for=words]','#words','label[for=dayWords]','.eventLine','#dayShortcuts','label[for=greeting]','#greeting']],
+  ['type','글꼴','글꼴과 글 크기',['.scriptChoices','#fontOrigin','.slider']],
+  ['palette','글자색','글자색과 숫자',['.inkChoice','.bindingColors']],
+  ['reading','힌트',m?'이달의 절기':'옛 책력',['#seasonGuide']]
+ ];
+ const config=S.prefs.yearPanels??={};
+ const small=matchMedia('(max-width:820px)').matches;
+ let active;
+ const tabs=new Map();
+ const section=document.createElement('div');
+ section.className='yearPanelHead';
+ section.innerHTML='<strong></strong><button type="button" aria-label="도구 접기" title="도구 접기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+ dock.append(section);
+ // Collect the existing nodes before placing the toolbar in the document.
+ for(const [key,label,heading,selectors] of groups){
+  const button=document.createElement('button'),panel=document.createElement('div');
+  button.type='button';button.dataset.yearTool=key;
+  button.setAttribute('aria-controls','year-'+key);button.title=heading;
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'+label;
+  panel.id='year-'+key;panel.className='yearPanelBody';panel.setAttribute('aria-label',heading);
+  for(const selector of selectors){
+   const node=find(selector,tools)||find(selector,stage);
+   if(node)panel.append(node)
+  }
+  tabs.set(key,{button,panel,heading});
+  rail.append(button);dock.append(panel);
+  button.onclick=()=>open(active===key?'':key,true)
+ }
+ if(step===2){
+  ['move','brush','paper'].forEach((key,i)=>{
+   const {button}=tabs.get(key);
+   button.dataset.modepick=i;button.setAttribute('aria-pressed',i===(S.tool||0))
+  });
+  // Mode changes also come from picking an object or a ready-made scene.
+  desk.syncYearMode=()=>{
+   const target=tabs.get(['move','brush','paper'][S.tool||0]).panel;
+   if(id('tuning').parentNode!==target)target.append(id('tuning'))
+  };
+  desk.activateTool=setMode;
+  desk.syncYearMode()
+ }
+ tools.prepend(bar);tools.append(rail,dock);
+ function open(key,choose=false){
+  active=key;
+  if(choose)config[step]=key;
+  dock.hidden=!key;desk.classList.toggle('toolOpen',!!key);
+  for(const [name,{button,panel,heading}] of tabs){
+   const selected=key===name;
+   button.setAttribute('aria-expanded',selected);panel.hidden=!selected;
+   if(selected)find('strong',section).textContent=heading
+  }
+  if(!key)return;
+  if(key==='weather')find('.localWeather',dock).open=true;
+  if(key==='reading'&&id('seasonGuide'))id('seasonGuide').open=true;
+  if(step===2&&choose&&key!=='reading'){
+   const mode=key==='brush'?1:key==='paper'?2:0;
+   if(S.tool!==mode)desk.activateTool(mode)
+  }
+ }
+ function close(){
+  const button=tabs.get(active)?.button;
+  open('',true);button?.focus({preventScroll:true})
+ }
+ find('button',section).onclick=close;
+ desk.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.defaultPrevented)return;
+  if(month.open){month.open=false;find('summary',month).focus();return}
+  if(active)close()
+ });
+ if(step===3)desk.showYearEntry=()=>open('note',true);
+ const start=config[step]??(small?'':groups[0][0]);
+ open(start);
+ if(step===2&&start==='brush'&&S.tool!==1)desk.activateTool(1);
+ if(step===2&&start==='paper'&&S.tool!==2)desk.activateTool(2)
+}
+
 
 const paperKey=()=>unit===1?'card':'page'+S.month;
 const paper=()=>S.papers[paperKey()]??={els:[],undo:[],redo:[],selected:-1,paper:unit===1?'#fffaf0':'#fbf3df',msg:'',ink:'#282522',letter:1};
@@ -9747,7 +10118,7 @@ function maker(){
   }
   content+='<div id="kitArea"></div><div class="motifHeading">그림에서 본 세 가지'+btn('demo','배치 시범')+'</div>'+palette()+actionBar()+'<div id="tuning"></div>'
  }else if(S.step===2){
-  content='<h2>'+(card?'그림과 여백':m?m+'월의 풍경 그리기':'표지 그리기')+'</h2>'+(card?'':monthPicker())+'<div id="kitArea"></div>'+palette()+'<p class="hint" id="whyInk"></p>'+row(['옮기기','붓으로 그리기','한지 고르기'],'modepick',S.tool||0)+actionBar()+'<div id="tuning"></div>'
+  content='<h2>'+(card?'그림과 여백':m?m+'월의 풍경 그리기':'표지 그리기')+'</h2>'+(card?'':monthPicker())+'<div id="kitArea"></div>'+palette()+'<p class="hint" id="whyInk"></p>'+(card?row(['옮기기','붓으로 그리기','한지 고르기'],'modepick',S.tool||0):'')+actionBar()+'<div id="tuning"></div>'
  }else if(S.step===3){
   content=card?'<h2>시전지에 새해 인사 쓰기</h2><p class="hint">시전지는 시나 편지를 쓰던 종이예요. 보자기에 함께 담을 인사를 한두 줄로 적어 보세요.</p><label for="words">새해 인사</label><input type="text" id="words" maxlength="64" value="'+safe(p.msg)+'" placeholder="새해 복 많이 받으세요">'+row(['가로쓰기','세로쓰기'],'direction',p.vertical?1:0)+'<label>글씨 색</label><div id="typeColors"></div>'+slider('letter','크기',65,145,Math.round(p.letter*100))+slider('textY','글 위치',11,89,Math.round((p.vertical?(p.textX??.77):(p.textY??.5))*100))+paperHistory()+(S.gift?'':giftSelector()):writing(m,p)
  }else{
@@ -9851,6 +10222,7 @@ function maker(){
  }
  function tune(){
   const holder=id('tuning'),e=p.els[p.selected];
+  holder.closest('.desk').syncYearMode?.();
   els('[data-modepick]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.modepick===(S.tool||0)));
   holder.hidden=!S.tool&&(!e||e.pts);
   if(S.tool===1){
@@ -10113,7 +10485,7 @@ function maker(){
    id('under').textContent=card?(S.gift?'함께 보낼 세의 · '+S.gift:'나의 세화'):'나의 2027년 책력 · '+pageLabel(m);
    c.onclick=()=>zoom(c.toDataURL(),card?'나의 새해 카드':pageLabel(m))
   }
-  for(const [k,v] of [['review','review'],['trial','trial'],['student','name']]){
+  for(const [k,v] of [['review','review'],['student','name']]){
    if(id(k))id(k).oninput=e=>{S[v]=e.target.value;id('message').textContent=''}
   }
   function send(fn){return async()=>{
@@ -10149,7 +10521,7 @@ function maker(){
   ev('printWork',send(()=>printAll(c)));
   ev('recordSave',send(()=>{
    const out=document.createElement('canvas'),t=out.getContext('2d');
-   const info=[(card?'새해 카드':'나의 2027년 책력 · '+pageLabel(m))+(S.name.trim()?'     '+S.name.trim():''),p.msg.trim()?(card?'시전지에 쓴 인사   ':'작품에 쓴 글   ')+p.msg.trim():'',card&&S.wish.trim()&&S.wish.trim()!==p.msg.trim()?'소망   '+S.wish.trim():'',card&&S.gift?'세의   '+S.gift:'',names()?'소재   '+names():'',card?(S.reason?'선택한 이유   '+S.reason:''):(m?[(p.city||S.prefs.city||'서울')+' · '+m+'월 기상청 평년값   '+climateData[p.city||S.prefs.city||'서울'][m-1].join('℃   ')+' mm (1991~2020)',p.reason?'내가 찾은 단서   '+p.reason:''].filter(Boolean).join('\n'):''),S.review?'작품 소개   '+S.review:'',!card&&S.trial?'표현 방법   '+S.trial:''].filter(Boolean);
+   const info=[(card?'새해 카드':'나의 2027년 책력 · '+pageLabel(m))+(S.name.trim()?'     '+S.name.trim():''),p.msg.trim()?(card?'시전지에 쓴 인사   ':'작품에 쓴 글   ')+p.msg.trim():'',card&&S.wish.trim()&&S.wish.trim()!==p.msg.trim()?'소망   '+S.wish.trim():'',card&&S.gift?'세의   '+S.gift:'',names()?'소재   '+names():'',card?(S.reason?'선택한 이유   '+S.reason:''):(m?[(p.city||S.prefs.city||'서울')+' · '+m+'월 기상청 평년값   '+climateData[p.city||S.prefs.city||'서울'][m-1].join('℃   ')+' mm (1991~2020)',p.reason?'내가 찾은 단서   '+p.reason:''].filter(Boolean).join('\n'):''),S.review?'작품 소개   '+S.review:''].filter(Boolean);
    const blocks=info.map((line,i)=>{
     const font=(i?'34':'bold 44')+'px sans-serif';t.font=font;
     return {font,rows:lines(t,line.replace(/\n+/g,' ').trim(),1200)}
@@ -10163,6 +10535,7 @@ function maker(){
    downloadCanvas(out,base()+'_활동기록');id('message').textContent='소개 글과 작품을 한 장에 담았어요.'
   }))
  }
+ if(!card&&S.step<=3)yearStudio(m,mode=>{S.tool=mode;update()});
  ev('prior',()=>{delete S.parcelStep;S.step--;if(card&&!S.step&&S.fromStudy){S.mode='study';S.chapter=firstTotal-1;S.fromStudy=false}if(!card&&S.step===1&&!S.month)S.month=S.lastMonth||1;body()});ev('following',()=>{
  if(refilling){delete S.parcelStep;S.step=4;S.tool=0;body();return}
  if(S.step===2&&card&&(!p.msg||p.msg===S.lastWish)){p.msg=S.wish;S.lastWish=S.wish}
@@ -10491,7 +10864,7 @@ function mountVolume(c,selectMonth){
  const stage=id('flipBook'),ctx=stage.getContext('2d'),pick=id('leafPick'),note=id('under');
  note.setAttribute('aria-live','polite');
  const cache=new Map(),h=1740/1260;
- let current=S.month,compact,scale,worldWidth,worldHeight,drag,transition,observer;
+ let current=0,compact,scale,worldWidth,worldHeight,drag,transition,observer;
  const texture=m=>{
   let v=cache.get(m);
   if(!v){
@@ -10716,7 +11089,7 @@ function mountVolume(c,selectMonth){
  };
  observer=new ResizeObserver(resize);observer.observe(sheet);
  selectMonth(current);layout();
- if(current&&motion())run(0,current);
+
  return ()=>{cache.clear();if(!transition&&!drag)paint()}
 }
 
@@ -10787,12 +11160,9 @@ function studioFinish(card,p,m,names){
  const title=card?'누구에게 어떤 마음을 전하고 싶나요?':m?m+'월의 어떤 모습을 담았나요?':'이 책력의 첫 장을 누가 펼치면 좋을까요?';
  const hint=card?'':
   m?terms[termFocus(m,p)]+' 무렵의 색과 풍경을 떠올려 보세요.':'책력을 받을 사람과 함께 보내고 싶은 날을 떠올려 보세요.';
- const styleHint=names?'‘'+names.split(' · ')[0]+'’의 크기나 위치를 어떻게 정했나요?':'붓의 굵기나 종이의 색을 어떻게 골랐나요?';
  return '<div class="result"><span class="atelierLabel">'+(card?'새해 카드':'한글 책력')+'</span><h2>나의 작품 소개</h2>'+
  '<label for="review">'+title+'</label>'+(hint?'<p class="writeHint">'+safe(hint)+'</p>':'')+
  '<textarea id="review" rows="3" maxlength="150" placeholder="'+(card?'예) 할머니께 오래오래 건강하시라는 마음을 담았어요.':'내가 이 장에 담고 싶은 이야기는…')+'">'+safe(S.review)+'</textarea>'+
- (card?'':'<label for="trial">어떤 표현에 가장 공을 들였나요?</label><p class="writeHint">'+safe(styleHint)+'</p>'+
- '<textarea id="trial" rows="2" maxlength="90" placeholder="___을 돋보이게 하려고 ___을 바꿨어요.">'+safe(S.trial||'')+'</textarea>')+
  '<label for="student">만든 사람</label><input type="text" id="student" maxlength="24" placeholder="이름이나 별명" value="'+safe(S.name)+'">'+
  '<button class="go" id="recordSave">활동 기록 저장</button>'+status+'</div>'
 }
@@ -10878,25 +11248,14 @@ async function giftPrint(c,p,state){
 function mountBookStory(){
  const host=find('#piece .bookStory');
  const foot=find('.stepfoot',host);
- const chapters=[
-  ['누가 누구에게 건넸을까요?','임금이 신하에게 나눠 주었어요. 신하들은 친척과 이웃에게도 보냈어요.','관상감|임금|신하|친척과 이웃','국립민속박물관 〈동지책력〉'],
-  ['권상일은 왜 고마워했을까요?','해마다 잊지 않고 책력을 보내 주었기 때문이에요.','1746년 정월 초여드레 · 일기를 쉽게 풀면|전에 성주 고을을 다스리던 분이 편지와 책력을 보내 주셨다. 해마다 나를 기억해 주니 고맙다.','권상일 《청대일기》 · 국사편찬위원회'],
-  ['어떤 마음을 전했을까요?','멀리 사는 가족이 잘 지내길 바랐어요.','1865년 동짓달 · 김진명의 답장|김진명은 사돈 남흥수에게 가족이 잘 지내는지 묻고, 새 책력을 보내 줘서 고맙다고 했어요.','한국국학진흥원 · 김진명이 남흥수에게 쓴 편지'],
-  ['책력에 무엇을 적었을까요?','날짜와 절기, 보름달이 뜨는 때를 적었어요.','내가 골라 적는 날|2027년 달력에 날짜와 절기, 명절이 있어요. 선물 받을 사람을 위해 어떤 날을 더 표시할까요?','한국민족문화대백과사전 〈일과력〉 · 우리역사넷 〈시헌서〉']
- ];
- host.innerHTML='<h2>동지에 왜 새 달력을 선물했을까요?</h2><p>새해 농사를 미리 준비할 수 있도록 책으로 엮은 달력인 <b>책력</b>을 나눠 줬어요.</p><div class="bookQuestions" role="group" aria-label="책력 이야기">'+['누구에게','권상일의 일기','담긴 마음','담긴 내용'].map((word,i)=>'<button data-story-leaf="'+i+'">'+word+'</button>').join('')+'</div><div class="bookAnswer" aria-live="polite"></div>';
- host.append(foot);
- const output=find('.bookAnswer',host);
- bind('[data-story-leaf]',b=>{
-  const i=+b.dataset.storyLeaf;
-  els('[data-story-leaf]',host).forEach(btn=>btn.setAttribute('aria-pressed',btn===b));
-  const [heading,body,record,src]=chapters[i],bits=record.split('|');
-  const extra=['누가 책력을 만들었을까요?','일기 읽기','답장 읽기','내 책력에 담을 날'][i];
-  output.innerHTML='<h3>'+heading+'</h3><p>'+body+'</p><details class="archive"><summary>'+extra+'</summary>'+(i?'<div class="verseLeaf"><strong>'+bits[0]+'</strong>'+bits[1]+'</div>':'<p>관상감이라는 관청에서 만들었어요.</p><div class="relay">'+bits.map((label,j)=>'<span style="--beat:'+j+'">'+label+'</span>').join('')+'</div>')+
-    '<small class="bookCredit">'+src+'</small></details>';
-  animate(output,[{opacity:0,translate:'0 5px'},{opacity:1,translate:'0'}],310)
- },host);
- find('[data-story-leaf="2"]',host).click()
+ host.innerHTML=`<h2>달력도 선물이었을까요?</h2>
+  <p>크리스마스에 어떤 선물을 주고받았나요?<br>조선에서는 동지 무렵에 새해 달력을 선물했어요.</p>
+  <p>책으로 엮은 달력을 <b>책력</b>이라고 해요.<br>책력을 펴면 씨 뿌릴 때를 미리 살필 수 있었어요.</p>
+  <details class="archive"><summary>달력을 받은 김진명은 뭐라고 했을까요?</summary>
+   <p>1865년, 김진명은 새 책력을 받고 답장을 썼어요.<br>새 달력을 보내 주어 고맙다는 뜻을 담았어요.</p>
+   <a class="bookCredit" target="_blank" rel="noopener" href="${kimLetter}">한국국학진흥원 · 김진명의 답장</a>
+  </details>`;
+ host.append(foot)
 }
 
 // Browse a term without changing the date of a pupil's calendar entry.
@@ -11169,7 +11528,7 @@ function giftSequence(n){
  const snow=(x,y,w,h)=>'<div class="paneSnow" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"></div>';
  const glow=(x,y)=>'<i class="wick" style="left:'+x+'%;top:'+y+'%"></i>';
  const diary='자료에서 《묵재일기》 대목 읽기';
- const pouch='https://folkency.nfm.go.kr/topic/detail/4023';
+ const pouch='https://folkency.nfm.go.kr/topic/detail/7186';
  if(n===1)return [
   ['paint','설 무렵 · 세화','설 무렵에는 새해에 복을 비는 그림을 주고받았어요. 이런 그림을 세화라고 해요.','나쁜 기운을 막으려 호랑이를 그리기도 했어요.',diaryPage(20),diary,
    snow(74.5,0,17,50)+glow(88,66)],
@@ -11179,13 +11538,13 @@ function giftSequence(n){
   ['basket','1793년 섣달 스무날 · 정조의 편지','정조 임금은 설을 앞두고 큰외숙모께 편지를 썼어요.','편지 끝에는 쌀과 솜, 돈 등 설 선물이 적혀 있어요.',story[1][6],'정조의 선물 목록 읽기','<div class="presents">'+[9,12,13].map(i=>'<figure>'+giftIcon(i)+'<figcaption>'+letterGifts[i].name+'</figcaption></figure>').join('')+'</div>']
  ];
  if(n===2)return [
-  ['book','동지 무렵 · 동지책력','조선 시대에는 책으로 엮은 달력을 썼어요. 이 달력을 책력이라고 해요.','동지 무렵에 새해 책력을 선물했어요. 이 풍습을 동지책력이라고 해요.','https://www.nfm.go.kr/kids/elecontents/view.do?topic=106','어린이박물관에서 동지책력 알아보기',snow(9,0,24,49)+glow(90,65)],
-  ['book lower','1865년 · 김진명의 답장','책력에는 계절이 바뀌는 때가 적혀 있어요. 농사지을 때를 짐작하는 데 도움이 됐어요.','김진명은 새해 책력을 받고 감사의 답장을 썼어요.',kimLetter,'김진명의 편지 읽기',snow(8,0,24,44)+glow(73,47)]
+  ['book','동지 무렵 · 동지책력','새해가 오면 달력을 새로 펼치지요. 조선에서는 달력을 책처럼 엮었어요.','이런 달력을 책력이라고 해요. 동지 무렵에 선물한 달력이 동지책력이에요.','https://www.nfm.go.kr/kids/elecontents/view.do?topic=106','어린이박물관에서 동지책력 알아보기',snow(9,0,24,49)+glow(90,65)],
+  ['book lower','1865년 · 김진명의 답장','1865년, 김진명은 새 책력을 선물로 받았어요. 책력을 받고 어떤 답장을 썼을까요?','“新蓂之惠可感”이라고 썼어요. 새 달력을 보내 주셔서 고맙다는 뜻이에요.',kimLetter,'김진명의 편지 읽기',snow(8,0,24,44)+glow(73,47)]
  ];
  return [
-  ['purse','정초 · 복주머니','새해 첫 며칠을 정초라고 해요. 이때 복을 빌며 주는 주머니가 복주머니예요.','주머니에는 쌀이나 조, 팥을 담기도 했어요.',pouch,'국립민속박물관에서 복주머니 읽기',
+  ['purse','정초 · 복주머니','새해 첫 며칠을 정초라고 해요. 이때 복을 빌며 주는 주머니가 복주머니예요.','궁궐에서는 왕의 친척들에게 주머니를 보냈어요. 그 안에는 무엇을 넣었을까요?',pouch,'국립민속박물관에서 주머니 읽기',
    glow(8,61)],
-  ['purse lower','정초 · 음력 1월 초','어른들은 새해에 아이에게 복주머니를 선물했어요.','아이가 복을 받기를 바라며 옷고름이나 허리에 달아 주었어요.',pouch,'복주머니에 담긴 소원 읽기',snow(70,0,16,37)+'<i class="knotGleam"></i>']
+  ['purse lower','정초 · 음력 1월 초','볶은 콩 한 알을 종이에 싸서 넣었어요. 한 해 동안 복이 오기를 바랐지요.','집에서는 아이의 허리에 복주머니를 달아 주기도 했어요.',pouch,'복주머니에 담긴 소원 읽기',snow(70,0,16,37)+'<i class="knotGleam"></i>']
  ]
 }
 const giftControls='<div class="giftControls" role="group" aria-label="이야기 재생"><button id="pauseGift"></button><button id="leaveGift" title="이야기를 건너뛰고 학습으로" aria-label="이야기를 건너뛰고 학습으로">'+find('svg',storyButton).outerHTML+'</button></div>';
@@ -11262,12 +11621,12 @@ function poster(){
  giftAuto=false;clearGift();storyIndex=-1;storybook.classList.remove('giftBreak');
  const cover=unit===3?find('#intro .winter'):find('.season',root);
  const image=find('img',cover),question=find('h1',cover);
- storybook.innerHTML='<div class="giftPoster poster'+unit+'"><div class="posterScene"><img alt="" decoding="sync"></div><div class="snow" aria-hidden="true"></div><div class="posterText"><h1 id="storyTag"></h1><button class="readStep" id="nextGift">이야기 시작</button></div></div>'+giftControls;
+ storybook.innerHTML='<div class="giftPoster poster'+unit+'"><div class="posterScene"><img alt="" decoding="sync"></div><div class="snow" aria-hidden="true"></div><div class="posterText"><h1 id="storyTag"></h1><button type="button" id="nextGift"></button></div></div>'+giftControls;
  const pic=find('img',storybook);
  pic.alt=image.alt;pic.src=image.src;
  id('storyTag').textContent=question.innerHTML.replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
  flakes(find('.snow',storybook));presentGift();
- giftBreak('이야기 시작')
+ giftBreak('화면을 눌러 이야기를 펼쳐 보세요')
 }
 function giftBreak(label){
  atGiftBreak=true;
@@ -11302,7 +11661,7 @@ function pageOfGift(step,fromEnd=false){
  storybook.innerHTML='<div class="giftStage '+scene+'"><div class="giftPlate">'+inside+'</div></div>'+
  '<p id="storyTag">'+date+'</p>'+giftControls+
  '<div class="giftWords" aria-live="polite"><p>'+[body,followup].map(sentenceLines).map((s,i)=>'<span class="filmLine"'+(i?' hidden':'')+'>'+safe(s)+'</span>').join('')+'</p>'+
- '<small class="storyCredit">'+(unit===1?step<2?'이문건 《묵재일기》 · 그림의 소재는 상상했어요':'《정조어필한글편지첩》 · 국립한글박물관':unit===2?step===0?'국립민속박물관 어린이박물관 〈동지책력, 새해 달력〉':'음력 11월 27일에 쓴 편지 · 한국국학진흥원':'국립민속박물관 〈복주머니〉 · 풍습을 그린 삽화')+'</small></div>'+
+ '<small class="storyCredit">'+(unit===1?step<2?'이문건 《묵재일기》 · 세화 풍습을 그린 삽화':'《정조어필한글편지첩》 · 국립한글박물관':unit===2?step===0?'국립민속박물관 어린이박물관 〈동지책력, 새해 달력〉':'음력 11월 27일에 쓴 편지 · 한국국학진흥원':'국립민속박물관 〈주머니〉 · 〈복주머니〉')+'</small></div>'+
  '<button class="readStep" id="prevGift" aria-keyshortcuts="ArrowLeft">이전 내용</button>'+
  '<button class="readStep" id="nextGift" aria-keyshortcuts="ArrowRight">다음 내용</button>';
  const [kind,lower]=scene.split(' '),key=kind+(lower?'2':'1');
@@ -11363,7 +11722,7 @@ function advanceGift(){
  if(bookHeld)holdGift(false);
  if(atGiftBreak)pageOfGift(storyIndex+1);else if(!giftReel.step())endGiftPage()
 }
-storybook.onclick=e=>{if(storyIndex>=0&&(!atGiftBreak||storyIndex+1<giftSequence(unit).length)&&!e.target.closest('a,button')&&getSelection().isCollapsed)advanceGift()};
+storybook.onclick=e=>{if((storyIndex<0||!atGiftBreak||storyIndex+1<giftSequence(unit).length)&&!e.target.closest('a,button')&&getSelection().isCollapsed)advanceGift()};
 storybook.onkeydown=e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='ArrowLeft'){e.preventDefault();previousGift()}
