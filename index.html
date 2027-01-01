@@ -3773,6 +3773,13 @@ body{overflow-x:clip}
  #periodIntro[data-period=summary] ul{margin:.45em 0;padding-block:.45em}
  #periodIntro[data-period=summary] #enterPeriod{margin-top:.55em}
 }
+
+/* Pausing immediately after a cut must still leave the caption and date legible. */
+#welcome.frozen #narration > *, #welcome.frozen #narration .filmLine,
+#welcome.frozen #storyWhen span,
+#giftPrelude.bookHeld .giftWords, #giftPrelude.bookHeld .giftWords .filmLine{
+ animation-play-state:running!important
+}
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -6224,10 +6231,10 @@ function captionReel(){
   film=video;
   const controller=new AbortController();
   const track=(event,listener)=>video.addEventListener(event,listener,{signal:controller.signal});
-  const wait=()=>{buffering=true;suspend()};
+  const wait=()=>{if(!video.poster&&!video.ended){buffering=true;suspend()}};
   const ready=()=>{if(buffering){buffering=false;schedule()}};
   track('waiting',wait);
-  for(const type of ['playing','ended','error','framestill'])track(type,ready);
+  for(const type of ['canplay','playing','ended','error','framestill'])track(type,ready);
   if(video.readyState<3)wait();
   disconnect=()=>controller.abort()
  }
@@ -6703,7 +6710,7 @@ function insertFilm(holder,key){
   timeout=setTimeout(()=>{if(video.isConnected&&!video.ended&&video.readyState<3)useStill()},12000)
  };
  video.onwaiting=loading;
- video.onplaying=()=>clearTimeout(timeout);
+ video.oncanplay=video.onplaying=()=>clearTimeout(timeout);
  if(motion()){
   video.preload='auto';video.onerror=useStill;video.src=src;loading()
  }else useStill();
@@ -6713,9 +6720,17 @@ function insertFilm(holder,key){
 }
 function holdFilm(video,held){
  if(!video)return;
- if(held||video.poster||!motion())video.pause();
- else if(video.paused&&!video.ended&&!video.error)video.play().catch(error=>{
-  if(error.name==='AbortError'||!video.isConnected||video.currentTime||!video.paused)return;
+ if(held||video.poster||!motion()){
+  video.playAttempt=null;
+  video.pause();
+  return
+ }
+ if(!video.paused||video.ended||video.error)return;
+ // A deliberate pause can reject an earlier play(). Only the latest attempt
+ // can fall back to the poster, including a blocked resume midway through.
+ const attempt=video.playAttempt=video.play();
+ attempt.catch(()=>{
+  if(video.playAttempt!==attempt||!video.isConnected||video.ended||video.poster)return;
   video.useStill()
  })
 }
@@ -6725,7 +6740,7 @@ function removeFilm(film){
 function stopFilm(fade=false){
  const film=playingScene;
  if(!film)return;
- playingScene=null;film.pause();
+ playingScene=null;holdFilm(film,true);
  // Keep the exiting drawing intact until the landscape has dissolved.
  if(fade&&motion()&&film.closest('.eveShot:not(.running)')){
   film.classList.add('stillClosing');
@@ -6824,7 +6839,8 @@ function musicLabel(on){
 function telling(){return unit===0&&villageHome.classList.contains('opening')}
 function syncStory(){
  const frozen=paused||document.hidden||waitingForChoice||lookingAtObject||artifact.open||id('lens').open;
- showStoryHint(waitingForChoice||lookingAtObject||paused);
+ const touchStill=matchMedia('(pointer:coarse)').matches&&!!playingScene?.poster;
+ showStoryHint(waitingForChoice||lookingAtObject||paused||touchStill);
  villageHome.classList.toggle('frozen',frozen);
  villageHome.classList.toggle('paused',paused);
  storyControl(pauseButton,paused?'움직임과 음악 이어 보기':'움직임과 음악 멈추기');
@@ -7175,6 +7191,9 @@ function showMoment(index,begin=false){
  forwardScene.textContent=motion()?'다음 장면':'계속 보기';
  if(moveFocus||hadObjectFocus||fromChoice)villageHome.focus({preventScroll:true});
  showFilm(scene);
+ playingScene?.addEventListener('framestill',()=>{
+  if(telling()&&playingScene?.dataset.key===scene&&matchMedia('(pointer:coarse)').matches)showStoryHint(true)
+ },{once:true});
  if(index===0){villageReel.clear();setBoundary(true)}
  else villageReel.start(cue,()=>{
   if(telling()&&storyStep===index)completeScene()
@@ -10283,7 +10302,7 @@ function pageOfGift(step){
  const [scene,date,body,question,url,label,inside]=chapters[step];
  storybook.innerHTML='<div class="giftStage '+scene+'"><div class="giftPlate">'+inside+'</div></div>'+
  '<p id="storyTag">'+date+'</p>'+giftControls+
- '<div class="giftWords" aria-live="polite"><p>'+[body,question].flatMap(s=>s.split(/(?<=[.!?]) +/)).map((s,i)=>'<span class="filmLine"'+(i?' hidden':'')+'>'+safe(s)+'</span>').join('')+'</p>'+
+ '<div class="giftWords" aria-live="polite"><p>'+[body,question].flatMap(s=>s.replace(/([.!?]) +/g,'$1\n').split('\n')).map((s,i)=>'<span class="filmLine"'+(i?' hidden':'')+'>'+safe(s)+'</span>').join('')+'</p>'+
  '<small class="storyCredit">'+(unit===1?step<2?'이문건 《묵재일기》 · 기록을 바탕으로 그린 그림':'《정조어필한글편지첩》 · 국립한글박물관':unit===2?'김진명의 답장 · 1865년 · 한국국학진흥원':'국립민속박물관 〈복주머니〉 · 풍습을 그린 그림')+'</small></div>'+
  '<button class="readStep" id="nextGift">계속 보기</button>';
  const [kind,lower]=scene.split(' '),key=kind+(lower?'2':'1');
