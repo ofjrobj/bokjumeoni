@@ -2806,25 +2806,20 @@ body{overflow-x:clip}
 #giftPrelude::backdrop{background:#0e1c31}
 #giftPrelude[open]{display:flex;flex-direction:column;isolation:isolate}
 .giftStage{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.giftStage:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c1831 3%,#0c1831dc 17%,transparent 49%)}
-.giftPlate{position:absolute;left:50%;top:0;translate:-50% 0;width:clamp(100vw,156dvh,144vw);max-width:203dvh;aspect-ratio:2;mask-image:linear-gradient(black 80%,transparent);animation:historyPage .5s ease-out both}
 #storyTag,#leaveGift{position:absolute;z-index:2;top:max(14px,3dvh);color:#13294c;background:#fffef2eb;padding:.56em .92em;font-size:clamp(14px,1.3vw,21px);letter-spacing:-.04em;line-height:1.5;font-weight:650}
 #storyTag{left:3vw;border-radius:4px}
 #leaveGift{right:3vw;border-radius:32px}
 .giftWords{text-align:center;width:min(94%,1150px);margin:auto auto 0;padding:0 0 clamp(18px,5dvh,60px);text-shadow:0 1px 9px #071025;animation:captionArrive .44s both}
 #giftPrelude .giftWords p{font-size:clamp(18px,min(2.1vw,3.3dvh),34px);line-height:1.56;letter-spacing:-.037em;font-weight:600;text-wrap:balance}
 #giftPrelude a{display:inline-block;margin-top:.76em;font-size:clamp(14px,1.25vw,21px);color:#cbe4ff;text-underline-offset:.26em}
-.giftStage:is(.note,.basket) .giftPlate{inset:0 0 auto;translate:none;width:100%;max-width:none;height:72%;display:grid;place-items:center;background:linear-gradient(145deg,#e3f3f6,#b6dce4 84%);mask-image:linear-gradient(black 83%,transparent)}
-.giftStage:is(.note,.basket):after{background:linear-gradient(transparent 53%,#0c1831 75%)}
-@media(min-aspect-ratio:203/100){
- .giftStage:not(.note,.basket){background:linear-gradient(#cde9f1,#afd1da 47%,#0c1831 87%)}
- .giftStage:not(.note,.basket) .giftPlate{mask-image:linear-gradient(90deg,transparent,black 6% 94%,transparent),linear-gradient(black 80%,transparent);mask-composite:intersect}
+.giftStage:is(.note,.basket) .giftPlate{
+ position:absolute;inset:0;display:grid;place-items:center;background:#dbeaf2
 }
-.openLetter{position:relative;width:min(86vw,82dvh)}
+.openLetter{position:relative;width:min(86vw,calc((var(--film-height) - 34px) * 815 / 469));margin-top:26px}
 .openLetter img{width:100%;display:block;box-shadow:0 12px 27px #23485c24}
 .openLetter i{position:absolute;left:12%;top:10%;width:51%;height:18%;border:3px solid #a3381a;background:#ffe35f3d;animation:historyPage .8s 1.6s both}
 .presents{display:flex;gap:3vw}
-.presents figure{width:min(26vw,25dvh);text-align:center;animation:offerGift .6s both}
+.presents figure{width:min(26vw,25dvh,calc(var(--film-height) - 50px));margin:0;text-align:center;animation:offerGift .6s both}
 .presents figure:nth-child(2){animation-delay:.32s}
 .presents figure:nth-child(3){animation-delay:.64s}
 .presents figcaption{color:#0d3850;font-size:clamp(16px,2vw,28px);font-weight:700;margin-top:.36em}
@@ -2846,9 +2841,6 @@ body{overflow-x:clip}
 #beforeTask button{background:#e7f2ff;color:#1b417f;padding:10px min(1.25em,4vw);min-height:46px;font-size:clamp(15px,1.35vw,19px)}
 #beforeTask #beginTask{background:#193f83;color:white}
 @media(max-aspect-ratio:1/1){
- .giftStage{background:linear-gradient(#d2edf5,#abd4d9 31%,#101d35 64%)}
- .giftPlate{width:154vw;top:31%;translate:-50% -50%;mask-image:linear-gradient(transparent,black 9% 84%,transparent)}
- .giftStage:is(.note,.basket) .giftPlate{height:62%}
  .giftWords{padding-bottom:11dvh;width:89%}
 }
 @media(max-height:520px){
@@ -2856,7 +2848,6 @@ body{overflow-x:clip}
  .giftWords{padding-bottom:8px;width:96%}
  #giftPrelude .giftWords p{font-size:clamp(14px,4dvh,18px);line-height:1.38}
  #giftPrelude a{margin-top:.22em;font-size:13px}
- .giftStage:after{background:linear-gradient(#11234200 39%,#09172baa 64%,#08172f 94%)}
 }
 @media(prefers-reduced-motion:reduce){#giftPrelude *,#beforeTask[open]{animation:none!important}}
 
@@ -2867,35 +2858,22 @@ body{overflow-x:clip}
  #giftPrelude .giftWords{padding-bottom:10px}#giftPrelude .giftWords p{font-size:16px}
 }
 #giftPrelude.bookHeld *,#giftPrelude.bookHeld *:after{animation-play-state:paused!important}
-.giftPoster{position:absolute;inset:0;isolation:isolate;background:linear-gradient(#cce5f0 50%,#fff 85%);overflow:hidden}
-.posterScene{position:absolute;width:100%;top:50%;translate:0 -50%}
-.giftPoster img{display:block;width:100%;height:auto;mask-image:linear-gradient(transparent,black 8% 92%,transparent)}
-.giftPoster .snow{position:absolute;inset:0;pointer-events:none}
-.giftPoster .posterScene{animation:unseal 1.45s cubic-bezier(.19,.7,.3,1) both}
-@keyframes unseal{from{clip-path:inset(0 48%)}to{clip-path:inset(0)}}
-.giftPoster #storyTag{position:absolute;left:7%;top:50%;width:40%;transform:translateY(-50%);background:none;color:#0e2d54;padding:0;font-size:clamp(26px,min(4.2vw,7.3dvh),88px);line-height:1.35;font-weight:800;text-align:left;letter-spacing:-.06em;text-wrap:balance}
+.giftPoster{
+ position:absolute;inset:var(--toolbar) 0 var(--foot);
+ width:min(100%,calc(var(--film-height) * 1254 / 596));aspect-ratio:1254/596;
+ isolation:isolate;margin:auto;background:#d6edf5
+}
+.posterScene,.giftPoster img{display:block;width:100%;height:100%;object-fit:contain}
+.giftPoster #storyTag{
+ position:absolute;left:6%;top:50%;width:40%;transform:translateY(-50%);
+ background:none;color:#0e2d54;padding:0;font-size:clamp(15px,min(3.95vw,6.15dvh),76px);
+ line-height:1.35;font-weight:800;text-align:left;letter-spacing:-.05em;text-wrap:balance
+}
 #pauseGift{position:absolute;top:max(14px,3dvh);right:calc(3vw + 7.3em);z-index:2;background:#fffef2eb;color:#13294c;width:44px;height:44px;min-height:0;padding:11px;display:grid;place-items:center;border-radius:50%;font-size:clamp(14px,1.3vw,21px)}
 #pauseGift svg{width:100%;fill:currentColor;pointer-events:none}
 #giftPrelude #leaveGift{min-height:44px}
 #giftPrelude .giftWords{padding-bottom:6dvh}
 #giftPrelude .giftWords p{max-width:33em;margin:auto;min-height:1.6em}
-@media(max-aspect-ratio:6/5){
- .giftPoster .posterScene{top:44%;left:50%;width:min(174vw,142dvh);translate:-68% -50%}
- .giftPoster.poster3 .posterScene{translate:-64% -50%}
- .giftPoster #storyTag{left:6%;width:88%;top:84%;text-align:center;font-size:clamp(25px,min(6vw,4.2dvh),55px)}
- .giftPoster #storyTag br{display:none}
-}
-@media(max-aspect-ratio:4/5){
- .giftPlate{top:40%;width:min(157vw,117dvh)}
- .giftStage.paint:not(.lower) .giftPlate,.giftStage.book .giftPlate{width:min(181vw,119dvh)}
- .giftStage:is(.note,.basket) .giftPlate{top:0;height:74%}
- #giftPrelude .giftWords{padding-bottom:10dvh;width:88%}
-}
-@media(max-aspect-ratio:3/5){
- .giftPoster .posterScene{top:41%}
- .giftPoster #storyTag{top:75%}
- .giftStage:after{background:linear-gradient(transparent 48%,#09183294 66%,#0c1831 80%)}
-}
 @media(max-width:520px),(max-height:520px){
  #giftPrelude #pauseGift{right:calc(3vw + 6.3em);width:36px;height:36px;padding:8px}
  #giftPrelude #pauseGift,#giftPrelude #leaveGift,#giftPrelude p#storyTag{font-size:13px;top:9px;min-height:36px;padding:.52em .72em}
@@ -3411,7 +3389,6 @@ body{overflow-x:clip}
 #welcome .filmFrame>.flightTarget{animation:none;transform:none;scale:none;rotate:none}
 #giftPrelude.giftBreak{cursor:default}
 #giftPrelude.giftBreak #pauseGift,#giftPrelude.giftBreak:has(.giftStage) #leaveGift{display:none}
-#giftPrelude.giftBreak .giftWords{padding-bottom:calc(85px + env(safe-area-inset-bottom))}
 #giftPrelude.giftBreak #nextGift{
  position:absolute;left:50%;translate:-50% 0;bottom:max(16px,calc(3dvh + env(safe-area-inset-bottom)));
  background:#f8fbff;color:#132e52;white-space:nowrap;padding:.65em 1.6em;
@@ -3422,21 +3399,6 @@ body{overflow-x:clip}
 #giftPrelude.giftBreak .giftPoster .snow{display:none}
 #giftPrelude.giftBreak .giftPoster :is(#storyTag,#storyTag span){opacity:1;animation:none}
 
-@media(max-aspect-ratio:9/10) and (min-height:580px){
- #welcome.opening:not(.choosing) #narration,#welcome.opening:has(.villageArt.running):not(.choosing) #narration{bottom:10dvh}
- #welcome.choosing #narration,#welcome.choosing:has(.villageArt.running) #narration{bottom:max(80px,14dvh)}
- #welcome #storyBoundary{bottom:5dvh}
-}
-@media(max-aspect-ratio:9/10){
- #giftPrelude.giftBreak .giftPoster #storyTag{top:74%}
- #giftPrelude.giftBreak .giftPoster .posterScene{top:38%}
-}
-@media(max-height:480px){
- #giftPrelude.giftBreak .giftWords{padding-bottom:54px}
- #giftPrelude.giftBreak #nextGift{bottom:5px}
- #giftPrelude.giftBreak .storyCredit{display:none}
-}
-
 #welcome #openingTitle small{display:block;color:#d5ebf7;font-size:clamp(16px,.48em,30px);font-weight:500;margin-top:.55em;line-height:1.5;letter-spacing:-.025em}
 #giftPrelude #pauseGift[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){
@@ -3444,84 +3406,125 @@ body{overflow-x:clip}
   top:auto;bottom:6px;width:auto;height:auto;min-height:44px;translate:-50% 0;
   clip-path:none;padding:.5em 1.4em;pointer-events:auto;color:#143b57;white-space:nowrap
  }
- #giftPrelude:not(.giftBreak) .giftWords{padding-bottom:62px}
-}
-
-@media(min-aspect-ratio:901/1000) and (max-aspect-ratio:13/10){
- #welcome .sunrise .eveView{left:37%;translate:-37% -50%}
- #welcome .sunrise:before{background-position:37% center}
 }
 
 
-
-/* Use the same uncut frames at every size. The painted edges fade into a 
-   defocused copy of the closing landscape, outside the action. */
-#welcome .eveShot[data-film]{
- --ratio:2.017;--span:123vw;--high:89dvh;--sky:42%;--focus:50%;
- background:#142441;isolation:isolate
+/* Fit the complete drawing between two stable rails. The object's hit area
+   belongs to the drawing, so it scales in exactly the same coordinates. */
+#welcome.opening,#giftPrelude{
+ --film-bg:#0a1e38;
+ --toolbar:calc(clamp(56px,8dvh,88px) + env(safe-area-inset-top));
+ --controls:calc((var(--toolbar) - 44px + env(safe-area-inset-top)) / 2);
+ --captions:clamp(106px,14dvh,164px);
+ --actions:clamp(54px,7.7dvh,82px);
+ --action-gap:calc((var(--actions) - 44px) / 2);
+ --foot:calc(var(--captions) + env(safe-area-inset-bottom));
+ --film-height:calc(100dvh - var(--toolbar) - var(--foot));
+ --ratio:calc(1920 / 952);
+ background:var(--film-bg)
 }
-#welcome .eveShot:is(.yearpath,.solstice,.room,.lane,.vigil,.sunrise,.fullmoon)[data-film]{--ratio:1.794}
-#welcome .eveShot.mat[data-film]{--ratio:1.51;--span:109vw}
-#welcome .eveShot.flying[data-film]{--ratio:1.934;--span:166vw;--sky:43%;--high:77dvh}
-#welcome .eveShot:is(.yearpath,.supper,.daylight,.moon,.fullmoon,.lane,.vigil)[data-film]{--span:163vw}
-#welcome .eveShot:is(.pounding,.seesaw)[data-film]{--span:116vw;--high:77dvh}
-#welcome .eveShot[data-film]::before{
- content:"";display:block;position:absolute;inset:-10%;width:auto;height:auto;
- background:linear-gradient(#07192f55 0%,#0c254628 47%,#071939 89%),var(--landscape) center/cover no-repeat;
- filter:blur(28px);opacity:.9;z-index:-1;transform:none;translate:none
+#giftPrelude{--captions:clamp(132px,17dvh,198px)}
+#welcome.opening .vista,#giftPrelude .giftStage{
+ inset:var(--toolbar) 0 var(--foot);background:none;
+ perspective:none;transition:none;transform:none;scale:none;filter:none
 }
-#welcome .eveShot[data-film]::after{content:none}
-#welcome .eveShot[data-film] .filmFrame{
- position:absolute;inset:auto;left:50%;top:var(--sky);translate:calc(-1 * var(--focus)) -50%;
- width:min(max(100vw,calc(var(--ratio) * var(--high))),var(--span),calc(var(--ratio) * var(--high) + 5vw));
- height:auto;max-height:none;max-width:none;aspect-ratio:var(--ratio);
- background:none;animation:none;transform:none;scale:none;
- mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 7% 91%,transparent);
- -webkit-mask-composite:source-in;mask-composite:intersect
+#welcome.opening .vista::after,
+#welcome .eveShot:is([data-film],.hamlet)::before,
+#welcome .eveShot:is([data-film],.hamlet)::after,
+#welcome .eveShot[data-film] .filmFrame::before,
+#welcome .eveShot[data-film] .filmFrame::after{content:none}
+#welcome .eveShot:is([data-film],.hamlet){
+ background:none;isolation:isolate;perspective:none;transition:none
 }
-#welcome .eveShot[data-film] .filmFrame::before,#welcome .eveShot[data-film] .filmFrame::after{content:none}
+#welcome .eveShot:is(.yearpath,.solstice,.room,.lane,.vigil,.sunrise,.fullmoon)[data-film]{--ratio:calc(1920 / 1070)}
+#welcome .eveShot.mat[data-film]{--ratio:calc(1630 / 1080)}
+#welcome .eveShot.flying[data-film]{--ratio:calc(1920 / 992)}
+#welcome.opening .eveShot[data-film] .filmFrame,
+#welcome.opening .eveShot.hamlet .eveView,
+#giftPrelude .giftStage:not(.note,.basket) .giftPlate{
+ position:absolute;inset:0;margin:auto;translate:none;
+ width:min(100%,calc(var(--ratio) * var(--film-height)));height:auto;
+ min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:var(--ratio);
+ mask:none;animation:none;transform:none;scale:none;filter:none
+}
+#welcome.opening .eveShot[data-film] .filmFrame{background:none}
 #welcome .eveShot[data-film] .paintedFilm{object-fit:contain;transform:none;animation:none}
+#welcome .eveShot[data-film] :is(.findObject,.storySpot){animation:none;min-width:44px;min-height:44px}
+#welcome .vista>.snow,#welcome .hamlet :is(.nearBranch,.lit){display:none}
 #welcome .flightTarget .findObject{width:10.5%;height:17%}
 #welcome .mat .findObject{left:48.5%;top:53%;width:20%;height:15%}
 #welcome .sewing .findObject{width:21%;height:23%}
 #welcome .vigil .findObject{left:57%;top:68%;width:10%;height:17%}
-#welcome .eveShot[data-film] .storySpot{animation:none}
-#welcome .eveShot[data-film]~.snow{display:none}
-#periodIntro figure:has(.paintedFilm) img{display:none}
-#giftPrelude .giftStage:not(.note,.basket) .giftPlate{animation:none;aspect-ratio:718/356}
-#giftPrelude .giftPlate:has(.paintedFilm)>:not(.paintedFilm){display:none}
-#giftPrelude .giftPlate:has(.paintedFilm){background:none}
-@media(max-aspect-ratio:9/10){
- #welcome .eveShot[data-film] .filmFrame{
-  top:40%;width:min(var(--span),calc(var(--ratio) * 63dvh));
-  mask-image:linear-gradient(transparent,#000 7% 90%,transparent);mask-composite:add
- }
- #welcome .eveShot[data-film].sewing{--focus:46%;--span:145vw}
- #welcome .eveShot[data-film].flying{--focus:50%;--span:153vw}
- #welcome .eveShot[data-film].prank{--focus:47%;--span:144vw}
- #welcome .eveShot[data-film].yearpath{--focus:47%}
- #welcome .eveShot[data-film].meal{--span:134vw}
- #welcome .eveShot[data-film].neighbour{--span:146vw}
- #welcome .eveShot[data-film].market{--span:148vw}
- #giftPrelude .giftStage:not(.note,.basket) .giftPlate{width:min(138vw,114dvh)}
+
+/* The title uses a landscape atlas or its dedicated vertical painting. */
+#welcome.opening[data-scene=hamlet]{--ratio:2;--captions:clamp(117px,17dvh,182px)}
+#welcome.opening .eveShot.hamlet .eveView{
+ background:url('pictures/fest-winter-jade.jpg') center top/100% 200% no-repeat
 }
-@media(max-height:490px) and (orientation:landscape){
- #welcome .eveShot[data-film] .filmFrame{top:43%;width:min(111vw,calc(var(--ratio) * 72dvh))}
+@media(max-aspect-ratio:4/5){
+ #welcome.opening[data-scene=hamlet]{--ratio:calc(941 / 1672);--captions:clamp(116px,19dvh,164px)}
+ #welcome.opening .eveShot.hamlet .eveView{background:url('pictures/veranda-village.jpg') center/contain no-repeat}
 }
+#giftPrelude .giftPlate:has(.paintedFilm,.filmStack)>:is(.paneSnow,.wick,.knotGleam,.paperGleam,.giftFigures){display:none}
+#giftPrelude .giftPlate:has(.paintedFilm,.filmStack){background:none}
+#giftPrelude .giftPlate>.paintedFilm{object-fit:contain}
+#periodIntro[data-period=summary] figure{
+ position:relative;width:min(100%,115dvh);margin-inline:auto;aspect-ratio:1920/866;overflow:hidden;border-radius:8px
+}
+#periodIntro[data-period=summary] figure :is(img,video){width:100%;height:100%;max-height:none;object-fit:contain}
+#periodIntro figure:has(.paintedFilm,.filmStack) img{display:none}
+#giftPrelude .giftControls,#welcome.opening .eveControls,#welcome.opening #storyWhen,
+#giftPrelude[open] p#storyTag{top:var(--controls)}
+#welcome.opening #storyWhen span,#giftPrelude[open] p#storyTag{
+ display:flex;align-items:center;justify-content:center;gap:.55em;
+ height:44px;padding:0 .85em;background:#ecf3fa;border-radius:8px;
+ box-shadow:none;backdrop-filter:none
+}
+#welcome.opening #storyWhen span::after{content:none}
+#welcome.opening #narration,#giftPrelude[open] .giftWords{
+ position:absolute;top:calc(100% - var(--foot));bottom:auto;left:0;width:100%;margin:0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ height:var(--captions);padding:0 4vw;text-shadow:none
+}
+#giftPrelude[open] .giftWords > *{flex:none}
+#welcome.opening #narration[hidden]{display:none}
+#welcome.opening:has(.running[data-film]):is(.choosing,:has(#readAhead:focus-visible)) #narration,
+#giftPrelude[open]:is(.giftBreak,:has(#nextGift:focus-visible)) .giftWords{
+ height:calc(var(--captions) - var(--actions))
+}
+#welcome.opening:has(.running[data-film]) #storyBoundary,
+#giftPrelude[open]:has(.giftStage).giftBreak #nextGift,
+#giftPrelude[open]:has(.giftStage) #nextGift:focus-visible{
+ top:auto;bottom:calc(env(safe-area-inset-bottom) + var(--action-gap))
+}
+#giftPrelude[open]:has(.giftStage) #nextGift:focus-visible{translate:-50% 0;min-height:44px}
+#welcome.opening #narration p,#giftPrelude[open] .giftWords p{margin:0}
 @media(prefers-reduced-motion:reduce){
  #welcome .eveShot{transition:none}
+ #welcome.opening:has(.running[data-film]) #narration,
+ #giftPrelude[open] .giftWords{height:calc(var(--captions) - var(--actions))}
 }
-
-@media(max-aspect-ratio:3/5) and (min-height:600px){
- #welcome.opening:not([data-scene=hamlet]):has(.running[data-film]) #narration{bottom:20dvh}
- #welcome.opening:not([data-scene=hamlet]):has(.running[data-film]) #storyBoundary{bottom:max(7dvh,env(safe-area-inset-bottom))}
-}
-@media(min-aspect-ratio:5/4) and (max-aspect-ratio:16/10){
- #welcome .eveShot[data-film]:not(.mat,.room,.yearpath,.solstice,.lane,.vigil,.sunrise,.fullmoon,.flying,.seesaw,.pounding) .filmFrame{
-  mask-image:linear-gradient(transparent,#000 6% 89%,transparent);mask-composite:add
+@media(max-aspect-ratio:1/1){
+ /* Group the controls and caption with the picture on tall displays. */
+ #welcome.opening:has(.running[data-film]),#giftPrelude:has(.giftStage){
+  --toolbar:clamp(calc(60px + env(safe-area-inset-top)),calc(50dvh - 32vw - 36px),30dvh);
+  --controls:max(env(safe-area-inset-top),calc(var(--toolbar) - clamp(56px,8dvh,78px)));
+  --captions:calc(var(--toolbar) + 88px);
+  --actions:clamp(60px,12dvh,106px);
+  --action-gap:max(10px,calc(var(--toolbar) - 106px))
  }
+ #welcome.opening:has(.running[data-film]) #narration,#giftPrelude[open] .giftWords{
+  justify-content:flex-start;padding-top:clamp(12px,3.5dvh,48px)
+ }
+ #giftPrelude[open] .giftWords p{font-size:clamp(16px,4.5vw,24px)}
+ #welcome.opening #openingTitle{font-size:clamp(20px,5.35vw,36px)}
 }
-
+@media(max-height:510px) and (orientation:landscape){
+ #welcome.opening,#giftPrelude{--toolbar:calc(52px + env(safe-area-inset-top));--captions:84px;--actions:50px}
+ #welcome.opening[data-scene=hamlet]{--captions:78px}
+ #welcome.opening #openingTitle{font-size:clamp(18px,5.75dvh,27px)}
+ #giftPrelude[open] .storyCredit{display:none}
+}
 /* Keep the replay action separate from the one that takes a child forward. */
 #storyBoundary #replayScene{
  color:#e6f0fa;background:transparent;padding-inline:.6em;text-decoration:none
@@ -3542,6 +3545,14 @@ body{overflow-x:clip}
 @media(max-height:490px),(max-width:470px){
  #giftPrelude #giftAgain{font-size:13px;top:9px;min-height:36px}
 }
+
+/* The two canvases and original movie share a viewport, including letterboxing. */
+.filmStack,.filmStack>canvas{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
+.filmStack{z-index:0;overflow:hidden}
+.filmStack[hidden]{display:none}
+.filmStack>canvas{display:block;object-fit:contain}
 
 #lunarStory .dongjiExtra{border-top:1px solid #d6dfdb;min-width:0;container-type:inline-size}
 #lunarStory .dongjiExtra summary{cursor:pointer;font-size:.94em;line-height:1.5;font-weight:650;color:#165d63;min-height:44px;padding:.65em 0 .45em}
@@ -3589,12 +3600,12 @@ body{overflow-x:clip}
  -webkit-tap-highlight-color:transparent;touch-action:manipulation
 }
 #welcome[data-scene=hamlet] #startStory span{
- position:relative;line-height:1.6;text-shadow:0 1px 3px #021632,0 2px 12px #091e39;
+ position:absolute;left:50%;top:34%;translate:-50% -50%;width:max-content;max-width:90%;line-height:1.6;text-shadow:0 1px 3px #021632,0 2px 12px #091e39;
  isolation:isolate
 }
 #welcome[data-scene=hamlet] #startStory span::before{
  content:'';position:absolute;inset:-.5em -1.2em;z-index:-1;border-radius:2em;
- background:#09264ddf;filter:blur(12px)
+ background:#09264ddf
 }
 #welcome[data-scene=hamlet] #startStory:focus-visible{outline-offset:-6px}
 @media(prefers-reduced-motion:no-preference){
@@ -3615,13 +3626,11 @@ body{overflow-x:clip}
  /* Do not take the label away while the reader is aiming at it. */
  .pictureHint:hover{opacity:1!important;pointer-events:auto!important}
 }
-#welcome.choosing[data-scene=hamlet] #narration{bottom:max(9dvh,32px)}
 #welcome #openingTitle small{font-size:clamp(15px,.46em,30px);text-wrap:balance}
 @media(max-width:380px){
  #welcome #openingTitle small{font-size:14px}
 }
 @media(max-height:510px) and (orientation:landscape){
- #welcome.choosing[data-scene=hamlet] #narration{bottom:max(6dvh,16px)}
  #welcome #openingTitle small{margin-top:.24em}
 }
 
@@ -3629,10 +3638,9 @@ body{overflow-x:clip}
 #welcome .eveControls,#giftPrelude .giftControls{
  display:flex;align-items:center;gap:0;z-index:6;
  border-radius:24px;color:#193852;background:rgba(249,252,255,.83);
- -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
  box-shadow:0 2px 10px #09204312
 }
-#giftPrelude .giftControls{position:absolute;top:max(12px,3dvh,env(safe-area-inset-top));right:max(3vw,10px,env(safe-area-inset-right))}
+#giftPrelude .giftControls{position:absolute;right:max(3vw,10px,env(safe-area-inset-right))}
 #welcome.opening .eveControls{gap:0;right:max(var(--edge),env(safe-area-inset-right))}
 #welcome .eveControls button,#giftPrelude .giftControls :is(#pauseGift,#leaveGift,#giftAgain),#welcome #storyBoundary #replayScene{
  position:static;min-width:44px;width:44px;height:44px;min-height:44px;
@@ -3666,13 +3674,6 @@ body{overflow-x:clip}
  #welcome[data-scene=gifts] .giving :is(img,video){
   height:min(102vw,calc(100% - 138px));width:100%;object-position:77% 60%;object-fit:cover
  }
- #welcome.choosing:not([data-scene=hamlet]) #storyBoundary{bottom:max(7dvh,env(safe-area-inset-bottom))}
- #welcome.opening:not([data-scene=hamlet]):has(.running[data-film]) #narration{
-  bottom:clamp(86px,21dvh,208px);padding-inline:5vw
- }
- #welcome.opening:not(.choosing):not([data-scene=hamlet]):has(.running[data-film]) #narration{
-  bottom:clamp(60px,20dvh,200px)
- }
  #welcome.opening #narration p{font-size:clamp(16px,4.65vw,21px)}
  #welcome #storyBoundary button{min-height:44px}
  #welcome #storyBoundary:not([hidden]) #startStory{max-width:100vw}
@@ -3685,52 +3686,14 @@ body{overflow-x:clip}
  #welcome[data-scene=gifts] #giftQuestion{width:40%;left:4.5%;top:50%}
  #welcome[data-scene=gifts] #giftQuestion h1{font-size:clamp(20px,6.5dvh,32px)}
  #welcome[data-scene=gifts] #giftQuestion p{font-size:clamp(13px,3.75dvh,17px)}
- #welcome .eveShot[data-film] .filmFrame{width:min(108vw,calc(var(--ratio) * 74dvh));top:41%}
- #giftPrelude.giftBreak:has(.giftPoster) #nextGift{bottom:9%;left:7%;translate:0 0}
- #giftPrelude.giftBreak .giftPoster #storyTag{top:43%;max-width:37%;font-size:clamp(20px,6.9dvh,34px)}
- #giftPrelude.giftBreak .giftWords{padding-bottom:56px}
  #giftPrelude .giftWords p{line-height:1.4;font-size:clamp(14px,4.15dvh,19px)}
- #giftPrelude .giftStage:not(.note,.basket) .giftPlate{width:min(100vw,168dvh);top:0;translate:-50% 0}
 }
-@media(max-width:380px) and (max-height:650px){
- #giftPrelude.giftBreak .giftPoster #storyTag{font-size:22px;top:73%}
- #giftPrelude.giftBreak .giftPoster .posterScene{top:36%}
-}
-@media(max-width:600px) and (max-aspect-ratio:9/10){
- #giftPrelude .giftStage:not(.note,.basket) .giftPlate{width:min(123vw,116dvh);top:39%;translate:-50% -50%}
- #giftPrelude .giftWords{padding-bottom:13dvh}
- #giftPrelude.giftBreak .giftWords{padding-bottom:max(14dvh,80px)}
-}
-
 #recordLeaf .periodReading h3{font:inherit;font-weight:700;margin:1em 0 0;color:inherit}
 #recordLeaf .periodReading p{margin:.45em 0 .35em}
 #recordLeaf .periodReading a.paperSource{font-size:.8em}
 #artifact::backdrop{background:#0a1d37}
 
-/* Leave the mallet head and both ends of the board in view. */
-#welcome .eveShot.pounding[data-film] .filmFrame,
-#welcome .eveShot.seesaw[data-film] .filmFrame{
- mask-image:linear-gradient(90deg,transparent,#000 3.5% 96.5%,transparent),linear-gradient(#000 92%,transparent);
- mask-composite:intersect
-}
 #recordLeaf .periodReading summary{line-height:1.6;min-height:44px;padding:.45em 0}
-@media(max-aspect-ratio:9/10){
- #welcome .eveShot.fullmoon[data-film]{--span:121vw;--focus:56.5%}
- #welcome .eveShot.pounding[data-film]{--span:108vw;--focus:51%}
- #welcome .eveShot.seesaw[data-film]{--span:111vw}
- #welcome .eveShot[data-film]::before{
-  background:linear-gradient(180deg,#0c2043,#2c4964 45%,#071830 80%);filter:none
- }
- #welcome .eveShot:is(.daylight,.pounding,.sunrise,.seesaw,.market,.flying,.blessings,.yearpath)[data-film]::before{
-  background:linear-gradient(#566b8a,#b6d1e6 28%,#6d8aa5 47%,#112b48 67%,#061730)
- }
- #welcome .eveShot:is(.sunrise,.pounding,.seesaw,.fullmoon,.flying)[data-film] .filmFrame{
-  mask-image:linear-gradient(transparent,#000 4% 93%,transparent);mask-composite:add
- }
- #welcome .eveShot.pounding[data-film] .filmFrame{mask-image:linear-gradient(#0002,#000 3% 95%,transparent)}
-
-}
-
 /* Reserve the close button's own row when a narrow dialog scrolls. */
 @media(max-width:600px) and (orientation:portrait){
  #artifact[open],#artifact.lunarView[open]{
@@ -3742,17 +3705,13 @@ body{overflow-x:clip}
  #artifact form{top:max(9px,env(safe-area-inset-top))}
  #welcome.opening:not([data-scene=hamlet]) #narration p{max-width:22em}
 }
-@media(max-width:600px) and (max-height:640px) and (orientation:portrait){
- #welcome.choosing:not([data-scene=hamlet]) #storyBoundary{bottom:max(4dvh,env(safe-area-inset-bottom))}
- #welcome.opening:not([data-scene=hamlet]):has(.running[data-film]) #narration{bottom:clamp(78px,16.5dvh,110px)}
-}
 
 /* A still page to read before the next movement. Preserve the complete painting. */
 #welcome[data-scene=period] .vista{visibility:hidden}
 #periodIntro{
  position:absolute;inset:0;z-index:2;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
  color:#f8fcff;text-align:left;outline:none;word-break:keep-all;line-height:1.6;
- background:radial-gradient(ellipse at 15% 47%,#214968,transparent 68%),#0a1e38
+ background:var(--film-bg)
 }
 #periodIntro:not([hidden]){display:flex}
 .periodLayout{
@@ -3763,8 +3722,6 @@ body{overflow-x:clip}
 .periodLayout :is(img,video){display:block;width:100%;height:auto;border-radius:8px}
 .periodLayout video{aspect-ratio:1920/866;object-fit:contain}
 .periodLayout figure{margin:0}
-.periodLayout figcaption{font-size:.86em;margin-top:.5em;color:#bed4e4;text-align:center}
-#periodIntro:not([data-period=daylight]) figcaption{display:none}
 .periodLayout small{display:block;font-size:.95em;font-weight:600;color:#addce3}
 .periodLayout h2{font-size:2.65em;letter-spacing:-.045em;line-height:1.25;margin:.1em 0 .35em}
 .periodLayout p{font-size:1.08em;color:inherit;line-height:1.6;max-width:23em;text-wrap:pretty}
@@ -3774,7 +3731,6 @@ body{overflow-x:clip}
 #enterPeriod{background:#f9f6eb;color:#0b354b;font-size:1em;padding:.58em 1.45em;border-radius:3em}
 #enterPeriod:hover{background:white}
 @media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){
- #periodIntro{background:linear-gradient(#1b3c58,#0a1e38 70%)}
  .periodLayout{width:min(86%,32em);grid-template-columns:1fr;gap:3dvh;font-size:clamp(15px,2.1dvh,21px)}
  .periodLayout :is(img,video){width:auto;max-width:100%;margin-inline:auto;max-height:28dvh;object-fit:contain}
  .periodLayout h2{font-size:2.05em}
@@ -3809,6 +3765,13 @@ body{overflow-x:clip}
  #periodIntro[data-period=summary] .periodLayout{padding-top:60px;font-size:14px;line-height:1.45}
  #periodIntro[data-period=summary] .periodLayout h2{font-size:1.5em}
  #periodIntro[data-period=summary] .periodLayout p{line-height:1.5}
+}
+
+@media(orientation:landscape) and (max-height:375px) and (min-width:540px){
+ #periodIntro[data-period=summary] .periodLayout{padding-block:14px 6px}
+ #periodIntro[data-period=summary] .periodLayout h2{max-width:calc(100% - 98px);margin-bottom:.6em}
+ #periodIntro[data-period=summary] ul{margin:.45em 0;padding-block:.45em}
+ #periodIntro[data-period=summary] #enterPeriod{margin-top:.55em}
 }
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -3886,9 +3849,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" hidden>이렇게 긴 밤엔 무얼 하면 좋을까?</span>
   </p>
   <p data-time="동지 무렵|책력" data-place="yearpath" hidden>
-   <span class="filmLine">낮에 받은 선물이 생각난다.</span>
-   <span class="filmLine" hidden>새해 날짜와 절기가 담긴 달력, <b>책력</b>이다.</span>
-   <span class="filmLine" hidden>나는 설날부터 찾아봐야지!</span>
+   <span class="filmLine">낮에 우리 집에 온 선물이 생각난다.</span>
+   <span class="filmLine" data-start="3.8333" hidden>새해 날짜와 절기가 담긴 달력, <b>책력</b>이다.</span>
+   <span class="filmLine" data-start="6.5000" hidden>나는 설날부터 찾아봐야지!</span>
   </p>
   <p data-time="동짓날|해 질 녘" data-place="solstice" hidden>
    <span class="filmLine">해가 저물자 부엌에서 구수한 냄새가 난다.</span>
@@ -3897,32 +3860,32 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="동짓날|저녁" data-place="supper" hidden>
    <span class="filmLine">저녁상에 오른 팥죽에 하얀 떡이 동동!</span>
-   <span class="filmLine" hidden>내가 동글동글 굴린 떡이다.</span>
-   <span class="filmLine" hidden>새알처럼 생겨서 이름도 <b>새알심</b>이란다.</span>
+   <span class="filmLine" data-start="3.7500" hidden>내가 동글동글 굴린 떡이다.</span>
+   <span class="filmLine" data-start="6.4167" hidden>새알처럼 생겨서 이름도 <b>새알심</b>이란다.</span>
   </p>
   <p data-time="동짓날|저녁" data-place="neighbour" hidden>
    <span class="filmLine">팥죽이 식기 전에 옆집으로 달려갔다.</span>
-   <span class="filmLine" hidden>“할머니, 동지팥죽 드세요!”</span>
-   <span class="filmLine" hidden>한 그릇 더 남았는데, 누구와 나눠 먹을까?</span>
+   <span class="filmLine" data-start="3.5833" hidden>“할머니, 동지팥죽 드세요!”</span>
+   <span class="filmLine" data-start="5.7500" hidden>한 그릇 더 남았는데, 누구와 나눠 먹을까?</span>
   </p>
   <p data-time="음력 12월|섣달" data-place="flying" hidden>
-   <span class="filmLine">섣달 스무날, 연날리기 좋은 바람이 분다.</span>
-   <span class="filmLine" hidden>친구들과 함께 <b>연</b>을 높이 날렸다.</span>
-   <span class="filmLine" hidden>“설이 지나도 대보름까지 같이 날리자!”</span>
+   <span class="filmLine">섣달 스무날 무렵, 연날리기 좋은 바람이 분다.</span>
+   <span class="filmLine" data-start="3.0000" hidden>친구가 얼레를 풀자 <b>연</b>이 높이 솟았다.</span>
+   <span class="filmLine" data-start="6.7500" hidden>“설이 지나도 대보름까지 같이 날리자!”</span>
   </p>
   <p data-time="섣달|설 준비" data-place="sewing" hidden>
    <span class="filmLine">집에 돌아오니 어머니가 새 저고리를 꺼내신다.</span>
-   <span class="filmLine" hidden>설날에 입는 새 옷을 <b>설빔</b>이라고 한다.</span>
-   <span class="filmLine" hidden>알록달록한 소매에 팔을 쏙 넣어 보고 싶다.</span>
+   <span class="filmLine" data-start="4.2083" hidden>설날에 입는 새 옷을 <b>설빔</b>이라고 한다.</span>
+   <span class="filmLine" data-start="6.9167" hidden>알록달록한 소매에 팔을 쏙 넣어 보고 싶다.</span>
   </p>
   <p data-time="섣달|장날" data-place="market" hidden>
    <span class="filmLine">며칠 뒤 장이 섰다. 설에 쓸 <b>북어</b>를 사러 왔다.</span>
-   <span class="filmLine" hidden>찾았다! 저기 마른 명태 두 마리가 보인다.</span>
+   <span class="filmLine" data-start="4.2500" hidden>찾았다! 저기 마른 명태 두 마리가 보인다.</span>
   </p>
   <p data-time="섣달|저녁" data-place="dumplings" hidden>
    <span class="filmLine">장을 본 날 저녁, 할머니와 <b>만두</b>를 빚는다.</span>
-   <span class="filmLine" hidden>메밀로 만든 만두피에 소를 한 숟갈.</span>
-   <span class="filmLine" hidden>설에 먹을 만두가 터지지 않게 꼭꼭 눌러야지.</span>
+   <span class="filmLine" data-start="4.0000" hidden>메밀로 만든 만두피에 소를 한 숟갈.</span>
+   <span class="filmLine" data-start="6.6667" hidden>설에 먹을 만두가 터지지 않게 꼭꼭 눌러야지.</span>
   </p>
   <p data-time="섣달|이튿날" data-place="pounding" hidden>
    <span class="filmLine">이튿날, 담 너머에서 쿵, 쿵!</span>
@@ -3943,13 +3906,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="섣달그믐|밤" data-place="vigil" hidden>
    <span class="filmLine">밤이 깊어도 집집마다 등불이 환하다.</span>
-   <span class="filmLine" hidden>밤을 새워 새해를 기다리는 풍습을 <b>수세</b>라고 한단다.</span>
-   <span class="filmLine" hidden>아, 졸려. 어떻게 잠을 쫓지?</span>
+   <span class="filmLine" data-start="3.6250" hidden>밤을 새워 새해를 기다리는 풍습을 <b>수세</b>라고 한단다.</span>
+   <span class="filmLine" data-start="5.9167" hidden>아, 졸려. 어떻게 잠을 쫓지?</span>
   </p>
   <p data-time="섣달그믐|밤놀이" data-place="mat" hidden>
    <span class="filmLine">“할머니, 우리 <b>윷놀이</b> 해요!”</span>
-   <span class="filmLine" hidden>윷가락 네 개가 데굴데굴 굴렀다.</span>
-   <span class="filmLine" hidden>우리 편 말은 몇 칸이나 갈까?</span>
+   <span class="filmLine" data-start="3.6250" hidden>윷가락 네 개가 데굴데굴 굴렀다.</span>
+   <span class="filmLine" data-start="6.1667" hidden>우리 편 말은 몇 칸이나 갈까?</span>
   </p>
   <p data-time="섣달그믐|한밤중" data-place="prank" hidden>
    <span class="filmLine">한밤중이 되자 동생이 잠들었다.</span>
@@ -3957,19 +3920,19 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" hidden>흰 가루를 눈썹에 살짝 묻히는 장난이었구나!</span>
   </p>
   <p data-time="음력 1월 1일|설날" data-place="sunrise" hidden>
-   <span class="filmLine" data-duration="4000">드디어 <b>설날</b> 아침! 이웃 어른들께 인사를 드렸다.</span>
+   <span class="filmLine" data-duration="4000">드디어 <b>설날</b> 아침! 길에서 이웃 어른을 만났다.</span>
    <span class="filmLine" data-start="4" hidden>설빔을 입고 할머니께 새해 첫 절, <b>세배</b>를 드렸다.</span>
    <span class="filmLine" hidden>“할머니, 새해 복 많이 받으세요!”</span>
   </p>
   <p data-time="정월 초하루|아침밥" data-place="meal" hidden>
    <span class="filmLine">세배를 마친 뒤, 뜨끈한 <b>떡국</b>을 한 숟갈 떴다.</span>
-   <span class="filmLine" hidden>“다온아, 떡국 몇 그릇 먹었니?”</span>
+   <span class="filmLine" data-start="4.3750" hidden>“다온아, 떡국 몇 그릇 먹었니?”</span>
    <span class="filmLine" hidden>아하, 내가 몇 살인지 물으시는 거구나!</span>
   </p>
   <p data-time="정월 초하루|새해 인사" data-place="blessings" hidden>
    <span class="filmLine">아침을 먹고 나니 이웃 어른이 <b>덕담</b>을 건네신다.</span>
-   <span class="filmLine" hidden>“다온아, 새해에도 건강하게 자라렴.”</span>
-   <span class="filmLine" hidden>좋은 일이 생기길 빌어 주는 말, 나도 해 봐야지.</span>
+   <span class="filmLine" data-start="4.2500" hidden>“다온아, 올해는 키가 한 뼘이나 컸다지?”</span>
+   <span class="filmLine" data-start="7.5417" hidden>내가 쑥쑥 자라라고 벌써 큰 것처럼 말씀해 주셨다.</span>
   </p>
   <p data-time="정월 초하루|한낮" data-place="seesaw" hidden>
    <span class="filmLine">한낮이 되자 마당에서 웃음소리가 터졌다.</span>
@@ -3978,13 +3941,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   </p>
   <p data-time="음력 1월 15일|정월대보름" data-place="fullmoon" hidden>
    <span class="filmLine" data-duration="4000">설날이 지나고 가느다란 달이 밤마다 차올랐다.</span>
-   <span class="filmLine" data-start="4" hidden>정월 열닷새, 새해 첫 보름달이 뜨는 <b>정월대보름</b>이다.</span>
+   <span class="filmLine" data-start="4" hidden>정월 열닷새, 새해 첫 보름을 맞는 <b>정월대보름</b>이다.</span>
    <span class="filmLine" hidden>이웃들과 언덕에 올랐다. 달을 보며 어떤 소원을 빌어 볼까?</span>
   </p>
  </div>
  <section id="periodIntro" tabindex="-1" hidden>
   <div class="periodLayout">
-   <figure><img alt=""><figcaption>다온은 이 이야기를 위해 만든 인물이에요.</figcaption></figure>
+   <figure><img alt=""></figure>
    <div>
     <div data-chapter="daylight" hidden>
      <small>양력 12월 22일 무렵</small>
@@ -4026,7 +3989,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      </ul>
     </div>
     <div data-chapter="summary" hidden>
-     <h2>조선 시대의 연말은</h2>
+     <h2>조선 후기의 연말과 새해</h2>
      <p>이웃과 한 해를 마무리하고 서로의 새해 복을 비는 시간이었어요.</p>
      <ul>
       <li><b>동지</b>에는 팥죽을 이웃과 나눴어요.</li>
@@ -4261,7 +4224,7 @@ document.addEventListener('click',window.openingClick);
     <h3>어느 편이 이길까요?</h3>
     <p>두 편이 번갈아 윷을 던져요. 윷이나 모가 나오면 한 번 더 던져요. 말 네 개를 모두 윷판 밖으로 먼저 내보내는 편이 이겨요.</p>
     <h3>설날 놀이를 그믐밤에도 했나요?</h3>
-    <p>윷놀이는 설날부터 정월대보름까지 즐기던 놀이예요. 설 전날 밤에도 등불을 밝히고 윷을 던지며 새해를 기다렸어요. 밤을 새우는 수세 풍습이 있었거든요.</p>
+    <p>정월에 많이 하던 윷놀이를 섣달그믐에도 했어요. 윷을 던지며 졸음을 쫓았지요.</p>
     <button class="readScan" id="yuObject">조선 시대 윷판과 윷 보기</button>
     <small><a href="https://webzine.nfm.go.kr/2021/02/01/설날의-윷놀이-출발과-귀환의-즐거운-한-판/" target="_blank" rel="noopener">국립민속박물관 〈설날의 윷놀이〉</a><br><a href="https://encykorea.aks.ac.kr/Article/E0042794" target="_blank" rel="noopener">한국민족문화대백과사전 〈윷놀이〉</a></small>
    </div>
@@ -4287,7 +4250,7 @@ document.addEventListener('click',window.openingClick);
      <figcaption>영친왕비의 버선 · 20세기<br><a href="https://www.gogung.go.kr/gogung/pgm/psgudMng/view.do?menuNo=800071&amp;psgudSn=366580" target="_blank" rel="noopener">국립고궁박물관 궁중149</a> · 공공누리 제1유형</figcaption>
     </figure>
     <div>
-     <p>조선 후기 학자 이익은 중국 책에서 동짓날 며느리가 시부모님께 버선을 드린 이야기를 읽고 소개했어요. 이 풍습을 <b>동지헌말</b>이라고 해요.</p>
+     <p>조선 후기 이익은 《성호사설》에 새로 혼인한 며느리가 동짓날 시부모님께 버선을 드린 풍습을 적었어요. 이 풍습을 <b>동지헌말</b>이라고 해요.</p>
      <p>동지가 지나면 낮이 길어지듯 어른들도 오래오래 사시기를 빌었대요.</p>
      <p class="djObserve">사진에서 발가락이 닿는 버선코를 눌러 보세요.</p>
      <small><a href="https://folkency.nfm.go.kr/topic/detail/3651" target="_blank" rel="noopener">국립민속박물관 〈동지헌말〉</a></small>
@@ -6415,7 +6378,7 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
   market:['어디에 큰 장이 섰을까요?','《만기요람》에는 송파장, 안성 읍내장, 강경장이 나와요. 모두 조선 시대에 크게 섰던 장이에요.','https://encykorea.aks.ac.kr/Article/E0032448','한국민족문화대백과사전 〈시장〉'],
   seesaw:['어떤 소리가 났을까요?','《경도잡지》에는 널을 뛸 때 몸에 단 장신구가 울렸다고 적혀 있어요.'],
   workbench:['왜 대보름에 연을 날렸을까요?','나쁜 일을 멀리 보내고 복을 맞이하고 싶어서 연에 소망을 적어 날리기도 했어요.'],
-  blessings:['덕담 예시 보기','“새 학기에는 너와 마음이 잘 맞는 친구를 만나면 좋겠다!”처럼 말해 볼 수 있어요.']
+  blessings:['덕담 예시 보기','“마음이 꼭 맞는 친구를 만났다지?” 하고 미리 축하해 주는 거예요.']
  }[key];
  let note=more?'<details><summary>'+more[0]+'</summary><p>'+more[1]+'</p>'+(more[2]?link(more[2],more[3]):'')+'</details>':'';
  const readings=periodReadings.filter(item=>item.key===key);
@@ -6532,7 +6495,37 @@ function photoFocus(scope,key){
  find('p',panel).after(row)
 }
 
-// One H.264 sequence per shot. Film drawings and their matching still share a coordinate system.
+// Generated from the same 24 fps schedule as the films.
+const exposureSheets={"yearpath":[[0,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[0,0],[34,1],[45,2],[55,3],[64,4],[80,5]]],[92,"","",0,0,[]],[156,"pictures/plate-yearpath.jpg","pictures/matte-yearpath.png",2,3,[[156,5]]]],
+"daylight":[[0,"pictures/plate-daylight.jpg","pictures/matte-daylight.png",4,5,[[0,0],[12,1],[18,2],[24,3],[30,4],[36,5],[42,6],[48,7],[54,8],[60,9],[66,10],[72,11],[78,12],[84,13],[90,14],[96,15],[102,16],[108,17],[114,18],[120,19]]]],
+"solstice":[[0,"pictures/plate-solstice.jpg","pictures/matte-solstice.png",2,3,[[0,0],[27,1],[39,2],[58,3],[69,4],[87,5]]]],
+"supper":[[0,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[0,0],[25,1],[42,2],[58,3],[74,4]]],[90,"","",0,0,[]],[154,"pictures/plate-supper.jpg","pictures/matte-supper.png",2,3,[[154,4],[158,5]]]],
+"neighbour":[[0,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",2,2,[[0,0],[54,1]]],[86,"","",0,0,[]],[138,"pictures/plate-neighbour.jpg","pictures/matte-neighbour.png",2,2,[[138,2],[165,3]]]],
+"flying":[[0,"pictures/plate-flying.jpg","pictures/matte-flying.png",4,5,[[0,0],[17,1],[26,2],[35,3],[45,4],[55,5],[63,6],[72,7],[83,8],[95,9],[109,10],[123,11],[136,12],[150,13],[163,14],[178,15],[192,16],[208,17]]]],
+"sewing":[[0,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[0,0],[28,1],[41,2],[65,3],[76,4],[92,5]]],[101,"","",0,0,[]],[166,"pictures/plate-sewing.jpg","pictures/matte-sewing.png",2,3,[[166,5]]]],
+"market":[[0,"pictures/plate-market.jpg","pictures/matte-market.png",2,3,[[0,0],[31,1],[43,2],[59,3],[76,4],[90,5]]],[102,"","",0,0,[]],[156,"pictures/plate-market.jpg","pictures/matte-market.png",2,3,[[156,5]]]],
+"dumplings":[[0,"pictures/plate-dumplings.jpg","pictures/matte-dumplings.png",2,3,[[0,0],[54,1],[74,2],[85,3]]],[96,"","",0,0,[]],[160,"pictures/plate-dumplings.jpg","pictures/matte-dumplings.png",2,3,[[160,3],[179,4],[198,5]]]],
+"pounding":[[0,"pictures/plate-pounding.jpg","pictures/matte-pounding.png",3,4,[[0,0],[18,6],[23,5],[28,10],[32,3],[36,7],[40,1],[43,9],[47,2],[53,8],[58,9],[61,1],[63,3],[65,10],[67,5],[68,6],[69,11],[70,4],[80,11],[83,0],[87,6],[92,5],[96,10],[100,3],[104,7],[107,1],[110,9],[114,2],[119,8],[123,9],[125,1],[127,3],[129,10],[131,5],[132,11],[133,4],[143,11],[147,0],[151,6],[157,5]]]],
+"moon":[[0,"pictures/plate-moon.jpg","pictures/matte-moon.png",2,3,[[0,0],[25,1],[45,2],[64,3],[82,4],[105,5]]]],
+"lane":[[0,"pictures/plate-lane.jpg","pictures/matte-lane.png",2,3,[[0,0],[32,1],[47,2],[60,3],[74,4],[91,5]]]],
+"room":[[0,"pictures/plate-room.jpg","pictures/matte-room.png",2,3,[[0,0],[31,1],[40,2],[49,3],[81,4],[90,1],[97,5]]]],
+"vigil":[[0,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[0,0],[33,1],[47,2],[61,3],[74,4]]],[87,"","",0,0,[]],[142,"pictures/plate-vigil.jpg","pictures/matte-vigil.png",2,3,[[142,4],[146,5]]]],
+"mat":[[0,"pictures/plate-mat.jpg","pictures/matte-mat.png",2,3,[[0,0],[46,1],[56,2],[64,3],[72,4]]],[87,"","",0,0,[]],[148,"pictures/plate-mat.jpg","pictures/matte-mat.png",2,3,[[148,4],[162,5]]]],
+"prank":[[0,"pictures/plate-prank.jpg","pictures/matte-prank.png",2,3,[[0,0],[32,1],[46,2],[58,3],[74,4],[86,5]]]],
+"sunrise":[[0,"pictures/plate-sunrise.jpg","pictures/matte-sunrise.png",2,3,[[0,0],[22,1],[32,2],[44,3],[62,4],[75,5]]],[96,"pictures/plate-sebae.jpg","pictures/matte-sebae.png",2,3,[[96,0],[124,1],[138,2],[150,3],[190,4],[204,5]]]],
+"meal":[[0,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[0,0],[24,1],[38,2],[53,3]]],[60,"","",0,0,[]],[105,"pictures/plate-meal.jpg","pictures/matte-meal.png",2,3,[[105,4],[122,5]]]],
+"blessings":[[0,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[0,0],[30,1],[44,2],[56,3],[73,4],[90,5]]],[102,"","",0,0,[]],[181,"pictures/plate-blessings.jpg","pictures/matte-blessings.png",2,3,[[181,5]]]],
+"seesaw":[[0,"pictures/plate-seesaw.jpg","pictures/matte-seesaw.png",2,3,[[0,0],[22,1],[31,2],[38,3],[48,4],[55,5],[65,4],[71,3],[81,2],[87,1],[97,0]]]],
+"fullmoon":[[0,"pictures/plate-waxing.jpg","pictures/matte-waxing.png",2,3,[[0,0],[18,1],[32,2],[51,3],[64,4],[77,5]]],[96,"pictures/plate-fullmoon.jpg","pictures/matte-fullmoon.png",2,3,[[96,0],[137,1],[151,2],[179,3],[193,4],[210,5]]]],
+"greeting":[[0,"pictures/plate-greeting.jpg","pictures/matte-greeting.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
+"paint1":[[0,"pictures/plate-paint1.jpg","pictures/matte-paint1.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
+"paint2":[[0,"pictures/plate-paint2.jpg","pictures/matte-paint2.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
+"book1":[[0,"pictures/plate-book1.jpg","pictures/matte-book1.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
+"book2":[[0,"pictures/plate-book2.jpg","pictures/matte-book2.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
+"purse1":[[0,"pictures/plate-purse1.jpg","pictures/matte-purse1.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]],
+"purse2":[[0,"pictures/plate-purse2.jpg","pictures/matte-purse2.png",2,3,[[0,0],[32,1],[46,2],[58,3],[73,4],[89,5]]]]};
+
+// The complete film is both the playback clock and the fallback for missing layers.
 const winterFilms={
  yearpath:['pictures/frame-yearpath.mp4','pictures/frame-yearpath.jpg'],
  daylight:['pictures/frame-daylight.mp4','pictures/frame-daylight.jpg'],
@@ -6564,8 +6557,91 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
-for(const key of Object.keys(winterFilms)){
- winterFilms[key]=winterFilms[key].map(path=>path.startsWith('pictures/')?path+'?cut=6':path)
+const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=7':path;
+for(const key of Object.keys(winterFilms))winterFilms[key]=winterFilms[key].map(filmAsset);
+
+function layerFilm(video,key){
+ const sheets=exposureSheets[key];
+ if(!sheets?.length||video.poster||!motion())return;
+ const stack=document.createElement('div'),plate=document.createElement('canvas'),cel=document.createElement('canvas');
+ stack.className='filmStack';stack.hidden=true;stack.setAttribute('aria-hidden','true');
+ plate.className='filmPlate';cel.className='filmCel';
+ stack.append(plate,cel);video.after(stack);
+ const paper=plate.getContext('2d'),ink=cel.getContext('2d');
+ if(!paper||!ink){stack.remove();return}
+ const events=new AbortController();
+ const listen=(el,event,fn)=>el.addEventListener(event,fn,{signal:events.signal});
+ const sections=sheets.map(([start,background,mask,cols,rows,poses])=>({start,background,mask,cols,rows,poses}));
+ const hasFrameClock=typeof video.requestVideoFrameCallback==='function';
+ let current,pose,request,observer;
+ function cancel(){
+  if(request==null)return;
+  if(hasFrameClock)video.cancelVideoFrameCallback(request);
+  else cancelAnimationFrame(request);
+  request=null
+ }
+ function dispose(){
+  cancel();events.abort();observer?.disconnect();stack.remove();
+  plate.width=cel.width=0;
+  video.disposeLayers=null
+ }
+ video.disposeLayers=dispose;
+ // Gift pages are replaced as a unit, outside the village's stopFilm path.
+ const gift=video.closest('#giftPrelude');
+ if(gift){
+  observer=new MutationObserver(()=>{if(!video.isConnected)dispose()});
+  observer.observe(gift,{childList:true})
+ }
+ function draw(time){
+  if(events.signal.aborted)return;
+  if(!video.isConnected||video.poster||video.error||!motion()){dispose();return}
+  if(video.seeking||video.readyState<2){stack.hidden=true;return}
+  const tick=Math.floor(time*24+.0001);
+  video.locateAt?.(tick);
+  const section=sections.reduce((last,s)=>s.start<=tick?s:last,null);
+  // An unmasked detail shot or a late image leaves the movie unobstructed.
+  if(!section?.ready){stack.hidden=true;return}
+  const {base,atlas,cols,rows,poses}=section;
+  const index=poses.reduce((last,[start,n])=>start<=tick?n:last,-1);
+  if(index<0||index>=cols*rows){stack.hidden=true;return}
+  if(section===current&&index===pose&&!stack.hidden)return;
+  const w=video.videoWidth,h=video.videoHeight;
+  if(!w||!h)return;
+  try{
+   if(current!==section){
+    plate.width=cel.width=w;plate.height=cel.height=h;
+    paper.drawImage(base,0,0,w,h);
+    current=section;stack.dataset.section=section.start
+   }
+   const sw=atlas.naturalWidth/cols,sh=atlas.naturalHeight/rows;
+   ink.globalCompositeOperation='copy';
+   ink.drawImage(video,0,0,w,h);
+   ink.globalCompositeOperation='destination-in';
+   ink.drawImage(atlas,index%cols*sw,Math.floor(index/cols)*sh,sw,sh,0,0,w,h);
+   pose=index;stack.dataset.pose=index;stack.hidden=false
+  }catch{dispose()}
+ }
+ function watch(){
+  if(request!=null||events.signal.aborted||video.paused||video.ended||video.seeking)return;
+  request=hasFrameClock?video.requestVideoFrameCallback((_,frame)=>advance(frame.mediaTime)):requestAnimationFrame(()=>advance(video.currentTime))
+ }
+ function advance(time){request=null;draw(time);watch()}
+ function refresh(){draw(video.currentTime);watch()}
+ listen(video,'seeking',()=>{cancel();stack.hidden=true});
+ for(const event of ['loadeddata','playing','seeked'])listen(video,event,refresh);
+ for(const event of ['pause','ended'])listen(video,event,()=>{cancel();draw(video.currentTime)});
+ for(const event of ['framestill','error'])listen(video,event,dispose);
+ for(const canvas of [plate,cel])listen(canvas,'contextlost',dispose);
+ for(const section of sections){
+  if(!section.background||!section.mask)continue;
+  const base=section.base=new Image(),atlas=section.atlas=new Image();
+  const loaded=()=>{
+   if(!base.naturalWidth||!atlas.naturalWidth||!base.complete||!atlas.complete)return;
+   section.ready=true;refresh()
+  };
+  listen(base,'load',loaded);listen(atlas,'load',loaded);
+  base.src=filmAsset(section.background);atlas.src=filmAsset(section.mask)
+ }
 }
 // The observations follow moving objects, never the other way around.
 // Each tuple contains a frame number and two percentages on the full drawing.
@@ -6573,12 +6649,19 @@ const cueMarks={
  sunrise:[[0,62,56],[96,32,62],[124,35,65],[138,39,69],[150,43,72],[190,38,66],[204,32,62]],
  room:[[0,33,65],[49,43,72],[81,36,67],[97,33,65]],
  fullmoon:[[0,67,29],[18,66,29],[32,64,29],[51,62,29],[64,61,29],[96,60.2,17.4]],
- daylight:[[0,50,22],[26,50,31],[44,50,35],[61,50,37],[78,50,39],[96,50,40]],
- neighbour:[[0,40,55],[30,45,55],[41,51,55],[60,58,55],[73,58.5,54],[89,58.6,53.5]],
- flying:[[0,39,23],[33,46,15],[48,52,10],[62,61,13],[74,63,15],[94,67,17]],
- sewing:[[0,56,64],[28,56,56],[41,56,46],[65,43,53],[76,35,58],[92,35,54]],
+ daylight:[[0,45.21,30.44],[12,45.21,32.02],[18,45.21,33.82],[24,45.21,35.74],[30,45.21,37.43],[36,45.21,39.23],[42,45.21,41.04],[48,45.21,42.84],[54,45.21,44.64],[60,45.21,46.56],[66,45.21,48.48],[72,45.21,50.39],[78,45.21,52.31],[84,45.21,54.23],[90,45.21,56.03],[96,45.21,57.72],[102,45.21,57.72],[108,45.21,57.72],[114,45.21,57.72],[120,45.21,57.72]],
+ neighbour:[[0,46.05,63.47],[54,49.21,64.6],[86,49,48],[138,53.83,63.36],[165,55.52,62.01]],
+ flying:[[0,43.8,33.48],[17,44.93,31.23],[26,46.28,28.64],[35,48.25,26.04],[45,50.17,23.56],[55,51.52,21.65],[63,53.1,19.73],[72,54.62,18.15],[83,55.81,16.91],[95,56.76,16.35],[109,56.99,17.14],[123,56.48,18.38],[136,55.58,19.28],[150,54.51,19.62],[163,53.27,18.94],[178,52.2,17.47],[192,51.47,16.01],[208,51.13,15.22]],
+ sewing:[[0,56,64],[28,56,56],[41,56,46],[65,43,53],[76,35,58],[92,35,54],[101,55,53],[166,35,54]],
  lane:[[0,36,72],[32,40,72],[47,44,72],[60,49,72],[74,53,72],[91,55,72]],
- market:[[0,46,66],[31,46,55],[43,48,42]]
+ market:[[0,46,66],[31,46,55],[43,48,42],[102,33,47],[156,48,42]],
+ yearpath:[[0,57,65],[92,58,59],[156,57,65]],
+ supper:[[0,50,57],[90,48,57],[154,50,57]],
+ dumplings:[[0,51,71],[96,74,67],[160,51,71]],
+ vigil:[[0,57,68],[87,61,46],[142,57,68]],
+ mat:[[0,48.5,53],[87,45,49],[148,48.5,53]],
+ meal:[[0,43.5,60],[60,48,47],[105,43.5,60]],
+ blessings:[[0,51,43],[102,49,49],[181,51,43]]
 };
 let playingScene=null;
 function insertFilm(holder,key){
@@ -6590,14 +6673,18 @@ function insertFilm(holder,key){
  const points=cueMarks[key];
  if(points){
   const target=find('.storySpot,.findObject',holder);
-  const locate=()=>{
+  let lastPoint;
+  const locate=at=>{
    const still=video.poster||video.error||!motion();
-   const tick=still?({room:49,sunrise:150}[key]??Infinity):Math.floor(video.currentTime*24);
-   const [,x,y]=points.reduce((last,p)=>p[0]<=tick?p:last,points[0]);
+   const tick=still?({room:49,sunrise:150}[key]??Infinity):(Number.isFinite(at)?at:Math.floor(video.currentTime*24));
+   const point=points.reduce((last,p)=>p[0]<=tick?p:last,points[0]);
+   if(point===lastPoint)return;
+   lastPoint=point;
+   const [,x,y]=point;
    target.style.left=x+'%';target.style.top=y+'%';
    if(playingScene===video)placeStoryHint()
   };
-  locate();video.ontimeupdate=locate;video.onended=locate
+  video.locateAt=locate;locate();video.ontimeupdate=locate;video.onended=locate
  }
  let timeout;
  function useStill(){
@@ -6621,6 +6708,7 @@ function insertFilm(holder,key){
   video.preload='auto';video.onerror=useStill;video.src=src;loading()
  }else useStill();
  holder.prepend(video);
+ layerFilm(video,key);
  return video
 }
 function holdFilm(video,held){
@@ -6631,6 +6719,9 @@ function holdFilm(video,held){
   video.useStill()
  })
 }
+function removeFilm(film){
+ film.disposeLayers?.();film.remove()
+}
 function stopFilm(fade=false){
  const film=playingScene;
  if(!film)return;
@@ -6638,17 +6729,17 @@ function stopFilm(fade=false){
  // Keep the exiting drawing intact until the landscape has dissolved.
  if(fade&&motion()&&film.closest('.eveShot:not(.running)')){
   film.classList.add('stillClosing');
-  setTimeout(()=>film.remove(),830)
- }else film.remove()
+  setTimeout(()=>removeFilm(film),830)
+ }else removeFilm(film)
 }
 function showFilm(key){
  stopFilm(true);
  if(!winterFilms[key])return;
  const shot=find('.eveShot.'+key,villageHome);
  const frame=find('.artFrame,.eveView,.winterBookView,.moonHill,.neolYard',shot);
- find('.stillClosing',frame)?.remove();
+ const closing=find('.stillClosing',frame);
+ if(closing)removeFilm(closing);
  shot.dataset.film=key;
- shot.style.setProperty('--landscape','url("'+winterFilms[key][1]+'")');
  frame.classList.add('filmFrame');
  playingScene=insertFilm(frame,key)
 }
@@ -6774,9 +6865,9 @@ const winterPages={
  vigil:{title:"그믐밤에 왜 불을 밝혔을까요?",words:"온 가족이 잠들지 않고 새해를 맞으려고 방과 부엌에 등불을 켰어요. 이렇게 밤을 지새우는 풍습이 수세예요."},
  prank:{title:"잠든 아이의 눈썹이 하얘진 까닭",words:"그믐밤에 자면 눈썹이 하얗게 센다는 말이 있었어요. 잠이 든 아이의 눈썹에 친구들이 몰래 흰 가루를 묻힌 거예요."},
  mat:{title:"옛날에도 말을 네 개씩 썼을까요?",words:"두 사람이 마주 보고 윷을 던지며 말을 네 개씩 썼대요. ‘말’은 윷판 위에서 옮기는 작은 표시예요."},
- sunrise:{title:"새해 첫날에는 누구를 찾아갔을까요?",words:"설날 아침에 친척과 이웃 어른들을 찾아뵙고 새해 첫 절을 올렸어요. 어제는 한 해의 고마움을 전하고, 오늘은 새해의 복을 빌었지요."},
+ sunrise:{title:"새해 첫날에는 누구를 찾아갔을까요?",words:"먼저 집안 어른께 세배를 드렸어요. 아침을 먹고 나면 친척과 이웃 어른들도 찾아뵈었지요."},
  meal:{title:"떡국과 나이는 무슨 사이일까요?",words:"설마다 떡국을 먹으니 몇 번 설을 보냈는지 세어 볼 수 있었겠지요. 그래서 “떡국 몇 그릇 먹었니?”는 “몇 살이니?”라는 뜻으로도 썼어요."},
- blessings:{title:"덕담은 어떤 말일까요?",words:"덕담은 듣는 사람이 바라는 일이 이루어지길 비는 말이에요. 새 친구를 사귀고 싶어 하는 동생에게 뭐라고 말해 줄까요?"},
+ blessings:{title:"덕담은 어떤 말일까요?",words:"새해에 좋은 일이 생기길 비는 인사예요. 옛날에는 소원이 벌써 이루어진 것처럼 말하기도 했어요. 친구를 사귀고 싶은 동생에게 어떤 말을 할까요?",source:"국립민속박물관 어린이박물관 〈덕담〉",url:"https://www.nfm.go.kr/kids/elecontents/view.do?topic=9"},
  seesaw:{title:"두 사람은 어떻게 번갈아 뛰었을까요?",words:"가운데에 짚단을 받쳐요. 한 아이가 널판을 디디면 맞은편 아이가 위로 솟아요. 둘이 번갈아 발을 굴러야 계속 뛸 수 있어요.",source:"국립민속박물관 〈널뛰기〉 · 유득공 《경도잡지》 소개",url:"https://folkency.nfm.go.kr/topic/detail/3470"},
 };
 // The scan is a different copy of the 1911 edition. Its PDF numbers
@@ -6926,7 +7017,8 @@ function placeStoryHint(){
  const x=Math.max(margin,Math.min(stage.width-margin,box.left+box.width/2-stage.left));
  const h=storyHint.offsetHeight,below=box.bottom+5,above=box.top-h-5;
  const floor=id('narration').getBoundingClientRect().top-h-12;
- const y=below<=floor&&!['prank','mat'].includes(villageHome.dataset.scene)?below:Math.min(floor,above);
+ const byKite=villageHome.dataset.scene==='flying'&&above>when.getBoundingClientRect().bottom+6;
+ const y=below<=floor&&!byKite&&!['prank','mat'].includes(villageHome.dataset.scene)?below:Math.min(floor,above);
  storyHint.style.left=x+'px';storyHint.style.top=Math.max(6,y-stage.top)+'px'
 }
 function showStoryHint(show){
