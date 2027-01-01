@@ -4139,6 +4139,88 @@ body{overflow-x:clip}
  #welcome.opening:has(#repeatScene:not([hidden])) #storyWhen span::before{display:none}
  #welcome.opening #narration p{font-size:clamp(15px,4.2vw,18px)}
 }
+
+/* A pair of quiet page arrows. The whole picture still advances on tap. */
+#welcome.opening:has(.running[data-film]) :is(#readBack,#readAhead):not([hidden]),
+#giftPrelude[open]:has(.giftStage) :is(#prevGift,#nextGift).readStep{
+ display:grid;place-items:center;position:absolute;top:auto;left:auto;right:var(--inset);
+ bottom:calc((var(--foot) - 44px + env(safe-area-inset-bottom)) / 2);
+ width:44px;height:44px;min-height:44px;translate:none;pointer-events:auto;
+ font-size:0;padding:0;background:transparent;clip-path:none;z-index:4;
+ border:0;color:#e0ebf5;box-shadow:none
+}
+#welcome.opening:has(.running[data-film]) #readBack:not([hidden]){
+ left:var(--inset);right:auto
+}
+#giftPrelude[open]:has(.giftStage) #prevGift.readStep{right:calc(var(--inset) + 52px)}
+#giftPrelude[open].giftBreak:has(.giftStage) #prevGift{display:none}
+#welcome.opening:has(.running[data-film]) :is(#readBack,#readAhead)::after,
+#giftPrelude[open]:has(.giftStage) :is(#prevGift,#nextGift).readStep::after{
+ content:'';display:block;width:10px;height:10px;rotate:45deg;
+ border:solid currentColor;border-width:2px 2px 0 0;filter:drop-shadow(0 1px 2px #07182c)
+}
+#welcome.opening:has(.running[data-film]) #readBack::after,
+#giftPrelude[open]:has(.giftStage) #prevGift.readStep::after{rotate:-135deg}
+#welcome.opening:has(.running[data-film]) :is(#readBack,#readAhead):focus-visible,
+#giftPrelude[open]:has(.giftStage) :is(#prevGift,#nextGift).readStep:focus-visible{
+ outline:2px solid #edcf94;outline-offset:-3px
+}
+#welcome.opening:has(.running[data-film]) #narration,
+#welcome.opening:has(.running[data-film]):has(#readAhead:focus-visible) #narration{
+ bottom:0;padding-inline:48px
+}
+/* At a chapter break the next invitation stays readable, outside the painting's subject. */
+#welcome.opening.choosing:has(.running[data-film]) #startStory span{
+ animation:none;top:auto;bottom:calc(var(--foot) / 2);left:auto;right:var(--inset);
+ translate:0 50%;color:#ffe0a6;max-width:34%;text-align:right;font-weight:650
+}
+#welcome.opening.choosing:has(.running[data-film]) #startStory span::before{content:none}
+#welcome.opening.choosing:has(.running[data-film]) #startStory span::after{
+ content:'›';margin-inline-start:.55em
+}
+#welcome.opening.choosing:has(.running[data-film]) #seasonRecap{
+ padding-inline:48px 38%;text-align:left;justify-content:flex-start
+}
+@media(max-aspect-ratio:1/1), (max-width:720px) and (min-height:511px){
+ #welcome.opening:has(.running[data-film]) :is(#readBack,#readAhead):not([hidden]),
+ #giftPrelude[open]:has(.giftStage) :is(#prevGift,#nextGift).readStep{
+  bottom:max(10px,env(safe-area-inset-bottom))
+ }
+ #giftPrelude[open]:has(.giftStage) #prevGift.readStep{right:auto;left:var(--inset)}
+ #welcome.opening:has(.running[data-film]) #narration,
+ #welcome.opening:has(.running[data-film]):has(#readAhead:focus-visible) #narration,
+ #welcome.opening.choosing:has(.running[data-film]) #seasonRecap{
+  padding:0 2px calc(52px + env(safe-area-inset-bottom));justify-content:center;text-align:center
+ }
+ #welcome.opening.choosing:has(.running[data-film]) #startStory span{
+  bottom:max(32px,calc(22px + env(safe-area-inset-bottom)));left:50%;right:auto;
+  translate:-50% 50%;max-width:calc(100% - 126px);text-align:center
+ }
+}
+/* Keep the words close to a wide illustration on tall phones.
+   The bottom of the deepest drawing reaches 50dvh + 36.5vw. */
+@media(max-aspect-ratio:2/3) and (min-height:630px){
+ #welcome.opening:has(.running[data-film]) .vista::after,
+ #giftPrelude[open] .giftStage:not(.note,.basket)::after{
+  background:linear-gradient(#031427c4,transparent 22%),
+   linear-gradient(transparent calc(50dvh + 25vw),#071d36db calc(50dvh + 39vw),#081e36 90%)
+ }
+ #welcome.opening:has(.running[data-film]) #narration,
+ #welcome.opening.choosing:has(.running[data-film]) #seasonRecap,
+ #giftPrelude[open]:has(.giftStage:not(.note,.basket,.leavingPage)) .giftWords{
+  top:min(calc(50dvh + 38vw + 2dvh),100dvh - 188px - env(safe-area-inset-bottom));
+  bottom:auto;min-height:0;justify-content:flex-start;padding:0 3px;gap:.75em
+ }
+ #welcome.opening.choosing:has(.running[data-film]) #seasonRecap{justify-content:center}
+ #welcome.opening:has(.running[data-film]) :is(#readBack,#readAhead):not([hidden]),
+ #giftPrelude[open]:has(.giftStage) :is(#prevGift,#nextGift).readStep,
+ #giftPrelude[open].giftBreak:has(.giftStage) #nextGift{
+  bottom:max(5dvh,env(safe-area-inset-bottom))
+ }
+ #welcome.opening.choosing:has(.running[data-film]) #startStory span{
+  bottom:calc(22px + max(5dvh,env(safe-area-inset-bottom)))
+ }
+}
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -4367,7 +4449,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <button type="button" id="startStory"></button>
  </div>
  <div id="storyWhen" hidden></div>
- <button class="readStep" id="readBack" aria-keyshortcuts="ArrowLeft">이전 장면</button>
+ <button class="readStep" id="readBack" aria-keyshortcuts="ArrowLeft">이전 내용</button>
  <button class="readStep" id="readAhead" aria-keyshortcuts="ArrowRight">계속 보기</button>
  <div id="giftQuestion" hidden>
   <h1>새해를 맞아 무엇을<br>주고받았을까?</h1>
@@ -6321,10 +6403,6 @@ function focusReading(el){
 }
 function reveal(el){
  el.hidden=false;
- if(motion()){
-  
-  el.animate([{clipPath:'inset(0 0 100% 0)',opacity:.1},{clipPath:'inset(0 0 0% 0)',opacity:1}],{duration:720,easing:'cubic-bezier(.2,.6,.25,1)'});
- }
  focusReading(el);
  requestAnimationFrame(()=>{if(el.isConnected&&el.getClientRects().length)scroll(el)})
 }
@@ -6342,6 +6420,7 @@ function change(n,link=false){
  if(beforeTask.open)beforeTask.close();
  if(n===unit){
   if(!n&&link&&location.hash==='#story')openVillage(true);
+  if(!n&&link&&location.hash==='#home')finishVillage(false);
   if(!link&&location.hash==='#seui')window.history.replaceState(null,'','#lesson1');
   up();return
  }
@@ -6365,7 +6444,7 @@ function change(n,link=false){
  up();
  if(!n){
   if(link&&location.hash==='#story')openVillage(true);
-  else if(fromLesson)finishVillage(false);
+  else if(fromLesson||location.hash==='#home')finishVillage(false);
   else openVillage();
   return
  }
@@ -6759,6 +6838,7 @@ function captionReel(){
   const wait=()=>{if(!video.poster&&!video.ended){buffering=true;suspend()}};
   const ready=()=>{if(buffering){buffering=false;schedule()}};
   track('waiting',wait);
+  track('viewready',schedule);
   for(const type of ['canplay','playing','ended','error','framestill'])track(type,ready);
   if(video.readyState<3)wait();
   disconnect=()=>controller.abort()
@@ -6777,7 +6857,7 @@ function captionReel(){
   if(!step()){remaining=0;finish?.()}
  }
  function schedule(){
-  if(timer||held||buffering||!remaining||!automatic)return;
+  if(timer||held||buffering||film?.awaitingView||!remaining||!automatic)return;
   until=performance.now()+remaining;
   timer=setTimeout(advance,remaining)
  }
@@ -6790,10 +6870,11 @@ function captionReel(){
   remaining=pace+(i===0?850:0);
   schedule()
  }
- function step(){
+ function step(direction=1){
   if(held)return true;
-  if(i+1>=lines.length)return false;
-  i++;show();return true
+  const next=i+direction;
+  if(next<0||next>=lines.length)return false;
+  i=next;show();return true
  }
  function suspend(){
   if(timer){clearTimeout(timer);timer=null;remaining=Math.max(350,until-performance.now())}
@@ -6804,12 +6885,13 @@ function captionReel(){
   if(!held){schedule();return}
   suspend()
  }
- function start(cue,onEnd,video){
+ function start(cue,onEnd,video,fromEnd=false){
   clear();i=0;finish=onEnd;
   if(cue){
    follow(video);
    lines=els('.filmLine',cue);
    if(!lines.length)lines=[cue];
+   if(fromEnd)i=lines.length-1;
    show()
   }
  }
@@ -7194,7 +7276,7 @@ function insertFilm(holder,key){
 }
 function holdFilm(video,held){
  if(!video)return;
- if(held||video.poster||!motion()){
+ if(held||video.awaitingView||video.poster||!motion()){
   video.playAttempt=null;
   video.pause();
   return
@@ -7236,18 +7318,27 @@ const cameraTargets={
 function changeView(previous,video,dispose,mode=''){
  const controller=new AbortController();
  let movement,started=false;
+ // Decode beneath the old drawing, but keep frame zero until the cut.
+ if(video)video.awaitingView=true;
  const clear=(keep=false)=>{
   if(controller.signal.aborted)return;
-  controller.abort();movement?.cancel();dispose(keep)
+  controller.abort();movement?.cancel();dispose(keep);
+  if(video)video.awaitingView=false
  };
+ function openView(){
+  clear();
+  if(!video?.isConnected)return;
+  video.dispatchEvent(new Event('viewready'));
+  video.resync()
+ }
  const reveal=()=>{
   if(started||controller.signal.aborted)return;
   started=true;
-  if(!motion()||!previous.animate){clear();return}
+  if(!motion()||!previous.animate){openView();return}
   const incoming=video||(mode==='cover'?find('#periodIntro figure video',villageHome):null);
   const leaving=find('video',previous)||find('.eveView,.posterScene,.openLetter,.presents',previous);
   const from=leaving?.dataset.key,to=video?.dataset.key;
-  if(!leaving){clear();return}
+  if(!leaving){openView();return}
   // Sight lines in the paintings: right eave, kitchen window, lit gate,
   // open room, then the moon. Never move a seam across a person or text.
   const sight={
@@ -7267,7 +7358,7 @@ function changeView(previous,video,dispose,mode=''){
   movement=leaving.animate([view(0),view(1)],{duration:mode?460:560,easing:'ease-in',fill:'forwards'});
   movement.onfinish=()=>{
    if(controller.signal.aborted)return;
-   clear();
+   openView();
    if(incoming?.isConnected&&motion())incoming.animate([view(-1),view(0)],{duration:740,easing:'ease-out'})
   }
  };
@@ -7343,7 +7434,7 @@ plates.forEach((button,i)=>button.onclick=()=>chooseDish(button.getAttribute('ar
 const outdoorSnow=find('.vista>.snow',villageHome);
 outdoorSnow.setAttribute('aria-hidden','true');
 if(!outdoorSnow.childElementCount)flakes(outdoorSnow);
-let storyAuto=false,choiceTimer,musicChosen=false;
+let storyAuto=false,choiceTimer,musicChosen=false,musicPreference=true;
 let storySeen=false,storyStep=0,paused=false,playMusic=false;
 try{storySeen=localStorage.getItem(seenStory)==='seen'}catch{}
 function storyControl(button,label){
@@ -7418,10 +7509,14 @@ function syncStory(){
  if(!playMusic||document.hidden||!telling()){stopMusic();return}
  playSeason()
 }
-function beginMusic(){
- if(!musicChosen){musicChosen=true;musicLabel(true)}
+// A playback refusal affects this player, not the reader’s choice for other lessons.
+function chooseMusic(on){
+ musicChosen=true;musicPreference=on;musicLabel(on)
 }
-musicSwitch.onclick=()=>{musicChosen=true;musicLabel(!playMusic);syncStory()};
+function beginMusic(){
+ if(!musicChosen){musicChosen=true;musicLabel(musicPreference)}
+}
+musicSwitch.onclick=()=>{chooseMusic(!playMusic);syncStory()};
 pauseButton.onclick=()=>{
  storyAuto=!storyAuto;
  paused=!storyAuto;
@@ -7687,14 +7782,15 @@ const calendarQuestions={
 let leafTurn,readingLines=[];
 function syncCalendar(){
  const reading=telling()&&!periodIntro.hidden&&periodIntro.dataset.period!=='summary';
- if(reading){
+ const onHold=paused||document.hidden||!!find('.eveShot.outgoing',villageHome);
+ if(telling()&&!periodIntro.hidden){
   for(const animation of [...readingLines,leafTurn]){
    if(!animation)continue;
-   if(paused||document.hidden)animation.pause();
+   if(onHold)animation.pause();
    else if(animation.playState==='paused')animation.play()
   }
  }
- if(!reading||paused||document.hidden||!motion()||leafTurn){calendarFilm.pause();return}
+ if(!reading||onHold||!motion()||leafTurn){calendarFilm.pause();return}
  if(!calendarFilm.ended&&calendarFilm.paused&&calendarFilm.hasAttribute('src'))calendarFilm.play().catch(()=>{})
 }
 function finishReading(){
@@ -7791,20 +7887,17 @@ function introducePeriod(index,page){
  else unfoldCalendar(cover,chapterPages.indexOf(page));
  enterPeriod.textContent=calendarQuestions[scene];
  periodIntro.hidden=false;periodIntro.scrollTop=0;
+ // The recap exchange, like a regular shot, starts after the old picture leaves.
+ if(closing&&motion())playingScene=insertFilm(cover,'greeting');
  if(oldShot){
-  endPageTurn=changeView(oldShot,null,()=>{
+  endPageTurn=changeView(oldShot,playingScene,()=>{
    oldShot.classList.remove('outgoing');
    if(oldFilm)removeFilm(oldFilm);
-   endPageTurn=null
+   endPageTurn=null;syncCalendar()
   },'cover')
  }
  revealReading(page);
  periodIntro.focus({preventScroll:true});syncStory();
- // The exchange plays once on the recap. Keep the original gift menu picture intact.
- if(closing&&motion()){
-  playingScene=insertFilm(find('figure',periodIntro),'greeting');
-  holdFilm(playingScene,document.hidden)
- }
 }
 enterPeriod.onclick=()=>{if(!periodIntro.hidden)playNext()};
 const startStory=id('startStory'),boundary=id('storyBoundary');
@@ -7889,7 +7982,7 @@ function finishVillage(remember=true){
  storySeen=true;
  try{localStorage.setItem(seenStory,'seen')}catch{}
 }
-function showMoment(index,begin=false){
+function showMoment(index,begin=false,fromEnd=false){
  if(!telling()||index<0)return;
  if(index>0)beginMusic();
  if(index>=openingLines.length){
@@ -7920,9 +8013,12 @@ function showMoment(index,begin=false){
  villageHome.setAttribute('aria-labelledby','narration');
  setTime(cue.dataset.time);
  backScene.hidden=index===0;
- forwardScene.textContent=motion()?'다음 장면':'계속 보기';
+ forwardScene.textContent='다음 내용';
  if(moveFocus||hadObjectFocus||fromChoice)villageHome.focus({preventScroll:true});
- showFilm(scene);
+ // Back from the short recap restores its last caption on the same drawing.
+ const restoring=fromEnd&&fromChoice&&scene===previous&&playingScene;
+ if(!restoring)showFilm(scene);
+ else replayShot.hidden=!(playingScene.ended||playingScene.poster);
  if(fromPage&&playingScene){
   // Preserve the calendar until the new drawing has decoded, without trapping focus.
   periodIntro.inert=true;
@@ -7932,20 +8028,20 @@ function showMoment(index,begin=false){
    periodIntro.inert=false;endPageTurn=null
   },'page')
  }
- if(playingScene&&motion()){
+ if(!restoring&&playingScene&&motion()){
   const offerReplay=event=>{
    if(event.target===playingScene&&telling()&&!waitingForChoice)replayShot.hidden=false
   };
   playingScene.addEventListener('ended',offerReplay);
   playingScene.addEventListener('framestill',offerReplay)
  }
- playingScene?.addEventListener('framestill',()=>{
+ if(!restoring)playingScene?.addEventListener('framestill',()=>{
   if(telling()&&playingScene?.dataset.key===scene&&matchMedia('(pointer:coarse)').matches)showStoryHint(true)
  },{once:true});
  if(index===0){villageReel.clear();setBoundary(true)}
  else villageReel.start(cue,()=>{
   if(telling()&&storyStep===index)completeScene()
- },playingScene);
+ },playingScene,fromEnd);
  paused=false;syncStory()
 }
 function openVillage(replay=false){
@@ -7957,11 +8053,16 @@ function openVillage(replay=false){
  if(replay)villageHome.focus({preventScroll:true})
 }
 function stepMoment(delta){
- if(delta>0&&waitingForChoice){playNext();return}
- if(delta<0&&periodIntro.hidden&&chapterPages.some(p=>p.dataset.chapter===villageHome.dataset.scene)){
-  showMoment(storyStep);return
+ if(delta>0){if(waitingForChoice)playNext();else advanceLine();return}
+ if(!storyStep)return;
+ if(periodIntro.hidden){
+  if(waitingForChoice){showMoment(storyStep,true,true);return}
+  if(paused){paused=false;syncStory()}
+  if(villageReel.step(-1))return;
+  const chapter=chapterPages.find(p=>p.dataset.chapter===villageHome.dataset.scene);
+  if(chapter){introducePeriod(storyStep,chapter);return}
  }
- showMoment(storyStep+delta)
+ showMoment(storyStep-1,true,true)
 }
 backScene.onclick=()=>stepMoment(-1);
 function advanceLine(){
@@ -7992,11 +8093,7 @@ document.addEventListener('keydown',e=>{
  if(!telling()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.repeat||artifact.open||id('lens').open)return;
  const button=e.target.closest('button,a');
  const delta=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'||(!button&&['Enter',' '].includes(e.key))?1:0;
- if(delta){e.preventDefault();if(!e.key.startsWith('Arrow')){
-  if(waitingForChoice)playNext();
-  else advanceLine();
-  return
- }stepMoment(delta)}
+ if(delta){e.preventDefault();stepMoment(delta)}
 });
 
 // Repeat the selected museum design, using the same silhouette as the stamp tool.
@@ -11157,7 +11254,7 @@ let giftAuto=false,lookingAtLetter=false,returnToLesson=null,storyIndex=0,giftTo
 const brushMusic=new Audio();
 const giftTracks={2:'almanac.mp3',1:'seol-gifts.mp3',3:'silk-pouch.mp3'};
 brushMusic.loop=true;brushMusic.preload='none';
-let listenToBrush=true;
+let listenToBrush=true,endGiftCut;
 function giftSoundLabel(){
  const control=id('giftSound');
  if(!control)return;
@@ -11173,7 +11270,7 @@ function syncGiftMusic(){
 }
 function holdGift(stop){
  const frozen=stop||document.hidden;
- bookHeld=stop;giftReel.auto(giftAuto);giftReel.hold(frozen||atGiftBreak);
+ bookHeld=stop;giftReel.auto(giftAuto);giftReel.hold(frozen||atGiftBreak||!!find('.leavingPage',storybook));
  storybook.classList.toggle('bookHeld',frozen);
  const hint=find('.giftStage:not(.leavingPage) .openLetter .pictureHint',storybook);
  if(hint)hint.hidden=!frozen&&!lookingAtLetter;
@@ -11189,7 +11286,7 @@ function holdGift(stop){
 }
 document.addEventListener('visibilitychange',()=>{if(storybook.open)holdGift(bookHeld)});
 function clearGift(){
- giftReel.clear();lookingAtLetter=false;
+ endGiftCut?.();giftReel.clear();lookingAtLetter=false;
  holdFilm(find('.giftStage:not(.leavingPage) video',storybook),true);atGiftBreak=false
 }
 function presentGift(){
@@ -11199,13 +11296,16 @@ function presentGift(){
   control.id='giftSound';control.type='button';
   control.append(find('svg',musicSwitch).cloneNode(true));
   find('.giftControls',storybook).prepend(control);
-  control.onclick=()=>{listenToBrush=!listenToBrush;giftSoundLabel();holdGift(bookHeld)};
+  control.onclick=()=>{listenToBrush=!listenToBrush;chooseMusic(listenToBrush);giftSoundLabel();holdGift(bookHeld)};
   giftSoundLabel()
  }
  id('leaveGift').onclick=()=>leaveGift(true);
  id('nextGift').onclick=advanceGift;
+ if(id('prevGift'))id('prevGift').onclick=previousGift;
  id('pauseGift').onclick=event=>{event.stopPropagation();giftAuto=!giftAuto;holdGift(!giftAuto)};
- holdGift(false);storybook.scrollTop=0;focusReading(id('storyTag'))
+ holdGift(false);storybook.scrollTop=0;
+ if(find('.leavingPage',storybook))storybook.focus({preventScroll:true});
+ else focusReading(id('storyTag'))
 }
 function poster(){
  giftAuto=false;clearGift();storyIndex=-1;storybook.classList.remove('giftBreak');
@@ -11219,7 +11319,7 @@ function poster(){
  giftBreak('이야기 시작')
 }
 function giftBreak(label){
- atGiftBreak=true;giftReel.clear();
+ atGiftBreak=true;
  id('pauseGift').hidden=true;
  const next=id('nextGift');
  next.textContent=label;next.classList.remove('readStep');
@@ -11238,9 +11338,9 @@ storybook.addEventListener('touchend',e=>{
  const dx=e.changedTouches[0].clientX-giftTouch.clientX,dy=e.changedTouches[0].clientY-giftTouch.clientY;
  giftTouch=null;
  if(Math.abs(dx)<54||Math.abs(dx)<Math.abs(dy)*1.5)return;
- e.preventDefault();pageOfGift(storyIndex+(dx>0?-1:1))
+ e.preventDefault();if(dx>0)previousGift();else advanceGift()
 },{passive:false});
-function pageOfGift(step){
+function pageOfGift(step,fromEnd=false){
  if(step<0){if(storyIndex<0)leaveGift(false);else poster();return}
  clearGift();
  const chapters=giftSequence(unit);
@@ -11252,7 +11352,8 @@ function pageOfGift(step){
  '<p id="storyTag">'+date+'</p>'+giftControls+
  '<div class="giftWords" aria-live="polite"><p>'+[body,followup].map(sentenceLines).map((s,i)=>'<span class="filmLine"'+(i?' hidden':'')+'>'+safe(s)+'</span>').join('')+'</p>'+
  '<small class="storyCredit">'+(unit===1?step<2?'이문건 《묵재일기》 · 그림의 소재는 상상했어요':'《정조어필한글편지첩》 · 국립한글박물관':unit===2?step===0?'국립민속박물관 어린이박물관 〈동지책력, 새해 달력〉':'음력 11월 27일에 쓴 편지 · 한국국학진흥원':'국립민속박물관 〈복주머니〉 · 풍습을 그린 삽화')+'</small></div>'+
- '<button class="readStep" id="nextGift">계속 보기</button>';
+ '<button class="readStep" id="prevGift" aria-keyshortcuts="ArrowLeft">이전 내용</button>'+
+ '<button class="readStep" id="nextGift" aria-keyshortcuts="ArrowRight">다음 내용</button>';
  const [kind,lower]=scene.split(' '),key=kind+(lower?'2':'1');
  const incoming=winterFilms[key]&&insertFilm(find('.giftPlate',storybook),key);
  const pane=find('.paneSnow',storybook);if(pane)flakes(pane);
@@ -11267,8 +11368,6 @@ function pageOfGift(step){
   zoom(photos[1],'정조의 한글 편지 · 붉은 도장을 찍은 설 선물 목록',{boxes:[[.1215,.1066,.4994,.1748]],scale:1.95,quiet:true});
   id('lens').addEventListener('close',()=>{if(storybook.open&&resume&&letter.isConnected)holdGift(false)},{once:true})
  };
- giftReel.start(storybook,()=>{if(storybook.open&&storyIndex===step)endGiftPage()},find('.giftStage:not(.leavingPage) video',storybook));
- presentGift();
  if(prior&&motion()){
   // Only the old picture stays on screen while the incoming frame loads.
   const image=find('.posterScene,.giftPlate',prior);
@@ -11277,8 +11376,15 @@ function pageOfGift(step){
   prior.inert=true;prior.setAttribute('aria-hidden','true');
   prior.style.pointerEvents='none';prior.style.zIndex='-1';prior.classList.add('leavingPage');
   storybook.append(prior);
-  changeView(prior,incoming,()=>{const film=find('video',prior);if(film)removeFilm(film);prior.remove()})
+  endGiftCut=changeView(prior,incoming,()=>{
+   const film=find('video',prior);if(film)removeFilm(film);
+   prior.remove();endGiftCut=null;
+   giftReel.hold(bookHeld||document.hidden||atGiftBreak);
+   if(document.activeElement===storybook)focusReading(id('storyTag'))
+  })
  }
+ giftReel.start(storybook,()=>{if(storybook.open&&storyIndex===step)endGiftPage()},incoming,fromEnd);
+ presentGift()
 }
 function endGiftPage(){
  if(!giftAuto&&unit===1&&storyIndex===1){giftBreak('세의 이야기 보기');return}
@@ -11291,7 +11397,17 @@ function leaveGift(proceed){
  clearGift();const done=returnToLesson;returnToLesson=null;storybook.close();storybook.replaceChildren();
  if(proceed)done?.()
 }
-function startGift(done){if(storybook.open)return;returnToLesson=done;brushMusic.src=giftTracks[unit];poster()}
+function startGift(done){if(storybook.open)return;returnToLesson=done;listenToBrush=musicPreference;brushMusic.src=giftTracks[unit];poster()}
+function previousGift(){
+ if(storyIndex<0){leaveGift(false);return}
+ if(atGiftBreak){
+  atGiftBreak=false;storybook.classList.remove('giftBreak');
+  id('giftAgain')?.remove();
+  const next=id('nextGift');next.textContent='다음 내용';next.classList.add('readStep')
+ }
+ holdGift(false);
+ if(!giftReel.step(-1))pageOfGift(storyIndex-1,true)
+}
 function advanceGift(){
  if(bookHeld)holdGift(false);
  if(atGiftBreak)pageOfGift(storyIndex+1);else if(!giftReel.step())endGiftPage()
@@ -11299,8 +11415,8 @@ function advanceGift(){
 storybook.onclick=e=>{if(storyIndex>=0&&(!atGiftBreak||storyIndex+1<giftSequence(unit).length)&&!e.target.closest('a,button')&&getSelection().isCollapsed)advanceGift()};
 storybook.onkeydown=e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='ArrowLeft'){e.preventDefault();pageOfGift(storyIndex-1)}
- if(e.key==='ArrowRight'){e.preventDefault();pageOfGift(storyIndex+1)}
+ if(e.key==='ArrowLeft'){e.preventDefault();previousGift()}
+ if(e.key==='ArrowRight'){e.preventDefault();advanceGift()}
  if(!e.target.closest('button,a')&&[' ','Enter'].includes(e.key)){e.preventDefault();advanceGift()}
 };
 storybook.oncancel=e=>{e.preventDefault();leaveGift(true)};
