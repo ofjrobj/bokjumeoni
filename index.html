@@ -27,8 +27,6 @@ main{width:min(1200px,96%);margin:auto;padding:clamp(10px,3vh,42px) 0}
 #canvas.placing{cursor:crosshair;touch-action:none}#canvas.rotate{cursor:grab;touch-action:pan-y}#canvas.rotate:active{cursor:grabbing}
 #feedback{position:absolute;bottom:4%;font-size:.92rem;pointer-events:none;opacity:0;transition:opacity .2s}
 #feedback.show{opacity:1}
-#canvas.painted{animation:tint .34s ease}
-@keyframes tint{50%{filter:brightness(1.12) drop-shadow(0 8px 16px #2e65732a)}}
 .small,#s3 p,#patternHint{font-size:.94rem;line-height:1.55;color:#45616f}
 #patternHint{margin:7px 0 12px}
 #fiveColors,#items,#motifs{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -51,7 +49,7 @@ input[type=range]{min-width:0;width:100%;margin:0;height:36px;accent-color:#2867
 .grainInk{display:inline-block;width:48px;height:48px;background:url("pictures/grain-jade.png") no-repeat;background-size:300% 300%;clip-path:inset(0 0 7%);pointer-events:none}
 #items .grainInk{width:min(100%,68px);height:auto;aspect-ratio:1}
 #items .grain-card:nth-child(n+4) .grainInk{translate:0 9%}
-.grain-flight{position:fixed;top:0;left:0;pointer-events:none;z-index:5}
+.grain-flight{position:absolute;top:0;left:0;pointer-events:none;z-index:5}
 label{display:block;font-weight:600;margin:17px 0 5px;font-size:.95rem}
 input[type=text],textarea{display:block;width:100%;padding:11px 15px;border:0;background:#eff5f6;border-radius:12px;resize:vertical}
 #s2 p{margin-bottom:5px}#s3 p,#status{margin-top:16px}
@@ -185,18 +183,16 @@ h1{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;
 #choices button{background:none;color:white;font-size:1.06rem;padding:0;gap:10px;user-select:none;-webkit-user-select:none;touch-action:none;line-height:1.4;text-shadow:0 2px 5px #0f1553}
 #choices button.orb{cursor:grab;transition:opacity .25s;position:relative}
 .orb span,.reward img{display:grid;place-items:center;background:radial-gradient(circle at 37% 24%,#fff 0%,#ffffffeb 39%,#c8eaffeb 73%,#91b9ed9e);border:1px solid #fff;border-radius:50%;box-shadow:inset -3px -5px 16px #5883c86b,0 0 31px #91bfff59,0 0 0 6px #e3faff13}
-.orb span{width:clamp(92px,min(14vw,18vh),164px);aspect-ratio:1;animation:bob 4.2s ease-in-out var(--lag) infinite;transition:box-shadow .22s}
-@keyframes bob{0%,100%{transform:translateY(-5px)}50%{transform:translateY(6px)}}
+.orb span{width:clamp(92px,min(14vw,18vh),164px);aspect-ratio:1;grid-template:100% / 100%;transition:box-shadow .18s}
 .orb img{width:74%;height:74%;object-fit:contain;pointer-events:none}
 #choices .orb.held{cursor:grabbing;z-index:4}
-.orb.held span,.orb:hover span,.orb:focus-visible span,.orb.right span,.reward[aria-pressed=true] img{animation-play-state:paused;box-shadow:0 0 0 6px #ffffff65,0 0 45px #85d5ff}
+.orb.held span,.orb:hover span,.orb:focus-visible span,.orb.right span,.reward[aria-pressed=true] img{box-shadow:0 0 0 4px #ffffff9c,0 0 20px #85d5ff80}
 #choices .orb.right{opacity:1}
 .resting *{animation-play-state:paused!important}
 #catcher{width:clamp(156px,27vh,274px);position:relative;margin:auto;pointer-events:none;filter:drop-shadow(0 4px 18px #759dff69)}
 #little{display:block;width:100%;height:auto}
-#won{position:absolute;left:37%;top:42%;width:26%;height:36%;object-fit:contain;filter:brightness(0) invert(1)}
-.spark{position:absolute;top:45%;left:50%;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 9px #b3fff9}
-.airborne{z-index:120;position:fixed;object-fit:contain;filter:brightness(0) invert(1);pointer-events:none}
+#won,.wonPair{position:absolute;object-fit:contain;filter:brightness(0) invert(1)}
+.wonPair{transform:scaleX(-1)}
 .gameNotes{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px auto;min-height:76px;width:min(95%,680px)}
 #hint{word-break:keep-all;font-size:clamp(16px,1.3vw,21px);line-height:1.65;color:#fff;text-shadow:0 1px 5px #061b66,0 1px 10px #061b66}
 #advance{flex:none;background:white;color:var(--ink)}
@@ -258,9 +254,8 @@ h1{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;
 #keepsake{margin-top:10px;line-height:1.55;color:#355078;font-size:.94rem}
 #keepsake p{margin:10px 0}
 #keepsake summary{cursor:pointer;color:#24569b;font-weight:600}
-#keepsake[open] p,.reward,.orb{animation:unfold .36s ease backwards}
-#motifs button,#items button,#fiveColors button{animation:tileIn .38s ease backwards;animation-delay:var(--arrival,0ms)}
-@keyframes tileIn{from{opacity:0;transform:scale(.89) translateY(6px)}to{opacity:1;transform:none}}
+#keepsake[open] p{animation:unfold .36s ease backwards}
+#choices .reward{animation:arrive .22s ease backwards}
 .cleared #count,.cleared #howTo{display:none}
 .cleared #catcher{width:min(20vh,158px)}
 .cleared #choices{padding-top:16px}
@@ -1470,7 +1465,6 @@ body{overflow-x:clip}
 #course .newYearDates thead td{width:16%}
 #course .newYearDates :is(small,b,time){display:block}
 #course .newYearDates :is(b,time){font-weight:700;color:#155b61}
-#course .newYearDates .bookCredit a{color:inherit;font-size:inherit;text-underline-offset:3px}
 
 /* Keep the original photograph and reading controls together on narrow screens. */
 @media screen and (max-width:760px){
@@ -1893,7 +1887,7 @@ body{overflow-x:clip}
 #course #inkForms button{position:relative;display:grid;justify-items:center;align-content:start;min-width:0;gap:2px;padding:4px 1px 7px;background:#fbfaf6;border:0;border-radius:2px;color:#203e52;font-size:13px;line-height:1.45;word-break:keep-all}
 #inkForms canvas{width:clamp(52px,14vw,82px);max-width:98%;height:auto;pointer-events:none}
 #course #inkForms button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #106166;background:#eaf5f1;color:#07595b}
-#course .studyKit small a{color:#1b5960;font-size:12px;text-underline-offset:3px;text-decoration:underline}
+#course .studyKit small{color:#365d72;font-size:12px}
 @media(hover:hover){#course #inkForms button:hover{background:#eef5f3}}
 @media(max-width:410px){#course #inkForms button{font-size:12px}#course .cardPalette .gallery button{font-size:12px}}
 
@@ -2021,11 +2015,11 @@ body{overflow-x:clip}
  }
  #course #piece .yearRail button:is(:hover,:focus-visible){background:#f1f5f5}
  #course #piece .yearRail button[aria-expanded=true]{box-shadow:inset 3px 0 var(--leaf);background:#e6f3f1;color:#074f54}
- #course #piece .yearRail button[aria-pressed=true]:not([aria-expanded=true]){color:var(--leaf);background:#f1f7f5}
+ #course #piece .yearStudio:not(.toolOpen) .yearRail button[aria-pressed=true]{color:var(--leaf);background:#f1f7f5}
  #course #piece .yearRail button:focus-visible{outline-offset:-4px}
  #course .yearPanelHead svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
  #course .yearPanel{grid-area:settings;border-left:1px solid var(--edge);display:flex;min-width:0;flex-direction:column;min-height:0}
- #course .yearPanelHead{display:flex;align-items:center;justify-content:space-between;padding:2px 5px 2px 17px;border-bottom:1px solid var(--edge)}
+ #course .yearPanelHead{display:flex;align-items:center;justify-content:space-between;padding:2px 5px 2px 16px;border-bottom:1px solid var(--edge)}
  #course .yearPanelHead strong{font-size:16px;line-height:1.4}
  #course .yearPanelHead button{display:grid;place-items:center;background:none;color:#31556a;width:40px;min-height:40px;padding:0}
  #course .yearPanelBody{overflow:auto;overscroll-behavior:contain;min-height:0;padding:14px 16px 22px;scroll-padding-block:8px}
@@ -2072,7 +2066,11 @@ body{overflow-x:clip}
  #course #piece .yearRail button{flex:1;min-height:48px}
  #course #piece .yearRail button[aria-expanded=true]{box-shadow:inset 0 3px var(--leaf)}
  #course #piece .yearPanel{border:0;border-top:1px solid var(--edge)}
+ #course #piece .yearPanelHead{padding-left:12px}
  #course #piece .yearPanelBody{padding:10px 12px 18px}
+ #course #piece .yearPanelBody #layers{margin-top:0}
+ #course #piece .yearPanelBody .artActions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #course #piece .yearPanelBody .artActions button{padding-inline:2px}
  #course #piece .yearPanelBody .calendarPalette .seasonsArt{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media screen and (max-width:369px){
@@ -3933,7 +3931,6 @@ body{overflow-x:clip}
 #giftPrelude .giftStage.almanac{--sky:#95684c;--ground:#82593d}
 #giftPrelude .giftStage:is(.thank,.copy,.aunt){--sky:#ab785a;--ground:#9a5a38}
 #giftPrelude .giftStage.paint.lower{--sky:#acd7ee;--ground:#9aafbb}
-#giftPrelude .storyCredit a{color:inherit;text-underline-offset:.2em}
 
 #lunarStory .dongjiExtra{border-top:1px solid #d6dfdb;min-width:0;container-type:inline-size}
 #lunarStory .dongjiExtra summary{cursor:pointer;font-size:.94em;line-height:1.5;font-weight:650;color:#165d63;min-height:44px;padding:.65em 0 .45em}
@@ -3996,8 +3993,7 @@ body{overflow-x:clip}
   animation:storyInvitation 3.8s ease-in-out forwards;animation-play-state:running!important
  }
  @keyframes storyInvitation{
-  0%,34%,67%,81%{opacity:1}
-  17%,51%{opacity:.48}
+  0%,82%{opacity:1}
   0%,99%{pointer-events:auto}
   100%{opacity:0;pointer-events:none}
  }
@@ -4080,7 +4076,7 @@ body{overflow-x:clip}
 }
 #recordLeaf .periodReading h3{font:inherit;font-weight:700;margin:1em 0 0;color:inherit}
 #recordLeaf .periodReading p{margin:.45em 0 .35em}
-#recordLeaf .periodReading a.paperSource{font-size:.8em}
+#recordLeaf .periodReading .paperSource{font-size:.8em}
 #artifact::backdrop{background:#0a1d37}
 
 #recordLeaf .periodReading summary{line-height:1.6;min-height:44px;padding:.45em 0}
@@ -4151,8 +4147,8 @@ body{overflow-x:clip}
 #periodIntro #enterPeriod.chooseGift{background:#ffdc9a;color:#102c42;padding-inline:1.1em}
 #periodIntro .reviewActions button:hover{background-color:#ffffff14}
 @media(prefers-reduced-motion:no-preference){
- .reviewRail::after{transition:width .5s ease-in-out}
- .reviewRail i{transition:box-shadow .4s,background-color .4s}
+ .reviewRail::after{transition:width .22s ease-out}
+ .reviewRail i{transition:box-shadow .22s,background-color .22s}
 }
 @media(max-width:850px) and (min-height:561px),(max-aspect-ratio:5/6){
  .periodLayout{width:min(88%,570px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr 1fr auto;gap:clamp(12px,2.4dvh,28px);
@@ -4306,7 +4302,7 @@ body{overflow-x:clip}
  border-inline-start:3px solid #56877e;padding:.25em .8em;margin:.65em 0
 }
 .motifNote b{color:#085c5a;display:block;font-weight:720}
-.motifNote a{display:inline-block;color:#365d72;text-underline-offset:.21em;font-size:.91em}
+.motifNote small{display:inline-block;color:#526b7c;font-size:.85em}
 #s1 #motifMeaning{min-height:0}
 
 /* Hold the next caption until its illustration is visible. Leave the playback controls accessible. */
@@ -4323,7 +4319,7 @@ body{overflow-x:clip}
 #giftPrelude[open] .presents figure{animation:none}
 #narration .filmLine,.giftWords .filmLine,#recordLeaf .sourceCopy p{white-space:pre-line}
 #welcome.opening #narration p{word-break:keep-all;line-height:1.48}
-#welcome.opening:has(#repeatScene:not([hidden])) #storyWhen{max-width:calc(100% - 2 * var(--inset) - 180px)}
+#welcome.opening:has(#repeatScene:not([hidden])) #storyWhen{max-width:calc(100% - 2 * var(--inset) - var(--replay-room,180px))}
 #welcome.opening #repeatScene[hidden],#welcome:not(.opening) #repeatScene{display:none}
 @media(max-width:430px){
  #welcome.opening:has(#repeatScene:not([hidden])) #storyWhen span{flex-wrap:wrap;align-content:center;gap:0 .6em;line-height:1.35}
@@ -4371,17 +4367,41 @@ body{overflow-x:clip}
   padding:0 2px calc(52px + env(safe-area-inset-bottom));justify-content:center;text-align:center
  }
 }
-/* Keep the words close to a wide illustration on tall phones.
-   The bottom of the deepest drawing reaches 50dvh + 36.5vw. */
+
+/* On tall screens keep the heading, drawing and words together. No empty
+   bands of scene colour, cropped hands or captions on top of a picture. */
 @media(max-aspect-ratio:2/3) and (min-height:630px){
- #welcome.opening:has(.running[data-film]) .vista::after,
- #giftPrelude[open] .giftStage:not(.note,.basket)::after{
-  background:linear-gradient(#031427c4,transparent 22%),
-   linear-gradient(transparent calc(50dvh + 25vw),#071d36db calc(50dvh + 39vw),#081e36 90%)
+ #welcome.opening:not([data-scene=hamlet]),#giftPrelude[open]:has(.giftStage){
+  --mid:43dvh;--half:33.2vw;--replay-room:0px
  }
- #welcome.opening:has(.running[data-film]) #narration,
+ #welcome.opening .eveShot[data-film]:not(.hamlet),
+ #giftPrelude[open] .giftStage:not(.note,.basket){
+  background:var(--film-bg)
+ }
+ #welcome.opening:not([data-scene=hamlet]) .vista::after,
+ #giftPrelude[open] .giftStage:not(.note,.basket)::after{background:none}
+ #welcome.opening .eveShot[data-film]:not(.hamlet) .filmFrame,
+ #giftPrelude[open] .giftStage:not(.note,.basket) .giftPlate{
+  top:var(--mid);width:100%;mask-image:none
+ }
+ #welcome.opening:not([data-scene=hamlet]):has(.running[data-film]) #storyWhen,
+ #giftPrelude[open]:has(.giftStage) p#storyTag{
+  top:calc(var(--mid) - var(--half) - 64px);
+  left:var(--inset);width:calc(100% - 2 * var(--inset));max-width:none;
+  justify-content:center;text-align:center;font-size:16px
+ }
+ #welcome.opening:has(.running[data-film]) #storyWhen span{
+  display:flex;align-items:center;justify-content:center;gap:.6em;
+  font-size:clamp(16px,4.5vw,21px);color:#f5f8ff
+ }
+ #welcome.opening:has(.running) #storyWhen span.calendarDate{
+  background:none;box-shadow:none;padding:0;text-align:center
+ }
+ #welcome.opening:has(.running) #storyWhen span.calendarDate small{color:#c3d6ea;font-size:.94em}
+ #welcome.opening:has(.running) #storyWhen span.calendarDate strong{color:#ffdc9a}
+ #welcome.opening:not([data-scene=hamlet]):has(.running[data-film]) #narration,
  #giftPrelude[open]:has(.giftStage:not(.note,.basket,.leavingPage)) .giftWords{
-  top:min(calc(50dvh + 38vw + 2dvh),100dvh - 188px - env(safe-area-inset-bottom));
+  top:calc(var(--mid) + var(--half) + 20px);
   bottom:auto;min-height:0;justify-content:flex-start;padding:0 3px;gap:.75em
  }
  #welcome.opening:has(.running[data-film]) :is(#readBack,#readAhead):not([hidden]),
@@ -4432,6 +4452,7 @@ body{overflow-x:clip}
  transform:none;opacity:1;z-index:2;overflow:hidden
 }
 #welcome.opening .vista:has(.outgoing)>.snow:not([hidden]){z-index:1}
+#welcome.opening .vista>.snow canvas{mask-image:linear-gradient(transparent,#000 18%,#000 62%,transparent 85%)}
 #welcome .vista>.snow canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
 #welcome.opening #storyWhen span.calendarDate{
  position:relative;display:flex;align-items:center;gap:.6em;isolation:isolate;
@@ -4441,20 +4462,6 @@ body{overflow-x:clip}
 #welcome.opening #storyWhen span.calendarDate small{color:#425e76}
 #welcome.opening #storyWhen span.calendarDate::before{display:none}
 #welcome.opening #storyWhen span.calendarDate strong{color:#933921}
-@media(prefers-reduced-motion:no-preference){
- #welcome.opening #storyWhen span.calendarDate::after{
-  content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;color:#92402a;width:auto;height:auto;
-  background:linear-gradient(#e9ddc5,#fbf7ec 32%,#f4edda);
-  transform-origin:center top;border-radius:0;
-  animation:calendarLift 1.85s cubic-bezier(.4,.06,.26,1) both
- }
- #welcome.opening:has(.outgoing,.leaving) #storyWhen span.calendarDate::after,
- #welcome.frozen #storyWhen span.calendarDate::after{animation-play-state:paused}
- @keyframes calendarLift{
-  0%{transform:perspective(330px) rotateX(4deg)}
-  100%{transform:perspective(330px) rotateX(91deg);visibility:hidden}
- }
-}
 @media(max-width:480px){
  #welcome.opening #storyWhen span{font-size:14px;flex-wrap:wrap;gap:0 .5em;line-height:1.3}
  #welcome.opening #storyWhen span::before{display:none}
@@ -4495,7 +4502,7 @@ body{overflow-x:clip}
 #giftPrelude[open] .giftPoster .posterText{gap:clamp(8px,1.5dvh,22px)}
 @media(prefers-reduced-motion:no-preference){
  #giftPrelude[open].giftBreak .giftPoster #nextGift:not(:hover,:focus-visible){animation:coverHint 7s ease-in-out 1.8s both}
- @keyframes coverHint{0%,50%{opacity:1}25%{opacity:.54}80%,100%{opacity:0}}
+ @keyframes coverHint{0%,64%{opacity:1}80%,100%{opacity:0}}
 }
 @media(max-aspect-ratio:6/5){
  #giftPrelude[open] .giftPoster .posterScene{
@@ -4537,16 +4544,11 @@ details[open]>summary{ text-decoration-thickness:2px }
 #welcome #qrToggle:hover,#welcome #qrToggle[aria-expanded=true]{background:white;color:#075d61}
 #classCode{
  position:absolute;top:calc(100% + 8px);left:0;
- width:min(430px,calc(92vw - env(safe-area-inset-left) - env(safe-area-inset-right)),calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+ width:min(430px,calc(92vw - env(safe-area-inset-left) - env(safe-area-inset-right)),calc(100dvh - 98px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
  border-radius:12px;background:white;box-shadow:0 8px 32px #061c3940
-}
-#classCode a{
- display:block;color:#143557;text-align:center;text-decoration:none;
- font-size:16px;font-weight:650;line-height:24px;padding-bottom:16px
 }
 #classCode img{display:block;width:100%;height:auto;border-radius:12px;image-rendering:pixelated}
 @media(max-height:370px){
- #classCode a{font-size:0;line-height:0;padding-bottom:0}
  #classCode{width:min(78vw,calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 }
 </style><!-- Three.js is distributed under the MIT License. Copyright 2010-2023 Three.js Authors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to inclusion of this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE. -->
@@ -4788,17 +4790,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  <audio class="seasonSong" loop preload="none" src="brush.mp3"></audio>
  <audio class="seasonSong" loop preload="none" src="greeting.mp3"></audio>
  <div id="classAccess" hidden>
-  <button id="qrToggle" type="button" aria-label="수업 접속 QR 코드" title="수업 접속 QR 코드" aria-controls="classCode" aria-expanded="false">
+  <button id="qrToggle" type="button" aria-label="수업 접속 QR 코드" aria-controls="classCode" aria-expanded="false">
    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
     <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM13 15h3v-2m3 0v3h3m-9 5v-3h4v4m2-2h3"/>
     <path fill="currentColor" stroke="none" d="M5.5 5.5h2v2h-2zm11 0h2v2h-2zm-11 11h2v2h-2z"/>
    </svg>
   </button>
   <div id="classCode" hidden>
-   <a href="https://ofjrobj.github.io/bokjumeoni/#story" target="_blank" rel="noopener">
-    <img alt="새해의 복을 전하다 수업 첫 화면 QR 코드" width="516" height="516" src="data:image/png;base64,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">
-    휴대폰으로 수업 열기
-   </a>
+   <img alt="새해의 복을 전하다 수업 첫 화면 QR 코드" width="516" height="516" src="data:image/png;base64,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">
   </div>
  </div>
  <div class="eveControls" role="group" aria-label="이야기 재생">
@@ -4871,7 +4870,7 @@ document.addEventListener('click',window.openingClick);
    <p id="lunarCaption" aria-live="polite" aria-atomic="true"></p>
    <button type="button" id="lunarPage">책력 덮기</button>
    <button type="button" id="lunarCompare" hidden>2027년 두 새해 보기</button>
-   <a id="lunarSource" target="_blank" rel="noopener"></a>
+   <small id="lunarSource"></small>
   </div>
  </section>
 </template>
@@ -4937,7 +4936,7 @@ document.addEventListener('click',window.openingClick);
   <figure hidden id="relic-sewing" class="trace">
    <button class="specimen" aria-label="까치두루마기 전체 확대" aria-haspopup="dialog"><img src="pictures/fest-gg79.jpg" alt="연두색 바탕에 남색 고름을 달고 일곱 색 천을 이어 소매를 만든 왕자의 까치두루마기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg></button>
    <figcaption><h2>설날에는 어떤 옷을 입었을까요?</h2><p>설날에 새로 장만해 입는 옷을 설빔이라고 해요. 사진은 20세기 왕자의 까치두루마기예요. 소매에 여러 빛깔의 천을 이어 붙였네요.</p>
-    <small><a href="https://www.gogung.go.kr/" target="_blank" rel="noopener">국립고궁박물관 소장</a> · <a href="https://www.gogung.go.kr/gogung/pgm/psgudMng/view.do?menuNo=800065&amp;psgudSn=364966" target="_blank" rel="noopener">까치두루마기 · 궁중79</a><br>20세기 · 공공누리 제1유형</small>
+    <small>국립고궁박물관 소장 · <a href="https://www.gogung.go.kr/gogung/pgm/psgudMng/view.do?menuNo=800065&amp;psgudSn=364966" target="_blank" rel="noopener">까치두루마기 · 궁중79</a><br>20세기 · 공공누리 제1유형</small>
    </figcaption>
   </figure>
   <figure hidden id="relic-cakes" class="trace">
@@ -5077,7 +5076,7 @@ document.addEventListener('click',window.openingClick);
  <button id="closeStudy" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
  <figure>
   <button type="button" id="studyZoom" aria-haspopup="dialog" aria-label="유물 사진 확대"><img id="studyPhoto" alt=""><span>사진 확대</span></button>
-  <figcaption><a class="museum" href="https://www.gogung.go.kr/" target="_blank" rel="noopener">국립고궁박물관 소장</a> · 공공누리 제1유형</figcaption>
+  <figcaption>국립고궁박물관 소장 · 공공누리 제1유형</figcaption>
  </figure>
  <div id="studyText">
   <div id="colorGallery" hidden><h3></h3><div id="colorObjects" role="group" aria-label="비교할 유물 고르기"></div></div>
@@ -5296,7 +5295,7 @@ const motifNote=(()=>{
   const url=({덩굴:'https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?menuNo=200058&did=76222'})[name]||references[ref]||(bag&&motifInfo[name]?'https://www.culture.go.kr/portal/cltKnw/usePtt/view.do?menuNo=200058&did='+motifInfo[name][1]:'');
   const source=!url?'':url.includes('museum.go.kr')?'국립중앙박물관':url.includes('culture.go.kr')?'문화포털':url.includes('nfm.go.kr')?'국립민속박물관':'한국민족문화대백과사전';
   return '<span class="motifNote"><b>'+(scenery[key]?'그림 속 ':'')+name+(title===name?'':' · '+title)+'</b> '+words+
-   (url?' <a href="'+url+'" target="_blank" rel="noopener" aria-label="'+name+' 자료 새 창으로 보기 · '+source+'">'+source+' ↗</a>':'')+'</span>'
+   (source?' <small>'+source+'</small>':'')+'</span>'
  }
 })();
 
@@ -5336,11 +5335,12 @@ function initWinter(){
    enter.unobserve(target);
    target.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:590,easing:'cubic-bezier(.2,.65,.25,1)'})
   }),{threshold:.08});
-  document.querySelectorAll('.relic>*,.gameStage').forEach(e=>enter.observe(e))
+  document.querySelectorAll('.relic>*').forEach(e=>enter.observe(e))
  }
  
  document.querySelectorAll('.snow').forEach(el=>{
-  for(let j=0;j<38;j++){
+  const flakes=el.closest('#night')?10:24;
+  for(let j=0;j<flakes;j++){
    let f=document.createElement('i');f.style.left=Math.random()*100+'%';f.style.setProperty('--w',2+Math.random()*4+'px');f.style.animationDuration=(8+Math.random()*12)+'s';f.style.animationDelay=-20*Math.random()+'s';el.appendChild(f)
   }
  });
@@ -5359,9 +5359,13 @@ function study(src,title,body,question,id,number,group=null){
   extra.hidden=!item.more;extra.open=false;extra.querySelector('p').textContent=item.more||'';
   const source=item.source||collectionURL(item.id),credit=item.credit||'국립고궁박물관 소장';
   $('studyPhoto').dataset.credit=credit;
-  const caption=dialog.querySelector('figcaption'),link=caption.querySelector('a');
-  link.href=item.imageLink||source;link.textContent=credit;
-  caption.replaceChildren(link,' · '+(item.license||'공공누리 제1유형'));
+  const caption=dialog.querySelector('figcaption');
+  // Only a separate photo credit needs a link beside the collection record.
+  const author=item.imageLink ? document.createElement('a') : document.createTextNode(credit);
+  if(item.imageLink){
+   author.href=item.imageLink;author.target='_blank';author.rel='noopener';author.textContent=credit
+  }
+  caption.replaceChildren(author,' · '+(item.license||'공공누리 제1유형'));
   $('collection').href=source;$('collection').textContent=item.sourceLabel||'소장 기록　'+item.number;
   [...rail.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
   dialog.scrollTop=0
@@ -6332,8 +6336,39 @@ function grainPicture(n){
  const i=items.indexOf(n);
  return '<span aria-hidden="true" class="grainInk" style="background-position:'+(i%3*50)+'% '+Math.floor(i/3)*50+'%"></span>'
 }
-function flyGrain(n,button){if(reduced())return;let from=button.getBoundingClientRect(),to=c.getBoundingClientRect(),chip=document.createElement('div');chip.className='grain-flight';chip.innerHTML=grainPicture(n);document.body.appendChild(chip);let x0=from.left+from.width/2,y0=from.top+from.height/2,x1=to.left+to.width/2,y1=to.top+to.height*.31;let animation=chip.animate([{transform:`translate(${x0-24}px,${y0-24}px) scale(.8)`,opacity:1},{transform:`translate(${(x0+x1)/2-24}px,${Math.min(y0,y1)-90}px) scale(1.05)`,opacity:1,offset:.5},{transform:`translate(${x1-24}px,${y1-24}px) scale(.25)`,opacity:0}],{duration:850,easing:'ease-in-out'});animation.onfinish=()=>chip.remove()}
-items.forEach(n=>{let b=document.createElement('button');b.className='grain-card';b.innerHTML=grainPicture(n)+'<span>'+n+'</span>';b.setAttribute('aria-pressed','false');b.onclick=()=>{let adding=!selected.includes(n);adding?selected.push(n):selected=selected.filter(z=>z!==n);b.classList.toggle('sel',adding);b.setAttribute('aria-pressed',adding);grainStory();if(adding)flyGrain(n,b)};$('items').appendChild(b)});
+let grainFlight;
+function stopGrain(){
+ if(!grainFlight)return;
+ grainFlight.cancel();grainFlight.effect.target.remove();grainFlight=null
+}
+function flyGrain(button){
+ if(reduced())return;
+ const grain=button.querySelector('.grainInk'),from=grain.getBoundingClientRect(),to=c.getBoundingClientRect();
+ const preview=c.closest('.pouchPreview'),origin=preview.getBoundingClientRect();
+ const chip=grain.cloneNode();
+ chip.classList.add('grain-flight');preview.append(chip);
+ const x0=from.left+from.width/2,y0=from.top+from.height/2;
+ const x1=to.left+to.width/2,rim=to.top+to.height*.14;
+ const at=(x,y,k)=>'translate('+(x-origin.left-24)+'px,'+(y-origin.top-24)+'px) scale('+k+')';
+ // Reach the open rim before disappearing into the pouch.
+ grainFlight=chip.animate([
+  {transform:at(x0,y0,from.width/48),opacity:1},
+  {transform:at(x1,Math.max(origin.top+15,rim-26),.65),opacity:1,offset:.75},
+  {transform:at(x1,rim+to.height*.06,.22),opacity:0}
+ ],{duration:560,easing:'ease-in-out'});
+ grainFlight.onfinish=()=>{chip.remove();if(grainFlight?.effect.target===chip)grainFlight=null}
+}
+items.forEach(n=>{
+ const b=document.createElement('button');b.className='grain-card';
+ b.innerHTML=grainPicture(n)+'<span>'+n+'</span>';b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{
+  const adding=!selected.includes(n);
+  adding?selected.push(n):selected=selected.filter(z=>z!==n);
+  b.classList.toggle('sel',adding);b.setAttribute('aria-pressed',adding);
+  stopGrain();grainStory();if(adding)flyGrain(b)
+ };
+ $('items').appendChild(b)
+});
 // Keep the real inputs and drawing surface mounted when switching tools.
 // Their event handlers, selection, undo and export all share the same state.
 const pouchSteps=[
@@ -6381,6 +6416,7 @@ function showPouchDock(){
  });
  (single?head:rail).append(foldButton);
  function open(key){
+  stopGrain();
   const focused=single&&document.activeElement===tabs[0].button;
   pouchTabs[stage]=key;dock.hidden=!key;
   rail.hidden=single&&!!key;foldButton.hidden=!key;
@@ -6420,7 +6456,7 @@ function applyColor(value,choice=null){
  const autoInk=!marks.length&&!pattern&&$('ink').value===threadColor();
  setBase(value,choice);
  if(autoInk)$('ink').value=threadColor();
- draw();c.classList.remove('painted');void c.offsetWidth;c.classList.add('painted')
+ draw()
 }
 $('white').onclick=()=>applyColor(earShape?'#173775':'#9a273a');
 $('name').oninput=()=>{$('status').textContent='';$('name').removeAttribute('aria-invalid')};
@@ -6471,8 +6507,39 @@ const rounds=[
 ];
 let deck=rounds.slice(),index=0,locked=false,wins=[],stash=null;
 const iconOf=n=>tint(n,'#123c78')?.toDataURL()||buttons[n].querySelector('img').src;
+// Keep quiz examples separate from the student's work.
+const quizBags=new Map();
 function createCatcher(){
- let prevFill=fill;fill='#458ebb';draw();$('little').getContext('2d').drawImage(c,0,0,640,496);fill=prevFill;if(!$('activity').hidden)draw()
+ const previous={earShape,fill};
+ for(const ears of [true,false]){
+  const sample=sheet(640,496);
+  earShape=ears;fill=ears?'#173775':'#9a273a';draw();
+  sample.getContext('2d').drawImage(c,0,0,640,496);
+  quizBags.set(ears,sample)
+ }
+ earShape=previous.earShape;fill=previous.fill;
+ if(!$('activity').hidden)draw()
+}
+const wonPair=$('won').cloneNode();
+wonPair.removeAttribute('id');wonPair.className='wonPair';$('won').after(wonPair);
+function showQuizBag(name){
+ const ears=name!=='학',little=$('little'),t=little.getContext('2d');
+ t.clearRect(0,0,little.width,little.height);
+ t.drawImage(quizBags.get(ears),0,0);
+ little.setAttribute('aria-label',ears?'귀주머니':'두루주머니');
+ wonPair.hidden=true
+}
+function showQuizStamps(name,src){
+ const spots=pouchLayouts[name!=='학'][name][1];
+ return spots.map(([x,y,size,flip])=>{
+  const img=flip?wonPair:$('won');
+  img.src=src;img.alt=flip?'':name;img.hidden=false;
+  Object.assign(img.style,{
+   left:(x-size/2)/8+'%',top:(y-size/2)/6.2+'%',
+   width:size/8+'%',height:size/6.2+'%'
+  });
+  return img
+ })
 }
 function glow(el,frames,time){if(!reduced())return el.animate(frames,{duration:time,easing:'ease-in-out'})}
 function score(){
@@ -6487,13 +6554,13 @@ function score(){
 }
 function gameRound(){
  $('howTo').style.visibility=index?'hidden':'visible';locked=false;$('advance').hidden=true;$('won').hidden=true;$('replay').hidden=true;$('night').classList.remove('cleared');score();
- const [name,question]=deck[index];$('mission').textContent=question;
+ const [name,question]=deck[index];showQuizBag(name);$('mission').textContent=question;
  $('hint').textContent='';$('choices').replaceChildren();
  const distractors=name==='학'?['구름','박쥐']:mixed(Object.keys(observedPrints).filter(n=>n!==name)).slice(0,2);
- mixed([name,...distractors]).forEach((n,j)=>{
+ mixed([name,...distractors]).forEach(n=>{
   const b=document.createElement('button');b.className='orb';b.dataset.n=n;
   b.innerHTML='<span><img draggable="false" alt=""></span>'+n;
-  b.querySelector('img').src=iconOf(n);b.style.setProperty('--lag',-1.25*j+'s');
+  b.querySelector('img').src=iconOf(n);
   b.onclick=()=>tryMotif(b);
   b.onpointerdown=e=>{
    if(locked||!e.isPrimary||e.button!==0)return;
@@ -6519,14 +6586,6 @@ function gameRound(){
   $('choices').appendChild(b)
  })
 }
-function starburst(){
- if(reduced())return;
- for(let j=0;j<18;j++){
-  let s=document.createElement('i');s.className='spark';$('catcher').appendChild(s);
-  let theta=j*2*Math.PI/18,dx=Math.cos(theta)*110,dy=Math.sin(theta)*90;
-  let a=s.animate([{opacity:1,transform:'translate(0,0)'},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.3)'}],{duration:650,easing:'ease-out'});a.onfinish=()=>s.remove()
- }
-}
 async function tryMotif(b){
  if(locked||b.disabled)return;
  $('howTo').style.visibility='hidden';
@@ -6535,22 +6594,30 @@ async function tryMotif(b){
   $('hint').textContent=clue;
   glow(b.querySelector('span'),[-7,6,-4,0].map(x=>({transform:'translateX('+x+'px)'})),320);b.disabled=true;return
  }
- locked=true;wins.push(n);$('hint').textContent=why;
- const src=b.querySelector('img'),r=src.getBoundingClientRect(),dest=$('catcher').getBoundingClientRect();
- if(!reduced()){
-  let flight=src.cloneNode();flight.className='airborne';Object.assign(flight.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
-  document.body.appendChild(flight);
-  const dx=dest.left+dest.width/2-r.left-r.width/2,dy=dest.top+dest.height*.26-r.top-r.height/2;
-  let a=flight.animate([{transform:'none'},{transform:'translate('+dx*.6+'px,'+(dy*.25-24)+'px) scale(1.16) rotate(10deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.12)',opacity:.15}],{duration:580,easing:'ease-in-out'});
-  await a.finished.catch(()=>{});flight.remove()
- }
- $('won').src=src.src;$('won').alt=n;$('won').hidden=false;starburst();score();
- glow($('catcher'),[{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],340);
+ locked=true;
+ const src=b.querySelector('img'),from=src.getBoundingClientRect();
  [...$('choices').children].forEach(el=>{el.disabled=true;el.classList.toggle('right',el===b)});
+ $('hint').textContent='';
+ const stamps=showQuizStamps(n,src.src);
+ // Use the same mirrored pairs and positions as the stamp tool.
+ if(!reduced()&&from.width)await Promise.all(stamps.map(won=>{
+  const to=won.getBoundingClientRect();
+  if(!to.width)return;
+  const dx=from.left+from.width/2-to.left-to.width/2,dy=from.top+from.height/2-to.top-to.height/2;
+  const scale=Math.min(from.width,from.height)/Math.min(to.width,to.height);
+  const mirror=won===wonPair?' scaleX(-1)':'';
+  const move=won.animate([
+   {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'+mirror},
+   {transform:'translate(0px,0px) scale(1)'+mirror}
+  ],{duration:stash?.moved?200:380,easing:'cubic-bezier(.3,0,.22,1)'});
+  return move.finished.catch(()=>{})
+ }));
+ wins.push(n);score();$('hint').textContent=why;
  $('advance').hidden=false;$('advance').setAttribute('aria-label',wins.length===deck.length?'모은 문양 보기':'다음 문제');if($('night').getClientRects().length)$('advance').focus({preventScroll:true})
 }
 function chooseReward(n){
- $('won').src=iconOf(n);$('won').alt=n;$('won').hidden=false;
+ showQuizBag(n);
+ showQuizStamps(n,iconOf(n));
  $('hint').textContent=rounds.find(t=>t[0]===n)[3];
  if(!visited){
   earShape=n!=='학';setBase(earShape?'#173775':'#9a273a');motif=n;
@@ -6566,13 +6633,13 @@ $('advance').onclick=()=>{
  $('choices').replaceChildren();
  $('mission').textContent='어떤 무늬로 마음을 전할까요?';
  for(const name of wins){
-  let button=document.createElement('button');button.dataset.n=name;button.className='reward';button.innerHTML='<img alt="" src="'+iconOf(name)+'">'+name;button.onclick=()=>chooseReward(name);$('choices').append(button)
+  let button=document.createElement('button');button.dataset.n=name;button.className='reward';button.setAttribute('aria-pressed','false');button.innerHTML='<img alt="" src="'+iconOf(name)+'">'+name;button.onclick=()=>chooseReward(name);$('choices').append(button)
  }
  $('hint').textContent=marks.length||pattern?'':'무늬를 고르면 그 무늬로 꾸밀 수 있어요.';
- $('mission').focus({preventScroll:true});starburst()
+ $('won').hidden=true;showQuizBag(earShape?'수 글자':'학');
+ $('mission').focus({preventScroll:true})
 };
 $('replay').onclick=()=>{wins=[];index=0;deck=mixed(rounds);gameRound();$('mission').focus({preventScroll:true})};
-for(let row of ['motifs','items','fiveColors'])Array.from($(row).children).forEach((b,i)=>b.style.setProperty('--arrival',i*28+'ms'));
 initWinter();
 function launchGame(){createCatcher();gameRound()}
 if(Object.keys(motifData).every(n=>masks[n]))launchGame();else window.addEventListener('load',launchGame,{once:true});
@@ -7107,7 +7174,6 @@ function showLunarStory(page){
   compare.hidden=false;
   compare.textContent=modern?'옛 책력 보기':'2027년 양력 설과 음력 설 보기';
   ref.hidden=book;
-  ref.href=almanacUrl;
   ref.textContent='한국천문연구원 2027년 달력자료';
   caption.hidden=!modern;
   caption.textContent=modern?'2027년 설날은 양력 2월 7일 일요일이에요.':'';
@@ -7324,7 +7390,7 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
  }[key];
  let note=more?'<details><summary>'+more[0]+'</summary><p>'+sentenceLines(more[1])+'</p>'+(more[2]?link(more[2],more[3]):'')+'</details>':'';
  const readings=periodReadings.filter(item=>item.key===key);
- const reading=item=>'<p>'+safe(sentenceLines(item.body))+'</p>'+link(item.url,item.source);
+ const reading=item=>'<p>'+safe(sentenceLines(item.body))+'</p>'+link(null,item.source);
  if(readings.length){
   const grouped=readings.length>1;
   const label=grouped?'대보름에는 또 무엇을 했을까요?':readings[0].title;
@@ -7343,7 +7409,7 @@ function drawWinterGuide(page,key,{title,source,quote,words,url,gloss}){
   note+='<details class="oldSource"><summary>'+name+' 원문 사진 보기</summary>'+
    specimen(leafPhotos[scan[0]],topic,name+' · 1911년판 · '+scan[0]+'면','https://commons.wikimedia.org/wiki/File:CNTS-00047987514_東國歲時記.pdf?page='+scan[0],null,codes)+'</details>'
  }else if(quote)note+='<details class="oldSource"><summary>옛 노랫말 보기</summary><blockquote>'+quote+'</blockquote>'+(gloss?'<p>'+sentenceLines(gloss)+'</p>':'')+link(url,source)+'</details>';
- else note+='<div class="detailSource">'+link(url,source)+'</div>';
+ else note+='<div class="detailSource">'+link(null,source)+'</div>';
  const visual=key==='dumplings'?'':photo?specimen(...photo):winterDetail(key);
  const observe={
   pounding:'아래에서 떡을 받치는 두꺼운 나무판을 안반이라고 해요. ',
@@ -7469,6 +7535,89 @@ const filmPreviews={
  "purse2": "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"
 }
 ;
+const captionStills={
+ "court": {
+  "turn": 22,
+  "first": "pictures/pose-court-1.jpg",
+  "second": "pictures/pose-court-2.jpg"
+ },
+ "market": {
+  "turn": 180,
+  "first": null,
+  "second": "pictures/pose-market-2.jpg"
+ },
+ "lane": {
+  "turn": 191,
+  "first": null,
+  "second": "pictures/pose-lane-2.jpg"
+ },
+ "narye": {
+  "turn": 32,
+  "first": "pictures/pose-narye-1.jpg",
+  "second": "pictures/pose-narye-2.jpg"
+ },
+ "prank": {
+  "turn": 85,
+  "first": "pictures/pose-prank-1.jpg",
+  "second": "pictures/pose-prank-2.jpg"
+ },
+ "sunrise": {
+  "turn": 52,
+  "first": "pictures/pose-sunrise-1.jpg",
+  "second": null
+ },
+ "fullmoon": {
+  "turn": 98,
+  "first": "pictures/pose-fullmoon-1.jpg",
+  "second": null
+ },
+ "copy": {
+  "turn": 25,
+  "first": "pictures/pose-copy-1.jpg",
+  "second": null
+ },
+ "paint2": {
+  "turn": 24,
+  "first": "pictures/pose-paint2-1.jpg",
+  "second": null
+ },
+ "windowart": {
+  "turn": 76,
+  "first": "pictures/pose-windowart-1.jpg",
+  "second": "pictures/pose-windowart-2.jpg"
+ },
+ "aunt": {
+  "turn": 70,
+  "first": "pictures/pose-aunt-1.jpg",
+  "second": null
+ },
+ "book1": {
+  "turn": 34,
+  "first": "pictures/pose-book1-1.jpg",
+  "second": "pictures/pose-book1-2.jpg"
+ },
+ "book2": {
+  "turn": 48,
+  "first": "pictures/pose-book2-1.jpg",
+  "second": null
+ },
+ "leaves": {
+  "turn": 16,
+  "first": "pictures/pose-leaves-1.jpg",
+  "second": null
+ },
+ "purse1": {
+  "turn": 103,
+  "first": null,
+  "second": "pictures/pose-purse1-2.jpg"
+ },
+ "thank": {
+  "turn": 81,
+  "first": "pictures/pose-thank-1.jpg",
+  "second": "pictures/pose-thank-2.jpg"
+ }
+}
+;
 // Display complete illustrated frames directly. Only the lookup targets move on top.
 const winterFilms={
  court:['pictures/frame-court.mp4','pictures/frame-court.jpg'],
@@ -7558,8 +7707,10 @@ const cueMarks={
  yearpath:[[0,54,65]],
 };
 let playingScene=null;
-function insertFilm(holder,key){
- const [src,poster]=winterFilms[key];
+function insertFilm(holder,key,start=0){
+ const [src,poster]=winterFilms[key],cue=captionStills[key];
+ let segmentStart=start/cueHz;
+ const stillForLine=()=>cue?.[segmentStart?'second':'first']||poster;
  const video=document.createElement('video');
  video.className='paintedFilm';video.setAttribute('aria-hidden','true');
  video.playsInline=true;video.muted=true;video.defaultMuted=true;
@@ -7567,12 +7718,13 @@ function insertFilm(holder,key){
  video.setAttribute('muted','');
  // The small first frame travels with the page. Keep poster reserved for
  // reduced motion and playback failures, since it also controls the caption clock.
- if(filmPreviews[key]){
+ if(start){
+  video.style.background='center / contain no-repeat url("'+stillForLine()+'")';
+  video.addEventListener('seeked',()=>video.style.removeProperty('background'),{once:true})
+ }else if(filmPreviews[key]){
   video.style.background='center / contain no-repeat url("data:image/webp;base64,'+filmPreviews[key]+'")';
   video.addEventListener('loadeddata',()=>video.style.removeProperty('background'),{once:true})
  }
- // Only a full seesaw cycle returns to its exact starting pose.
- video.loop=key==='seesaw'&&!storyAuto;
  // Some films also play in the lesson introduction, without a museum hotspot.
  const points=cueMarks[key],target=points&&find('.storySpot,.findObject',holder);
  if(target){
@@ -7581,7 +7733,7 @@ function insertFilm(holder,key){
    const still=video.poster||video.error||!filmMotion();
    const tick=still?({market:50,mat:165,sewing:130,flying:100,purse2:98}[key]??0):(Number.isFinite(at)?at:filmTick(video.currentTime));
    const point=points.reduce((last,p)=>p[0]<=tick?p:last,points[0]);
-   const moving=!still&&['flying','mat'].includes(key);
+   const moving=!still&&points.length>1;
    if(point===lastPoint&&!moving)return;
    lastPoint=point;
    let [,x,y]=point;
@@ -7600,32 +7752,42 @@ function insertFilm(holder,key){
  let timeout,stalls=0;
  // In scenes with two distinct shots, don't run the second action under
  // the first caption. A manual turn starts at the first frame of its own shot.
- const giftShot=holder.classList.contains('giftPlate');
- const split=giftShot?({copy:25,paint2:24,purse1:103,thank:52,aunt:70,book2:48})[key]:({market:180,lane:191})[key];
+ const split=cue?.turn;
  if(split){
   // A recap can begin on the second shot with no caption reel attached.
   // Only a reel that has actually shown its first line may hold the cut.
   let beat=null;
-  video.showBeat=(index,auto)=>{
+  video.showBeat=index=>{
    const changed=beat!==null&&index!==beat;beat=index;
-   video.waitForLine=false;
+   const previousStart=segmentStart;
+   segmentStart=index>0?split/cueHz:0;
+   if(changed)video.waitForLine=false;
    // The market photograph belongs only to the shopping caption, even in still mode.
    const hideMarket=beat!==0;
    if(key==='market'&&target&&target.hidden!==hideMarket){
     target.hidden=hideMarket;
     showStoryHint()
    }
-   if(video.poster)return;
-   if(beat===0&&video.currentTime>=split/cueHz)video.currentTime=0;
-   if(!giftShot&&beat===1&&video.currentTime<split/cueHz)video.currentTime=split/cueHz;
+   if(video.poster){
+    if(previousStart!==segmentStart)video.poster=stillForLine();
+    return
+   }
+   // On a backward turn or a jump into a scene, start at the corresponding
+   // action. Do not restart it for subsequent lines, or when toggling auto.
+   if(segmentStart!==previousStart){
+    video.currentTime=segmentStart;
+    if(video.style.backgroundImage)video.style.backgroundImage='url("'+stillForLine()+'")'
+   }
    if(changed&&!video.awaitingView)video.resync()
   };
   const locate=video.locateAt||(()=>{});
   video.ontimeupdate=video.locateAt=at=>{
    const frame=Number.isFinite(at)?at:filmTick(video.currentTime);
-   if(beat===0&&!video.poster&&frame>=split-1&&!video.waitForLine){
+   if(beat===0&&!video.poster&&!video.seeking&&frame>=split-1&&!video.waitForLine){
     video.waitForLine=true;holdFilm(video,true);
-    if(frame>=split)video.currentTime=(split-1)/cueHz
+    // The callback can lead the element clock at high playback rates.
+    const holdAt=(split-1)/cueHz;
+    if(Math.abs(video.currentTime-holdAt)>1/filmHz)video.currentTime=holdAt
    }
    locate(video.waitForLine?split-1:frame)
   }
@@ -7633,7 +7795,8 @@ function insertFilm(holder,key){
  function useStill(){
   clearTimeout(timeout);
   if(video.poster)return;
-  video.poster=poster;
+  video.style.removeProperty('background');
+  video.poster=stillForLine();
   if(video.hasAttribute('src')){
    video.pause();video.removeAttribute('src');video.load()
   }
@@ -7646,10 +7809,12 @@ function insertFilm(holder,key){
  };
  video.retryFilm=()=>{
   if(!filmMotion())return;
+  video.waitForLine=false;
   if(video.poster||video.error){
    video.removeAttribute('poster');stalls=0;
    video.onerror=useStill;video.preload='auto';video.src=src;loading()
-  }else video.currentTime=0;
+  }
+  video.currentTime=segmentStart;
   video.resync()
  };
  // Network stalls must not strand a reader. Keep the last drawing and its target.
@@ -7657,14 +7822,16 @@ function insertFilm(holder,key){
   clearTimeout(timeout);
   timeout=setTimeout(()=>{if(!video.isConnected||video.ended||video.readyState>=3)return;
    if(stalls++||video.currentTime>0){useStill();return}
-   video.playAttempt=null;video.load();loading();video.resync?.()
+   video.playAttempt=null;video.load();video.currentTime=segmentStart;loading();video.resync?.()
   },12000)
  };
  video.onwaiting=loading;
  video.oncanplay=video.onplaying=()=>clearTimeout(timeout);
  video.stopLoading=()=>clearTimeout(timeout);
  if(filmMotion()){
-  video.preload='auto';video.onerror=useStill;video.src=src;loading()
+  video.preload='auto';video.onerror=useStill;video.src=src;
+  if(start)video.currentTime=segmentStart;
+  loading()
  }else useStill();
  holder.prepend(video);
  trackFilm(video);
@@ -7702,10 +7869,8 @@ function stopFilm(){
  removeFilm(playingScene);
  playingScene=null
 }
-// Keep both drawings stationary. Turn the page only at a change of place or time.
-const pageTurns=['hamlet-daylight','daylight-court','court-friends','friends-yearpath','pounding-garae','slicing-paint1','yearpath-supper','solstice-neighbour',
- 'neighbour-napil','napil-flying','flying-sewing','market-dumplings','paint1-moon',
- 'lane-room','room-narye','narye-vigil','vigil-mat','prank-sunrise','meal-purse2','seesaw-fullmoon','book1-book2','book2-leaves','paint2-windowart','windowart-aunt'];
+// Use a short page turn only for a new period, chapter or recap. Within a period,
+// cut on the prepared frame. Never blend the old hands and faces over new ones.
 function changeView(previous,video,dispose,mode=''){
  const controller=new AbortController();
  let movement,started=false;
@@ -7727,13 +7892,13 @@ function changeView(previous,video,dispose,mode=''){
   started=true;
   if(!motion()||!previous.animate){openView();return}
   const from=find('video',previous)?.dataset.key,to=video?.dataset.key;
-  const back=mode==='page'||pageTurns.includes(to+'-'+from);
-  if(!mode&&!back&&!pageTurns.includes(from+'-'+to)){
-   const id=setTimeout(openView,220);
-   controller.signal.addEventListener('abort',()=>clearTimeout(id),{once:true});return
+  const chapters={daylight:'hamlet',flying:'napil',moon:'paint1',sunrise:'prank',fullmoon:'seesaw',aunt:'windowart',leaves:'book2'};
+  const back=mode==='page'||(to&&chapters[from]===to);
+  if(!mode&&!back&&chapters[to]!==from&&!previous.classList.contains('giftPoster')){
+   openView();return
   }
   movement=previous.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:back?'inset(0 0 0 100%)':'inset(0 100% 0 0)'}],
-    {duration:760,easing:'cubic-bezier(.55,.05,.25,1)',fill:'forwards'});
+    {duration:320,easing:'ease-in-out',fill:'forwards'});
   movement.onfinish=openView
  };
  function ready(){
@@ -7775,7 +7940,6 @@ function showFilm(key){
  }
 }
 function syncFilm(held){
- if(playingScene?.dataset.key==='seesaw')playingScene.loop=!storyAuto&&!waitingForChoice&&!playingScene.queued;
  holdFilm(playingScene,held)
 }
 document.addEventListener('visibilitychange',()=>{
@@ -7941,7 +8105,7 @@ function snowFrame(now){
   if(p.y>p.ground){snowField[i]=newFlake();continue}
   if(p.x< -5)p.x+=snowW+10;
   if(p.x>snowW+5)p.x-=snowW+10;
-  snowInk.globalAlpha=(.41+.45*p.depth)*Math.min(1,(p.ground-p.y)/44);
+  snowInk.globalAlpha=(.26+.33*p.depth)*Math.min(1,(p.ground-p.y)/44);
   snowInk.beginPath();snowInk.arc(p.x,p.y,p.r,0,Math.PI*2);snowInk.fill()
  }
  snowRequest=requestAnimationFrame(snowFrame)
@@ -7958,7 +8122,7 @@ function syncSnow(){
   const d=Math.min(2,devicePixelRatio);
   snowLayer.width=Math.round(w*d);snowLayer.height=Math.round(h*d);
   snowInk.setTransform(d,0,0,d,0,0);
-  const count=Math.round(Math.min(160,Math.max(46,w*h/8700)));
+  const count=Math.round(Math.min(78,Math.max(16,w*h/17600)));
   snowField=Array.from({length:count},()=>newFlake(true))
  }
  if(!snowRequest&&w&&h){lastSnow=performance.now();snowRequest=requestAnimationFrame(snowFrame)}
@@ -8003,6 +8167,7 @@ function syncStory(){
  villageHome.classList.toggle('paused',!storyAuto);
  storyControl(pauseButton,storyAuto?'자동 재생 멈추기':'자동 재생');
  pauseButton.setAttribute('aria-pressed',String(storyAuto));
+ if(playingScene&&!playingScene.ended&&!playingScene.poster)replayShot.hidden=true;
  villageReel.auto(storyAuto);
  scheduleChoice();
  syncFilm(frozen||!telling());
@@ -8033,7 +8198,7 @@ pauseButton.onclick=()=>{
   }
  }
  if(storyAuto&&playingScene?.ended&&!waitingForChoice&&replayShot.hidden===false){
-  replayShot.hidden=true;playingScene.currentTime=0
+  replayShot.hidden=true;playingScene.retryFilm()
  }
  if(storyAuto&&waitingForChoice&&!storyStep&&playingScene?.ended)playNext();
  else syncStory()
@@ -8225,10 +8390,7 @@ function setTime(label){
  const [month,time]=label.split('|');
  const leaf=document.createElement('span');
  leaf.innerHTML='<small>'+month+'</small><strong>'+time+'</strong>';
- const coverWord={napil:'동지 뒤',flying:'섣달',sewing:'설 준비',moon:'마지막 날',sunrise:'새해 첫날',purse2:'정월',fullmoon:'첫 보름'};
- if(coverWord[villageHome.dataset.scene]){
-  leaf.className='calendarDate';leaf.dataset.label=coverWord[villageHome.dataset.scene]
- }
+ if(['napil','flying','sewing','moon','sunrise','purse2','fullmoon'].includes(villageHome.dataset.scene))leaf.className='calendarDate';
  when.append(leaf)
 }
 
@@ -8259,7 +8421,7 @@ const reviewPages=[
  ['동지','새 달력과 팥죽','yearpath','새해 달력인 <b>동지책력</b>을 선물했어요.','이웃과 따뜻한 팥죽도 나눴어요.','두 아이가 낮은 상 위에 펼친 책을 함께 보는 모습'],
  ['동지가 지난 뒤','납일','napil','동지 뒤에는 <b>납일</b>이 있었어요.','나라에서 한 해 농사가 어땠는지 알리는 제사를 지냈어요.','상 앞에서 절하는 모습'],
  ['음력 12월, 섣달','연날리기','flying','섣달부터 정월대보름 무렵까지 연을 날렸어요.','설날에 입을 새 옷인 <b>설빔</b>도 준비했어요.','겨울 하늘에 연을 날리는 아이들'],
- ['세밑','설 선물, 세의','market','설 음식을 준비할 때 쓰라고 쌀이나 생선을 보냈어요.','이런 선물을 <b>세의</b>라고 해요.','두 손으로 쌀과 북어를 내미는 모습',180],
+ ['세밑','설 선물, 세의','market','설 음식을 준비할 때 쓰라고 쌀이나 생선을 보냈어요.','이런 선물을 <b>세의</b>라고 해요.','두 손으로 쌀과 북어를 내미는 모습',captionStills.market.turn],
  ['설 무렵','새해 그림, 세화','paint1','새해에 좋은 일이 생기길 바라며 그림을 주고받았어요.','이 그림이 <b>세화</b>예요.','붓으로 새해 그림을 그리는 모습'],
  ['섣달그믐 저녁','묵은세배','room','한 해의 마지막 날에 어른들을 찾아뵈었어요.','이때 드린 절을 <b>묵은세배</b>라고 해요.','아이에게 절을 받는 어른'],
  ['섣달그믐 밤','궁궐의 나례','narye','궁궐에서는 탈을 쓰고 북을 울렸어요.','나쁜 기운을 쫓는 의식인 <b>나례</b>를 치렀어요.','탈을 쓴 사람과 북을 치는 사람'],
@@ -8303,13 +8465,13 @@ function reviewAt(index){
  id('priorPeriod').textContent=index?'이전':'본편으로';
  enterPeriod.classList.toggle('chooseGift',preview);
  const cover=find('figure',periodIntro);
+ cover.getAnimations().forEach(animation=>animation.cancel());
  cover.setAttribute('aria-label',alt);
- find('.summaryScene',cover).src=winterFilms[key][1];
+ find('.summaryScene',cover).src=(start&&captionStills[key]?.second)||winterFilms[key][1];
  if(filmMotion()){
-  const video=playingScene=insertFilm(cover,key);
-  video.loop=false;
-  if(start)video.currentTime=start/cueHz
+  playingScene=insertFilm(cover,key,start)
  }
+ if(motion())cover.animate([{opacity:.55},{opacity:1}],{duration:180,easing:'ease-out'})
 }
 function turnReview(direction){
  const index=reviewIndex+direction;
@@ -8648,7 +8810,6 @@ function mountThreadMuseum(info,k,name){
 }
 
 const museum=n=>'https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId='+n+'&schM=view';
-const diaryPage=n=>'https://folkency.nfm.go.kr/api/file/download/reference/218#page='+n;
 const greetingIdeas=[
  '“우리 집을 든든히 지켜 줘!”라는 마음은 어떤 선으로 나타낼까요?',
  '기다리던 소식이 있다면 까치가 뭐라고 말해 줄까요?',
@@ -8896,8 +9057,6 @@ const hero2='pictures/dongji-patjuk.jpg',book='pictures/book.jpg';
 const terms='소한 대한 입춘 우수 경칩 춘분 청명 곡우 입하 소만 망종 하지 소서 대서 입추 처서 백로 추분 한로 상강 입동 소설 대설 동지'.split(' ');
 const days=[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,24,8,22,7,22];
 const termText=['작은 추위라는 이름이에요.','큰 추위라는 뜻이에요.','봄의 시작을 알려요.','눈이 녹고 봄비가 내리는 때를 말해요.','겨울잠을 자던 동물들이 깨어날 무렵이에요.','낮과 밤의 길이가 비슷해져요.','하늘이 맑아진다는 뜻이에요.','곡식을 기르는 봄비가 내릴 때예요.','여름이 시작된다는 뜻이에요.','햇볕을 받은 만물이 자라나요.','보리를 베고 모내기를 할 무렵이에요.','우리나라에서 낮이 가장 길어요.','작은 더위라는 뜻이에요.','큰 더위라는 뜻이에요.','가을이 시작된다는 뜻이에요.','여름 더위가 물러날 때예요.','풀잎에 흰 이슬이 맺힐 무렵이에요.','낮과 밤의 길이가 비슷해져요.','찬 이슬이 맺힐 때예요.','서리가 내릴 무렵이에요.','겨울이 시작된다는 뜻이에요.','첫눈이 내릴 무렵이에요.','큰 눈이 온다는 뜻이에요.','우리나라에서 밤이 가장 길어요.'];
-const almanacUrl='https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027';
-const kimLetter='https://yn.ugyo.net/dir/list?uci=KSAC%2BK08%2BKSM-XF.1865.4717-20160630.071425701536';
 // The first five columns on the left page of this particular almanac run right to left.
 const monthHanja=['正月','二月','閏二月','三月','四月'];
 const moonMonths=[
@@ -9181,7 +9340,7 @@ function newYearDates(){
   <summary>2027년 양력 새해와 음력 설날은 언제일까요?</summary>
   <table aria-label="${dates.getAttribute('aria-label')}">${dates.innerHTML}</table>
   <p>설날은 음력 1월 1일이에요.<br>2027년에는 양력 2월 7일이 설날이에요.</p>
-  <small class="bookCredit">${cite(almanacUrl,'한국천문연구원 2027년 달력자료')}</small>
+  <small class="bookCredit">한국천문연구원 2027년 달력자료</small>
  </details>`
 }
 function bindYearReading(draw){
@@ -9276,7 +9435,7 @@ function monthMotifs(m){
 function monthControls(m){
  return `<h2>${m}월의 절기 살펴보기</h2>
  <div class="planMonth"><label for="planPick">꾸밀 달</label><select id="planPick">${Array.from({length:12},(_,j)=>'<option value="'+(j+1)+'"'+(j+1===m?' selected':'')+'>'+(j+1)+'월</option>').join('')}</select></div>
- <details class="monthFacts"><summary>이달의 주요 날짜</summary>${dateList(m)}<br><small class="bookCredit">${cite(almanacUrl,'한국천문연구원 · 2027년 달력자료')}</small></details>
+ <details class="monthFacts"><summary>이달의 주요 날짜</summary>${dateList(m)}<br><small class="bookCredit">한국천문연구원 · 2027년 달력자료</small></details>
  ${yearReadingTools()}`
 }
 function fontSelector(){
@@ -9814,6 +9973,7 @@ function studioPanels({prefix,bar,groups,setMode,month,initial}){
  }
  tools.prepend(bar);tools.append(rail,dock);
  function open(key,choose=false){
+  const changing=choose&&key&&key!==active;
   active=key;
   if(choose)config[step]=key;
   dock.hidden=!key;desk.classList.toggle('toolOpen',!!key);
@@ -9823,12 +9983,14 @@ function studioPanels({prefix,bar,groups,setMode,month,initial}){
    if(selected)find('strong',section).textContent=heading
   }
   if(!key)return;
-  const details=find('#seasonGuide',tabs.get(key).panel);
+  const {panel}=tabs.get(key);
+  const details=find('#seasonGuide',panel);
   if(details)details.open=true;
   if(step===2&&choose&&key!=='reading'){
    const mode=key==='brush'?1:key==='paper'?2:0;
    if(S.tool!==mode)setMode(mode)
   }
+  if(changing)animate(panel,[{opacity:.68},{opacity:1}],150)
  }
  function close(){
   const button=tabs.get(active)?.button;
@@ -10717,13 +10879,8 @@ const inkReferences={
  35:['모란도 10폭 병풍','https://www.museum.go.kr/MUSEUM/contents/M0501000000.do?relicRecommendId=962059&schM=view'],
  36:['김홍도 〈파상군선도〉',122567]
 };
-function inkReference(row,[text,ref]){
- const link=document.createElement('a');
- link.href=typeof ref==='number'?museum(ref):ref;
- link.target='_blank';link.rel='noopener noreferrer';
- link.textContent=text;
- link.setAttribute('aria-label',text+' 자료 보기 (새 창)');
- find('small',row).replaceChildren(link)
+function inkReference(row,[text]){
+ find('small',row).textContent=text
 }
 function mountKits(p,c,m,update,stopDemo){
  const area=id('kitArea'),g=geometry(c,m),sheet=availableArt();
@@ -11038,16 +11195,20 @@ function mountVolume(c,selectMonth,initialPage=0){
   stage.width=Math.ceil(w*density);scale=stage.width/worldWidth;
   stage.height=Math.ceil(scale*worldHeight);
   stage.style.aspectRatio=stage.width+'/'+stage.height;
-  sync();paint()
+  sync();
+  if(transition)paint(transition.from,transition.to,transition.v);
+  else paint()
  }
  function sync(){
-  pick.value=String(current);
+  const chosen=transition?.target??current;
+  pick.value=String(chosen);
   id('prevLeaf').disabled=advance(-1)<0;
   id('nextLeaf').disabled=advance(1)>12;
+  id('largeLeaf').setAttribute('aria-label',pageLabel(chosen)+' 크게 보기');
+  if(transition)return;
   const n=spreadOf(current);
   note.textContent=!n||compact?pageLabel(current):(2*n-1)+'월과 '+(2*n)+'월';
-  stage.setAttribute('aria-label',note.textContent+'. 방향키로 넘기고 Enter로 크게 보기');
-  id('largeLeaf').setAttribute('aria-label',pageLabel(current)+' 크게 보기')
+  stage.setAttribute('aria-label',note.textContent+'. 방향키로 넘기고 Enter로 크게 보기')
  }
  function settle(m){
   current=m;selectMonth(m);sync();paint();
@@ -11058,21 +11219,30 @@ function mountVolume(c,selectMonth,initialPage=0){
  function run(from,to,start=0,goal=1){
   stop();
   // Save, send and print must use the chosen page even during a turn.
-  selectMonth(goal?to:from);
-  pick.value=String(goal?to:from);
-  if(!motion()||start===goal){settle(goal?to:from);return}
-  const time=performance.now(),duration=Math.max(140,Math.abs(goal-start)*(spreadOf(from)===spreadOf(to)?365:670));
+  const target=goal?to:from;
+  if(!motion()||start===goal){settle(target);return}
+  selectMonth(target);
+  // Small screens turn one leaf at a time, including across spread boundaries.
+  const time=performance.now(),duration=Math.max(110,Math.abs(goal-start)*(compact?390:540));
   function tick(now){
    if(!c.isConnected||unit!==2||!transition)return;
    const u=clampUnit((now-time)/duration),v=start+(goal-start)*u*u*(3-2*u);
-   if(u===1){transition=null;settle(goal?to:from);return}
-   paint(from,to,v);transition.frame=requestAnimationFrame(tick)
+   if(u===1||!motion()){transition=null;current=target;sync();paint();return}
+   transition.v=v;paint(from,to,v);transition.frame=requestAnimationFrame(tick)
   }
-  transition={target:goal?to:from,frame:requestAnimationFrame(tick)}
+  transition={from,to,target,v:start,frame:requestAnimationFrame(tick)};
+  sync()
  }
  function go(m){
   if(m<0||m>12||drag)return;
-  if(transition){const last=transition.target;stop();settle(last)}
+  if(transition){
+   const {from,to,v,target}=transition;
+   if(m===target)return;
+   // A quick reversal continues from the current curl without flashing the far side.
+   if(m===from||(!compact&&spreadOf(m)===spreadOf(from))){run(m,to,v,0);return}
+   if(m===to||(!compact&&spreadOf(m)===spreadOf(to))){run(from,m,v,1);return}
+   stop();current=target
+  }
   if(m===current||(!compact&&spreadOf(m)===spreadOf(current)))settle(m);
   else run(current,m)
  }
@@ -11247,16 +11417,24 @@ function mountLetter(c,title){
  }
  refresh();wrap(false);
  // Keep the contents visible until the finished bundle is ready to paint.
- let requested=false,ready=false;
+ let requested=false,ready=false,autoWrap;
  const toggle=()=>{
+  clearTimeout(autoWrap);
   if(ready)wrap(!el.classList.contains('tied'));
-  else requested=true
+  else requested=!requested
  };
  el.onclick=toggle;ev('foldLetter',toggle);
  ev('largeLetter',()=>zoom(c.toDataURL(),title()));
  image.decode().then(()=>{
+  if(!area.isConnected)return;
   ready=true;
-  if(area.isConnected&&(requested||(motion()&&p.els.length&&S.gift&&note)))wrap(true)
+  if(requested)wrap(true);
+  else if(motion()&&p.els.length&&S.gift&&note){
+   // Let the card and greeting settle before folding the finished gift.
+   autoWrap=setTimeout(()=>{
+    if(area.isConnected&&unit===1&&motion()&&!document.hidden)wrap(true)
+   },950)
+  }
  }).catch(()=>{
   if(!area.isConnected)return;
   el.disabled=id('foldLetter').disabled=true;
@@ -11511,23 +11689,21 @@ function mountPouchLook(returnToReading){
 }
 
 function giftSequence(n){
- const diary='《묵재일기》에서 읽기';
- const pouch='https://folkency.nfm.go.kr/topic/detail/4023';
  if(n===1)return [
-  ['copy','설을 앞두고 · 숙길이의 그림','설이 다가오던 어느 날, 숙길이는 글공부를 마치고 붓을 들었어요.','새해 그림을 찬찬히 보며 따라 그렸지요.',diaryPage(20),diary,'','새해에 나쁜 일이 물러가고 복이 찾아오길 바라며 그린 그림을 세화라고 해요.'],
-  ['paint lower','할아버지가 그려 주신 세화','며칠 뒤, 이번에는 할아버지 이문건이 세화를 한 장 그리셨어요.','그림을 받을 사람은 바로 손자 숙길이였어요.',diaryPage(23),diary,'','할아버지는 숙길이에게 어떤 좋은 일이 생기길 바라셨을까요?'],
-  ['windowart','창에 붙인 새해 그림','할아버지의 다른 날 일기에는 창에 세화를 붙인 이야기도 나와요.','세화를 붙여 온 집안에 복이 들기를 빌었지요.',diaryPage(22),diary,'','여러분이라면 소중한 사람에게 어떤 그림을 그려 주고 싶나요?'],
-  ['aunt','설을 앞두고 · 큰외숙모께 보낸 선물','그림으로 복을 빌었다면, 설 음식을 준비하는 집에는 어떤 선물이 반가웠을까요?','정조 임금은 큰외숙모께 안부를 묻는 편지와 함께 쌀과 광어를 보내셨어요.',story[1][6],'정조의 선물 목록 읽기','','이렇게 설을 앞두고 가까운 사람에게 보내는 선물을 세의라고 해요.']
+  ['copy','설을 앞두고 · 숙길이의 그림','설이 다가오던 어느 날, 숙길이는 글공부를 마치고 붓을 들었어요.','새해 그림을 찬찬히 보며 따라 그렸지요.', '이문건 《묵재일기》 · 이야기 삽화','새해에 나쁜 일이 물러가고 복이 찾아오길 바라며 그린 그림을 세화라고 해요.'],
+  ['paint lower','할아버지가 그려 주신 세화','며칠 뒤, 이번에는 할아버지 이문건이 세화를 한 장 그리셨어요.','그림을 받을 사람은 바로 손자 숙길이였어요.', '이문건 《묵재일기》 · 이야기 삽화','할아버지는 숙길이에게 어떤 좋은 일이 생기길 바라셨을까요?'],
+  ['windowart','창에 붙인 새해 그림','할아버지의 다른 날 일기에는 창에 세화를 붙인 이야기도 나와요.','세화를 붙여 온 집안에 복이 들기를 빌었지요.', '이문건 《묵재일기》 · 그림은 상상해 그렸어요','여러분이라면 소중한 사람에게 어떤 그림을 그려 주고 싶나요?'],
+  ['aunt','설을 앞두고 · 큰외숙모께 보낸 선물','그림으로 복을 빌었다면, 설 음식을 준비하는 집에는 어떤 선물이 반가웠을까요?','정조 임금은 큰외숙모께 안부를 묻는 편지와 함께 쌀과 광어를 보내셨어요.', '정조의 한글 편지 · 이야기 삽화','이렇게 설을 앞두고 가까운 사람에게 보내는 선물을 세의라고 해요.']
  ];
  if(n===2)return [
-  ['book','1865년 겨울 · 달력 한 권','1865년 겨울, 김진명에게 선물이 왔어요.','사돈 남흥수가 새해 달력을 보내 준 거예요.',kimLetter,'김진명의 편지 읽기',''],
-  ['book lower','음력 11월 27일 · 김진명의 답장','눈이 내리고 날이 추워지자 김진명은 편지로 사돈댁의 안부를 물었어요.','편지 끝에는 새 달력을 보내 주어 고맙다는 말도 적었어요.',kimLetter,'김진명의 편지 읽기',''],
-  ['almanac','동지 무렵 · 동지책력','박물관에 남아 있는 조선의 달력을 펼쳐 볼까요? 이 책의 이름은 《시헌서》예요.','왼쪽 장에 달 이름이 한자로 적혀 있어요.',museum(8001),'국립중앙박물관 소장품 보기','',
+  ['book','1865년 겨울 · 달력 한 권','1865년 겨울, 김진명에게 선물이 왔어요.','사돈 남흥수가 새해 달력을 보내 준 거예요.', '김진명의 편지 · 한국국학진흥원'],
+  ['book lower','음력 11월 27일 · 김진명의 답장','눈이 내리고 날이 추워지자 김진명은 편지로 사돈댁의 안부를 물었어요.','편지 끝에는 새 달력을 보내 주어 고맙다는 말도 적었어요.', '김진명의 편지 · 한국국학진흥원'],
+  ['almanac','동지 무렵 · 동지책력','박물관에 남아 있는 조선의 달력을 펼쳐 볼까요? 이 책의 이름은 《시헌서》예요.','왼쪽 장에 달 이름이 한자로 적혀 있어요.', '국립중앙박물관 〈책력(시헌서)〉 · 신수15194 · 공공누리 제1유형',
    '책력에 적힌 날짜와 절기를 보며 농사지을 때를 가늠할 수 있었어요.','동지 무렵에 새해를 준비하라고 선물하던 달력이 바로 동지책력이에요.']
  ];
  return [
-  ['purse','새해 첫 며칠, 정초','새해를 맞아 어머니가 작은 주머니에 쌀과 팥을 담아요.','아이가 먹을 걱정 없이 넉넉하게 살기를 바라며 끈을 조여요.',pouch,'복주머니 풍습 읽기',''],
-  ['thank','아이에게 건넨 복주머니','어머니가 달아 준 주머니를 아이가 두 손으로 감싸요.','새해에 복을 빌며 선물하는 이 주머니를 복주머니라고 해요.',pouch,'복주머니에 담긴 소원 읽기','']
+  ['purse','새해 첫 며칠, 정초','새해를 맞아 어머니가 작은 주머니에 쌀과 팥을 담아요.','아이가 먹을 걱정 없이 넉넉하게 살기를 바라며 끈을 조여요.', '국립민속박물관 〈복주머니〉 · 풍습을 그린 이야기'],
+  ['thank','아이에게 건넨 복주머니','어머니가 달아 준 주머니를 아이가 두 손으로 감싸요.','새해에 복을 빌며 선물하는 이 주머니를 복주머니라고 해요.', '국립민속박물관 〈복주머니〉 · 풍습을 그린 이야기']
  ]
 }
 const giftControls='<div class="giftControls" role="group" aria-label="이야기 재생"><button id="pauseGift"></button><button id="leaveGift" title="이야기를 건너뛰고 학습으로" aria-label="이야기를 건너뛰고 학습으로">'+find('svg',storyButton).outerHTML+'</button></div>';
@@ -11591,7 +11767,8 @@ function presentGift(){
   event.stopPropagation();giftAuto=!giftAuto;
   if(giftAuto&&!filmMotion()){
    playIllustrations=true;
-   if(find('.giftStage:not(.leavingPage) video',storybook)?.poster){pageOfGift(storyIndex);return}
+   const current=find('.giftStage:not(.leavingPage) video',storybook);
+   if(current?.poster)current.retryFilm()
   }
   holdGift(!giftAuto)
  };
@@ -11646,11 +11823,11 @@ function pageOfGift(step,fromEnd=false){
  if(step>=chapters.length){leaveGift(true);return}
  const prior=find('.giftStage:not(.leavingPage),.giftPoster:not(.leavingPage)',storybook);
  storyIndex=step;storybook.classList.remove('giftBreak');
- const [scene,date,body,followup,url,label,inside,...ending]=chapters[step];
- storybook.innerHTML='<div class="giftStage '+scene+'"><div class="giftPlate">'+inside+'</div></div>'+
+ const [scene,date,body,followup,credit,...ending]=chapters[step];
+ storybook.innerHTML='<div class="giftStage '+scene+'"><div class="giftPlate"></div></div>'+
  '<p id="storyTag">'+date+'</p>'+giftControls+
  '<div class="giftWords" aria-live="polite"><p>'+[body,followup,...ending].map(sentenceLines).map((s,i)=>'<span class="filmLine"'+(i?' hidden':'')+'>'+safe(s)+'</span>').join('')+'</p>'+
- '<small class="storyCredit">'+(unit===1?step<3?cite(url,'이문건 《묵재일기》')+' · '+(step===2?'그림은 상상해 그렸어요':'이야기 삽화'):cite(url,'정조의 한글 편지')+' · 이야기 삽화':unit===2?step<2?cite(kimLetter,'김진명의 편지 · 한국국학진흥원'):cite(url,'국립중앙박물관 〈책력(시헌서)〉')+' · 신수15194 · 공공누리 제1유형':cite(url,'국립민속박물관 〈복주머니〉')+' · 풍습을 그린 이야기')+'</small></div>'+
+ '<small class="storyCredit">'+safe(credit)+'</small></div>'+
  '<button class="readStep" id="prevGift" aria-keyshortcuts="ArrowLeft">이전 내용</button>'+
  '<button class="readStep" id="nextGift" aria-keyshortcuts="ArrowRight">다음 내용</button>';
  const [kind,lower]=scene.split(' ');
