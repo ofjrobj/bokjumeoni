@@ -4108,7 +4108,8 @@ body{overflow-x:clip}
 #periodIntro{cursor:pointer}
 .periodLayout{
  display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:center;
- width:min(89%,1430px);margin:auto;gap:clamp(24px,5dvh,68px) 5%;
+ width:min(89%,1430px);min-height:100%;box-sizing:border-box;margin:auto;gap:clamp(16px,3dvh,40px) 5%;
+ grid-template-rows:auto 1fr auto;
  padding:max(80px,calc(62px + env(safe-area-inset-top))) 0 max(40px,env(safe-area-inset-bottom));
  font-size:clamp(16px,min(1.51vw,2.75dvh),24px);letter-spacing:-.025em
 }
@@ -4135,7 +4136,7 @@ body{overflow-x:clip}
 #recapLines{line-height:1.58;color:#e1edf7;margin:0;text-wrap:pretty;min-height:5em}
 #recapLines span{display:block;margin:0 0 .32em}
 #recapLines b{color:#ffdc9a}
-.reviewActions{display:flex;align-items:center;justify-content:space-between;gap:.5em;margin-top:1.4em;border-top:1px solid #aacce536;padding-top:1em}
+.reviewActions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.5em;border-top:1px solid #aacce536;padding-top:1em}
 #periodIntro .reviewActions button{
  display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#ffdc9a;padding:.44em .35em;
  background:none;border:none;box-shadow:none;border-radius:6px;font-size:.98em;font-weight:650
@@ -4154,20 +4155,37 @@ body{overflow-x:clip}
  .reviewRail i{transition:box-shadow .4s,background-color .4s}
 }
 @media(max-width:850px) and (min-height:561px),(max-aspect-ratio:5/6){
- .periodLayout{width:min(88%,570px);grid-template-columns:minmax(0,1fr);gap:clamp(18px,3.4dvh,34px);
+ .periodLayout{width:min(88%,570px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr 1fr auto;gap:clamp(12px,2.4dvh,28px);
  padding-block:max(68px,calc(57px + env(safe-area-inset-top))) max(18px,env(safe-area-inset-bottom));font-size:clamp(16px,2.05dvh,21px)}
  #periodIntro figure,#periodIntro figure :is(img,video){max-height:31dvh}
- .reviewActions{margin-top:1em;padding-top:.65em}
+ #periodIntro:not([data-guess]) figure{align-self:end}
+ #reviewText{align-self:start}
+ .reviewActions{padding-top:.65em}
  #recapTitle{font-size:1.84em;margin-bottom:.4em}
+}
+@media(max-height:620px) and (max-aspect-ratio:5/6),(max-width:850px) and (min-height:561px) and (max-height:620px){
+ .periodLayout{padding-block:max(56px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom));gap:10px}
+ .recapHead{gap:9px}
+ #recapLines{min-height:0}
+ #recapTitle{font-size:1.65em;margin-bottom:.3em}
 }
 @media(max-height:560px) and (min-aspect-ratio:5/6){
  .periodLayout{width:93%;padding-block:max(52px,calc(48px + env(safe-area-inset-top))) 8px;gap:12px 3.8%;grid-template-columns:1fr 1.1fr;font-size:clamp(14px,3.8dvh,17px)}
  .recapHead{gap:6px}
  #recapTitle{font-size:1.55em;margin:.08em 0 .22em}
  #recapLines{min-height:0;line-height:1.45}
- .reviewActions{margin-top:.42em;padding-top:0}
+ .reviewActions{padding-top:0}
  #periodIntro figure,#periodIntro figure :is(img,video){max-height:53dvh}
 }
+
+/* For the oral review, leave the full width to the picture until the first tap. */
+#periodIntro[data-guess] .periodLayout{grid-template:1fr auto / minmax(0,1fr)}
+#periodIntro[data-guess] .recapHead,#periodIntro[data-guess] #reviewText{display:none}
+#periodIntro[data-guess] .reviewActions{border-color:transparent}
+#periodIntro[data-guess] figure,#periodIntro[data-guess] figure :is(img,video){
+ max-height:min(70dvh,calc(100dvh - 158px))
+}
+#periodIntro[data-guess] figure{width:min(100%,125dvh);justify-self:center}
 
 /* Pausing immediately after a cut must still leave the caption and date legible. */
 #welcome.frozen #narration > *, #welcome.frozen #narration .filmLine,
@@ -4732,24 +4750,22 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine" hidden>높은 곳에 올라 보름달을 보며 한 해의 소원을 빌었어요.</span>
   </p>
  </div>
- <section id="periodIntro" tabindex="-1" hidden aria-labelledby="recapTitle">
+ <section id="periodIntro" tabindex="-1" hidden aria-label="그림으로 돌아보는 겨울 풍습">
   <div class="periodLayout" data-chapter="summary">
    <header class="recapHead">
-    <span>조선의 연말과 새해</span>
+    <span id="reviewHeading">조선의 연말과 새해</span>
     <span id="reviewCount"></span>
     <div class="reviewRail" aria-hidden="true"></div>
    </header>
-   <figure><img class="summaryScene" alt=""></figure>
-   <div class="recapReading">
-    <div aria-live="polite" aria-atomic="true" id="reviewText">
-     <p id="recapDate"></p>
-     <h2 id="recapTitle"></h2>
-     <p id="recapLines"></p>
-    </div>
-    <div class="reviewActions">
-     <button id="priorPeriod" type="button">이전</button>
-     <button id="enterPeriod" type="button"></button>
-    </div>
+   <figure role="img"><img class="summaryScene" alt=""></figure>
+   <div aria-live="polite" aria-atomic="true" id="reviewText">
+    <p id="recapDate"></p>
+    <h2 id="recapTitle"></h2>
+    <p id="recapLines"></p>
+   </div>
+   <div class="reviewActions">
+    <button id="priorPeriod" type="button">이전</button>
+    <button id="enterPeriod" type="button"></button>
    </div>
   </div>
  </section>
@@ -8232,16 +8248,16 @@ periodIntro.onclick=e=>{
 // One custom at a time, in the same order as the opening. Use the original
 // moving illustrations and wait for an explicit choice at the activity preview.
 const reviewPages=[
- ['동지','새 달력과 팥죽','yearpath','새해 달력인 <b>동지책력</b>을 선물했어요.','이웃과 따뜻한 팥죽도 나눴어요.','남매가 낮은 상 위의 책력을 함께 읽는 모습'],
- ['동지가 지난 뒤','납일','napil','동지 뒤에는 <b>납일</b>이 있었어요.','나라에서 한 해 농사가 어땠는지 알리는 제사를 지냈어요.','제사를 올리며 절하는 모습'],
+ ['동지','새 달력과 팥죽','yearpath','새해 달력인 <b>동지책력</b>을 선물했어요.','이웃과 따뜻한 팥죽도 나눴어요.','두 아이가 낮은 상 위에 펼친 책을 함께 보는 모습'],
+ ['동지가 지난 뒤','납일','napil','동지 뒤에는 <b>납일</b>이 있었어요.','나라에서 한 해 농사가 어땠는지 알리는 제사를 지냈어요.','상 앞에서 절하는 모습'],
  ['음력 12월, 섣달','연날리기','flying','섣달부터 정월대보름 무렵까지 연을 날렸어요.','설날에 입을 새 옷인 <b>설빔</b>도 준비했어요.','겨울 하늘에 연을 날리는 아이들'],
  ['세밑','설 선물, 세의','market','설 음식을 준비할 때 쓰라고 쌀이나 생선을 보냈어요.','이런 선물을 <b>세의</b>라고 해요.','두 손으로 쌀과 북어를 내미는 모습',180],
  ['설 무렵','새해 그림, 세화','paint1','새해에 좋은 일이 생기길 바라며 그림을 주고받았어요.','이 그림이 <b>세화</b>예요.','붓으로 새해 그림을 그리는 모습'],
  ['섣달그믐 저녁','묵은세배','room','한 해의 마지막 날에 어른들을 찾아뵈었어요.','이때 드린 절을 <b>묵은세배</b>라고 해요.','아이에게 절을 받는 어른'],
  ['섣달그믐 밤','궁궐의 나례','narye','궁궐에서는 탈을 쓰고 북을 울렸어요.','나쁜 기운을 쫓는 의식인 <b>나례</b>를 치렀어요.','탈을 쓴 사람과 북을 치는 사람'],
  ['새해를 기다리며','등불을 밝히는 밤','vigil','집에서는 등불을 밝히고 윷놀이도 했어요.','밤을 새워 새해를 맞는 풍습을 <b>수세</b>라고 해요.','등불을 켜고 새해를 기다리는 모습'],
- ['음력 1월 1일, 설날','세배와 떡국','meal','설빔을 입고 어른들께 <b>세배</b>를 드렸어요.','떡국을 먹고 새해 인사도 나눴어요.','한 상에서 떡국을 먹는 아이와 어른'],
- ['새해 첫 며칠, 정초','복주머니','purse2','아이의 허리에 <b>복주머니</b>를 달아 주었어요.','한 해 동안 복이 가득하기를 바랐어요.','아이의 허리에 복주머니를 달아 주는 모습'],
+ ['음력 1월 1일, 설날','세배와 떡국','meal','설빔을 입고 어른들께 <b>세배</b>를 드렸어요.','떡국을 먹고 새해 인사도 나눴어요.','한 상에서 국을 먹는 아이와 어른'],
+ ['새해 첫 며칠, 정초','복주머니','purse2','아이의 허리에 <b>복주머니</b>를 달아 주었어요.','한 해 동안 복이 가득하기를 바랐어요.','아이의 허리에 작은 주머니를 달아 주는 모습'],
  ['음력 1월 15일','정월대보름','fullmoon','새해 첫 보름달이 떴어요.','사람들은 달을 보며 한 해의 소원을 빌었어요.','언덕에서 보름달을 바라보는 사람들'],
  ['이제 내가 선물할 차례','누구에게 마음을 전할까요?','greeting','다음 장에서 <b>동지책력</b>, <b>세화와 세의</b>, <b>복주머니</b>를 만나요.','마음을 담아 만들 선물을 골라 보세요.','보자기에 싼 선물을 건네는 모습']
 ];
@@ -8249,40 +8265,43 @@ const reviewRail=find('.reviewRail',periodIntro);
 const finalPage=reviewPages.length-1;
 let reviewIndex=0;
 for(let j=0;j<finalPage;j++)reviewRail.append(document.createElement('i'));
-function reviewAt(index){
- const [date,title,key,first,second,alt,start=0]=reviewPages[index];
- const preview=index===finalPage;
- reviewIndex=index;
- clearTimeout(choiceTimer);
- periodIntro.dataset.review=key;
+const reviewText=id('reviewText');
+function revealReview(){
+ const [date,title,,first,second]=reviewPages[reviewIndex];
+ periodIntro.removeAttribute('data-guess');
  id('recapDate').textContent=date;
  id('recapTitle').textContent=title;
  id('recapLines').innerHTML='<span>'+first+'</span><span>'+second+'</span>';
+ enterPeriod.textContent=reviewIndex===finalPage?'만들 선물 고르기':reviewIndex===finalPage-1?'어떤 선물을 만들까요?':'다음 이야기';
+ if(motion())reviewText.animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease-out'})
+}
+function reviewAt(index){
+ const [,,key,,,alt,start=0]=reviewPages[index];
+ const preview=index===finalPage;
+ reviewIndex=index;
+ periodIntro.dataset.review=key;
+ periodIntro.scrollTop=0;
+ reviewText.getAnimations().forEach(a=>a.cancel());
+ // Keep the answer out of the live region until the class asks for it.
+ if(preview)revealReview();
+ else{
+  periodIntro.setAttribute('data-guess','');
+  id('recapDate').textContent=id('recapTitle').textContent=id('recapLines').textContent='';
+  enterPeriod.textContent='설명 보기'
+ }
  id('reviewCount').textContent=preview?'만들기':(index+1)+' / '+finalPage;
  reviewRail.style.setProperty('--to',100*Math.min(index,finalPage-1)/(finalPage-1)+'%');
  Array.from(reviewRail.children).forEach((dot,j)=>dot.classList.toggle('visited',j<=index));
  id('priorPeriod').textContent=index?'이전':'본편으로';
- enterPeriod.textContent=preview?'만들 선물 고르기':index===finalPage-1?'어떤 선물을 만들까요?':'다음 이야기';
  enterPeriod.classList.toggle('chooseGift',preview);
- periodIntro.scrollTop=0;
- const cover=find('figure',periodIntro),image=find('.summaryScene',cover);
- image.alt=alt;image.src=winterFilms[key][1];
- // Keep the true aspect ratio of the cel, including the portrait game board.
- if(motion()){
-  id('reviewText').getAnimations().forEach(a=>a.cancel());
-  id('reviewText').animate([{transform:'translateY(6px)'},{transform:'none'}],
-   {duration:480,easing:'cubic-bezier(.2,.65,.25,1)'})
- }
+ const cover=find('figure',periodIntro);
+ cover.setAttribute('aria-label',alt);
+ find('.summaryScene',cover).src=winterFilms[key][1];
  if(filmMotion()){
   const video=playingScene=insertFilm(cover,key);
   video.loop=false;
-  if(start)video.currentTime=start/24;
-  const ended=()=>{if(playingScene===video)scheduleChoice()};
-  video.addEventListener('ended',ended);
-  video.addEventListener('framestill',ended)
+  if(start)video.currentTime=start/24
  }
- if(preview){storyAuto=false;pauseButton.hidden=true}
- else pauseButton.hidden=false
 }
 function turnReview(direction){
  const index=reviewIndex+direction;
@@ -8307,7 +8326,8 @@ function showGiftSummary(){
  storyStep=openingLines.length;paused=false;
  villageHome.dataset.scene='period';setBoundary(true);
  id('narration').hidden=id('giftQuestion').hidden=backScene.hidden=true;
- setTime('');villageHome.setAttribute('aria-labelledby','recapTitle');
+ storyAuto=false;pauseButton.hidden=true;
+ setTime('');villageHome.setAttribute('aria-labelledby','reviewHeading');
  periodIntro.dataset.period='summary';
  periodIntro.hidden=false;
  reviewAt(0);
@@ -8351,15 +8371,13 @@ function scheduleChoice(){
  if(!storyAuto||!waitingForChoice||!telling()||paused||document.hidden||artifact.open||id('lens').open)return;
  // The start button can always open the lesson immediately. Auto lets the villagers finish their walk.
  if(!storyStep&&playingScene&&!playingScene.ended&&!playingScene.poster&&!playingScene.error)return;
- if(!periodIntro.hidden&&reviewIndex===finalPage)return;
+ if(!periodIntro.hidden)return;
  const shown=playingScene;
- // Wait until both the illustration and reading interval have finished.
- const delay=periodIntro.hidden?650:shown?.ended?950:8500;
  choiceTimer=setTimeout(()=>{
   if(!storyAuto||paused||!telling()||!waitingForChoice||shown!==playingScene)return;
   if(shown&&!shown.ended&&!shown.error&&!shown.poster&&filmMotion())return;
   playNext()
- },delay)
+ },650)
 }
 function setBoundary(wait){
  showCode(false);
@@ -8376,7 +8394,9 @@ function setBoundary(wait){
 }
 function playNext(){
  if(!periodIntro.hidden){
-  turnReview(1);return
+  if(periodIntro.hasAttribute('data-guess'))revealReview();
+  else turnReview(1);
+  return
  }
  if(waitingForChoice)showMoment(storyStep+1)
 }
