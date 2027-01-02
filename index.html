@@ -7769,6 +7769,114 @@ document.addEventListener('visibilitychange',()=>{
  if(!telling())holdFilm(playingScene,document.hidden)
 });
 
+// One shared mix for the opening, review, and three gift stories.
+// A pending play() never cuts off a track that is already audible.
+const soundtrack=(()=>{
+ const voices=new Map();
+ let context,requested=null,frame=0,revision=0;
+ function channel(audio,level){
+  if(voices.has(audio))return voices.get(audio);
+  const voice={audio,level,value:0,gain:null};
+  // Some mobile browsers reserve the media element volume for the device.
+  try{audio.volume=0}catch{}
+  if(audio.volume!==0){
+   try{
+    context??=new (window.AudioContext||window.webkitAudioContext)();
+    const gain=context.createGain();
+    gain.gain.value=0;
+    gain.connect(context.destination);
+    context.createMediaElementSource(audio).connect(gain);
+    voice.gain=gain.gain
+   }catch{
+    // Keep playback usable even if both volume controls are unavailable.
+    voice.fixed=true
+   }
+  }
+  voices.set(audio,voice);
+  return voice
+ }
+ function volume(v,value){
+  value=Math.min(1,value);
+  v.value=value;
+  if(v.gain)v.gain.value=value;
+  else if(!v.fixed)v.audio.volume=value
+ }
+ function silence(v){
+  volume(v,0);
+  if(!v.audio.paused)v.audio.pause();
+  if(v.restart){v.audio.currentTime=0;v.restart=false}
+ }
+ function blend(next,duration){
+  cancelAnimationFrame(frame);
+  const parts=[];
+  for(const v of voices.values()){
+   if(v===next||v.value>0)parts.push([v,v.value])
+  }
+  if(!parts.length)return;
+  const begin=performance.now();
+  function update(now){
+   const t=Math.max(0,Math.min(1,(now-begin)/duration));
+   // Equal-power fades, eased at both ends. On a change of direction we
+   // keep the live mix, including any song that is still fading away.
+   const angle=t*t*(3-2*t)*Math.PI/2;
+   for(const [v,from] of parts){
+    if(v.audio.paused)continue;
+    if(t===1){
+     if(v===next)volume(v,v.level);else silence(v)
+    }else{
+     const incoming=v===next?v.level*Math.sin(angle):0;
+     volume(v,Math.hypot(from*Math.cos(angle),incoming))
+    }
+   }
+   frame=t<1?requestAnimationFrame(update):0
+  }
+  frame=requestAnimationFrame(update)
+ }
+ function play(audio,level,failed){
+  const next=channel(audio,level);
+  if(next.gain&&context.state!=='running')context.resume().catch(()=>{});
+  if(requested===next&&!audio.paused)return;
+  const ticket=++revision;
+  if(requested&&requested!==next&&!requested.value)silence(requested);
+  requested=next;next.restart=false;
+  function ready(){
+   if(ticket!==revision)return;
+   let crossing=false;
+   for(const v of voices.values()){
+    if(v===next||!v.value)continue;
+    if(next.fixed||v.fixed)silence(v);
+    else crossing=true
+   }
+   blend(next,crossing?2200:1350)
+  }
+  // A quick step back can select the outgoing track again.
+  if(!audio.paused&&next.value>0){ready();return}
+  audio.play().then(ready).catch(()=>{
+   if(ticket!==revision)return;
+   silence(next);
+   const fallback=[...voices.values()].filter(v=>!v.audio.paused&&v.value>0).sort((a,b)=>b.value-a.value)[0];
+   requested=fallback||null;
+   if(fallback)blend(fallback,500);else failed()
+  })
+ }
+ function stop(duration=1300,reset=null){
+  if(reset&&voices.has(reset)){
+   if(reset.paused)reset.currentTime=0;
+   else voices.get(reset).restart=true
+  }
+  if(!requested&&duration&&frame)return;
+  ++revision;requested=null;
+  cancelAnimationFrame(frame);frame=0;
+  for(const v of voices.values()){
+   if(!duration||!v.value||v.fixed)silence(v)
+  }
+  if(duration)blend(null,duration)
+ }
+ // Background tabs suspend animation frames, so silence them immediately.
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(0)});
+ return {play,stop}
+})();
+
 // Tapping or swiping can advance the film ahead of the timer.
 const villageHome=id('welcome'),storyButton=id('tellStory'),pauseButton=id('pauseStory');
 const openingLines=els('#narration [data-place]',villageHome);
@@ -7849,13 +7957,6 @@ try{storySeen=localStorage.getItem(seenStory)==='seen'}catch{}
 function storyControl(button,label){
  button.setAttribute('aria-label',label);button.title=label
 }
-// Keep the existing player running while a new movement buffers. Do not
-// restart a piece at caption changes, object inspections or reading pauses.
-let activeSong=null,fadeId=0,requestId=0;
-function stopMusic(){
- requestId++;cancelAnimationFrame(fadeId);activeSong=null;
- for(const song of songs)song.pause()
-}
 // Keep the same track across related scenes. The calendar selects each opening theme.
 const sceneMusic={
  solstice:5,supper:5,neighbour:5,
@@ -7865,36 +7966,9 @@ const sceneMusic={
 };
 function playSeason(){
  const index=sceneMusic[villageHome.dataset.scene]??periodIndex(storyStep);
- const next=songs[index];
- const level=[.62,.62,.83,.62,.82,.84,.86,1,.78][index];
- if(next===activeSong&&!next.paused)return;
- const ticket=++requestId;
- cancelAnimationFrame(fadeId);
- const previous=songs.filter(a=>a!==next&&!a.paused&&a.volume>0).sort((a,b)=>b.volume-a.volume)[0];
- for(const song of songs)if(song!==next&&song!==previous)song.pause();
- const startVolume=previous?.volume;
- activeSong=next;
- next.volume=previous?0:level;
- // Some mobile devices leave volume entirely under the listener's control.
- const canFade=previous&&next.volume===0;
- if(previous&&!canFade)previous.pause();
- next.play().then(()=>{
-  if(ticket!==requestId||!canFade)return;
-  const began=performance.now();
-  const fade=now=>{
-   if(ticket!==requestId)return;
-   const t=Math.min(1,Math.max(0,(now-began)/1600));
-   previous.volume=startVolume*Math.cos(t*Math.PI/2);
-   next.volume=level*Math.sin(t*Math.PI/2);
-   if(t<1)fadeId=requestAnimationFrame(fade);
-   else previous.pause()
-  };
-  fadeId=requestAnimationFrame(fade)
- }).catch(()=>{
-  if(ticket!==requestId)return;
-  if(previous&&!previous.paused){activeSong=previous;previous.volume=startVolume}
-  else{stopMusic();musicLabel(false)}
- })
+ // Trim the existing recordings to about -27 LUFS before the crossfade.
+ const level=[.56,.57,.77,.55,.75,.75,.79,1,.70][index];
+ soundtrack.play(songs[index],level,()=>musicLabel(false))
 }
 function musicLabel(on){
  playMusic=on;musicSwitch.setAttribute('aria-pressed',String(on));
@@ -7921,7 +7995,8 @@ function syncStory(){
  syncSnow();
  villageReel.hold(frozen||waitingForChoice||!telling());
  // The music clock is independent of captions and picture playback.
- if(!playMusic||watchingNarye||document.hidden||!telling()){stopMusic();return}
+ if(document.hidden||!telling())return;
+ if(!playMusic||watchingNarye){soundtrack.stop(watchingNarye?220:120);return}
  playSeason()
 }
 // A playback refusal affects this player, not the reader’s choice for other lessons.
@@ -8319,7 +8394,7 @@ function finishVillage(remember=true){
  periodIntro.hidden=true;
  setBoundary(false);
  const redirect=villageHome.contains(document.activeElement);
- villageReel.clear();stopMusic();stopFilm();
+ villageReel.clear();soundtrack.stop();stopFilm();
  if(artifact.open)artifact.close();
  objectButtons.concat(storySpots).forEach(b=>b.hidden=true);
  if(id('lens').open)id('lens').close();
@@ -8395,7 +8470,7 @@ function showMoment(index,fromEnd=false){
 }
 function openVillage(replay=false){
  if(!replay&&storySeen){finishVillage(false);return}
- if(replay){up();songs.forEach(a=>a.currentTime=0)}
+ if(replay){up();songs.forEach(a=>{if(a.paused)a.currentTime=0})}
  storyControl(storyButton,'이야기 건너뛰기');
  villageHome.classList.add('opening');
  showMoment(0);
@@ -11406,9 +11481,10 @@ document.body.append(storybook);
 let giftAuto=false,returnToLesson=null,storyIndex=0,giftTouch,atGiftBreak=false,bookHeld=false;
 // Keep one quiet track through each lesson. Replacing a
 // picture must never replace the playback clock. Start on the reader's tap.
-const brushMusic=new Audio();
+const giftPlayers={};
+let brushMusic;
 const giftTracks={2:'almanac.mp3',1:'seol-gifts.mp3',3:'silk-pouch.mp3'};
-brushMusic.loop=true;brushMusic.preload='none';
+
 let listenToBrush=true,endGiftCut;
 function giftSoundLabel(){
  const control=id('giftSound');
@@ -11417,11 +11493,11 @@ function giftSoundLabel(){
  storyControl(control,listenToBrush?'배경음악 끄기':'배경음악 켜기')
 }
 function syncGiftMusic(){
- const listening=storybook.open&&storyIndex>=0&&listenToBrush;
- if(document.hidden||!listening){brushMusic.pause();return}
- if(brushMusic.paused)brushMusic.play().catch(error=>{
-  if(error.name!=='AbortError'&&brushMusic.paused){listenToBrush=false;giftSoundLabel()}
- })
+ if(document.hidden||!storybook.open)return;
+ if(storyIndex<0||!listenToBrush){
+  soundtrack.stop(storyIndex<0?1300:120);return
+ }
+ soundtrack.play(brushMusic,1,()=>{listenToBrush=false;giftSoundLabel()})
 }
 function holdGift(stop){
  const frozen=stop||document.hidden;
@@ -11548,11 +11624,20 @@ function endGiftPage(){
  pageOfGift(storyIndex+1)
 }
 function leaveGift(proceed){
- giftAuto=false;brushMusic.pause();brushMusic.currentTime=0;
+ giftAuto=false;soundtrack.stop(1300,brushMusic);
  clearGift();const done=returnToLesson;returnToLesson=null;storybook.close();storybook.replaceChildren();
  if(proceed)done?.()
 }
-function startGift(done){if(storybook.open)return;returnToLesson=done;listenToBrush=musicPreference;brushMusic.src=giftTracks[unit];poster()}
+function startGift(done){
+ if(storybook.open)return;
+ returnToLesson=done;listenToBrush=musicPreference;
+ if(!giftPlayers[unit]){
+  const track=new Audio();
+  track.loop=true;track.preload='none';track.src=giftTracks[unit];
+  giftPlayers[unit]=track
+ }
+ brushMusic=giftPlayers[unit];poster()
+}
 function previousGift(){
  if(storyIndex<0){leaveGift(false);return}
  if(atGiftBreak){
