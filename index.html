@@ -7513,11 +7513,13 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
+const refinedMotion=new Set(['windowart','paint2','thank','fullmoon','room','sunrise','prank']);
 const poster29=new Set(['book1','purse1','copy','garae','slicing']);
 const poster27=new Set(['court','yearpath','vigil']);
 for(const key of Object.keys(winterFilms)){
+ const movieTag=refinedMotion.has(key)?30:29;
  const posterTag=poster29.has(key)?29:poster27.has(key)?27:26;
- winterFilms[key]=winterFilms[key].map((path,i)=>path.startsWith('pictures/')?path+'?cut='+(i===0?29:posterTag):path)
+ winterFilms[key]=winterFilms[key].map((path,i)=>path.startsWith('pictures/')?path+'?cut='+(i===0?movieTag:posterTag):path)
 }
 
 // Storyboard cues count the original 24 ticks per second. There are now
