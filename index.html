@@ -740,19 +740,10 @@ body{overflow-x:clip}
 #course .go:hover,.flowgo:hover{background:#23569e}
 #course .arrow{background:#eef6ff;color:#18437a}
 #course .arrow:last-child{background:#163f86;color:white}
-#course .middle{width:min(92%,900px);margin:auto;text-align:center;min-height:calc(100svh - 115px);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:36px 0;gap:21px}
-#course .middle .stepfoot{width:min(100%,490px);margin:0}
-#course .middle h2{max-width:23em}
 #course .hint{font-size:15px;line-height:1.55;min-height:1.6em}
-#course .tally{letter-spacing:.16em;font-size:.9rem;color:#496da1}
-.answers,.swatches,.lineTools,.choicesRow,.actionsRow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
-.answers{width:100%;gap:3%}
-.answers button{width:29%;max-width:210px;gap:10px;line-height:1.5;padding:14px 3px}
-.answers canvas,.gallery canvas,.token{width:100%;max-width:160px;height:auto;display:block;pointer-events:none}
-.answers button[aria-pressed=true],.choicesRow button[aria-pressed=true],.lineTools button[aria-pressed=true],.gallery button[aria-pressed=true]{background:#e8f3ff;box-shadow:inset 0 0 0 1px #97badf}
-.answers button[aria-pressed=true] canvas{animation:lift .55s both}
-@keyframes lift{50%{transform:translateY(-12px) scale(1.09)}}
-#course .caption{max-width:40em;min-height:3.5em}
+.swatches,.lineTools,.choicesRow,.actionsRow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.gallery canvas,.token{width:100%;max-width:160px;height:auto;display:block;pointer-events:none}
+.choicesRow button[aria-pressed=true],.lineTools button[aria-pressed=true],.gallery button[aria-pressed=true]{background:#e8f3ff;box-shadow:inset 0 0 0 1px #97badf}
 #lens[open]{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;max-height:95svh}
 #shut{position:absolute;right:12px;top:12px;width:44px;padding:0;font-size:26px;background:white;z-index:2}
 #glass{width:100%;height:68svh;overflow:hidden;touch-action:none;cursor:grab}
@@ -797,7 +788,6 @@ body{overflow-x:clip}
  .focusPic img{max-height:min(36svh,350px)}
  #course .scene h2{margin-bottom:11px}
  #course .scene p{line-height:1.65}
- #course .middle{gap:16px;padding-top:16px}
  .stepfoot{margin-top:17px}
  .gallery button{font-size:clamp(11px,3.1vw,14px);padding:3px}
  .sheet{gap:9px}
@@ -813,9 +803,6 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #course .scene h3{font-size:clamp(18px,1.45vw,24px);margin-top:22px}
 #course h2 small{font-size:.56em;letter-spacing:.04em;font-weight:400;color:#46689c}
-#course .answers button{font-size:clamp(16px,2vw,24px)}
-#course .answers button:not(:has(canvas)){min-height:80px;background:#edf6ff}
-#course .answers button[aria-pressed=true]{background:#d4eaff}
 .monthPick{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-block:8px}
 .monthPick button{padding:0;min-height:38px;font-size:.88rem}
 .monthPick button:first-child{grid-row:span 2}
@@ -925,10 +912,14 @@ body{overflow-x:clip}
 #course .stepfoot .arrow,#embroidery .stepfoot .arrow{display:flex;align-items:center;justify-content:center;flex:none;width:50px;height:50px;padding:0;border-radius:50%}
 #course .stepfoot .arrow:last-child,#embroidery .stepfoot .arrow:last-child{margin-left:0}
 #course .stepfoot .go{margin-left:0}
-#course .stepfoot:has(>span):not(.endOfStudy){
+#course .stepfoot:has(>span){
  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)
 }
-#course .stepfoot:not(.endOfStudy)>button:nth-child(3){justify-self:end}
+#course .stepfoot>button:nth-child(3){justify-self:end}
+@media(max-width:480px){
+ #course .scene .stepfoot:has(>.go){grid-template-columns:1fr auto 1fr}
+ #course .scene .stepfoot .go{font-size:14px;padding:9px 10px;white-space:nowrap}
+}
 #course .desk{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
 #course .gallery{grid-template-columns:repeat(6,minmax(0,1fr));margin:6px 0}
 #course #flowerList{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
@@ -949,26 +940,8 @@ body{overflow-x:clip}
 .reading figure button,.reading figure img{display:block;max-width:100%;padding:0;margin:14px auto 6px;border-radius:0}
 .reading figure button{cursor:zoom-in}
 .reading figcaption a,.credit{font-size:13px;color:#476388;text-underline-offset:3px}
-#course .museumQuiz .answers button{background:transparent;padding:8px;border-radius:14px;min-width:0;width:31%;max-width:none}
-#course .museumQuiz .answers button[aria-pressed=true]{background:#d4eaff}
-.artifactPick{display:block;width:100%;height:clamp(150px,32vw,36svh);object-fit:contain}
-#course .answers button{grid-template-columns:minmax(0,1fr)}
-#course .answers [aria-disabled=true]{cursor:default}
-.quizZoom{display:block;flex:none;min-width:0;max-width:min(100%,790px);padding:0;cursor:zoom-in;border-radius:0}
-.quizZoom img{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(190px,42svh,520px);margin:auto;object-fit:contain}
-@media(max-width:560px) and (orientation:portrait){
- #course .museumQuiz .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px}
- #course .museumQuiz .answers button{width:100%;padding:5px;gap:4px}
- #course .museumQuiz .answers button:first-child{grid-column:1/-1}
- #course .museumQuiz .artifactPick{height:clamp(120px,23svh,230px)}
- #course .museumQuiz .answers button:first-child .artifactPick{height:auto;max-height:21svh}
-}
 .landPick{display:block;width:100%;position:relative;aspect-ratio:1.9;overflow:hidden;border-radius:8px}
 .landPick img{position:absolute;width:200%;height:300%;max-width:none}
-#course .answers button:has(.landPick){background:transparent}
-#course .answers button:has(.landPick)[aria-pressed=true]{background:#d4eaff}
-#course .middle{gap:clamp(12px,2svh,22px)}
-#course .middle .stepfoot{max-width:540px}
 @media(min-width:761px){
  .desk.editing .sheet{position:sticky;align-self:start;top:calc(58px + 6svh);margin-block:auto}
 }
@@ -1313,8 +1286,6 @@ body{overflow-x:clip}
 #course .explorer #termInfo p{margin:0}
 #course .explorer .stepfoot{margin-top:20px}
 #course .answer .landPick{width:100%}
-#course .answers button:has(.landPick){padding:8px;max-width:234px;border-radius:18px}
-#course .answers button:has(.landPick)[aria-pressed=true]{box-shadow:0 0 0 2px #276e98}
 #course .choicesRow [data-look],#course .choicesRow [data-example]{min-height:36px;font-size:16px;padding:7px 17px}
 #course .choicesRow [data-look][aria-pressed=true]{background:#18417f;color:white}
 #course .yearPair .choicesRow{justify-content:center;margin-top:12px}
@@ -1406,7 +1377,6 @@ body{overflow-x:clip}
  #course .yearDesk .paperNote{margin-top:0}
  #course .yearDesk .sheet{position:static;max-height:none;align-self:center}
  #course .yearDesk.phase2 .sheet{position:sticky;align-self:stretch;top:54px;max-height:40svh}
- #course .answers button:has(.landPick){padding:4px;width:31%;border-radius:10px}
  #course .landPick{border-radius:8px}
  .giftTable{font-size:14px;gap:.4em .75em}
 }
@@ -1441,13 +1411,6 @@ body{overflow-x:clip}
  #course .desk.yearDesk.editing.phase3{justify-content:flex-start;gap:18px}
  #course .yearDesk.phase2 #workArea:not(.drawingOnly) #pageArt{width:min(100%,calc(var(--cardw)*.51));max-height:none}
 }
-
-#course .endOfStudy #following{margin-left:auto}
-@media(max-width:480px){
- #course .stepfoot.endOfStudy{gap:6px}
- #course .endOfStudy #following,#course .endOfStudy #makeNow{padding:9px 11px;font-size:14px;white-space:nowrap}
-}
-@media(max-width:385px){#course .endOfStudy>span{display:none}}
 
 #course #kitArea .artQuestion{margin:0 0 7px;font-size:14px;line-height:1.55;color:#205c71;word-break:keep-all}
 #course #kitArea .monthKit:not([aria-pressed=true]){box-shadow:inset 0 0 0 1px #64a3ab}
@@ -1545,15 +1508,30 @@ body{overflow-x:clip}
  #course .scene.explorer #six button{aspect-ratio:auto;min-height:54px;gap:1px;border-radius:15px;font-size:16px}
  #course .scene.explorer #land{margin:0 auto 8px;width:min(100%,36svh)}
  #course .scene.explorer #termInfo details{margin-top:6px}
- #course .scene.explorer .endOfStudy{gap:6px}
- #course .scene.explorer .endOfStudy :is(#following,#makeNow){font-size:14px;padding:8px 11px;min-height:44px;white-space:nowrap}
 }
 @media screen and (min-width:560px) and (max-width:690px) and (max-height:520px) and (orientation:landscape){
  #course .scene.bookLesson .bookQuestions{grid-template-columns:repeat(2,minmax(0,1fr))}
- #course .scene.explorer .endOfStudy>span{display:none}
 }
 
-/* A small illustrated collection. The same objects are used for study, the quiz and the card. */
+#course #yearSamples{display:grid;gap:10px}
+#course #yearSamples button{
+ display:flex;gap:18px;align-items:center;justify-content:start;min-width:0;
+ background:none;padding:8px;text-align:left;color:#17374a;font-size:16px;cursor:zoom-in
+}
+#course #yearSamples button:is(:hover,:focus-visible){background:#edf6f4}
+#course #yearSamples canvas{
+ display:block;flex:none;width:clamp(84px,14.3dvh,140px);height:auto;
+ box-shadow:0 2px 8px #19344d2b
+}
+#course #yearSamples small{display:block;color:#125d60;font-size:14px;margin-bottom:4px}
+@media(max-width:760px),(max-height:505px){
+ #course #yearSamples{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #course #yearSamples button{flex-direction:column;gap:7px;text-align:center;font-size:13px;padding:5px 2px}
+ #course #yearSamples canvas{width:min(100%,14dvh,120px)}
+ #course #yearSamples small{font-size:12px;margin:0}
+}
+
+/* A small illustrated collection. The same objects are used for study and the card. */
 .giftIcon{display:block;aspect-ratio:1;width:100%;background:url("pictures/gift-jade.png") no-repeat;background-size:400% 400%;background-position:var(--gx) var(--gy);pointer-events:none}
 @supports (mask-composite:intersect){
  .giftIcon{mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent),linear-gradient(transparent,#000 6% 94%,transparent);mask-composite:intersect}
@@ -1601,9 +1579,6 @@ body{overflow-x:clip}
 
 
 .sceneTile{display:block;aspect-ratio:1;border-radius:10%;background:#d5edf0 url("pictures/scene-book.jpg?cut=23") var(--x) var(--y)/400% 400% no-repeat}
-#course .middle>.sceneTile{width:min(53vw,31svh,238px)}
-#course .middle:has(>.sceneTile) .answers,#course .middle:has(.quizZoom) .answers{max-width:650px}
-#course .middle:has(.quizZoom) .answers button,#course .middle:has(>.sceneTile) .answers button{min-height:58px;padding-block:10px;font-size:clamp(15px,1.6vw,21px)}
 #course #exampleArt{max-width:min(100%,380px,46svh);margin:0 auto 16px}
 #pagePreview{display:block;width:min(93%,37svh);margin:0 auto 18px;box-shadow:0 6px 25px #213d5c18,0 0 0 1px #dee8f4}
 #course #lookDate{font-size:15px;line-height:1.5;word-break:keep-all;margin-top:10px}
@@ -1690,21 +1665,16 @@ body{overflow-x:clip}
 }
 
 
-#course .middle .answers [data-pick]:has(canvas,.giftIcon){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-#course .answers [data-pick] :is(canvas,.giftIcon){display:block;width:min(100%,clamp(45px,8svh,76px));height:auto;aspect-ratio:1}
 #course #giftSelect .giftIcon{max-width:48px}
-#course .middle:has([data-pick] canvas){gap:clamp(10px,1.55svh,16px);padding-block:18px}
-#course .middle:has([data-pick] canvas) .quizZoom img{max-height:clamp(160px,35svh,435px)}
-#course .middle .answers [data-pick]:has(canvas,.giftIcon):not([aria-pressed=true]){background:#eff7fc}
 
 /* Inspect one story and one detail at a time. */
 #course .storyStop figure{text-align:center}
-#stopArt small,#course .sceneRecall figcaption{display:block;color:#586f81;font-size:13px;margin-top:6px;line-height:1.5}
+#stopArt small{display:block;color:#586f81;font-size:13px;margin-top:6px;line-height:1.5}
 #course #stopWords .thinkOne{font-size:clamp(16px,1.4vw,20px);font-weight:650;color:#0d6268;margin-top:14px}
 #course .stopTabs{display:flex;flex-wrap:wrap;gap:5px;margin-block:14px}
 #course .stopTabs button{font-size:15px;padding:7px 12px;color:#234461;background:#edf6f8;border-radius:14px;min-height:44px}
 #course .stopTabs button[aria-pressed=true]{color:white;background:#145e67}
-#course :is(.storyStop,.oldPaintings,.sceneRecall) :is(.focusPic,.quizZoom){position:relative}
+#course :is(.storyStop,.oldPaintings) .focusPic{position:relative}
 #course span.lookCloser{position:absolute;display:none;pointer-events:none;border-radius:50%;margin:0;padding:0;background:radial-gradient(ellipse,#fff5bd44,transparent 75%)}
 #course button:focus-visible .lookCloser{display:block}
 @media(hover:hover){#course button:hover .lookCloser{display:block}}
@@ -1712,16 +1682,10 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:no-preference){#course .slipDetail{transition:transform .25s ease}}
 #course .slipDetail span{background:#ffd26433;outline:1px solid #9f5a29}
 #course .slipDetail span[hidden]{display:none}
-#course .sceneRecall .quizZoom{margin:auto;padding:0}
-#course .sceneRecall img{max-height:clamp(140px,32svh,336px)}
-#course .middle:has(.sceneRecall){padding-block:14px;gap:12px}
-#course .middle:has(.sceneRecall) .answers button{padding:9px 5px;min-height:56px;line-height:1.4;font-size:clamp(15px,1.4vw,20px);word-break:keep-all;overflow-wrap:anywhere}
-#course .middle:has(.sceneRecall) .caption:empty{display:none}
 @media(max-width:760px){
  #course .storyStop .focusPic img{max-height:28svh}
  #course .storyStop{row-gap:12px}
  #course .stopTabs button{font-size:14px;padding-inline:9px}
- #course .sceneRecall img{max-height:min(28svh,220px)}
 }
 
 #course .tigerStudy{grid-template-areas:"art heading" "art wish" "art explore";grid-template-rows:auto auto auto;align-content:center;row-gap:10px}
@@ -1749,17 +1713,12 @@ body{overflow-x:clip}
 
 /* In portrait keep artwork, its source and controls together in reading order. */
 @media screen and (max-width:760px){
- #course .scene.exhibit h2,#course .middle h2{text-wrap:balance;word-break:keep-all;font-size:clamp(21px,6vw,25px)}
+ #course .scene.exhibit h2{text-wrap:balance;word-break:keep-all;font-size:clamp(21px,6vw,25px)}
  #course .scene.exhibit .atlasHeading{align-self:stretch}
  #course .scene.exhibit .paintingShelf{margin-inline:auto}
  #course .storyStop .stopTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:11px 0}
  #course .storyStop .stopTabs button{padding-inline:2px;min-width:0}
- #course .scene.exhibit figcaption,#course .middle .credit{text-wrap:balance;word-break:keep-all}
- #course .middle .caption:empty{display:none}
- #course .middle .caption{min-height:0;line-height:1.5;word-break:keep-all}
- #course .middle.museumQuiz{gap:10px;padding-block:12px}
- #course .middle.museumQuiz .artifactPick{height:min(19svh,150px)}
- #course .middle.museumQuiz .answers button:first-child .artifactPick{max-height:17svh}
+ #course .scene.exhibit figcaption{text-wrap:balance;word-break:keep-all}
 }
 /* Place the reading beside the picture in a short landscape viewport. */
 @media screen and (min-width:560px) and (max-height:520px) and (orientation:landscape){
@@ -1767,7 +1726,7 @@ body{overflow-x:clip}
   display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);
   max-width:940px;width:92%;gap:8px 3%;padding-block:12px 18px;align-content:start;align-items:start
  }
- #course .scene.exhibit h2,#course .scene.giftStudy h2,#course .middle h2{font-size:21px;text-wrap:balance;margin-bottom:6px}
+ #course .scene.exhibit h2,#course .scene.giftStudy h2{font-size:21px;text-wrap:balance;margin-bottom:6px}
  #course .scene.exhibit p,#course .scene.giftStudy p{font-size:15px;line-height:1.55}
  #course .scene.exhibit .stepfoot,#course .scene.giftStudy .stepfoot{margin-top:10px}
  #course .scene.exhibit .focusPic img{max-height:54svh}
@@ -1782,24 +1741,6 @@ body{overflow-x:clip}
  #course .scene.storyStop .stopTabs button{padding-inline:2px;font-size:14px}
  #course .scene.giftStudy .giftIntro{align-self:start}
  #course .giftExamples{width:min(100%,60svh)}
- #course .middle{padding-block:8px 12px;gap:7px;min-height:0}
- #course .middle .caption:empty{display:none}
- #course .middle .caption{min-height:0;line-height:1.5;font-size:15px}
- #course .middle.museumQuiz .artifactPick{height:26svh}
- #course .middle.museumQuiz .answers button{padding:4px;gap:4px}
- #course .middle .credit{font-size:12px}
- #course .middle.museumQuiz{padding-block:5px;gap:5px}
- #course .middle.museumQuiz .answers button{font-size:16px}
- #course .middle h2{margin:0}
- #course .middle:has(.sceneRecall,>.sceneTile){
-  display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:9px 3%;
-  grid-template-rows:auto auto auto auto auto;align-content:center;justify-items:center
- }
- #course .middle>.sceneRecall,#course .middle>.sceneTile{grid-column:1;grid-row:1/6}
- #course .middle .sceneRecall img{max-height:52svh}
- #course .middle>.sceneTile{width:min(90%,53svh)}
- #course .middle .sceneRecall figcaption{font-size:12px;text-wrap:balance;line-height:1.4}
- #course .middle:has(.sceneRecall,>.sceneTile) .answers button{width:31%;font-size:15px;padding:5px;min-height:50px}
 }
 @media screen and (min-width:720px) and (max-height:520px) and (orientation:landscape),
  screen and (min-width:440px) and (max-width:760px) and (orientation:portrait){
@@ -1955,6 +1896,57 @@ body{overflow-x:clip}
 #course .studyKit small a{color:#1b5960;font-size:12px;text-underline-offset:3px;text-decoration:underline}
 @media(hover:hover){#course #inkForms button:hover{background:#eef5f3}}
 @media(max-width:410px){#course #inkForms button{font-size:12px}#course .cardPalette .gallery button{font-size:12px}}
+
+/* The date under each term is the same date used in the 2027 editor. */
+#course .termLesson .quarterTabs,#course #termChoices{display:grid;gap:6px}
+#course .termLesson .quarterTabs{grid-template-columns:repeat(4,1fr);margin:12px 0}
+#course .quarterTabs button{
+ padding:6px 0;min-height:44px;border-radius:0;border-bottom:2px solid #d5e2e6;
+ background:none;color:#405971;font-weight:600;font-size:17px
+}
+#course .quarterTabs button[aria-pressed=true]{color:#09595d;border-color:#09595d;box-shadow:inset 0 -1px #09595d}
+#course #termChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#course #termChoices button{
+ padding:7px 0;min-height:58px;border-radius:5px;line-height:1.4;
+ background:#eef5f5;color:#21495c;font-size:17px;font-weight:600
+}
+#course #termChoices button[aria-pressed=true]{color:white;background:#115d61}
+#course #termChoices button[hidden]{display:none}
+#course #termChoices small{display:block;font-weight:400;font-size:14px}
+#course .termLesson #exampleArt{width:100%;max-width:460px;margin:0 auto}
+#course .termLesson #readTerm{margin-top:17px;min-height:6em}
+#course .termLesson #readTerm p+p{margin-top:4px}
+#course .termLesson #readTerm b{color:#09595d}
+#course .termLesson .stepfoot{margin-top:9px}
+@media screen and (max-width:760px){
+ #course .scene.termLesson{gap:13px}
+ #course .termLesson #exampleArt{max-width:min(80%,32svh)}
+ #course .termLesson .quarterTabs{margin:6px 0 10px}
+ #course .termLesson #readTerm{margin-top:12px}
+}
+@media screen and (max-height:700px){
+ #course .scene.termLesson{padding-block:8px;row-gap:7px}
+ #course .scene.termLesson h2{margin-bottom:4px}
+ #course .scene.termLesson p{font-size:15px;line-height:1.45}
+ #course .termLesson #exampleArt{max-width:min(100%,25svh)}
+ #course .termLesson #readTerm{margin-top:9px;min-height:4.5em}
+ #course .termLesson #readTerm p+p{margin-top:2px}
+ #course .termLesson .quarterTabs{margin:4px 0 7px}
+ #course #termChoices button{min-height:48px;padding:3px}
+ #course .termLesson .stepfoot{margin-top:4px}
+}
+@media screen and (min-width:560px) and (max-height:700px){
+ #course .scene.termLesson #exampleArt{max-width:min(100%,54svh)}
+}
+@media screen and (min-width:560px) and (max-height:450px) and (orientation:landscape){
+ #course .scene.termLesson{row-gap:0}
+ #course .termLesson .termStudy{display:contents}
+ #course .termStudy>*{grid-column:2}
+ #course .scene.termLesson .yearPair{position:static;grid-area:1/1/4/2}
+ #course .scene.termLesson #exampleArt{max-width:45svh}
+ #course .termLesson #readTerm{grid-area:4/1/6/2;min-height:0}
+ #course .scene.termLesson .stepfoot{margin-top:4px}
+}
 
 /* Six suggestions share the same horizontal space as the full subject index. */
 #course .calendarPalette .artGroups{grid-template-columns:1.22fr 1.28fr .85fr 1.28fr .85fr;gap:3px}
@@ -3795,7 +3787,7 @@ body{overflow-x:clip}
 #welcome .eveShot.court{--sky:#5f3932;--ground:#d49a70}
 #welcome .eveShot.friends{--sky:#7f4b39;--ground:#a0603f}
 #welcome .eveShot.yearpath{--ground:#bb907d}
-#welcome .eveShot:is(.garae,.slicing){--limit:103vw;--sky:#bcdbee;--ground:#9f694c}
+#welcome .eveShot:is(.garae,.slicing){--limit:130vw;--sky:#754832;--ground:#9f694c}
 #welcome .eveShot.lane{--sky:#829fc7;--ground:#d6e4f6}
 #welcome .eveShot:is(.moon,.fullmoon){--sky:#0d2c4b;--ground:#daebf9}
 #welcome .eveShot:is(.seesaw,.fullmoon,.pounding){--limit:106vw}
@@ -3804,7 +3796,8 @@ body{overflow-x:clip}
 }
 #welcome .eveShot.purse2{--sky:#b9dfef;--ground:#c3a693}
 #welcome .eveShot.paint1{--sky:#38646a;--ground:#8aacae}
-#welcome .eveShot:is(.mat,.vigil){--sky:#101f3a;--ground:#513633}
+#welcome .eveShot.mat{--sky:#101f3a;--ground:#513633}
+#welcome .eveShot.vigil{--sky:#101f3a;--ground:#8995b7;--focal:62%;--limit:119vw}
 #giftPrelude .giftStage{--sky:#294956;--ground:#98704e}
 #giftPrelude .giftStage.windowart{--sky:#6a4536;--ground:#976144}
 #giftPrelude .giftStage.purse{--sky:#bbdef4;--ground:#b7907a}
@@ -3941,13 +3934,6 @@ body{overflow-x:clip}
 #giftPrelude .giftStage:is(.thank,.copy,.aunt){--sky:#ab785a;--ground:#9a5a38}
 #giftPrelude .giftStage.paint.lower{--sky:#acd7ee;--ground:#9aafbb}
 #giftPrelude .storyCredit a{color:inherit;text-underline-offset:.2em}
-
-#welcome.opening #narration #naryeShow{
- display:block;width:fit-content;pointer-events:auto;margin:0 auto;
- color:#ffdf9e;font-size:clamp(14px,1.3vw,18px);font-weight:550;
- line-height:1.5;padding:.32em .5em;text-underline-offset:.25em;text-decoration:underline
-}
-#welcome.opening #narration #naryeShow:focus-visible{outline:2px solid currentColor}
 
 #lunarStory .dongjiExtra{border-top:1px solid #d6dfdb;min-width:0;container-type:inline-size}
 #lunarStory .dongjiExtra summary{cursor:pointer;font-size:.94em;line-height:1.5;font-weight:650;color:#165d63;min-height:44px;padding:.65em 0 .45em}
@@ -4194,7 +4180,7 @@ body{overflow-x:clip}
 @media screen{
  /* 색 견본, 그림 확대 영역, 놀이의 문양은 원래 모양을 유지한다. */
  :where(#course,#third,#artifact,#lens,#lunarStory) button:not(:where(
-  .swatches button,.monthStrip button,.reading figure button,.focusPic,.quizZoom,
+  .swatches button,.monthStrip button,.reading figure button,.focusPic,
   #seeLetter,#seePouch,#envelope,#pouchSpots button,#choices button,.pickDish
  )),
  #course :is(.artActions,#layers select),#kitArea .studyKit,#third #s1 :is(.tools,#markOrder select),
@@ -4563,7 +4549,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <div class="eveShot villageArt moon"><div class="artFrame"></div></div>
 <div class="eveShot villageArt supper"><div class="artFrame"></div></div>
 <div class="eveShot villageArt court" role="group" aria-label="궁궐에서 임금이 신하들에게 새해 책력을 나누어 주는 모습"><div class="artFrame"></div></div>
-<div class="eveShot villageArt friends" role="group" aria-label="한 선비가 책력을 준비하고 다른 집에서 친구가 책을 펼치는 모습"><div class="artFrame"></div></div>
+<div class="eveShot villageArt friends" role="group" aria-label="두 선비가 새해 책력을 나누는 모습"><div class="artFrame"></div></div>
 <div class="eveShot villageArt garae" role="group" aria-label="떡메로 친 떡을 두 손으로 길게 미는 모습"><div class="artFrame"></div></div>
 <div class="eveShot villageArt slicing" role="group" aria-label="가래떡을 어슷하게 썰어 떡국떡을 만드는 모습"><div class="artFrame"></div></div>
 
@@ -4574,7 +4560,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <div class="eveShot villageArt seesaw paperView"><div class="neolYard"></div></div>
   <div class="eveShot hamlet"><div class="eveView"></div></div>
   <div class="eveShot napil"><div class="eveView"></div></div>
-  <div class="eveShot narye"><div class="eveView"></div></div>
+  <div class="eveShot narye"><div class="eveView">
+   <button id="naryeShow" class="storySpot" type="button" hidden
+    aria-label="탈을 쓴 방상시의 춤을 국립국악원 〈나례〉 공연에서 보기 (새 탭)"
+    style="--sx:40%;--sy:59%;--sw:23%;--sh:67%;--px:40%;--py:59%"></button>
+  </div></div>
   <div class="eveShot flying" style="--fest:url('pictures/fest-games.jpg')">
    <div class="eveView">
     <svg width="0" height="0" aria-hidden="true" style="display:block;width:0;height:0"><defs>
@@ -4613,19 +4603,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <p data-time="양력 12월 22일 무렵|동지" data-place="daylight" hidden>
    <span class="filmLine">우리나라에서 일 년 중 밤이 가장 길고
 낮이 가장 짧은 날이 <b>동지</b>예요.</span>
-   <span class="filmLine" hidden>크리스마스에 선물을 주고받기도 하지요.
-조선 사람들은 동지에 어떤 선물을 나눴을까요?</span>
+   <span class="filmLine" hidden>우리는 크리스마스에 선물을 주고받잖아요.
+조선 사람들도 동지에 선물을 주고받았답니다.</span>
   </p>
   <p data-time="동지 무렵|궁궐" data-place="court" hidden>
-   <span class="filmLine">조선에서는 새해 달력을 책으로 엮었어요.
-이런 달력을 <b>책력</b>이라고 해요.</span>
+   <span class="filmLine">그 선물 중 하나가 바로 새해 달력이었어요.
+책으로 엮은 이 달력을 <b>책력</b>이라고 해요.</span>
    <span class="filmLine" hidden>달력을 만드는 관청인 관상감에서 책력을 올리면
 임금이 신하들에게 나눠 주었어요.</span>
   </p>
-  <p data-time="동지 뒤|친구에게 보낸 선물" data-place="friends" hidden>
-   <span class="filmLine">선비들도 친구에게 책력을 선물했어요.</span>
-   <span class="filmLine" hidden>권상일이라는 선비는 동갑내기 친구에게
-책력 한 권을 보냈다고 일기에 적었어요.</span>
+  <p data-time="동지 무렵|책력 나누기" data-place="friends" hidden>
+   <span class="filmLine">선비들끼리도 새해 책력을 주고받았어요.</span>
   </p>
   <p data-time="동지 무렵|새해 달력" data-place="yearpath" hidden>
    <span class="filmLine">“봄에는 언제 씨를 뿌리면 좋을까?”
@@ -4703,7 +4691,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    <span class="filmLine">그믐밤에 궁궐에서는 어떤 일이 있었을까요?</span>
    <span class="filmLine" hidden>탈을 쓰고 북을 울리며 나쁜 기운을 쫓는
 <b>나례</b>라는 의식을 치렀어요.</span>
-   <a id="naryeShow" target="_blank" rel="noopener noreferrer" aria-label="국립국악원이 오늘날 무대에 올린 나례 중 방상시무 보기, 새 창" href="https://www.youtube.com/watch?v=-V0KQKLZ96U&amp;t=2644s">국립국악원 〈나례〉 공연 보기</a>
   </p>
   <p data-time="섣달그믐|수세" data-place="vigil" hidden>
    <span class="filmLine">집에서는 방과 부엌에 등불을 밝혔어요.</span>
@@ -6651,7 +6638,6 @@ const seasonNames=['매화','나비','빗방울','해','벼 이삭','눈꽃','�
 const artQuestions=['꽃봉오리와 활짝 핀 꽃을 어디에 놓을까요?','나비가 날아간 길을 선으로 그려 볼까요?','수면에 번지는 동그라미를 여러 크기로 놓아 볼까요?','해의 크기와 위치로 어느 때를 표현할까요?','이삭이 휜 방향을 따라 바람을 그려 볼까요?','크고 작은 눈꽃을 어떻게 배치할까요?','먼 산 위에 해를 낮게 띄워 볼까요?','눈을 얹은 소나무 아래에 얼마나 여백을 남길까요?','가지를 돌려 바람에 흔들리는 단풍을 표현해 보세요.'];
 const photos=['pictures/painting.jpg','pictures/jeongjo-1793.jpg','pictures/p70780-0.jpg','pictures/p70780-1.jpg'];
 const firstCover=find('.first',root).cloneNode(true);
-const mini=['호랑이','까치','모란','학','소나무','구름','닭'];
 const cardSeasonStart=12;
 const cardArtQuestions=[...artQuestions,
  '사슴이 바라보는 쪽에 여백을 남겨 볼까요?',
@@ -6700,12 +6686,8 @@ const story=[
   "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=70780&schM=view&searchId=search"
  ]
 ];
-const questions=[
- ['새해에 복을 빌며 선물한 그림은 무엇일까요?', ['세화','세의','책력'],0,'세화에 새해의 바람을 담았어요.','새해를 뜻하는 ‘세’와 그림을 뜻하는 ‘화’가 만나요.'],
- ['이웃의 설 준비를 도우려면 어떤 선물이 좋을까요?', ['연과 얼레','윷과 윷판','쌀과 생선'],2,'설을 앞두고 보낸 이런 선물을 세의라고 해요.','설 음식을 만들 때 쓸 수 있는 걸 골라 보세요.']
-];
 let unit=-1,fold3=false,mode3='study',scroll3=0,oldStage=0;
-const state=()=>({open:false,mode:'study',chapter:0,step:0,q:0,hit:false,wrong:[],format:0,name:'',reason:'',review:'',wish:'',recipient:'',gift:'',msg:'',month:0,papers:{},prefs:{},brush:'#282522',weight:6});
+const state=()=>({open:false,mode:'study',chapter:0,step:0,format:0,name:'',reason:'',review:'',wish:'',recipient:'',gift:'',msg:'',month:0,papers:{},prefs:{},brush:'#282522',weight:6});
 const states=[null,state(),state()];let S=states[1];
 const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 let playIllustrations=false;
@@ -6725,7 +6707,7 @@ function reveal(el){
 function flakes(el){for(let i=0;i<25;i++){const a=document.createElement('i');a.style.cssText='left:'+Math.random()*100+'%;--w:'+(Math.random()*4+2)+'px;animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+Math.random()*20+'s';el.append(a)}}
 // One opening for the course. Each lesson keeps its own place and artwork.
 function updateLessonTitle(){
- const making=unit===3?!id('activity').hidden:S.mode==='do'&&S.step>0;
+ const making=unit===3?!id('activity').hidden:S.mode==='do';
  const heading=making?['','새해 카드 만들기','한글 책력 만들기','복주머니 만들어 보기'][unit]:
  unit?find('[data-course="'+unit+'"] strong').textContent:'';
  id('lessonTitle').textContent=heading;
@@ -6794,7 +6776,7 @@ function body(move=true){
  const wrap=id('storyBody');wrap.hidden=false;
  const practice=S.mode==='do';find('.season').hidden=practice;
  wrap.innerHTML='<div id="piece"></div>';
- if(practice){if(S.step===0)quiz();else edit()}else if(unit===1)studyOne();else studyTwo();
+ if(practice)edit();else if(unit===1)studyOne();else studyTwo();
  if(!practice)els(".bookLesson>div:last-child,.exhibit:not(.storyStop)>div:last-child,.giftIntro",id("piece")).forEach(paceReading);
  if(move){focusReading(id("piece"));if(practice)up();else wrap.scrollIntoView({block:'start',behavior:'instant'});animate(id('piece'))}
 }
@@ -6839,17 +6821,9 @@ function chapterNav(total){
  id('prior').onclick=()=>{if(S.chapter===0){find('.enter').focus({preventScroll:true});up();return}S.chapter--;body()};
  id('following').onclick=()=>{
   if(S.chapter<total-1){S.chapter++;body();return}
+  if(!S.step&&unit===2)return startAlmanac();
+  if(!S.step)S.step=2;
   S.mode='do';body()
- }
- if(S.chapter===total-1&&!S.step){
-  const quizLink=id('following'),nav=quizLink.parentNode;
-  nav.classList.add('endOfStudy');
-  quizLink.className='tool';
-  nav.insertAdjacentHTML('beforeend','<button id="makeNow" class="go">'+(unit===1?'카드':'책력')+' 만들기</button>');
-  id('makeNow').onclick=()=>{
-   if(unit===2)return startAlmanac(true);
-   S.mode='do';S.step=2;S.fromStudy=true;body()
-  }
  }
 }
 function studyOne(){
@@ -6859,7 +6833,7 @@ function studyOne(){
   '<div><h2>세의 <small>설 선물</small></h2>'+
   '<p>설 준비에 보태 쓰라고 가족이나 이웃에게 보낸 선물이 <b>세의</b>예요.</p>'+
   '<p>정조 임금이 큰외숙모께 보낸 편지에는 쌀과 광어가 적혀 있어요.</p>'+
-  foot(firstTotal,firstTotal,'퀴즈 풀기')+'</div></article>';
+  foot(firstTotal,firstTotal,'카드 만들기')+'</div></article>';
  const pic=find('#inspect img');pic.src=photos[1];pic.alt=cap;
  id('inspect').onclick=()=>zoom(pic.src,cap);
  letterReading(pic);
@@ -6934,43 +6908,6 @@ function tokens(scope=root){
  if(!(scope instanceof Element))scope=root;
  for(const sheet of artworkSheets())if(!sheet.complete)sheet.addEventListener('load',tokens,{once:true});
  els('canvas[data-sprite]',scope).forEach(c=>{const t=c.getContext('2d');t.clearRect(0,0,c.width,c.height);iconInk(t,+c.dataset.sprite,0,0,c.width)})
-}
-function quiz(){
- const set=unit===1?questions:seasonTest, [q,opts,ok,why,clue]=set[S.q],last=S.q===set.length-1;
- const display=v=>{
-  if(unit!==1)return quizImage(v);
-  if(typeof v==='number')return token(v)+mini[v];
-  const gift=giftByName(v);
-  return gift>=0?giftIcon(gift)+v:quizImage(v)
- };
- id('piece').innerHTML='<div class="middle"><div class="tally">'+(S.q+1)+' / '+set.length+'</div><h2>'+q+'</h2><div class="answers">'+opts.map((v,i)=>'<button data-pick="'+i+'" '+(S.wrong.includes(i)?'disabled':'')+' aria-pressed="'+(S.hit&&i===ok)+'">'+display(v)+'</button>').join('')+'</div><p class="caption" role="status">'+(S.hit?why:S.wrong.length?clue:'')+'</p><div class="stepfoot">'+arrow('prior','이전',back)+(last?'<button class="go" id="following">'+(unit===1?'카드 만들기':'책력 만들기')+'</button>':arrow('following','다음 문제'))+'</div></div>';
- quizClue();tokens();id('following').hidden=!S.hit;
- const picks=els('[data-pick]',root);
- function solved(){
-  picks.forEach(b=>{b.setAttribute('aria-disabled','true');b.tabIndex=-1});
-  picks[ok].setAttribute('aria-pressed','true');
-  id('following').hidden=false
- }
- if(S.hit)solved();
- bind('[data-pick]',b=>{
-  if(S.hit)return;
-  if(+b.dataset.pick===ok){
-   S.hit=true;solved();
-   find('.caption').textContent=why;
-   animate(id('following'))
-  }else{
-   const keyboard=b.matches(':focus-visible');
-   b.disabled=true;S.wrong.push(+b.dataset.pick);
-   if(keyboard)picks.find(pick=>!pick.disabled).focus({preventScroll:true});
-   find('.caption').textContent=clue;
-   animate(b,[{transform:'translateX(-4px)'},{transform:'translateX(5px)'},{transform:'none'}],240)
-  }
- });
- id('prior').onclick=()=>{if(S.q){S.q--;S.hit=true;S.wrong=[]}else S.mode='study';body()};
- id('following').onclick=()=>{
-  if(last){if(unit===2)return startAlmanac();S.step=2;body();return}
-  S.q++;S.hit=false;S.wrong=[];body()
- }
 }
 function boot(){
  document.removeEventListener('click',window.openingClick);
@@ -7286,7 +7223,6 @@ const fieldPhotos={
  narye:['pictures/frame-narye.jpg','탈을 쓰고 북을 울리는 궁궐의 나례','기록을 바탕으로 그린 수업용 그림'],
  paint1:['pictures/paint-8450-3.jpg','소나무에 앉은 까치와 호랑이','소재를 살펴볼 옛 그림 · 〈호랑이와 까치〉 · 국립중앙박물관 동원2613','https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=8450&schM=view'],
  purse2:['pictures/pouch-cranes.jpg','학 두 마리와 구름을 수놓은 주머니','국립고궁박물관 · 궁중219','https://www.gogung.go.kr/gogung/pgm/psgudMng/view.do?menuNo=800065&psgudSn=365955'],
- seui:['pictures/jeongjo-1793.jpg','정조의 한글 편지와 선물 목록','1793년 · 《정조어필한글편지첩》 · 국립한글박물관'],
  solstice:['pictures/winter-patjuk.jpg','붉은 팥죽에 동그란 새알심이 떠 있는 그릇','오늘날의 팥죽 · 2019 · 한국농수산식품유통공사','https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=11850',['https://www.kogl.or.kr/info/license.do','공공누리 제1유형']],
  supper:['pictures/dongji-making.jpg','할머니와 아이가 찹쌀 반죽으로 새알심을 빚는 모습','《동국세시기》 기록을 바탕으로 새로 그린 그림'],
  meal:['pictures/winter-tteokguk.jpg','흰 떡 위에 노란 달걀 고명을 올린 떡국','오늘날의 떡국 · 2015 · soscs','https://commons.wikimedia.org/wiki/File:Tteokguk.jpg',['https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0']],
@@ -7518,8 +7454,11 @@ const winterFilms={
  purse2:['pictures/frame-purse2.mp4','pictures/frame-purse2.jpg']
 };
 // Make sure a returning class gets the current edition of all films and posters.
-const filmAsset=path=>path.startsWith('pictures/')?path+'?cut=26':path;
-for(const key of Object.keys(winterFilms))winterFilms[key]=winterFilms[key].map(filmAsset);
+const newDrawings=new Set(['court','yearpath','garae','slicing','vigil']);
+for(const key of Object.keys(winterFilms)){
+ const suffix=newDrawings.has(key)?'?cut=27':'?cut=26';
+ winterFilms[key]=winterFilms[key].map(path=>path.startsWith('pictures/')?path+suffix:path)
+}
 
 // Align the object lookup with the displayed frame. Never mask or redraw the film.
 function trackFilm(video){
@@ -7546,10 +7485,10 @@ function trackFilm(video){
 const cueMarks={
  flying:[[0,43.01,38.9],[17,43.91,36.87],[26,44.87,34.61],[35,46.51,32.47],[45,48.03,30.55],[55,49.1,28.97],[63,50.51,27.62],[72,51.86,26.61],[83,52.93,25.93],[95,53.78,25.59],[109,53.95,26.27],[123,53.49,27.28],[136,52.71,28.07],[150,51.75,28.41],[163,50.56,27.73],[178,49.55,26.72],[192,48.87,25.7],[208,48.59,25.14],[229,49.55,26.16]],
  sewing:[[0,60,65],[37,60,60],[54,60,57],[66,60,54],[78,60,50],[89,60,46],[177,60,50],[187,60,54],[195,60,57],[203,60,60],[211,60,65]],
- market:[[0,42,65],[30,42,56],[36,42,49],[41,42,43],[47,42,38],[53,43,34],[60,44,32],[68,45,32],[112,44,32],[132,43,34],[139,42,38],[147,42,43],[156,42,49],[180,40.6,57.1],[200,40.3,58.9],[214,40.2,60.3],[226,40.4,60.3],[244,40.2,60.3],[256,40.3,58.9],[271,40.6,57.1]],
+ market:[[0,42,65],[30,42,56],[36,42,49],[41,42,43],[47,42,38],[53,43,34],[60,44,32],[68,45,32],[112,44,32],[132,43,34],[139,42,38],[147,42,43],[156,42,49]],
  purse2:[[0,43,57],[25,46,57],[41,49,54],[54,52,52],[67,55,47],[93,56,52]],
  mat:[[0,73,49],[25,70,54],[37,68,61],[45,68,62],[59,64,54],[69,63,55],[77,61,52],[84,59,48],[90,57,48],[94,56,50],[98,54,53],[101,53,57],[105,52,63],[111,50,74],[116,49,80],[127,49,81]],
- yearpath:[[0,52,61]],
+ yearpath:[[0,54,65]],
 };
 let playingScene=null;
 function insertFilm(holder,key){
@@ -7572,11 +7511,6 @@ function insertFilm(holder,key){
    const moving=!still&&['flying','mat'].includes(key);
    if(point===lastPoint&&!moving)return;
    lastPoint=point;
-   if(key==='market'){
-    const gift=tick>=180;
-    target.dataset.gift=String(gift);
-    target.setAttribute('aria-label',gift?'정조가 큰외숙모께 보낸 선물 목록 보기':storyTargets.market[0])
-   }
    let [,x,y]=point;
    if(moving){
     const next=points[points.indexOf(point)+1];
@@ -7594,7 +7528,7 @@ function insertFilm(holder,key){
  // In scenes with two distinct shots, don't run the second action under
  // the first caption. A manual turn starts at the first frame of its own shot.
  const giftShot=holder.classList.contains('giftPlate');
- const split=giftShot?({copy:25,paint2:24,purse1:103,thank:52,aunt:70,book2:48})[key]:({market:180,lane:191,friends:96})[key];
+ const split=giftShot?({copy:25,paint2:24,purse1:103,thank:52,aunt:70,book2:48})[key]:({market:180,lane:191})[key];
  if(split){
   // A recap can begin on the second shot with no caption reel attached.
   // Only a reel that has actually shown its first line may hold the cut.
@@ -7602,6 +7536,12 @@ function insertFilm(holder,key){
   video.showBeat=(index,auto)=>{
    const changed=beat!==null&&index!==beat;beat=index;
    video.waitForLine=false;
+   // The market photograph belongs only to the shopping caption, even in still mode.
+   const hideMarket=beat!==0;
+   if(key==='market'&&target&&target.hidden!==hideMarket){
+    target.hidden=hideMarket;
+    showStoryHint()
+   }
    if(video.poster)return;
    if(beat===0&&video.currentTime>=split/24)video.currentTime=0;
    if(!giftShot&&beat===1&&video.currentTime<split/24)video.currentTime=split/24;
@@ -7978,10 +7918,11 @@ function telling(){return unit===0&&villageHome.classList.contains('opening')}
 // Let the class return to exactly the same caption after the performance.
 let watchingNarye=false;
 id('naryeShow').onclick=()=>{
- watchingNarye=true;storyAuto=false;paused=true;syncStory()
+ watchingNarye=true;storyAuto=false;paused=true;syncStory();
+ window.open("https://www.youtube.com/watch?v=-V0KQKLZ96U&t=2644s","_blank","noopener,noreferrer")
 };
 window.addEventListener('focus',()=>{
- if(watchingNarye){watchingNarye=false;if(telling())syncStory()}
+ if(watchingNarye){watchingNarye=false;paused=false;if(telling())syncStory()}
 });
 function syncStory(){
  const frozen=paused||document.hidden||artifact.open||id('lens').open;
@@ -8038,7 +7979,6 @@ const winterPages={
  napil:{title:'납일은 어떻게 정했을까요?',words:'조선에서는 동지 뒤 세 번째 양의 날을 납일로 정했어요. 이날 나라에서는 종묘와 사직에 제사를 지냈어요.',source:'한국민족문화대백과사전 〈납일〉',url:'https://encykorea.aks.ac.kr/Article/E0012335'},
  paint1:{title:"까치는 어디에 앉았을까요?",words:"소나무 가지에 앉은 까치와 눈을 크게 뜬 호랑이를 찾아보세요. 두 동물이 무슨 이야기를 나누는 것 같나요?",source:"국립민속박물관 〈세화〉",url:"https://folkency.nfm.go.kr/topic/detail/4287"},
  purse2:{title:"주머니에 어떤 소원을 수놓았을까요?",words:"오래오래 건강하게 살기를 바랐어요. 금실로 수놓은 학 두 마리를 찾아보세요.",source:"국립민속박물관 〈복주머니〉",url:"https://folkency.nfm.go.kr/topic/detail/4023"},
- seui:{title:"세의로 무엇을 보냈을까요?",words:"정조 임금이 큰외숙모께 보낸 편지예요. 설 선물로 쌀과 솜도 보냈다고 적혀 있어요.",source:"정조가 보낸 한글 편지 풀이",url:"https://dh.aks.ac.kr/Encyves/wiki/index.php/정조가_큰외숙모_여흥민씨에게_보낸_한글편지_(해독)"},
  fullmoon:{title:"보름달을 보며 무엇을 빌었을까요?",words:"정월대보름에는 높은 곳에 올라 달을 보며 소원을 빌었어요. 달빛을 보고 한 해 농사가 어떨지 점치기도 했어요.",source:"한국민족문화대백과사전 〈달맞이〉",url:"https://encykorea.aks.ac.kr/Article/E0013726"},
  workbench:{title:"방패연 한가운데에 왜 구멍이 있을까요?",words:"센 바람에 연이 쉽게 찢어지지 않도록 구멍을 냈어요. 바람이 이 구멍으로 빠져나가거든요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
  flying:{title:"연에 어떤 소망을 담았을까요?",words:"나쁜 일은 멀리 날아가고 복이 찾아오길 바랐어요. 정월대보름에는 이런 뜻을 담아 연에 ‘송액영복’이라고 적기도 했어요.",source:"한국민족문화대백과사전 〈연〉",url:"https://encykorea.aks.ac.kr/Article/E0036663"},
@@ -8116,7 +8056,7 @@ objectButtons.forEach(b=>b.onclick=()=>inspectScene(b.dataset.relic));
 id('backToDumpling').onclick=()=>inspectScene('dumplings');
 // Percentages refer to the whole artwork. The same frames are used in portrait.
 const storyTargets={
- yearpath:['조선 시대 책력 《시헌서》에서 달 이름 읽기',52,60,20,14],
+ yearpath:['조선 시대 책력 《시헌서》에서 달 이름 읽기',54,65,20,17],
  market:['옛 장터 사진 보기',48,42,13,25],
  paint1:['옛 그림에서 호랑이와 까치 찾아보기',50,73,23,14],
  purse2:['실제 주머니에 수놓은 학 찾아보기',61,54,12,20]
@@ -8128,7 +8068,7 @@ for(const [place,[name,x,y,w,h,px=x,py=y]] of Object.entries(storyTargets)){
  spot.type='button';spot.className='storySpot';spot.hidden=true;
  spot.setAttribute('aria-label',name);spot.setAttribute('aria-haspopup','dialog');
  spot.style.cssText='--sx:'+x+'%;--sy:'+y+'%;--sw:'+w+'%;--sh:'+h+'%;--px:'+px+'%;--py:'+py+'%';
- spot.onclick=()=>inspectScene(place==='market'&&spot.dataset.gift==='true'?'seui':place);
+ spot.onclick=()=>inspectScene(place);
  frame.append(spot)
 }
 const storySpots=els('.storySpot',villageHome);
@@ -8177,18 +8117,25 @@ watchPicture(storyHint,storyHint);
 function placeStoryHint(){
  if(!storyHint.isConnected)return;
  const stage=villageHome.getBoundingClientRect(),box=storyHint.control.getBoundingClientRect();
+ // Keep the book clickable while placing the invitation in the sky above it.
+ if(villageHome.dataset.scene==='yearpath'){
+  const frame=storyHint.control.closest('.filmFrame').getBoundingClientRect();
+  storyHint.style.left=(frame.left-stage.left+frame.width*.51)+'px';
+  storyHint.style.top=(frame.top-stage.top+frame.height*.24-storyHint.offsetHeight/2)+'px';
+  return
+ }
  const margin=12+storyHint.offsetWidth/2;
  const x=Math.max(margin,Math.min(stage.width-margin,box.left+box.width/2-stage.left));
  const h=storyHint.offsetHeight,below=box.bottom+5,above=box.top-h-5;
  const floor=id('narration').getBoundingClientRect().top-h-12;
- const byKite=villageHome.dataset.scene==='flying'&&above>when.getBoundingClientRect().bottom+6;
- const y=below<=floor&&!byKite&&!['prank','mat'].includes(villageHome.dataset.scene)?below:Math.min(floor,above);
+ const hintAbove=['flying','narye'].includes(villageHome.dataset.scene)&&above>when.getBoundingClientRect().bottom+6;
+ const y=below<=floor&&!hintAbove&&!['prank','mat'].includes(villageHome.dataset.scene)?below:Math.min(floor,above);
  storyHint.style.left=x+'px';storyHint.style.top=Math.max(6,y-stage.top)+'px'
 }
 function showStoryHint(){
  if(!storyStep||waitingForChoice)return;
  const button=pictureButtons.find(b=>!b.hidden);
- if(!button)return;
+ if(!button){storyHint.remove();return}
  storyHint.classList.remove('aimed');
  storyHint.htmlFor=button.id;
  if(!storyHint.isConnected)villageHome.append(storyHint);
@@ -8625,7 +8572,6 @@ function mountThreadMuseum(info,k,name){
 
 const museum=n=>'https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId='+n+'&schM=view';
 const diaryPage=n=>'https://folkency.nfm.go.kr/api/file/download/reference/218#page='+n;
-const peonyScroll='pictures/p608-0.jpg';
 const greetingIdeas=[
  '“우리 집을 든든히 지켜 줘!”라는 마음은 어떤 선으로 나타낼까요?',
  '기다리던 소식이 있다면 까치가 뭐라고 말해 줄까요?',
@@ -8635,23 +8581,6 @@ const greetingIdeas=[
  '기쁜 일을 상상하며 구름의 선을 손가락으로 따라가 볼까요?',
  '소중한 사람이 무사히 지내길 바라는 마음을 어떻게 표현할까요?'
 ];
-function quizImage(v){
- if(unit!==2||S.q!==0)return v;
- const [src,alt]={'그림':[peonyScroll,'모란 그림'],'책력':[book,'여러 달이 적힌 책력'],'편지':[photos[1],'선물 목록을 붙인 편지']}[v];
- return '<img class="artifactPick" src="'+src+'" alt="'+alt+'">'+v
-}
-function quizClue(){
- const holder=find('.middle',root);
- if(unit===1){
-  find('.answers',holder).style.alignItems='stretch';
-  return
- }
- if(S.q===0){
-  holder.classList.add('museumQuiz');
-  find('.caption',holder).insertAdjacentHTML('afterend','<small class="credit">모란도와 책력 · 국립중앙박물관　 편지 · 국립한글박물관</small>');
-  return
- }
-}
 function pouchStudy(enterGame){
  const pointed=id('pouchLook'),round=id('embroidery');
  function show(second){
@@ -8890,10 +8819,6 @@ const hero2='pictures/dongji-patjuk.jpg',book='pictures/book.jpg';
 const terms='소한 대한 입춘 우수 경칩 춘분 청명 곡우 입하 소만 망종 하지 소서 대서 입추 처서 백로 추분 한로 상강 입동 소설 대설 동지'.split(' ');
 const days=[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,24,8,22,7,22];
 const termText=['작은 추위라는 이름이에요.','큰 추위라는 뜻이에요.','봄의 시작을 알려요.','눈이 녹고 봄비가 내리는 때를 말해요.','겨울잠을 자던 동물들이 깨어날 무렵이에요.','낮과 밤의 길이가 비슷해져요.','하늘이 맑아진다는 뜻이에요.','곡식을 기르는 봄비가 내릴 때예요.','여름이 시작된다는 뜻이에요.','햇볕을 받은 만물이 자라나요.','보리를 베고 모내기를 할 무렵이에요.','우리나라에서 낮이 가장 길어요.','작은 더위라는 뜻이에요.','큰 더위라는 뜻이에요.','가을이 시작된다는 뜻이에요.','여름 더위가 물러날 때예요.','풀잎에 흰 이슬이 맺힐 무렵이에요.','낮과 밤의 길이가 비슷해져요.','찬 이슬이 맺힐 때예요.','서리가 내릴 무렵이에요.','겨울이 시작된다는 뜻이에요.','첫눈이 내릴 무렵이에요.','큰 눈이 온다는 뜻이에요.','우리나라에서 밤이 가장 길어요.'];
-const seasonTest=[
- ['새해에 씨 뿌릴 때를 살펴보려면 무엇을 펼칠까요?', ['그림','책력','편지'],1,'책력에는 날짜와 절기가 적혀 있어요.','한 해의 날짜를 적어 둔 책을 찾아보세요.'],
- ['곡우 무렵의 달력에 어울리는 그림은 무엇일까요?', ['눈 쌓인 산','붉은 단풍','봄비와 새싹'],2,'곡우는 곡식을 키우는 봄비가 내릴 무렵이에요.','어린 싹이 자라는 봄을 떠올려 보세요.']
-];
 const almanacUrl='https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027';
 const kimLetter='https://yn.ugyo.net/dir/list?uci=KSAC%2BK08%2BKSM-XF.1865.4717-20160630.071425701536';
 // The first five columns on the left page of this particular almanac run right to left.
@@ -8999,33 +8924,53 @@ function bindOldBook(){
  })
 }
 function studyTwo(){
- const i=S.chapter;
- const oldBook=i?'':oldBookFigure()+'<div class="bookStory">';
- const lesson=`<div class="yearPair"><div id="exampleArt"></div><div class="choicesRow"><button data-example="7">곡우</button><button data-example="23">동지</button></div></div>
- <div><h2>절기를 그림으로 그린다면?</h2>
- <p>계절의 변화를 알려 주는 때를 <b>절기</b>라고 해요.</p>
- <div id="readTerm" aria-live="polite"></div>`;
- id('piece').innerHTML='<article class="scene bookLesson">'+(i?lesson:oldBook)+foot(i+1,bookTotal,i?'퀴즈 풀기':'')+'</div></article>';
+ const i=S.chapter,nav=foot(i+1,bookTotal,i===bookTotal-1?'책력 만들기':'');
  if(!i){
+  id('piece').innerHTML='<article class="scene bookLesson">'+oldBookFigure()+'<div class="bookStory">'+nav+'</div></article>';
   mountBookStory();
   bindOldBook();
- }else{
-  const readings={
-   7:'곡우는 봄비가 곡식을 키울 무렵이에요. 농부들은 싹을 틔우려고 볍씨를 물에 담갔어요.',
-   23:'동지는 우리나라에서 밤이 가장 긴 날이에요. 긴 겨울밤을 어떤 색으로 그려 볼까요?'
-  };
-  bind('[data-example]',b=>{
-   const n=+b.dataset.example;S.exampleTerm=n;S.term=n;
-   els('[data-example]').forEach(x=>x.setAttribute('aria-pressed',x===b));const view=id('exampleArt');
-   const panel={7:[8,'봄비가 내릴 때 물에 담가 둔 볍씨'],23:[9,'한옥 지붕 위 긴 겨울밤']};
-   view.innerHTML=sceneTile(...panel[n]);animate(view);
-   id('readTerm').innerHTML='<p>'+readings[n]+'</p>';
-   paceReading(id('readTerm'))
-  });
-
-  find('[data-example="'+(S.exampleTerm??7)+'"]').click();
- }
+ }else studyTerms(nav);
  chapterNav(bookTotal)
+}
+function studyTerms(nav){
+ const quarters=['봄','여름','가을','겨울'];
+ // Read from 입춘 through 대한. Keep the studio's January-based term indices.
+ const ordered=terms.map((_,i)=>(i+2)%terms.length);
+ const tabs=quarters.map((name,i)=>`<button type="button" data-quarter="${i}" aria-controls="termChoices">${name}</button>`).join('');
+ const choices=ordered.map(n=>`<button type="button" data-example="${n}" aria-controls="readTerm">
+  ${terms[n]}<small>${Math.floor(n/2)+1}월 ${days[n]}일</small></button>`).join('');
+ id('piece').innerHTML=`<article class="scene bookLesson termLesson">
+  <div class="yearPair"><div id="exampleArt" class="landPick"><img alt=""></div></div>
+  <div class="termStudy">
+   <h2>어떤 절기를 그려 볼까요?</h2>
+   <p>한 계절에 절기가 여섯 개씩 있어요. 2027년 양력 달력에서 <b>24절기</b>를 찾아봐요.</p>
+   <div class="quarterTabs" role="group" aria-label="계절">${tabs}</div>
+   <div id="termChoices" role="group" aria-label="절기와 날짜">${choices}</div>
+   <div id="readTerm" aria-live="polite" aria-atomic="true"></div>
+   ${nav}
+  </div>
+ </article>`;
+ const seasonButtons=els('[data-quarter]',id('piece')),termButtons=els('[data-example]',id('termChoices'));
+ const lastBySeason=quarters.map((_,i)=>ordered[i*6]),image=find('img',id('exampleArt'));
+ function choose(n){
+  const season=seasonOf(n);
+  S.term=lastBySeason[season]=n;
+  seasonButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===season));
+  termButtons.forEach(b=>{
+   const index=+b.dataset.example;
+   b.hidden=seasonOf(index)!==season;
+   b.setAttribute('aria-pressed',index===n)
+  });
+  const {url,left,top}=landscapeSource(n);
+  if(image.getAttribute('src')!==url)image.src=url;
+  image.alt=seasons[n][3]+' 삽화';
+  image.style.left=left+'%';image.style.top=top+'%';
+  id('readTerm').innerHTML=`<p><b>${terms[n]}</b> · ${termText[n]}</p><p>${paintQuestions[n]}</p>`;
+  paceReading(id('readTerm'))
+ }
+ seasonButtons.forEach((b,i)=>b.onclick=()=>choose(lastBySeason[i]));
+ termButtons.forEach(b=>b.onclick=()=>choose(+b.dataset.example));
+ choose(S.term??2)
 }
 function monthPicker(){
  const pages=Array.from({length:13},(_,i)=>{
@@ -9090,13 +9035,12 @@ function landscapeSource(n){
  const centerX=[[.175,.50,.82],[.175,.495,.82]][sheet][col],centerY=[[.135,.377,.609,.85],[.135,.377,.613,.861]][sheet][row];
  return {url:landscapes[sheet],left:50-300*centerX,top:50-400*centerY};
 }
-function startAlmanac(fromStudy=false){
- S.mode='do';S.step=1;S.fromStudy=fromStudy;
- if(fromStudy||!Object.keys(S.papers).length){
-  S.month=Math.floor((S.term??2)/2)+1;
-  const selected=paper();
-  selected.guideTerm=selected.look=S.term??2
- }
+function startAlmanac(){
+ S.mode='do';S.step=1;
+ const term=S.term??2;
+ S.month=Math.floor(term/2)+1;
+ const selected=paper();
+ selected.guideTerm=selected.look=term;
  body()
 }
 const seasonOf=n=>Math.floor((n+22)%24/6);
@@ -9124,8 +9068,8 @@ const weekday=(m,d=1)=>new Date(Date.UTC(2027,m-1,d)).getUTCDay();
 const weekCount=m=>Math.ceil((weekday(m)+monthLength(m))/7);
 // Two bands of dates, read from the right, with one vertical entry per day.
 // Modern Gregorian dates and the pupil's picture are a classroom adaptation.
-function calendarGrid(m){
- const vertical=states[2].columnDates!==false,rows=vertical?2:weekCount(m);
+function calendarGrid(m,vertical=states[2].columnDates!==false){
+ const rows=vertical?2:weekCount(m);
  const top=vertical?884:964,left=m%2?41:101;
  return {vertical,cols:7,rows,top:top/1740,row:(1700-top)/1740/rows,left:left/1260,col:1118/1260/7}
 }
@@ -9201,8 +9145,8 @@ const monthPlans=[
 const termFocus=(m,p)=>p.look??(S.term===2*m-1?S.term:2*m-2);
 const paintQuestions=[
  '고드름을 어떤 길이의 선으로 그릴까요?','얼어붙은 강 위에 어떤 선을 그릴까요?',
- '눈 사이에서 봄을 알리는 꽃 한 송이를 찾는다면요?','가지 끝에서 녹아내린 물은 어디로 흐를까요?',
- '개구리가 뛰어든 자리에 어떤 무늬가 생길까요?','낮과 밤이 비슷한 길이라는 걸 먹의 농담으로 보여 줄까요?',
+ '흰 눈 사이에 돋은 새싹을 어떤 색으로 그릴까요?','가지 끝에서 녹아내린 물은 어디로 흐를까요?',
+ '개구리가 뛰어든 자리에 어떤 무늬가 생길까요?','낮과 밤이 비슷한 길이라는 걸 먹의 진하기로 보여 줄까요?',
  '하늘이 보이도록 꽃 사이를 얼마나 비워 둘까요?','어린 싹이 빗물을 만나면 어떻게 달라질까요?',
  '여름의 첫 잎사귀에 어떤 빛을 더할까요?','조금씩 자라는 이삭을 어떻게 그릴까요?',
  '보리를 거둔 자리를 어떤 선으로 나타낼까요?','해를 어디에 놓으면 낮이 길게 느껴질까요?',
@@ -9564,7 +9508,7 @@ function calendarInk(t,w,h,m,p){
  t.canvas.calendarBackground=p.paper;
  t.save();t.scale(w/1260,h/1740);
  if(!m){yearCover(t,p,press,palette);t.restore();return}
- const grid=calendarGrid(m),left=1260*grid.left,dx=1260*grid.col,right=left+1118,mid=(left+right)/2;
+ const grid=calendarGrid(m,p.columnDates),left=1260*grid.left,dx=1260*grid.col,right=left+1118,mid=(left+right)/2;
  const top=1740*grid.top,rowHeight=1740*grid.row;
  const dates=forMonth(m);
  const weekInk=i=>!i?red:i===6?blue:ink;
@@ -9617,12 +9561,42 @@ function calendarInk(t,w,h,m,p){
  }
  t.restore()
 }
+// The gallery renders independent finished pages. Never borrow the learner's paper or undo stack.
+async function showYearSamples(gallery){
+ if(gallery.childElementCount||gallery.hasAttribute('aria-busy'))return;
+ gallery.setAttribute('aria-busy','true');
+ await Promise.allSettled([yearFiles(),...artworkSheets().map(image=>image.decode())]);
+ if(!gallery.isConnected)return;
+ const examples=[
+  [3,'매화와 나비',true,3,'#fff3ef','#793956','꽃이 피면 같이 걷자',
+    [[0,.32,.50,.46],[1,.58,.32,.20,-18],[1,.75,.62,.135,22,true]]],
+  [7,'연못의 여름',false,4,'#e5f3ef','#135f61','연꽃 보러 가는 날',
+    [[calendarId(26),.55,.54,.44],[calendarId(34),.30,.27,.19,-18],[calendarId(58),.76,.37,.14,20]]],
+  [10,'단풍 산길',true,2,'#fcf1d8','#834b20','가을 산을 함께 오르자',
+    [[3,.64,.26,.17],[6,.53,.54,.46],[8,.26,.43,.39,12]]]
+ ];
+ for(const [month,name,columnDates,stock,paper,ink,msg,layout] of examples){
+  const page=document.createElement('canvas'),button=document.createElement('button');
+  page.width=1260;page.height=1740;page.setAttribute('aria-hidden','true');
+  const els=layout.map(([n,x,y,size,angle=0,flip=false])=>({n,x,y,size,angle,flip}));
+  renderPaper(page,{paper,stock,ink,msg,columnDates,letter:1,els},month);
+  const caption=month+'월 · '+name;
+  button.type='button';button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-label',caption+' 예시작 크게 보기');
+  button.innerHTML='<span><small>'+month+'월</small>'+name+'</span>';
+  button.prepend(page);
+  button.onclick=()=>zoom(page.toDataURL(),caption);
+  gallery.append(button)
+ }
+ gallery.removeAttribute('aria-busy')
+}
+
 function planYear(){
  if(!S.month)S.month=S.lastMonth||1;
  const m=S.month,p=paper(),first=2*m-2;
  const active=termFocus(m,p);
  const study='<div class="forecastScene"><button type="button" id="zoomPreview" aria-haspopup="dialog"><canvas id="pagePreview" width="1260" height="1740" aria-label="'+m+'월 책력 미리보기"></canvas>날짜를 눌러 크게 보기</button><div class="choicesRow">'+[first,first+1].map(n=>'<button data-look="'+n+'" aria-pressed="'+(active===n)+'">'+terms[n]+'</button>').join('')+'</div><p id="lookDate" aria-live="polite" aria-atomic="true"></p></div>';
- id('piece').innerHTML='<section class="desk think">'+study+'<div class="controls">'+monthControls(m)+foot(1,5)+'</div></section>';
+ id('piece').innerHTML='<section class="desk think">'+study+'<div class="controls">'+monthControls(m)+'<div id="yearSamples"></div>'+foot(1,5)+'</div></section>';
  const preview=id('pagePreview'),draw=()=>{
   const n=p.look??active;
   renderPaper(preview,p,m);
@@ -9653,9 +9627,12 @@ function planYear(){
  });
  bindYear(preview,p,m,draw);
  yearStudio(m);
+ const gallery=id('yearSamples');
+ const tab=find('[data-year-tool="examples"]',id('piece'));
+ if(!gallery.parentElement.hidden)showYearSamples(gallery);
+ tab.addEventListener('click',()=>showYearSamples(gallery),{once:true});
  ev('prior',()=>{
-  S.step=0;
-  if(S.fromStudy){S.mode='study';S.chapter=bookTotal-1}
+  S.step=0;S.mode='study';S.chapter=bookTotal-1;
   body()
  });
  ev('following',()=>{S.lastMonth=m;S.step=2;S.tool=0;body()})
@@ -9689,7 +9666,8 @@ function yearStudio(m,setMode){
  if(step===2)bar.append(id('sizeWork'));
  const groups=step===1?[
   ['dates','절기','이달의 절기',['.choicesRow','#lookDate','.monthFacts']],
-  ['reading','읽기','달력 읽는 법',['.yearReading']]
+  ['reading','읽기','달력 읽는 법',['.yearReading']],
+  ['examples','예시작','한글 책력 예시작',['#yearSamples']]
  ]:step===2?[
   ['paint','소재',m?m+'월의 그림 소재':'표지 그림 소재',['#kitArea','.calendarPalette','#inkForms','.moreArt']],
   ['move','옮기기','놓은 그림 편집',['#layers','.artActions']],
@@ -10524,7 +10502,7 @@ function maker(){
   delete S.parcelStep;delete S.parcelGift;
   if(!card&&phase===4&&!S.month)S.month=S.editMonth??0;
   S.step=card&&S.step===2?0:S.step-1;
-  if(card&&!S.step&&S.fromStudy){S.mode='study';S.chapter=firstTotal-1;S.fromStudy=false}
+  if(card&&!S.step){S.mode='study';S.chapter=firstTotal-1}
   if(!card&&S.step===1&&!S.month)S.month=S.lastMonth||1;
   body()
  });
@@ -11237,9 +11215,10 @@ async function giftPrint(c,p,state){
 function mountBookStory(){
  const host=find('#piece .bookStory');
  const foot=find('.stepfoot',host);
- host.innerHTML=`<h2>조선의 달력, 《시헌서》</h2>
-  <p>날짜와 절기를 적어 책으로 엮은 달력을 <b>책력</b>이라고 해요.</p>
-  <p>왼쪽 장에서 오른쪽부터 세로로 적힌 달 이름을 찾아보세요.</p>`;
+ host.innerHTML=`<h2>옛 책력은 어떻게 읽을까요?</h2>
+  <p>조선에서는 한 해의 달력을 책으로 엮었어요. 사진 속 <b>《시헌서》</b>가 그런 책력이에요.</p>
+  <p>왼쪽 장에는 달 이름이 한자로 세로로 적혀 있어요. 오른쪽부터 왼쪽으로 <b>정월, 이월, 윤이월</b> 순서로 읽어요.</p>
+  <p>책력에는 날짜와 함께 계절의 변화를 알려 주는 <b>절기</b>도 적었어요.</p>`;
  host.append(foot)
 }
 
